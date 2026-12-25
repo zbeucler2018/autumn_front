@@ -5,3 +5,5 @@ __pycache__/
 .userdata/
 .cache/
 *.blend1
+.wasdengine/project.json
+artifacts/*.import
