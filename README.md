@@ -15,9 +15,9 @@ Use the existing Sunshine/Moonlight desktop session to stream the native game. A
 
 ## Play
 
-Choose **Deploy to battlefield**. Meridian and Cinder contest sectors across the coast. Stay near a sector and eliminate defenders to capture it. Holding more sectors drains opposing reinforcement tickets. A match ends when an army exhausts its tickets.
+Choose **Deploy to battlefield**. Meridian and Cinder contest sectors across the coast. Stay near a sector and eliminate defenders to capture it. Press **E** beside the jeep ahead of the starting position, or use **Tab** to select a role and friendly deployment point. The allied airstrip and aircraft are west of base; **M** opens the map. Holding more sectors drains opposing reinforcement tickets. A match ends when an army exhausts its tickets.
 
-The in-game field manual and pause menu provide controls and settings. Implementation and validation are in progress; the final feature status and test report will be recorded under `docs`.
+The in-game field manual and pause menu provide controls and settings. See [release scope and limitations](docs/FEATURES.md), [controls](docs/CONTROLS.md), and [validation results](docs/TEST_RESULTS.md).
 
 ## Development
 
