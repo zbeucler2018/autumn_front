@@ -1,0 +1,7 @@
+.godot/
+.tmp/
+logs/
+__pycache__/
+.userdata/
+.cache/
+*.blend1

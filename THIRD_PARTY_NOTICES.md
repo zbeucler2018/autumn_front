@@ -1,0 +1,117 @@
+# Third-party notices
+
+This game includes the third-party software below. WASD Engine keeps the marked sections up to date when it installs or removes an add-on; text outside them is yours to edit.
+
+<!-- wasd-addon:wasd-look -->
+## WASD Look 1.5.1
+
+- License: CC0-1.0
+- WASD Engine contributors, dedicated to the public domain
+- Source: https://github.com/WASDEngine/WASD-Engine/tree/main/packages/bundle/web-app/wasdengine/addons/wasd-look
+<!-- /wasd-addon:wasd-look -->
+
+<!-- wasd-addon:wasd-water -->
+## WASD Water 1.1.0
+
+- License: CC0-1.0
+- WASD Engine contributors, dedicated to the public domain
+- Source: https://github.com/WASDEngine/WASD-Engine/tree/main/packages/bundle/web-app/wasdengine/addons/wasd-water
+<!-- /wasd-addon:wasd-water -->
+
+<!-- wasd-addon:wasd-fx -->
+## WASD FX 1.0.1
+
+- License: CC0-1.0
+- WASD Engine contributors, dedicated to the public domain
+- Source: https://github.com/WASDEngine/WASD-Engine/tree/main/packages/bundle/web-app/wasdengine/addons/wasd-fx
+<!-- /wasd-addon:wasd-fx -->
+
+<!-- wasd-addon:wasd-ui -->
+## WASD UI 2.0.1
+
+- License: CC0-1.0 AND OFL-1.1 AND ISC AND MIT
+- WASD Engine contributors, dedicated to the public domain (code); typefaces Copyright 2018 The Manrope Project Authors, 2014 The Nunito Project Authors, 2011 The Lora Project Authors with Reserved Font Name "Lora", 2020 The Cinzel Project Authors, 2019 The Oxanium Project Authors, 2016 The Fredoka Project Authors, and 2021 The Pixelify Sans Project Authors (OFL-1.1); icons Copyright (c) 2026 Lucide Icons and Contributors (ISC) and, for those from Feather, Copyright (c) 2013-present Cole Bemis (MIT); license texts in addons/wasd_ui/licenses/
+- Source: https://github.com/WASDEngine/WASD-Engine/tree/main/packages/bundle/web-app/wasdengine/addons/wasd-ui
+<!-- /wasd-addon:wasd-ui -->
+
+<!-- wasd-addon:beehave -->
+## Beehave 2.9.3+wasd.1
+
+- License: MIT
+- Copyright (c) 2023 bitbrain
+- Source: https://github.com/bitbrain/beehave
+
+```text
+MIT License
+
+Copyright (c) 2023 bitbrain
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+<!-- /wasd-addon:beehave -->
+
+<!-- wasd-addon:easy-vehicle-physics -->
+## Easy Vehicle Physics 2025.08.17+c392257
+
+- License: MIT
+- Copyright (c) 2024 David Shoemaker; portions Copyright (c) 2021 Dechode and Copyright (c) 2024 Baron Wittman
+- Source: https://github.com/DAShoe1/Godot-Easy-Vehicle-Physics
+
+```text
+MIT License
+
+Copyright (c) 2024 David Shoemaker
+Copyright (c) 2021 Dechode
+Copyright (c) 2024 Baron Wittman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+<!-- /wasd-addon:easy-vehicle-physics -->
+
+<!-- wasd-addon:wasd-face -->
+## WASD Face 1.3.0
+
+- License: CC0-1.0
+- WASD Engine contributors, dedicated to the public domain
+- Source: https://github.com/WASDEngine/WASD-Engine/tree/main/packages/bundle/web-app/wasdengine/addons/wasd-face
+<!-- /wasd-addon:wasd-face -->
+
+<!-- wasd-addon:wasd-materials -->
+## WASD Materials 1.11.0
+
+- License: CC0-1.0
+- WASD Engine contributors, dedicated to the public domain
+- Source: https://github.com/WASDEngine/WASD-Engine/tree/main/packages/bundle/web-app/wasdengine/addons/wasd-materials
+<!-- /wasd-addon:wasd-materials -->
