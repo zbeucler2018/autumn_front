@@ -16,3 +16,9 @@ artifacts/*.png
 artifacts/tests/
 artifacts/recordings/*.avi
 artifacts/recordings/frame-*.png
+artifacts/ui-fx-api.txt
+artifacts/vehicles/deployed-fresh.png
+artifacts/vehicles/main-jet-cockpit-final.png
+artifacts/vehicles/main-jet-cockpit-marker.png
+artifacts/vehicles/npc-crew-final.json
+artifacts/vehicles/title-fresh.png
