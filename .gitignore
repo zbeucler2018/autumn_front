@@ -7,3 +7,12 @@ __pycache__/
 *.blend1
 .wasdengine/project.json
 artifacts/*.import
+.tools/
+.wasdengine/credits.json
+.wasdengine/screenshots/
+.wasdengine/sheets/
+artifacts/*.json
+artifacts/*.png
+artifacts/tests/
+artifacts/recordings/*.avi
+artifacts/recordings/frame-*.png

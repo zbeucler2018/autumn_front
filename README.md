@@ -23,6 +23,7 @@ The in-game field manual and pause menu provide controls and settings. See [rele
 
 - [Plan and subsystem contracts](docs/PLAN.md)
 - [Development and budget record](docs/DEVELOPMENT.md)
+- [WASD capabilities and add-ons](docs/WASD_CAPABILITIES.md)
 - [Asset origins](docs/ASSET_ORIGINS.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
