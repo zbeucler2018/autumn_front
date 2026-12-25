@@ -1,0 +1,29 @@
+# AUTUMN FRONT
+
+An original single-player combined-arms conquest game on the Meridian coast, built with Godot 4.8 through WASD Engine.
+
+## Launch on box
+
+```bash
+cd ~/repos/autumn-front
+./launch.sh
+```
+
+The launcher uses the already-installed WASD native Godot runtime. No editor is needed. Runtime logs are written to `logs/native.log`, saves/settings to `.userdata`, and temporary data to `.tmp`. Set `WASD_GODOT_RUNTIME` only if the managed runtime has moved. The project does not start a web server or publish anything.
+
+Use the existing Sunshine/Moonlight desktop session to stream the native game. A connected gamepad uses standard Godot joypad inputs, including controllers presented by Moonlight. MCON hardware-specific behavior must be verified on the operator's device.
+
+## Play
+
+Choose **Deploy to battlefield**. Meridian and Cinder contest sectors across the coast. Stay near a sector and eliminate defenders to capture it. Holding more sectors drains opposing reinforcement tickets. A match ends when an army exhausts its tickets.
+
+The in-game field manual and pause menu provide controls and settings. Implementation and validation are in progress; the final feature status and test report will be recorded under `docs`.
+
+## Development
+
+- [Plan and subsystem contracts](docs/PLAN.md)
+- [Development and budget record](docs/DEVELOPMENT.md)
+- [Asset origins](docs/ASSET_ORIGINS.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+Actual runtime screenshots and test responses are under `artifacts` and `.wasdengine/screenshots`. Blender source files and generated model exports accompany the game assets. Preview images of individual assets are not represented as gameplay screenshots.
