@@ -9,7 +9,7 @@ cd ~/repos/autumn-front
 ./launch.sh
 ```
 
-The launcher uses the already-installed WASD native Godot runtime. No editor is needed. Runtime logs are written to `logs/native.log`, saves/settings to `.userdata`, and temporary data to `.tmp`. Set `WASD_GODOT_RUNTIME` only if the managed runtime has moved. The project does not start a web server or publish anything.
+The launcher uses the already-installed WASD native Godot runtime. No editor interaction is needed; a fresh checkout imports its assets automatically in the background. Runtime logs are written to `logs/native.log`, saves/settings to `.userdata`, and temporary data to `.tmp`. Set `WASD_GODOT_RUNTIME` only if the managed runtime has moved. The project does not start a web server or publish anything.
 
 Use the existing Sunshine/Moonlight desktop session to stream the native game. A connected gamepad uses standard Godot joypad inputs, including controllers presented by Moonlight. MCON hardware-specific behavior must be verified on the operator's device.
 
