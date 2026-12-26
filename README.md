@@ -28,3 +28,5 @@ The in-game field manual and pause menu provide controls and settings. See [rele
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 [Actual gameplay video](artifacts/recordings/combined-arms.mp4), [village screenshot](artifacts/release/release-village.png), [coast screenshot](artifacts/release/release-coast.png), and [tactical map](artifacts/release/release-map.png) are included. Curated release evidence is under `artifacts/release`; additional test responses are under `artifacts` and `.wasdengine/screenshots`. Blender source files and generated model exports accompany the game assets. Preview images of individual assets are not represented as gameplay screenshots.
+
+Play remotely through the existing Sunshine host: [Moonlight setup](docs/STREAMING.md).
