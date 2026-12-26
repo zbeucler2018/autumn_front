@@ -154,8 +154,15 @@ SOFTWARE.
 - Source: https://zsky2000.itch.io/low-poly-military-vehicles
 - License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
 - Original license and source archive: `assets/third_party/zsky/source/`
-- Adaptations: scaling/orientation, glTF conversion, seat/camera/attachment markers and game integration.
-- Full provenance: `assets/third_party/zsky/ATTRIBUTION.md`. No endorsement by the original artist is implied.
+- Adaptations: scaling/orientation, glTF conversion, seat/camera/attachment markers and game integration. The APC prototype used the pack's enclosed `AmbulanceCar.blend`; the shipped APC now uses the Shuriken Studio Armoured Personnel Carrier below.
+
+## Shuriken Studio Armoured Personnel Carrier
+
+- Source: https://shuriken.studio/models/vehicles/armoured-personnel-carrier
+- License: Shuriken Studio Free Model License (use in projects permitted; no credit required; downloaded 2026-12-26)
+- Asset: `assets/third_party/shuriken/armoured_personnel_carrier.glb`.
+- Adaptations: game scale normalization, runtime seat/camera markers, and an original AUTUMN FRONT roof LMG attachment. The model remains a wheeled armored carrier with sloped hull, turret, and rear ramp.
+- Full provenance: `assets/third_party/shuriken/ATTRIBUTION.md`. No endorsement by the original artist is implied.
 
 ## Jeheno Simple FPS Weapon System (weapon code)
 
@@ -165,3 +172,11 @@ https://github.com/Jeh3no/Godot-simple-FPS-weapon-system at
 The full license is retained in `addons/jeheno_weapons/LICENSE`;
 local modifications and active components are listed in its README.
 Only weapon code is included, not the demo's separately credited art/audio.
+
+## Quaternius Ultimate Guns
+
+- Author: Quaternius. CC0 1.0 Universal.
+- Source: https://quaternius.com/packs/ultimategun.html
+- Free distribution: https://quaternius.itch.io/50-lowpoly-guns
+- Service rifle, precision rifle and pistol converted from FBX with axis, scale, material opacity and grip/sight markers adjusted.
+- License and provenance: `assets/third_party/quaternius_ultimate_guns/`.
