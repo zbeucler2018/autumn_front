@@ -156,3 +156,12 @@ SOFTWARE.
 - Original license and source archive: `assets/third_party/zsky/source/`
 - Adaptations: scaling/orientation, glTF conversion, seat/camera/attachment markers and game integration.
 - Full provenance: `assets/third_party/zsky/ATTRIBUTION.md`. No endorsement by the original artist is implied.
+
+## Jeheno Simple FPS Weapon System (weapon code)
+
+Copyright (c) 2024 Jeh3no, MIT license. Source:
+https://github.com/Jeh3no/Godot-simple-FPS-weapon-system at
+`a53a1ab9ee1d298319f4f50fa61c6055a036a27d`.
+The full license is retained in `addons/jeheno_weapons/LICENSE`;
+local modifications and active components are listed in its README.
+Only weapon code is included, not the demo's separately credited art/audio.
