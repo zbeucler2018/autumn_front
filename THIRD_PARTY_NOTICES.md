@@ -1,6 +1,6 @@
 # Third-party notices
 
-This game includes the third-party software below. WASD Engine keeps the marked sections up to date when it installs or removes an add-on; text outside them is yours to edit.
+This game includes the third-party software and assets below. WASD Engine keeps the marked sections up to date when it installs or removes an add-on; text outside them is yours to edit.
 
 <!-- wasd-addon:wasd-look -->
 ## WASD Look 1.5.1
@@ -147,3 +147,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 <!-- /wasd-addon:voronoi-shatter -->
+
+## Low Poly Military Vehicles — Zsky
+
+- Author: Zsky (@Zsky_01)
+- Source: https://zsky2000.itch.io/low-poly-military-vehicles
+- License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+- Original license and source archive: `assets/third_party/zsky/source/`
+- Adaptations: scaling/orientation, glTF conversion, seat/camera/attachment markers and game integration.
+- Full provenance: `assets/third_party/zsky/ATTRIBUTION.md`. No endorsement by the original artist is implied.

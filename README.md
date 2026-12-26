@@ -24,7 +24,7 @@ The in-game field manual and pause menu provide controls and settings. See [rele
 - [Plan and subsystem contracts](docs/PLAN.md)
 - [Development and budget record](docs/DEVELOPMENT.md)
 - [WASD capabilities and add-ons](docs/WASD_CAPABILITIES.md)
-- [Asset origins](docs/ASSET_ORIGINS.md)
+- [Asset origins](docs/ASSET_ORIGINS.md) — includes Zsky vehicle credits and CC BY 4.0 attribution
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 [Actual gameplay video](artifacts/recordings/combined-arms.mp4), [village screenshot](artifacts/release/release-village.png), [coast screenshot](artifacts/release/release-coast.png), and [tactical map](artifacts/release/release-map.png) are included. Curated release evidence is under `artifacts/release`; additional test responses are under `artifacts` and `.wasdengine/screenshots`. Blender source files and generated model exports accompany the game assets. Preview images of individual assets are not represented as gameplay screenshots.
