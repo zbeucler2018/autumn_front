@@ -33,3 +33,9 @@ Preserved project assets are available without further downloading:
 - `assets/models/characters/infantry_soldier.glb`: original prior-project geometry, 40 mesh parts with named pivots, no baked animation tracks. Requires code-driven limb animations. Original Blender source retained. Distinct from `models/people/AutumnSoldier.glb`, which contains CC BY and CC BY-SA sources and is not recommended for this release.
 - `assets/models/environment`, `assets/models/staging`, original weapon and vehicle batches: authored project geometry with retained Blender/Python sources; see preserved `docs/ASSET_ORIGINS.md`.
 - `assets/audio/*.wav`: existing user-provided sound effects generated in the previous project, no music or voices. Provenance says provider terms apply and does not claim CC0. These files may be reused as user-provided audio; do not describe them as public-domain recordings.
+
+## Navigation integration
+
+`await AFNavigation.init({ground,map:AFMap})` generates the central battlefield's Recast mesh. Terrain is sampled at 4m, rasterized to 1m cells with slope/climb limits, and obstacle footprints (plus clearance) and water are excluded. `findPath(start,end)` returns `{x,y,z}` points; an empty array means no route. `nearest(position)` projects a location to walkable ground. This module supplies routes; game AI supplies cover selection, combat decisions and local character collision. `stats` exposes build duration, triangle count and path failures.
+
+`node tools/build-navigation.mjs` bundles Recast and its embedded WASM into one browser ESM. Requires pinned `recast-navigation@0.44.0` plus esbuild in development dependencies. No CDN or network request occurs at runtime. The nav probe routes around a 15m x 30m building via two corner waypoints; its 160m-square test mesh built in approximately 34ms in Node on this host. This is not a full battlefield or browser timing claim.

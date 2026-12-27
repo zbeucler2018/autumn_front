@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import * as core from '../preservation/research/node_modules/recast-navigation/index.mjs';
+import * as generators from '../preservation/research/node_modules/recast-navigation/generators.mjs';
+await import('../dist/navigation.js');
+const nav=globalThis.AFNavigation;
+await nav.init({module:{...core,...generators},ground:()=>10,map:{obstacles:[{x:0,z:0,w:15,d:30,h:8}]},bounds:{minX:-80,maxX:80,minZ:-80,maxZ:80},spacing:2});
+const path=nav.findPath({x:-35,y:10,z:0},{x:35,y:10,z:0});
+assert(path.length>2,'path must route around obstacle');assert(path.some(p=>Math.abs(p.z)>15),'path must clear obstacle');
+console.log('PASS: Recast path routes around building.',nav.stats,path);
+nav.dispose();
