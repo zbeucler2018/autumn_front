@@ -5,7 +5,8 @@ A playable, offline combined-arms conquest game built on the actual **Amber Skie
 ## Play on box
 
 **Private Tailscale URL:** http://127.0.0.1:8787  
-**On box:** http://127.0.0.1:8787
+**On box:** http://127.0.0.1:8787  
+**Screenshots and gameplay:** http://127.0.0.1:8787/field-report.html
 
 ```bash
 cd ~/repos/autumn-front

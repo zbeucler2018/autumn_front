@@ -2,6 +2,14 @@
 
 Tests ran on box's NVIDIA GeForce RTX 4070 Ti through headed Chromium, ANGLE OpenGL, using the actual WebGL2 game at its private server URL. GPU identity was queried from the browser. The internal render height is normally 340 pixels. These are measured browser frame times, not an extrapolated GPU benchmark.
 
+## Frozen-build regression
+
+The final gameplay/forest build (`0e0c504`) passed the complete functional regression. A 90-second 64-combatant run measured **60.00 FPS**, **16.7 ms p95**, and **16.8 ms maximum** over its latest 3,600 animation frames. The sampled JavaScript heap was **156.7 MB**. Navigation completed 2,141 queries with zero failures; 51 combatants moved during the observation window. This short sample is separate from the longer full-match measurement below.
+
+All eight sampled physical grove trunks blocked repeated capsule movement without penetration. The final battlefield contains 4,681 physical grove trees and 4,763 trunk colliders including authored trees. The indexed obstacle lookup matched the linear implementation at all 12,000 sampled points and ran 73× faster in that specific microbenchmark; this is not a claim of a 73× game speedup.
+
+Evidence: [gameplay regression](../../artifacts/webgl/qa-gameplay.json), [tree collision probes](../../artifacts/webgl/qa-forest-physics.json), [navigation comparison](../../artifacts/webgl/qa-navigation-map.json).
+
 ## Completed match and performance
 
 A 64-combatant match ran to its natural ticket-based conclusion in **454.8 simulation seconds**: Raven 252, Ember 0. The result panel displayed **COAST SECURED**, and the restart button created a fresh 64-combatant match with 360 tickets per side. The test did not accelerate match time, capture rates or tickets. The player was a protected stationary observer; bots and vehicle crews continued real movement and combat. Friendly tank takeover was separately exercised.
@@ -19,9 +27,17 @@ Evidence: [full-match report](../../artifacts/webgl/qa-soak64.json), [result scr
 | `tests/navigation-probe.mjs` | Recast path routing around obstacles |
 | `tests/vehicle-ai.mjs` | Existing soldiers crew vehicles; autonomous road/water movement and combat; real LOS damage; crew destruction, wreck and reassignment |
 | `tests/input-layout.mjs` | 22 checks covering Chromium touch layouts, touch movement/fire/menu, battle-size selection, emulated gamepad actions/disconnect, persistent volume/mute, crouch and jet missiles |
+| `tests/player-vehicles.mjs` | Actual keyboard boat/tank driving and camera switching, mouse-mounted weapon damage, exit, and boat shoreline stop |
+| Pointer-lock regression | Deployment captures mouse, Escape pauses, Resume recaptures, external unlock pauses, automatic respawn retains capture |
 | Damage attribution and turret alignment probes | AI collateral damage does not credit the player; tank muzzle and articulated barrel agree on sloped ground |
 
 Functional tests explicitly label controlled fixtures: teleporting to a test position, positioning a target, injecting fatal damage or exhausting tickets is used to isolate behavior. Such fixture tests are not evidence of a naturally completed match. The separate full-match soak supplies that evidence. Render-review scripts position cameras/entities for inspection; their screenshots are actual game renders, not concept art.
+
+## Recorded playthrough
+
+A separate three-minute run drove the player only through emulated standard gamepad inputs. Its steering/aiming agent read game state but did not teleport, change health, grant ammunition, alter tickets or accelerate time. It finished with **4 eliminations, 3 deaths and 400 points**, with natural respawns and no browser exceptions. This is automated play, not a claim of a physical-controller test. The full silent recording remains locally at `artifacts/webgl/controller-playthrough.webm`; the private field report serves a continuous 60-second excerpt. [Run report](../../artifacts/webgl/controller-playthrough.json).
+
+The screenshot gallery uses explicitly positioned inspection fixtures. Its destruction GIF packages 35 actual rendered frames with captured simulation timing. No concept art or retouched imagery is presented as implemented graphics.
 
 ## Device limits
 
