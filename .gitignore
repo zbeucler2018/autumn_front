@@ -30,3 +30,8 @@ node_modules/
 .runtime/
 artifacts/webgl/*.webm
 artifacts/webgl/*.mp4
+
+# Iterative screenshot captures; curated release media are tracked separately.
+artifacts/webgl/*.png
+artifacts/webgl/effects-frames/
+artifacts/webgl/controller-play/
