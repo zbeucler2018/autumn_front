@@ -33,7 +33,8 @@
     }
   }
   function mesh(a){return new Float32Array(a)}
-  const glove=[.34,.38,.39],gloveHi=[.47,.51,.50],seam=[.68,.71,.66],sleeve=[.075,.105,.14],sleeveHi=[.12,.16,.19],metal=[.20,.23,.25],sight=[.92,.55,.20];
+  function shrinkHands(a){for(let i=0;i<a.length;i+=9){a[i]*=.62;a[i+1]*=.72;a[i+2]*=.82;}return a;}
+  const glove=[.34,.38,.39],gloveHi=[.47,.51,.50],seam=[.30,.36,.34],sleeve=[.075,.105,.14],sleeveHi=[.12,.16,.19],metal=[.20,.23,.25],sight=[.92,.55,.20];
   function makeHand(side){
     const a=[],sg=side<0?-1:1;
     // Each hand is built independently so reload can pull the support hand
@@ -59,16 +60,15 @@
     return mesh(a);
   }
   function makeSleeve(side){
-    const a=[],sg=side<0?-1:1,z=side<0?.40:-.28;
-    cylinder(a,[sg*.27,-.43,z],[sg*.18,-.23,z-.05],.14,sleeve,10,.10);
-    cylinder(a,[sg*.18,-.24,z-.05],[sg*.15,-.18,z-.09],.102,sleeveHi,10,.082);
-    box(a,sg*.235,-.34,z-.02,.19,.025,.18,seam);
+    const a=[],sg=side<0?-1:1,z=side<0?.17:-.12;
+    cylinder(a,[sg*.35,-.68,-.65],[sg*.16,-.17,z-.04],.13,sleeve,10,.09);
+    cylinder(a,[sg*.16,-.17,z-.04],[sg*.13,-.115,z],.09,sleeveHi,10,.075);
     return mesh(a);
   }
   function makeSight(){
     const a=[];box(a,0,.382,.20,.026,.014,.18,metal);box(a,0,.405,.30,.018,.045,.022,sight);box(a,0,.425,.30,.008,.035,.012,[1,.72,.28]);return mesh(a);
   }
-  const handL=makeHand(-1),handR=makeHand(1),sleeveL=makeSleeve(-1),sleeveR=makeSleeve(1),sightMesh=makeSight();
+  const handL=shrinkHands(makeHand(-1)),handR=shrinkHands(makeHand(1)),sleeveL=shrinkHands(makeSleeve(-1)),sleeveR=shrinkHands(makeSleeve(1)),sightMesh=makeSight();
   function cached(r,key,raw){r._afViewMeshes??={};return r._afViewMeshes[key]||(r._afViewMeshes[key]=r.meshOf(raw))}
   function drawVM(G,camera){
     if(!this.battleP||!G?.player?.alive||G.vehicle||G.mode==='menu')return;
@@ -80,8 +80,8 @@
     // Keep the receiver below the sightline and a little farther from the
     // camera than the raw asset.  This preserves its 0.92 m real scale while
     // avoiding a near-plane slab in the lower-right of the screen.
-    const off=[mix(.18,.015,ads)+bobX+reload*.10,mix(-.345,-.16,ads)+bobY-recoil*.055-reload*.16,mix(1.10,1.15,ads)-recoil*.075];
-    const pitch=(Number(player.pitch)||0)-recoil*.10-reload*.62,roll=mix(-.085,0,ads)+reload*.34,mat=axes(Number(player.heading)||0,pitch,roll),root=local(camera.o,camera.m,off);
+    const off=[mix(.18,.015,ads)+bobX+reload*.10,mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:-.432,ads)+bobY-recoil*.055-reload*.16,mix(1.10,1.15,ads)-recoil*.075];
+    const pitch=(Number(player.pitch)||0)-recoil*.10-reload*.62,roll=mix(-.085,0,ads)+reload*.34,mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
     const gun=this.modelBank?.[weapon.model]||this.modelBank?.rifle;
     if(gun)this.object(gun,root,mat,[1.08,1.04,1.01]);
     // The sight stays on the receiver for rifle fire and gives ADS a stable
@@ -89,10 +89,10 @@
     if(weapon.model==='rifle'||!weapon.model)this.object(cached(this,'sight',sightMesh),root,mat,[1,1,1]);
     const handShift=reload;
     const draw=(raw,key,d)=>{const o=local(root,mat,d);this.object(cached(this,key,raw),o,mat,[1,1,1])};
-    draw(sleeveL,'sleeveL',[-reload*.045,-reload*.10,0]);
-    draw(sleeveR,'sleeveR',[reload*.035,-reload*.08,0]);
-    draw(handL,'handL',[-reload*.07,-reload*.10,-reload*.015]);
-    draw(handR,'handR',[reload*.06,-reload*.075,reload*.025]);
+    draw(sleeveL,'sleeveL',[.025-reload*.045,.19-reload*.10,.12]);
+    draw(sleeveR,'sleeveR',[-.025+reload*.035,.18-reload*.08,-.02]);
+    draw(handL,'handL',[.025-reload*.07,.19-reload*.10,.12-reload*.015]);
+    draw(handR,'handR',[-.025+reload*.06,.18-reload*.075,-.02+reload*.025]);
   }
   if(typeof Renderer!=='undefined')Renderer.prototype.drawWeapon=drawVM;
   globalThis.AFViewmodel={drawWeapon:drawVM,meshes:{handL,handR,sleeveL,sleeveR,sight:sightMesh}};

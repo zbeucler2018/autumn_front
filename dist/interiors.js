@@ -11,7 +11,7 @@
   function text(c,s,x,y,size,col=pale){c.font=`700 ${size}px "Courier New",monospace`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y)}
   function screw(c,x,y,r=3){circle(c,x,y+1,r+1,ink);circle(c,x,y,r,'#727b7e');line(c,ink,1,x-r*.62,y-r*.62,x+r*.62,y+r*.62)}
   function gauge(c,x,y,r,label,value,min,max,col=amber){
-    circle(c,x,y,r+6,ink);circle(c,x,y,r+3,'#4b555b');circle(c,x,y,r,'#0b1119');
+    circle(c,x,y,r+6,ink);circle(c,x,y,r+3,'#4b555b');circle(c,x,y,r,'#0b1119');circle(c,x-1,y-1,r-2,'#78817d',1);circle(c,x+1,y+2,r-4,'#020710',2);for(let a of[-2.35,-.78,.78,2.35])screw(c,x+Math.cos(a)*(r+3),y+Math.sin(a)*(r+3),2);
     for(let i=0;i<=10;i++){const a=(-2.35+i*.47), danger=i>8;line(c,danger?red:pale,danger?2:1.3,x+Math.cos(a)*(r-8),y+Math.sin(a)*(r-8),x+Math.cos(a)*(r-3),y+Math.sin(a)*(r-3));}
     const f=clamp((value-min)/(max-min)); const a=-2.35+f*4.7;
     line(c,ink,5,x,y,x+Math.cos(a)*(r-12),y+Math.sin(a)*(r-12));line(c,col,2,x,y,x+Math.cos(a)*(r-12),y+Math.sin(a)*(r-12));circle(c,x,y,4,'#9aa1a1');circle(c,x,y,2,ink);
@@ -50,9 +50,9 @@
     const wipe=Math.sin((state.time||0)*.7)*.28;line(c,'#26313a',8,485,324,250+wipe*120,228);line(c,'#26313a',8,515,324,750-wipe*120,228);
     // Glare shield and instrument bench.
     poly(c,'#151d27',0,345,112,318,888,318,1000,345,1000,680,0,680);
-    line(c,'#78695e',4,0,346,112,319,888,319,1000,346);line(c,'#394550',3,0,360,1000,360);
-    const speed=Number(state.speed)||0, health=clamp(Number(state.health??1)), throttle=clamp(Number(state.throttle)||0);
-    gauge(c,184,454,82,'SPD',speed,0,state.type==='boat'?70:100,mint);
+    for(let i=0;i<700;i++){let px=(i*83.13)%1000,py=365+(i*43.79)%267;box(c,px,py,1+(i%3),1,i%2?'#303946':'#101923');}line(c,'#78695e',4,0,346,112,319,888,319,1000,346);line(c,'#394550',3,0,360,1000,360);
+    const speed=Math.abs(Number(state.speed)||0)*3.6, health=clamp(Number(state.health??1)), throttle=clamp(Number(state.throttle)||0);
+    gauge(c,184,454,82,'KM/H',speed,0,state.type==='tank'?80:140,mint);
     gauge(c,350,454,82,'HDG',((heading*180/Math.PI)%360+360)%360,0,360,amber);
     gauge(c,650,454,82,'TEMP',45+throttle*45,0,120,amber);
     gauge(c,816,454,82,'HULL',health*100,0,100,health<.3?red:mint);
@@ -60,8 +60,12 @@
     box(c,424,388,152,172,'#29343d');box(c,433,397,134,154,'#10171e');
     text(c,(state.type||'jeep').toUpperCase(),500,416,16,amber);text(c,`THR ${Math.round(throttle*100)}%`,500,441,14,mint);text(c,`SPD ${Math.round(speed)}`,500,466,14,pale);text(c,`HULL ${Math.round(health*100)}%`,500,491,14,health<.3?red:mint);
     for(let i=0;i<5;i++){const on=i<Math.ceil(throttle*5);box(c,449+i*22,516,15,14,on?amber:'#2e3740');screw(c,456+i*22,543,2);}
+    // Recessed ancillary panels: radio, switch guards and warning annunciators.
+    for(let px of[128,690]){box(c,px,548,182,48,'#090f17');line(c,'#56616a',1,px,596,px,548,px+182,548);for(let i=0;i<4;i++){let xx=px+24+i*43;box(c,xx-13,558,26,24,'#313b43');box(c,xx-8,562,16,15,'#0a1018');line(c,'#9a9c91',3,xx,575,xx+2,563);screw(c,xx-10,553,1.5);text(c,['LTS','PUMP','AUX','IGN'][i],xx,590,7,pale);}}
+    box(c,136,368,124,17,'#090e16');text(c,'RAVEN  //  CH 03',198,377,8,mint);
+    for(let i=0;i<3;i++){let px=733+i*39;box(c,px,366,32,17,health<.3&&i===0?'#b04c39':'#302b29');text(c,['OIL','GEN','FUEL'][i],px+16,375,7,health<.3&&i===0?'#ffd48d':'#8a8274');}
     // Steering wheel hub and spokes are placed in front of the center console.
-    const steerX=500,steerY=595, wheelR=75;ctx.save();ctx.translate(steerX,steerY);ctx.rotate(Math.sin(heading)*.08);
+    const steerX=500,steerY=595, wheelR=75;ctx.save();ctx.translate(steerX,steerY);ctx.rotate((state.steer||0)*.7);
     circle(c,0,0,wheelR,ink,14);circle(c,0,0,wheelR-9,'#4a5358',3);
     for(const a of [0,2.094,4.189]){line(c,'#5d676b',10,0,0,Math.cos(a)*(wheelR-13),Math.sin(a)*(wheelR-13));line(c,'#1b232b',4,0,0,Math.cos(a)*(wheelR-13),Math.sin(a)*(wheelR-13));}
     circle(c,0,0,17,'#5f696c');circle(c,0,0,9,ink);ctx.restore();
@@ -69,7 +73,7 @@
     box(c,32,410,74,212,'#27313b');box(c,894,410,74,212,'#27313b');
     for(const sx of [48,952])for(let sy=430;sy<610;sy+=35)screw(c,sx,sy,4);
     box(c,76,490,33,100,ink);box(c,82,500,8,75,edge);const leverY=582-throttle*68;line(c,ink,10,92,585,92,leverY);circle(c,92,leverY,9,amber);text(c,'THR',92,608,11,pale);
-    box(c,891,490,33,100,ink);box(c,899,500,8,75,edge);const brake=clamp((100-health)*.01);line(c,ink,10,908,585,908,585-brake*54);circle(c,908,585-brake*54,9,red);text(c,'BRAKE',908,608,11,pale);
+    box(c,891,490,33,100,ink);box(c,899,500,8,75,edge);const brake=state.brake?1:0;line(c,ink,10,908,585,908,585-brake*54);circle(c,908,585-brake*54,9,red);text(c,'BRAKE',908,608,11,pale);
     // Lower lip and fasteners frame the driver's view.
     poly(c,'#0a1017',0,625,220,606,780,606,1000,625,1000,680,0,680);line(c,'#7a675c',3,0,625,220,607,780,607,1000,625);
     for(let sx=24;sx<980;sx+=72)screw(c,sx,648,3);
