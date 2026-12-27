@@ -1,0 +1,8 @@
+# Autumn Front integration contract
+Classic browser scripts, global exports AFMap, AFScene, AFPhysics, AFInput. Original Amber Skies render.js globals (axes/local/ground/etc) remain. Meters, +Y up, +Z forward, basis axes(heading,pitch,roll). Mesh arrays: interleaved float pos3, normal3, rgb3 in 0..1. No engine replacement.
+
+Map: AFMap global with objectives [{id,name,x,z,radius:34}], spawns [{x,z,heading}], vehicleSpawns [{type:'jeep'|'jet'|'boat'|'tank',team:0|1,x,z,heading}], buildings [{x,z,w,d,h,heading}], obstacles [{x,z,w,d,h,heading}], roads arrays. Worker world.js imports map.js; modify generated H before biome pass using AFMap.height(x,z,original). Core ground() bilinear reads same H. Region roughly x±650 z±450; objectives (-280,80),(0,60),(280,-80), opposing spawns x±520. Ensure navigable terrain routes with variation, central settlement, woods, waterfront. Keep mountains beyond ~1300m and original horizon. Ground height central ~10–35m. No music.
+
+AFScene: build(ground, renderer) returns {staticObjects:[{mesh,o,m,radius}], meshes:{jeep,tank,boat,soldier,rifle,lmg,pistol,...}}. Mesh can be raw Float32Array or JS array; root will GPU upload. Static objects batched by root. Animated soldier supplied as function soldierParts(entity,time) => [{mesh,o,m}] OR root handles limb animation. No dependence on root game state. Can use helper mesh builders. Near trees physical geometry using deterministic layout matching obstacles; avoid buildings blocked roads. Geometry should be detailed authored silhouettes, not box placeholders.
+
+Physics: AFPhysics initialized asynchronously, API to be agreed. Use real Rapier collision for actors/vehicles/projectiles. Root game owns entity arrays and simulation/match. Assets maintained within repo.
