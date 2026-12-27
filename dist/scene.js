@@ -217,7 +217,8 @@
     const a = [], random = () => ((seed = (M.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296)
     for (let i = 0; i < 40; i++) {
       const x = (random() - .5) * 34, z = (random() - .5) * 34, wx = cx + x, wz = cz + z
-      const y = groundAt(ground, wx, wz) + .04, h = .7 + random() * .9, w = .12 + random() * .18
+      // Vertices are local to the chunk origin, which already supplies terrain Y.
+      const y = groundAt(ground, wx, wz) - groundAt(ground, cx, cz) + .04, h = .7 + random() * .9, w = .12 + random() * .18
       const col = i % 9 === 0 ? C.leafGold : (i % 5 === 0 ? C.meadow : (i % 3 === 0 ? C.reed : C.grass))
       tri(a, pos(x - w, y, z), pos(x + w * .5, y + h, z + .03), pos(x + w, y, z + .08), col)
       tri(a, pos(x, y, z - w), pos(x + .04, y + h * .8, z + w), pos(x + .08, y, z + w), col)
