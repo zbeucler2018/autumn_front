@@ -189,8 +189,8 @@ for(const [key,name,pivot] of [['hull','tankHull',[0,0,0]],['turret','tankTurret
   spec[name]={data:d,info:{...tankShared.info[key],pivot}};
 }
 spec.boat=await objAsset('assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/MilitaryBoat.obj','assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/MilitaryBoat.mtl',p=>p,.48);
-spec.rifle=await objAsset('assets/third_party/.tmp/ultimate_guns_v1/OBJ/AssaultRifle_1.obj','assets/third_party/.tmp/ultimate_guns_v1/OBJ/AssaultRifle_1.mtl',weaponTransform,.92/3.104802);
-spec.pistol=await objAsset('assets/third_party/.tmp/ultimate_guns_v1/OBJ/Pistol_1.obj','assets/third_party/.tmp/ultimate_guns_v1/OBJ/Pistol_1.mtl',weaponTransform,.28/1.819401);
+spec.rifle=await objAsset('assets/third_party/quaternius_ultimate_guns/source/AssaultRifle_1.obj','assets/third_party/quaternius_ultimate_guns/source/AssaultRifle_1.mtl',weaponTransform,.92/3.104802);
+spec.pistol=await objAsset('assets/third_party/quaternius_ultimate_guns/source/Pistol_1.obj','assets/third_party/quaternius_ultimate_guns/source/Pistol_1.mtl',weaponTransform,.28/1.819401);
 // The authored LMG has a +90 degree X root transform.  After that transform
 // its barrel is on world Z; flip that axis so the muzzle is the contract's +Z.
 spec.lmg=await glbAsset('assets/models/weapons/lmg.glb',()=>true,p=>[p[0],p[1],-p[2]],.95/1.915);

@@ -30,7 +30,7 @@ function updatePlayer(dt){const G=AFGame,p=G.player,I=AFInput;tickWeapon(p,dt);i
 }
 function updateObjectives(dt){const G=AFGame;for(let o of G.objectives){let count=[0,0];for(let e of G.entities)if(e.alive&&(!e.vehicle||e.vehicle.type!=='jet')&&Math.hypot(e.x-o.x,e.z-o.z)<o.radius)count[e.team]++;o.contested=count[0]>0&&count[1]>0;o.capturing=count[0]&&!count[1]?0:count[1]&&!count[0]?1:-1;
  if(o.capturing>=0){const dir=o.capturing===0?-1:1,old=o.owner;o.progress=clamp(o.progress+dir*dt*.08*Math.min(3,count[o.capturing]),-1,1);if(old===0&&o.progress>-.04||old===1&&o.progress<.04)o.owner=-1;if(o.progress<=-1)o.owner=0;if(o.progress>=1)o.owner=1;if(old!==o.owner&&o.owner>=0){notice((o.owner===0?'SECTOR SECURED • ':'SECTOR LOST • ')+o.name.toUpperCase(),3);if(o.owner===0&&Math.hypot(G.player.x-o.x,G.player.z-o.z)<o.radius){G.score+=250;sound.effect('hit')}}}
- if(G.player.alive&&!G.vehicle&&o.owner===0&&Math.hypot(G.player.x-o.x,G.player.z-o.z)<o.radius&&G.player.reserve<AFWeapons[G.player.weapon].reserve){G.player.reserve=Math.min(AFWeapons[G.player.weapon].reserve,G.player.reserve+dt*3)}
+ for(const e of G.entities)if(e.alive&&!e.vehicle&&o.owner===e.team&&Math.hypot(e.x-o.x,e.z-o.z)<o.radius&&e.reserve<AFWeapons[e.weapon].reserve){e.reserve=Math.min(AFWeapons[e.weapon].reserve,e.reserve+dt*3)}
  }
  const held=[G.objectives.filter(o=>o.owner===0).length,G.objectives.filter(o=>o.owner===1).length];if(held[0]>held[1])G.tickets[1]=Math.max(0,G.tickets[1]-dt*(held[0]===3?1.4:.65));if(held[1]>held[0])G.tickets[0]=Math.max(0,G.tickets[0]-dt*(held[1]===3?1.4:.65));if(G.tickets.some(x=>x<=0)||G.elapsed>=G.matchDuration)endMatch();
 }
