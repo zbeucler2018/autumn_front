@@ -5,3 +5,5 @@ a{color:var(--blue)}
 
 /* Keep deployment and sandbox tools reachable on smaller screens. */
 .deployment{max-height:90vh;overflow-y:auto}#deploymentMenu{width:100%;margin-top:8px}#sandboxTools{margin:16px 0}#sandboxTools p{font-size:13px;line-height:1.5}
+
+.pad-focus{outline:3px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 18px #ffd07b44!important}#padHelp{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:8;background:#172438ed;padding:9px 16px;color:var(--gold);font-size:12px;text-align:center;max-width:95vw;width:max-content;pointer-events:none}body[data-input=controller] #keyboardManual{display:none}#controllerManual{display:none;font-size:13px;line-height:1.65}body[data-input=controller] #controllerManual{display:block}#controllerManual b{color:var(--gold)}

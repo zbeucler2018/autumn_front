@@ -15,7 +15,7 @@ cd ~/repos/autumn-front
 ./stop.sh
 ```
 
-The server binds only loopback and the machine's existing Tailscale address. It does not publish the game or change firewall/Tailscale settings. The private address is this machine's current address; `launch.sh` prints it again. Access requires an authorized device on the existing tailnet. A desktop Chromium browser with WebGL2 is the tested configuration. Click Deploy to activate audio and mouse capture. Escape opens the field manual.
+The server binds only loopback and the machine's existing Tailscale address. It does not publish the game or change firewall/Tailscale settings. The private address is this machine's current address; `launch.sh` prints it again. Access requires an authorized device on the existing tailnet. A desktop Chromium browser with WebGL2 is the tested configuration. Press any controller button to activate controller navigation, then select a deployment with A / ✕. Menu / Options opens the field manual. Browser audio restrictions may require one initial click or tap to enable sound.
 
 ## Match
 
@@ -27,23 +27,28 @@ Choose assault or support, then deploy on foot or directly into an available fri
 
 Select **Game mode → Solo sandbox** on the deployment screen. You start alone with exactly one friendly jeep, tank, boat and jet. Deploy on foot or directly into a vehicle. There is no match time limit, ticket loss or automatic enemy population. Destroyed vehicles and the player still respawn normally.
 
-Press **N** while playing to spawn an enemy soldier on nearby navigable land (up to 16 active enemies). Enemies fight back but do not automatically respawn after death. **Escape → Spawn enemy / Clear enemies** provides the same tools without a keyboard shortcut. **Change mode / Deployment** returns to setup and resets the session; **Restart match** resets the current mode.
+Press **D-pad right** while playing to spawn an enemy soldier on nearby navigable land (up to 16 active enemies). Enemies fight back but do not automatically respawn after death. **Menu / Options → Spawn enemy / Clear enemies** provides the same tools through the controller menu. Keyboard fallback: N spawns, Escape pauses. **Change mode / Deployment** returns to setup and resets the session; **Restart match** resets the current mode.
 
-## Controls
+## Controller controls
 
-| Context | Controls |
+The deployment screen, pause menu, sandbox tools and result screen all support controller navigation. Prompts switch automatically between Xbox and PlayStation labels. Disconnecting a controller pauses play.
+
+| Context | Controls (Xbox / PlayStation) |
 | --- | --- |
-| Infantry | WASD move, mouse aim, Shift sprint, Ctrl or Z crouch, Space jump |
-| Weapons | Left mouse fire, right mouse aim, R reload; 1 selected primary, 2 LMG, 3 pistol |
-| Interaction | F enter/exit; F in flight deploys parachute |
-| Vehicles | W/S throttle/reverse, A/D steer, Space brake, mouse aim mounted weapon, left mouse fire |
-| Cameras | C switches chase/interior while in a vehicle |
-| Fighter | W/S pitch up/down, A/D bank, Q/E yaw, T/G throttle, Shift afterburner, left mouse or Space missile |
-| General | Escape or P pause/resume, M mute |
-| Controller | Left stick move/steer/fly, right stick aim, RT fire, LT aim, A jump, B crouch, X reload, Y enter/exit, View camera, Menu pause, LB boost/afterburner, RB brake, D-pad weapon selection |
-| Touch | Left thumb pad moves/steers, drag world to aim, labeled action buttons; best in landscape |
+| Menus | D-pad or left stick navigate; left/right adjust options and volume; A / ✕ select; B / ○ resume from pause |
+| Infantry | Left stick move, right stick aim, L3 sprint, A / ✕ jump, B / ○ toggle crouch |
+| Weapons | RT / R2 fire, LT / L2 aim, X / □ reload |
+| Weapon selection | D-pad up primary, down LMG, left pistol |
+| Interaction | Y / △ enter/exit; in flight, eject with parachute |
+| Vehicles | Left stick drive/steer, right stick aim, RT / R2 fire, RB / R1 brake |
+| Cameras | View / Create switches chase/interior |
+| Fighter | Left stick pitch/bank, right stick throttle/yaw, LB / L1 afterburner, RT / R2 missile |
+| Sandbox | D-pad right spawns an enemy; pause menu also offers Clear enemies |
+| General | Menu / Options pauses/resumes; volume and mute in the pause menu |
 
-Controller and touch mappings are implemented, but physical controller hardware and an actual iPhone/Safari device were not available for full validation. Jet throttle is initially set for flight; keyboard T/G or vertical right stick adjusts throttle, while horizontal right stick controls yaw.
+Controller-only menu and gameplay flows were verified using an emulated standard gamepad. Physical controller hardware and an actual iPhone/Safari device were not available for validation. Browser autoplay restrictions may require an initial click or tap for audio.
+
+Keyboard/mouse remain available: WASD move, mouse aim, Shift sprint, Ctrl/Z crouch, Space jump/brake, left/right mouse fire/aim, R reload, 1–3 weapons, F enter/exit, C camera, Escape pause, M mute, N sandbox enemy. Fighter: W/S pitch, A/D bank, Q/E yaw, T/G throttle, Shift afterburner. Touch uses the left thumb pad, world dragging to aim and labeled action buttons.
 
 ## Development and verification
 
@@ -57,6 +62,8 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/playwright npx playwright install chromium
 # On box's existing GPU desktop:
 PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/gameplay.mjs
 PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/vehicle-ai.mjs
+PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/controller-native.mjs
+PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/sandbox.mjs
 node tests/physics-probe.mjs
 node tests/navigation-probe.mjs
 ```

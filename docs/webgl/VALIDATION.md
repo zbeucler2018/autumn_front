@@ -50,7 +50,7 @@ Chromium touch emulation passed at 844×390 and 390×844. A WebKit browser was d
 - Soldier poses are procedural articulated animation. Buildings provide exterior cover, not traversable interiors or structural destruction.
 - Shadows use projected geometry. Vegetation collisions approximate trunks, not individual branches.
 - AI is designed for this map; crowded cover and road encounters can produce hesitation and reversing. There are no AI fighter pilots.
-- Touch/controller support exists, but desktop keyboard and mouse is the primary verified play configuration.
+- Desktop Chromium was verified with keyboard/mouse and emulated standard gamepad input. Physical controller hardware remains untested; browser autoplay restrictions can require an initial click or tap for sound.
 - No helicopter, carrier, multiplayer, campaign or persistent progression is included.
 - The private URL was verified from box through its Tailscale address. A second physical tailnet device was not available for end-to-end testing.
 
@@ -61,3 +61,7 @@ A clean `npm ci` and build succeeded. After restarting `autumn-front-web.service
 ## Solo sandbox addition
 
 `tests/sandbox.mjs` passed eight browser checks: one player/four distinct uncrewed vehicles; nearby enemy spawn via N; no enemy auto-respawn, ticket loss or timer expiry; pause-menu spawn/resume; clear enemies; sandbox restart; return to 32-combatant Conquest; and no browser exceptions. See [sandbox report](../../artifacts/webgl/sandbox.json).
+
+## Controller-native menus and sandbox
+
+`tests/controller-native.mjs` passed 19 checks using only injected standard gamepad input, with no mouse clicks or keyboard events. Coverage includes menu focus/navigation, sandbox selection, deployment without pointer lock, stick movement, toggle crouch, enemy spawning, pause/clear/resume, disconnect/reconnect, PlayStation labels, jeep deployment, camera switching, exit, mode changes and result restart. The result-screen fixture ends a match explicitly; this is not a natural-match test. Actual rendered menu focus was visually inspected. See [controller report](../../artifacts/webgl/controller-native.json).
