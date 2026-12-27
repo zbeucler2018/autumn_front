@@ -1,0 +1,100 @@
+/* First-person ground-combat viewmodel.  Loaded after battle-render.js so the
+ * procedural hands can use the renderer's normal interleaved mesh path. */
+'use strict';
+(function(){
+  const TAU=Math.PI*2;
+  const V=(x,y,z)=>[x,y,z];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const norm=a=>{const n=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/n,a[1]/n,a[2]/n]};
+  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const q=(a,b,c,d)=>[a,b,c,d];
+  function tri(out,a,b,c,col){const n=norm(cross(sub(b,a),sub(c,a)));out.push(...a,...n,...col,...b,...n,...col,...c,...n,...col)}
+  function face(out,a,b,c,d,col){tri(out,a,b,c,col);tri(out,a,c,d,col)}
+  function box(out,cx,cy,cz,sx,sy,sz,col){
+    const x=sx*.5,y=sy*.5,z=sz*.5;
+    const p=[V(cx-x,cy-y,cz-z),V(cx+x,cy-y,cz-z),V(cx+x,cy+y,cz-z),V(cx-x,cy+y,cz-z),
+      V(cx-x,cy-y,cz+z),V(cx+x,cy-y,cz+z),V(cx+x,cy+y,cz+z),V(cx-x,cy+y,cz+z)];
+    face(out,p[0],p[1],p[2],p[3],col);face(out,p[5],p[4],p[7],p[6],col);
+    face(out,p[4],p[0],p[3],p[7],col);face(out,p[1],p[5],p[6],p[2],col);
+    face(out,p[3],p[2],p[6],p[7],col);face(out,p[4],p[5],p[1],p[0],col);
+  }
+  function cylinder(out,a,b,r,col,segments=8,r2=r){
+    const axis=norm(sub(b,a)), ref=Math.abs(axis[1])<.9?V(0,1,0):V(1,0,0), u=norm(cross(axis,ref)), v=cross(axis,u), lo=[],hi=[];
+    for(let i=0;i<segments;i++){const t=i/segments*TAU, cs=Math.cos(t),sn=Math.sin(t);lo.push([a[0]+(u[0]*cs+v[0]*sn)*r,a[1]+(u[1]*cs+v[1]*sn)*r,a[2]+(u[2]*cs+v[2]*sn)*r]);hi.push([b[0]+(u[0]*cs+v[0]*sn)*r2,b[1]+(u[1]*cs+v[1]*sn)*r2,b[2]+(u[2]*cs+v[2]*sn)*r2])}
+    for(let i=0;i<segments;i++){const j=(i+1)%segments;face(out,lo[i],lo[j],hi[j],hi[i],col)}
+    face(out,a,lo[segments-1],lo[0],a,col);face(out,b,hi[0],hi[segments-1],b,col);
+  }
+  function sphere(out,c,r,col){
+    const rings=6,segs=10;
+    for(let j=0;j<rings;j++){const a0=-Math.PI/2+j/rings*Math.PI,a1=-Math.PI/2+(j+1)/rings*Math.PI,lo=[],hi=[];
+      for(let i=0;i<segs;i++){const t=i/segs*TAU;lo.push(V(c[0]+Math.cos(a0)*Math.cos(t)*r[0],c[1]+Math.sin(a0)*r[1],c[2]+Math.cos(a0)*Math.sin(t)*r[2]));hi.push(V(c[0]+Math.cos(a1)*Math.cos(t)*r[0],c[1]+Math.sin(a1)*r[1],c[2]+Math.cos(a1)*Math.sin(t)*r[2]))}
+      for(let i=0;i<segs;i++){const k=(i+1)%segs;face(out,lo[i],lo[k],hi[k],hi[i],col)}
+    }
+  }
+  function mesh(a){return new Float32Array(a)}
+  const glove=[.34,.38,.39],gloveHi=[.47,.51,.50],seam=[.68,.71,.66],sleeve=[.075,.105,.14],sleeveHi=[.12,.16,.19],metal=[.20,.23,.25],sight=[.92,.55,.20];
+  function makeHand(side){
+    const a=[],sg=side<0?-1:1;
+    // Each hand is built independently so reload can pull the support hand
+    // away from the fore-end and return it to the grip in one continuous arc.
+    const palm=[sg*.13,-.115,side<0?.17:-.12];
+    sphere(a,palm,[.105,.125,.14],glove);sphere(a,[palm[0],palm[1]+.005,palm[2]+(side<0?.012:-.012)],[.07,.085,.145],gloveHi);
+    const wrist=[sg*.18,-.235,side<0?.34:-.24];
+    cylinder(a,wrist,[sg*.14,-.145,side<0?.20:-.14],.082,sleeveHi,9,.075);
+    box(a,sg*.16,-.205,side<0?.27:-.19,.19,.035,.18,seam);
+    // Four articulated fingers are intentionally separate rounded pieces;
+    // their stagger makes the grip read at the small first-person scale.
+    for(let i=0;i<4;i++){
+      const xx=sg*(.075+i*.035), yy=-.12+(i%2)*.012, zz=side<0?.085+i*.026:-.055-i*.018;
+      if(side<0)cylinder(a,[xx,yy,zz],[xx,yy-.012,zz+.105],.018,gloveHi,7,.016);
+      else cylinder(a,[xx,yy,zz],[xx,yy-.018,zz-.10],.018,gloveHi,7,.016);
+      sphere(a,[xx,yy-.02,zz+(side<0?.105:-.10)],[.021,.018,.022],gloveHi);
+    }
+    // Thumb crosses the hand toward the weapon's centerline.
+    const tx=sg*.045,tz=side<0?.105:-.015;
+    cylinder(a,[sg*.12,-.08,tz],[tx,-.105,tz+(side<0?.055:-.05)],.026,gloveHi,8,.021);
+    // Cuff stitching and a small wrist plate supply readable material edges.
+    box(a,sg*.18,-.235,side<0?.34:-.24,.145,.012,.14,seam);
+    return mesh(a);
+  }
+  function makeSleeve(side){
+    const a=[],sg=side<0?-1:1,z=side<0?.40:-.28;
+    cylinder(a,[sg*.27,-.43,z],[sg*.18,-.23,z-.05],.14,sleeve,10,.10);
+    cylinder(a,[sg*.18,-.24,z-.05],[sg*.15,-.18,z-.09],.102,sleeveHi,10,.082);
+    box(a,sg*.235,-.34,z-.02,.19,.025,.18,seam);
+    return mesh(a);
+  }
+  function makeSight(){
+    const a=[];box(a,0,.382,.20,.026,.014,.18,metal);box(a,0,.405,.30,.018,.045,.022,sight);box(a,0,.425,.30,.008,.035,.012,[1,.72,.28]);return mesh(a);
+  }
+  const handL=makeHand(-1),handR=makeHand(1),sleeveL=makeSleeve(-1),sleeveR=makeSleeve(1),sightMesh=makeSight();
+  function cached(r,key,raw){r._afViewMeshes??={};return r._afViewMeshes[key]||(r._afViewMeshes[key]=r.meshOf(raw))}
+  function drawVM(G,camera){
+    if(!this.battleP||!G?.player?.alive||G.vehicle||G.mode==='menu')return;
+    const gl=this.gl,p=this.battleP;gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(p.id);
+    gl.uniform3fv(p.eye,camera.o);gl.uniformMatrix3fv(p.view,false,camera.m.flat());gl.uniform2f(p.screen,gl.canvas.width,gl.canvas.height);gl.uniform1f(p.F,.77*gl.canvas.height);gl.uniform3fv(p.jet,[0,-10000,0]);
+    const player=G.player,ads=clamp(Number(G.ads)||0),speed=Math.min(1,(Number(player.speed)||0)/4),phase=Number(player.walk)||0;
+    const weapon=G.weapon||{},duration=Math.max(.001,Number(weapon.reloadTime)||1),rem=Math.max(0,Number(player.reload)||0),reload=rem>0?Math.sin(Math.PI*clamp(1-rem/duration)):0;
+    const recoil=Number(G.recoil)||0,bobX=Math.sin(phase)*.014*speed,bobY=Math.abs(Math.cos(phase))*.014*speed;
+    // Keep the receiver below the sightline and a little farther from the
+    // camera than the raw asset.  This preserves its 0.92 m real scale while
+    // avoiding a near-plane slab in the lower-right of the screen.
+    const off=[mix(.18,.015,ads)+bobX+reload*.10,mix(-.345,-.16,ads)+bobY-recoil*.055-reload*.16,mix(1.10,1.15,ads)-recoil*.075];
+    const pitch=(Number(player.pitch)||0)-recoil*.10-reload*.62,roll=mix(-.085,0,ads)+reload*.34,mat=axes(Number(player.heading)||0,pitch,roll),root=local(camera.o,camera.m,off);
+    const gun=this.modelBank?.[weapon.model]||this.modelBank?.rifle;
+    if(gun)this.object(gun,root,mat,[1.08,1.04,1.01]);
+    // The sight stays on the receiver for rifle fire and gives ADS a stable
+    // visual reference without changing any weapon simulation values.
+    if(weapon.model==='rifle'||!weapon.model)this.object(cached(this,'sight',sightMesh),root,mat,[1,1,1]);
+    const handShift=reload;
+    const draw=(raw,key,d)=>{const o=local(root,mat,d);this.object(cached(this,key,raw),o,mat,[1,1,1])};
+    draw(sleeveL,'sleeveL',[-reload*.045,-reload*.10,0]);
+    draw(sleeveR,'sleeveR',[reload*.035,-reload*.08,0]);
+    draw(handL,'handL',[-reload*.07,-reload*.10,-reload*.015]);
+    draw(handR,'handR',[reload*.06,-reload*.075,reload*.025]);
+  }
+  if(typeof Renderer!=='undefined')Renderer.prototype.drawWeapon=drawVM;
+  globalThis.AFViewmodel={drawWeapon:drawVM,meshes:{handL,handR,sleeveL,sleeveR,sight:sightMesh}};
+  if(typeof module!=='undefined')module.exports=globalThis.AFViewmodel;
+})();

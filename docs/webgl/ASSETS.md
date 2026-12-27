@@ -54,3 +54,18 @@ radians; speed is the vehicle's display unit per second; health and throttle
 are normalized `0..1`. The function draws the armored three-pane windshield,
 windshield wipers, steering wheel, throttle/brake levers, screw fasteners, and
 live speed/heading/temperature/hull gauges for Jeep, tank, and boat interiors.
+The windshield tint and glare are translucent because this canvas is composited
+over the WebGL world; the armored mullions and lower instrument bench remain
+opaque geometry.
+
+## First-person viewmodel
+
+`dist/viewmodel.js` is loaded after `battle-render.js` and replaces
+`Renderer.prototype.drawWeapon`. It keeps the supplied weapon mesh at its
+physical scale, adds independent procedural left/right glove and sleeve meshes,
+and adds a receiver sight to the rifle. The view offset is approximately
+`[0.18,-0.345,1.10]` metres in hip fire and `[0.015,-0.16,1.15]` in ADS,
+relative to the camera's right/up/forward basis. Walk bob, recoil, ADS, and
+reload all drive the same assembly; reload pulls the support hand away before
+returning it to the fore-end. `globalThis.AFViewmodel.meshes` exposes the raw
+interleaved hand, sleeve, and sight arrays for diagnostics.

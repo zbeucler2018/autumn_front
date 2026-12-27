@@ -18,7 +18,15 @@
     text(c,label,x,y+r*.48,Math.max(9,r*.19),pale);text(c,String(Math.round(value)).padStart(3,'0'),x,y-r*.25,Math.max(10,r*.22),col);
   }
   function windshield(c,x,y,w,h,state){
-    const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,state.type==='boat'?'#315d6b':'#536c75');g.addColorStop(.48,'#9b9e88');g.addColorStop(1,'#6d563c');box(c,x,y,w,h,g);
+    // The world canvas is rendered underneath this HUD canvas.  Keep the
+    // glazing to a very light tint so the actual terrain, vehicles, and sky
+    // remain visible through the three panes.  The old opaque gradient made
+    // the cockpit read like a painted backdrop and hid the driving scene.
+    const g=c.createLinearGradient(0,y,0,y+h);
+    g.addColorStop(0,state.type==='boat'?'rgba(49,93,107,.035)':'rgba(83,108,117,.035)');
+    g.addColorStop(.48,'rgba(155,158,136,.055)');
+    g.addColorStop(1,'rgba(109,86,60,.045)');
+    box(c,x,y,w,h,g);
     const t=state.time||0;
     for(let i=0;i<6;i++){const px=x+((i*97+t*12)%w), py=y+16+(i*23%Math.max(20,h*.6));circle(c,px,py,18+i*4,'rgba(222,221,185,.12)');}
     line(c,'rgba(239,212,156,.75)',2,x,y+h*.65,x+w,y+h*.58);
@@ -27,7 +35,8 @@
   function drawGroundCockpit(ctx,w,h,state={}){
     const s=Math.max(.45,Math.min(w/1000,h/680)), W=1000*s,H=680*s, x=(w-W)/2,y=(h-H)/2;
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);const c=ctx;
-    box(c,0,0,1000,680,'#0c1118');
+    // Do not paint a full-screen backing plate: this canvas is composited
+    // above the WebGL world and must leave the windshield open.
     // Three broad windshield panes and armored mullions.
     windshield(c,92,44,816,290,state);
     poly(c,'#111923',0,0,78,0,92,44,92,334,0,380);
