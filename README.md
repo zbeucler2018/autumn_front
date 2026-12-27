@@ -23,6 +23,12 @@ Default battles contain 32 active combatants (you plus 31 bots), split 16 versus
 
 Choose assault or support, then deploy on foot or directly into an available friendly vehicle. The fighter deployment starts airborne. Nearby unoccupied vehicles can be entered; friendly AI crews relinquish their vehicle when you take over. Destroyed vehicles leave wreckage and respawn after a delay. The same existing soldiers crew AI vehicles: crews are not extra decorative combatants.
 
+## Solo sandbox
+
+Select **Game mode → Solo sandbox** on the deployment screen. You start alone with exactly one friendly jeep, tank, boat and jet. Deploy on foot or directly into a vehicle. There is no match time limit, ticket loss or automatic enemy population. Destroyed vehicles and the player still respawn normally.
+
+Press **N** while playing to spawn an enemy soldier on nearby navigable land (up to 16 active enemies). Enemies fight back but do not automatically respawn after death. **Escape → Spawn enemy / Clear enemies** provides the same tools without a keyboard shortcut. **Change mode / Deployment** returns to setup and resets the session; **Restart match** resets the current mode.
+
 ## Controls
 
 | Context | Controls |

@@ -2,3 +2,6 @@
 @media(max-height:650px){#deploy{align-items:flex-start;overflow:auto;padding-top:20px;padding-bottom:20px}.deployment{max-height:calc(100vh - 40px);overflow:auto}.deployment canvas{max-height:115px;object-fit:contain}.intro h1{font-size:60px;margin:15px 0}.intro p{font-size:22px}.brief{font-size:12px}.edition{display:none}.deployment h2{margin:8px 0 12px}.deployment .small{margin-top:8px}.loadouts{margin:8px 0}.choice{margin:8px 0}}
 
 a{color:var(--blue)}
+
+/* Keep deployment and sandbox tools reachable on smaller screens. */
+.deployment{max-height:90vh;overflow-y:auto}#deploymentMenu{width:100%;margin-top:8px}#sandboxTools{margin:16px 0}#sandboxTools p{font-size:13px;line-height:1.5}

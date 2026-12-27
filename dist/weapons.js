@@ -18,7 +18,7 @@ function fireWeapon(e,target){const G=AFGame,w=AFWeapons[e.weapon];if(!e.alive||
  }
 }
 function damageEntity(e,amount,source){if(!e?.alive)return;if(e.player&&AFGame.time<e.spawnProtection)return;e.health-=amount;e.lastHit=AFGame.time;e.attacker=source;if(e.player){AFGame.hurt=Math.min(1,AFGame.hurt+amount/70);AFGame.damageDirection=source?Math.atan2(source.x-e.x,source.z-e.z):e.heading}
- if(e.health<=0){e.health=0;e.alive=false;e.deadAt=AFGame.time;AFGame.tickets[e.team]=Math.max(0,AFGame.tickets[e.team]-1);if(source?.player||source===AFGame.vehicle){AFGame.kills++;notice(e.type==='soldier'?'ELIMINATION  +100':'VEHICLE DESTROYED  +250',2);AFGame.score+=e.type==='soldier'?100:250}
+ if(e.health<=0){e.health=0;e.alive=false;e.deadAt=AFGame.time;if(AFGame.gameMode!=='sandbox')AFGame.tickets[e.team]=Math.max(0,AFGame.tickets[e.team]-1);if(source?.player||source===AFGame.vehicle){AFGame.kills++;notice(e.type==='soldier'?'ELIMINATION  +100':'VEHICLE DESTROYED  +250',2);AFGame.score+=e.type==='soldier'?100:250}
  if(e.type==='soldier'){AFPhysics.setEnabled(e.id,false);AFGame.corpses.push({x:e.x,y:e.y-.9,z:e.z,heading:e.heading,time:AFGame.time});if(AFGame.corpses.length>24)AFGame.corpses.shift();if(e.player){AFGame.deaths++;AFGame.respawnAt=AFGame.time+4;notice('DOWNED • REDEPLOYING',4)}}
  else{fx.baseImpact(e.x,e.z,e.type==='jet'?.65:.24);blastDamage([e.x,e.y+1,e.z],e.type==='jet'?38:17,e.type==='jet'?300:150,source||e);e.speed*=.2;AFPhysics.setEnabled(e.id,true);if(e.occupant){let rider=e.occupant;e.occupant=null;rider.vehicle=null;rider.lastVehicleDeath=e.type;if(rider.player)AFGame.vehicle=null;damageEntity(rider,1000,source)}e.respawnAt=AFGame.time+35}
  }

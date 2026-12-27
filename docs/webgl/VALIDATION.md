@@ -57,3 +57,7 @@ Chromium touch emulation passed at 844×390 and 390×844. A WebKit browser was d
 ## Private release verification
 
 A clean `npm ci` and build succeeded. After restarting `autumn-front-web.service`, the startup/deployment smoke test passed through `http://127.0.0.1:8787`. Game, field report, credits, baseline and media returned HTTP 200 with correct media types; repository files and preservation backups returned 404. The server listens only on loopback and the existing Tailscale IPv4 address. The gallery video decoded and advanced normally in Chromium. Reports: [HTTP checks](../../artifacts/webgl/private-release-http.json), [media playback](../../artifacts/webgl/media-playback.json).
+
+## Solo sandbox addition
+
+`tests/sandbox.mjs` passed eight browser checks: one player/four distinct uncrewed vehicles; nearby enemy spawn via N; no enemy auto-respawn, ticket loss or timer expiry; pause-menu spawn/resume; clear enemies; sandbox restart; return to 32-combatant Conquest; and no browser exceptions. See [sandbox report](../../artifacts/webgl/sandbox.json).
