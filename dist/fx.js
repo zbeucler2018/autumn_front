@@ -165,7 +165,7 @@ class Effects{
  let list=this.trails[i]
  if(!list.length||t-list.at(-1).t>.022)list.push({t,p:local(s.o,s.m,aircraft.tips[i])})
  if(list.length&&t-list[0].t>.92)list.shift()
- if(s.y<19&&ground(s.x,s.z)<0&&Math.random()<dt*45){
+ if(s.isJet&&s.speed>65&&s.y<19&&ground(s.x,s.z)<0&&Math.random()<dt*45){
  let p=add(local(s.o,s.m,aircraft.tips[i]),s.m[2],4);p[1]=.18
  this.puff(p,[s.m[0][0]*(i?19:-19),27-s.y*.8,s.m[0][2]*(i?19:-19)],.78,.86,0xd5fafa,2.5,.81,45,1.45)
  }}

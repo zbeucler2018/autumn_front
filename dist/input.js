@@ -3,7 +3,7 @@ const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0
  down(code){return !!this.keys[code]},take(code){let b=this.pressed.has(code);this.pressed.delete(code);return b},
  clear(){this.keys={};this.pressed.clear();this.fire=this.aim=false;this.mx=this.my=0;this.touch.x=this.touch.y=0},
  lock(){try{world.requestPointerLock?.()?.catch?.(()=>{})}catch{}},
- poll(dt){let p;try{p=[...navigator.getGamepads()].find(x=>x?.connected)}catch{}const a=this.pad;a.x=a.y=a.lookX=a.lookY=0;if(!p)return;
+ poll(dt){let p;try{p=[...navigator.getGamepads()].find(x=>x?.connected)}catch{}const a=this.pad;a.x=a.y=a.lookX=a.lookY=0;if(!p){this.padFire=this.padAim=false;for(let k of ['PadCrouch','PadSprint','PadBoost','PadBrake'])this.keys[k]=false;this.prior=[];return;}
  const ax=i=>Math.abs(p.axes[i]||0)>.16?(Math.abs(p.axes[i])-.16)/.84*Math.sign(p.axes[i]):0;
  a.x=ax(0);a.y=-ax(1);a.lookX=ax(2);a.lookY=-ax(3);const b=p.buttons.map(x=>x.pressed||x.value>.3),edge=i=>b[i]&&!this.prior[i];
  this.padFire=!!b[7];this.padAim=!!b[6];this.keys.PadCrouch=!!b[1];this.keys.PadSprint=!!b[10];this.keys.PadBoost=!!b[4];this.keys.PadBrake=!!b[5];

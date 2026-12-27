@@ -4,8 +4,10 @@ Renderer.prototype.setupBattle=function(scene,models){
  this.meshOf=raw=>{if(!raw)return null;if(raw.id)return raw;let m=this.meshCache.get(raw);if(!m){m=this.makeBuffer(raw,[3,3,3]);this.meshCache.set(raw,m)}return m};
  for(const [k,v] of Object.entries(models))if(v?.length)this.modelBank[k]=this.meshOf(v);
  this.battleP=this.makeProgram(`layout(location=0)in vec3 position;layout(location=1)in vec3 norm;layout(location=2)in vec3 color;
- uniform vec3 origin,colorMul;out vec3 tint;out vec3 pos;
- void main(){pos=origin+model*position;vec3 normal=normalize(model*norm);float lit=dot(normal,sun);float a=floor(5.*sat(lit*.64+.5+normal.y*.24))/5.;vec3 c=color*colorMul*mix(vec3(.54,.58,.78),vec3(1.28,1.13,.99),a)+vec3(.04,.032,.065);tint=c;gl_Position=project(pos);}`,frag+`in vec3 tint,pos;void main(){outColor=vec4(stepColor(haze(tint,pos)),1.);}`);
+ uniform vec3 origin,colorMul;uniform float wind;out vec3 tint;out vec3 pos;out float masonry;
+ void main(){vec3 vertex=position;if(wind>.5)vertex.z+=sin(T*3.+position.x*2.8)*position.x*.09;pos=origin+model*vertex;masonry=float(color.r>.44&&color.r<.70&&abs(color.g-color.b)<.065);vec3 normal=normalize(model*norm);float lit=dot(normal,sun);float a=floor(5.*sat(lit*.64+.5+normal.y*.24))/5.;vec3 c=color*colorMul*mix(vec3(.54,.58,.78),vec3(1.28,1.13,.99),a)+vec3(.04,.032,.065);tint=c;gl_Position=project(pos);}`,frag+`in vec3 tint,pos;in float masonry;void main(){vec3 c=tint;float grain=n(pos.xz*2.5+pos.y*.3);c*=.94+.12*grain;
+ if(masonry>.5){float row=floor(pos.y/.26);vec2 uv=vec2((abs(pos.x)+abs(pos.z))/.58+mod(row,2.)*.5,pos.y/.26);vec2 f=fract(uv);float mortar=max(step(f.x,.035),step(f.y,.075));c=mix(c,c*.77+vec3(.03),mortar*.65);c*=.94+.12*n(floor(uv)*3.);}
+ outColor=vec4(stepColor(haze(c,pos)),1.);}`);
  this.shadowP=this.makeProgram(`layout(location=0)in vec3 position;uniform vec3 origin;out vec3 pos;
  void main(){vec3 p=origin+model*position;for(int i=0;i<2;i++){float h=max(0.,p.y-height(p.xz));p-=sun*h/sun.y;}p.y=height(p.xz)+.10;pos=p;gl_Position=project(p);}`,frag+`in vec3 pos;void main(){if(pos.y<.1)discard;outColor=vec4(rgb(58.,54.,91.),.25);}`);
  const cells=new Map();
@@ -15,7 +17,7 @@ Renderer.prototype.setupBattle=function(scene,models){
 };
 Renderer.prototype.object=function(mesh,o,m,color=[1,1,1],shadow=false){
  if(!mesh)return;mesh=this.meshOf(mesh);const gl=this.gl,p=shadow?this.shadowP:this.battleP;
- gl.uniform3fv(p.origin,o);gl.uniformMatrix3fv(p.model,false,m.flat());if(p.colorMul)gl.uniform3fv(p.colorMul,color);gl.bindVertexArray(mesh.id);gl.drawArrays(gl.TRIANGLES,0,mesh.count);this.renderStats.drawCalls++;this.renderStats.triangles+=mesh.count/3;
+ if(p.wind)gl.uniform1f(p.wind,mesh.wind||0);gl.uniform3fv(p.origin,o);gl.uniformMatrix3fv(p.model,false,m.flat());if(p.colorMul)gl.uniform3fv(p.colorMul,color);gl.bindVertexArray(mesh.id);gl.drawArrays(gl.TRIANGLES,0,mesh.count);this.renderStats.drawCalls++;this.renderStats.triangles+=mesh.count/3;
 };
 Renderer.prototype.drawBattle=function(state,camera,use){
  if(!this.battleP||!globalThis.AFGame)return;const G=AFGame,gl=this.gl;this.renderStats.drawCalls=0;this.renderStats.triangles=0;
