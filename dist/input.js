@@ -13,7 +13,7 @@ const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0
  init(){
  window.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(!e.repeat)this.pressed.add(e.code);this.keys[e.code]=true});
  window.addEventListener('keyup',e=>this.keys[e.code]=false);window.addEventListener('blur',()=>this.clear());
- document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement){this.fire=false;this.aim=false}});
+ document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===world;if(!locked){this.fire=false;this.aim=false;if(this.wasLocked&&globalThis.AFGame?.mode==='play'&&AFGame.player?.alive){this.pressed.delete('Escape');pause();}}this.wasLocked=locked;});
  document.addEventListener('mousemove',e=>{if(document.pointerLockElement===world){this.mx+=e.movementX;this.my+=e.movementY}else if(e.buttons===1&&e.target===world&&e.pointerType!=='touch'){this.mx+=e.movementX;this.my+=e.movementY}});
  world.addEventListener('mousedown',e=>{if(!globalThis.AFGame||AFGame.mode!=='play')return;this.lock();if(e.button===0)this.fire=true;if(e.button===2)this.aim=true});window.addEventListener('mouseup',e=>{if(e.button===0)this.fire=false;if(e.button===2)this.aim=false});window.addEventListener('contextmenu',e=>e.preventDefault());
  const stick=document.getElementById('moveStick');let id=null,origin;

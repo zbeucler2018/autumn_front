@@ -82,6 +82,7 @@
     // avoiding a near-plane slab in the lower-right of the screen.
     const off=[mix(.18,.015,ads)+bobX+reload*.10,mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:-.432,ads)+bobY-recoil*.055-reload*.16,mix(1.10,1.15,ads)-recoil*.075];
     const pitch=(Number(player.pitch)||0)-recoil*.10-reload*.62,roll=mix(-.085,0,ads)+reload*.34,mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
+    const muzzle=local(root,mat,[0,weapon.model==='pistol'?.15:weapon.model==='lmg'?.25:.31,weapon.model==='pistol'?.14:.47]),md=add(muzzle,camera.o,-1),mz=dot(md,camera.m[2]);G.weaponMuzzleScreen=[glass.width/2+dot(md,camera.m[0])*.77*glass.height/mz,glass.height/2-dot(md,camera.m[1])*.77*glass.height/mz];
     const gun=this.modelBank?.[weapon.model]||this.modelBank?.rifle;
     if(gun)this.object(gun,root,mat,[1.08,1.04,1.01]);
     // The sight stays on the receiver for rifle fire and gives ADS a stable
