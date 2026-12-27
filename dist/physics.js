@@ -35,15 +35,18 @@ const api={
   const a={id,collider,entity,height,radius,kind:'character'};actors.set(id,a);tag(collider,id,entity,'character');return a;
  },
  createVehicle(id,position,halfExtents,entity){
-  api.remove(id);const e=vec(halfExtents),p=vec(position);const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,kind:'vehicle'};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;
+  api.remove(id);const e=vec(halfExtents),p=vec(position);const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,halfExtents:e,kind:'vehicle'};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;
  },
  moveCharacter(id,delta,dt){
   const a=actors.get(id);if(!a)return null;controller.computeColliderMovement(a.collider,vec(delta),undefined,undefined,c=>ignored(id,c));const p=plus(a.collider.translation(),controller.computedMovement());a.collider.setTranslation(p);return {...p,grounded:controller.computedGrounded()};
  },
  moveVehicle(id,delta,heading=0){
   const a=actors.get(id);if(!a)return null;const p=a.collider.translation(),d=vec(delta),q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
-  const hit=world.castShape(p,q,d,a.collider.shape,.035,1,true,undefined,undefined,a.collider,undefined,c=>ignored(id,c));
-  const fraction=hit?Math.max(0,hit.time_of_impact-.002):1;const end=plus(p,{x:d.x*fraction,y:d.y*fraction,z:d.z*fraction});a.collider.setTranslation(end);a.collider.setRotation(q);return {...end,grounded:!!hit&&hit.normal1.y>.5,hit:hit?{...tags.get(hit.collider.handle),normal:hit.normal1,fraction}:null};
+  // Ground vehicles receive terrain-following Y from gameplay. Sweeping their
+  // level chassis against an uphill heightfield would block ordinary driving.
+  // Buildings, vegetation and actors still block the entire frame's travel.
+  const hit=world.castShape(p,q,d,a.collider.shape,.035,1,true,undefined,undefined,a.collider,undefined,c=>tags.get(c.handle)?.kind!=='terrain'&&ignored(id,c));
+  const fraction=hit?Math.max(0,hit.time_of_impact-.002):1;const end=plus(p,{x:d.x*fraction,y:d.y*fraction,z:d.z*fraction});a.collider.setTranslation(end);a.collider.setRotation(q);return {...end,grounded:Math.abs(end.y-a.halfExtents.y-groundFn(end.x,end.z))<.6,hit:hit?{...tags.get(hit.collider.handle),normal:hit.normal1,fraction}:null};
  },
  setPosition(id,p,rotation){const a=actors.get(id);if(a){a.collider.setTranslation(vec(p));if(rotation)a.collider.setRotation(rotation);} },
  setEnabled(id,on){actors.get(id)?.collider.setEnabled(on);},
@@ -57,7 +60,14 @@ const api={
  sweepSphere(origin,delta,radius=.1,exclude){
   const p=vec(origin),d=vec(delta),length=Math.hypot(d.x,d.y,d.z);if(length<1e-9)return null;
   const hit=world.castShape(p,identity,d,new R.Ball(radius),0,1,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c));
-  if(!hit)return null;return {...result(hit,p,{x:d.x/length,y:d.y/length,z:d.z/length},hit.time_of_impact*length),fraction:hit.time_of_impact};
+  const direction={x:d.x/length,y:d.y/length,z:d.z/length};
+  let answer=hit?{...result(hit,p,direction,hit.time_of_impact*length),fraction:hit.time_of_impact}:null;
+  // Rapier 0.21 can miss horizontal sphere sweeps against heightfield slopes.
+  // A centre-line ray supplies an independently tested terrain crossing check;
+  // back the hit off by the sphere's radius projected onto the surface normal.
+  const ray=api.raycast(p,direction,length,exclude);
+  if(ray){const facing=-(ray.normal.x*direction.x+ray.normal.y*direction.y+ray.normal.z*direction.z),distance=Math.max(0,ray.distance-radius/Math.max(.05,facing));if(!answer||distance<answer.distance)answer={...ray,distance,point:plus(p,{x:direction.x*distance,y:direction.y*distance,z:direction.z*distance}),fraction:distance/length};}
+  return answer;
  },
  get world(){return world;},get actors(){return actors;},get RAPIER(){return R;}
 };root.AFPhysics=api;

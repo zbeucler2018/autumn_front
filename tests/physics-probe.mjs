@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import R from '../preservation/research/node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs';
+import R from '@dimforge/rapier3d-compat';
 await import('../dist/physics.js');
 const P=globalThis.AFPhysics;
 await P.init({RAPIER:R,map:{obstacles:[{x:4,z:0,w:1,d:10,h:5}]}});
@@ -11,9 +11,24 @@ assert.equal(P.raycast({x:0,y:.95,z:0},{x:1,y:0,z:0},20)?.id,'player');
 assert.equal(P.raycast({x:0,y:.95,z:0},{x:1,y:0,z:0},20,'player')?.kind,'obstacle');
 assert(P.sweepSphere({x:0,y:3,z:0},{x:10,y:0,z:0},.5).fraction<.31);
 P.createVehicle('jeep',{x:0,y:1,z:8},{x:1,y:.8,z:2},{type:'jeep'});P.step();
-let v=P.moveVehicle('jeep',{x:0,y:-5,z:0},0);assert(v.y>.8 && v.y<.9);
+let v=P.moveVehicle('jeep',{x:5,y:-.2,z:0},0);assert.equal(v.x,5);assert(v.grounded);
 P.setEnabled('player',false);P.step();assert.equal(P.raycast({x:0,y:.95,z:0},{x:1,y:0,z:0},20)?.kind,'obstacle');
 const n=8,heights=Float32Array.from({length:n*n},(_,i)=>(i%n)*2+Math.floor(i/n)*3);
 await P.init({RAPIER:R,heights,size:n,spacing:16});
 for(const [x,z,y] of [[-48,-32,8],[-16,0,18],[0,-16,17]]){const hit=P.raycast({x,y:100,z},{x:0,y:-1,z:0},200);assert(Math.abs(hit.point.y-y)<.001,JSON.stringify(hit.point));}
-console.log('PASS: wall slide, grounded capsule, ray attribution/exclusion, sphere sweep, vehicle ground sweep, disabled actor, asymmetric heightfield indexing.');
+const slope=(x,z)=>10+x*.25;
+const sn=32,sh=Float32Array.from({length:sn*sn},(_,i)=>slope((i%sn-sn/2)*4,0));
+await P.init({RAPIER:R,heights:sh,size:sn,spacing:4,ground:slope,map:{obstacles:[{x:20,z:0,w:4,d:15,h:5}]}});
+P.createVehicle('car',{x:-20,y:slope(-20,0)+.8,z:0},{x:1,y:.8,z:2},{type:'jeep'});P.step();
+for(let i=0;i<200;i++){const p=P.position('car');v=P.moveVehicle('car',{x:.5,y:slope(p.x+.5,0)+.8-p.y,z:0});P.step();}
+assert(v.x>16 && v.x<17,'ground vehicle must climb slope and stop before building');
+assert(v.hit?.kind==='obstacle');
+// A separate infantry actor must block the car even when terrain is ignored.
+P.setPosition('car',{x:-20,y:slope(-20,0)+.8,z:0});P.createCharacter('enemy',{x:-10,y:slope(-10,0)+.9,z:0},{team:1});P.step();
+v=P.moveVehicle('car',{x:20,y:5,z:0});assert(v.x < -11 && v.hit?.id==='enemy');
+// Aircraft sweeps must retain terrain collision on a steep rising ridge.
+const ridge=(x,z)=>Math.max(0,x*2+30);const rh=Float32Array.from({length:sn*sn},(_,i)=>ridge((i%sn-sn/2)*4,0));
+await P.init({RAPIER:R,heights:rh,size:sn,spacing:4,ground:ridge});
+const crash=P.sweepSphere({x:-20,y:40,z:0},{x:50,y:0,z:0},2);
+assert.equal(crash.kind,'terrain');assert(crash.fraction>0 && crash.fraction<.5);
+console.log('PASS: wall slide, grounded capsule, ray attribution/exclusion, sphere sweep, vehicle slope driving/building/actor collision, aircraft terrain sweep, disabled actor, asymmetric heightfield indexing.');

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import * as core from '../preservation/research/node_modules/recast-navigation/index.mjs';
-import * as generators from '../preservation/research/node_modules/recast-navigation/generators.mjs';
+import * as core from 'recast-navigation';
+import * as generators from 'recast-navigation/generators';
 await import('../dist/navigation.js');
 const nav=globalThis.AFNavigation;
 await nav.init({module:{...core,...generators},ground:()=>10,map:{obstacles:[{x:0,z:0,w:15,d:30,h:8}]},bounds:{minX:-80,maxX:80,minZ:-80,maxZ:80},spacing:2});
