@@ -118,6 +118,34 @@ function parseObj(text,mtlText,transform,scale=1) {
   for(const face of faces){for(let i=1;i+1<face.v.length;i++){const ids=[0,i,i+1].map(k=>get(face.v[k],0));const a=transform(vs[ids[0]]).map(x=>x*scale),b=transform(vs[ids[1]]).map(x=>x*scale),c=transform(vs[ids[2]]).map(x=>x*scale); const nids=[0,i,i+1].map(k=>get(face.v[k],2)); const n=nids.every(x=>x!=null)?transform(ns[nids[0]]).map(v=>v/Math.hypot(...transform(ns[nids[0]]))):normal(a,b,c); pushTri(out,a,b,c,n,mtls[face.mat]||[.52,.53,.50]);}}
   return out;
 }
+// Tank source is a single OBJ object, but its cannon and upper turret are
+// separate connected geometry islands. Keep the complete mesh for the
+// existing renderer and emit shared-origin subsets for turret articulation.
+function parseTankParts(text,mtlText,transform) {
+  const vs=[],ns=[],faces=[],mtls=parseMtl(mtlText||''); let mat='default';
+  for(const line of text.split(/\r?\n/)){const s=line.trim().split(/\s+/);if(!s[0]||s[0]==='#')continue;
+    if(s[0]==='v')vs.push(s.slice(1,4).map(Number));else if(s[0]==='vn')ns.push(s.slice(1,4).map(Number));
+    else if(s[0]==='usemtl')mat=s[1]||mat;else if(s[0]==='f')faces.push({v:s.slice(1),mat});
+  }
+  const out={all:[],hull:[],turret:[],barrel:[]};
+  const get=(token,which)=>{const q=token.split('/')[which];if(!q)return null;const i=Number(q);return i<0?vs.length+i:i-1};
+  for(const face of faces)for(let i=1;i+1<face.v.length;i++){
+    const ids=[0,i,i+1].map(k=>get(face.v[k],0)), raw=ids.map(k=>vs[k]), p=raw.map(transform).map(v=>v.slice()),
+      nids=[0,i,i+1].map(k=>get(face.v[k],2)), n=nids.every(x=>x!=null)?transform(ns[nids[0]]):normal(p[0],p[1],p[2]), col=mtls[face.mat]||[.52,.53,.50];
+    const cx=(p[0][0]+p[1][0]+p[2][0])/3,cy=(p[0][1]+p[1][1]+p[2][1])/3,cz=(p[0][2]+p[1][2]+p[2][2])/3;
+    const sx=Math.max(...p.map(v=>v[0]))-Math.min(...p.map(v=>v[0])),sy=Math.max(...p.map(v=>v[1]))-Math.min(...p.map(v=>v[1])),sz=Math.max(...p.map(v=>v[2]))-Math.min(...p.map(v=>v[2]));
+    const row=[];pushTri(row,p[0],p[1],p[2],n,col);out.all.push(...row);
+    // Two concentric slender forward runs in the source are the cannon and
+    // its muzzle sleeve. The criterion excludes tracks and side details.
+    const isBarrel=Math.abs(cx)<.25&&sx<.25&&sy<.25&&sz>.30&&cy>.65;
+    // The upper, central shell is the turret. Exclude the barrel itself and
+    // side tracks; both subsets retain the full vehicle origin below.
+    const vertexMaxX=Math.max(...p.map(v=>Math.abs(v[0]))),vertexMaxZ=Math.max(...p.map(v=>Math.abs(v[2])));
+    const isTurret=!isBarrel&&cy>.43&&Math.abs(cx)<.78&&Math.abs(cz)<1.30&&vertexMaxX<.92&&vertexMaxZ<1.30;
+    if(isBarrel)out.barrel.push(...row);else if(isTurret)out.turret.push(...row);else out.hull.push(...row);
+  }
+  return out;
+}
 function centerAndGround(data,scale=1) {
   let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minZ=Infinity,maxZ=-Infinity;
   for(let i=0;i<data.length;i+=9){minX=Math.min(minX,data[i]);maxX=Math.max(maxX,data[i]);minY=Math.min(minY,data[i+1]);maxY=Math.max(maxY,data[i+1]);minZ=Math.min(minZ,data[i+2]);maxZ=Math.max(maxZ,data[i+2]);}
@@ -133,6 +161,14 @@ async function objAsset(file,mtl,transform,scale) {
   const data=parseObj(await readFile(resolve(ROOT,file),'utf8'),await readFile(resolve(ROOT,mtl),'utf8'),transform,scale);
   const info=centerAndGround(data); return {data,info:{...info,...bounds(data)}};
 }
+function sharedGround(parts,scale=1){
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minZ=Infinity,maxZ=-Infinity;
+  for(const data of Object.values(parts))for(let i=0;i<data.length;i+=9){minX=Math.min(minX,data[i]);maxX=Math.max(maxX,data[i]);minY=Math.min(minY,data[i+1]);maxY=Math.max(maxY,data[i+1]);minZ=Math.min(minZ,data[i+2]);maxZ=Math.max(maxZ,data[i+2]);}
+  const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2,offset=[-cx,-minY,-cz];
+  for(const data of Object.values(parts))for(let i=0;i<data.length;i+=9){data[i]=(data[i]-cx)*scale;data[i+1]=(data[i+1]-minY)*scale;data[i+2]=(data[i+2]-cz)*scale;data[i+3]*=1;data[i+4]*=1;data[i+5]*=1;}
+  const inf=data=>{let ax=Infinity,bx=-Infinity,ay=Infinity,by=-Infinity,az=Infinity,bz=-Infinity;for(let i=0;i<data.length;i+=9){ax=Math.min(ax,data[i]);bx=Math.max(bx,data[i]);ay=Math.min(ay,data[i+1]);by=Math.max(by,data[i+1]);az=Math.min(az,data[i+2]);bz=Math.max(bz,data[i+2]);}return {...bounds(data),scale,offset,bounds:[bx-ax,by-ay,bz-az]};};
+  return {offset,info:{hull:inf(parts.hull),turret:inf(parts.turret),barrel:inf(parts.barrel)}};
+}
 async function glbAsset(file,filter,transform=(p)=>p,scale=1) {
   const parts=glbParts(await readFile(resolve(ROOT,file))), selected=parts.filter(p=>filter(p.name));
   let data=[];for(const p of selected) data.push(...p.data);
@@ -144,7 +180,14 @@ function weaponTransform(p){return [p[2],p[1],p[0]];}
 
 const spec={};
 spec.jeep=await objAsset('assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/Jeep.obj','assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/Jeep.mtl',p=>p,1.0);
-spec.tank=await objAsset('assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/Light_Tank.obj','assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/Light_Tank.mtl',p=>p,1.35);
+const tankSource=await readFile(resolve(ROOT,'assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/Light_Tank.obj'),'utf8');
+const tankParts=parseTankParts(tankSource,await readFile(resolve(ROOT,'assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/Light_Tank.mtl'),'utf8'),p=>p);
+const tankShared=sharedGround({hull:tankParts.hull,turret:tankParts.turret,barrel:tankParts.barrel},1.35);
+spec.tank={data:tankParts.all,info:{...centerAndGround(tankParts.all,1.35),...bounds(tankParts.all)}};
+for(const [key,name,pivot] of [['hull','tankHull',[0,0,0]],['turret','tankTurret',[0,1.95,.48]],['barrel','tankBarrel',[0,1.95,.48]]]){
+  const d=tankParts[key]; // already normalized with the complete tank origin
+  spec[name]={data:d,info:{...tankShared.info[key],pivot}};
+}
 spec.boat=await objAsset('assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/MilitaryBoat.obj','assets/third_party/zsky/source/Military_Vehicles_LP/OBJ/MilitaryBoat.mtl',p=>p,.48);
 spec.rifle=await objAsset('assets/third_party/.tmp/ultimate_guns_v1/OBJ/AssaultRifle_1.obj','assets/third_party/.tmp/ultimate_guns_v1/OBJ/AssaultRifle_1.mtl',weaponTransform,.92/3.104802);
 spec.pistol=await objAsset('assets/third_party/.tmp/ultimate_guns_v1/OBJ/Pistol_1.obj','assets/third_party/.tmp/ultimate_guns_v1/OBJ/Pistol_1.mtl',weaponTransform,.28/1.819401);

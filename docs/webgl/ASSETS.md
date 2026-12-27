@@ -7,6 +7,9 @@ ten `Float32Array` meshes:
 | --- | --- | --- |
 | `jeep` | Zsky Jeep; 2.039 W × 2.330 H × 4.556 L | 1.00; source X/Z centered, source Y minimum at ground |
 | `tank` | Zsky Light_Tank; 2.776 W × 3.241 H × 6.224 L | 1.35; source X/Z centered, source Y minimum at ground |
+| `tankHull` | Zsky Light_Tank lower/body subset | 1.35; same ground origin as `tank`, safe fallback for articulated rendering |
+| `tankTurret` | Zsky Light_Tank upper central shell subset | 1.35; same vehicle origin, suggested local pivot `[0,1.95,.48]` |
+| `tankBarrel` | Zsky Light_Tank cannon and muzzle sleeve | 1.35; same vehicle origin, suggested local pivot `[0,1.95,.48]`, +Z forward |
 | `boat` | Zsky MilitaryBoat; 4.804 W × 3.019 H × 12.701 L | 0.48; source X/Z centered, source Y minimum at ground |
 | `rifle` | Quaternius AssaultRifle_1; 0.058 W × 0.373 H × 0.920 L | 0.296; source +X remapped to +Z |
 | `pistol` | Quaternius Pistol_1; 0.050 W × 0.179 H × 0.280 L | 0.154; source +X remapped to +Z |
