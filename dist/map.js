@@ -21,16 +21,16 @@
   // Buildings are deliberately kept clear of road center lines.  The scene
   // uses the same list for the detailed authored silhouettes.
   const buildings = [
-    { id: 'manor', x: -52, z: 122, w: 54, d: 38, h: 15, heading: 0.10, kind: 'manor' },
-    { id: 'inn', x: 28, z: 70, w: 42, d: 30, h: 12, heading: -0.08, kind: 'inn' },
-    { id: 'workshop', x: 102, z: -30, w: 48, d: 32, h: 10, heading: 0.12, kind: 'workshop' },
-    { id: 'chapel', x: -112, z: 24, w: 26, d: 42, h: 13, heading: 0.05, kind: 'chapel' },
-    { id: 'bakery', x: -168, z: 104, w: 30, d: 24, h: 9, heading: -0.18, kind: 'house' },
-    { id: 'farmhouse', x: -338, z: 176, w: 42, d: 28, h: 10, heading: 0.26, kind: 'house' },
-    { id: 'barn', x: -400, z: 238, w: 48, d: 32, h: 12, heading: 0.18, kind: 'barn' },
-    { id: 'quayhouse', x: 300, z: 170, w: 34, d: 26, h: 10, heading: -0.35, kind: 'house' },
-    { id: 'boathouse', x: 450, z: 240, w: 32, d: 26, h: 8, heading: 0.15, kind: 'boathouse' },
-    { id: 'guardhouse', x: -470, z: -320, w: 24, d: 20, h: 8, heading: -0.75, kind: 'guard' }
+    { id: 'manor', x: -52, z: 122, w: 18, d: 14, h: 7.5, heading: 0.10, kind: 'manor' },
+    { id: 'inn', x: 28, z: 70, w: 16, d: 12, h: 7, heading: -0.08, kind: 'inn' },
+    { id: 'workshop', x: 102, z: -30, w: 18, d: 12, h: 6.5, heading: 0.12, kind: 'workshop' },
+    { id: 'chapel', x: -112, z: 24, w: 11, d: 17, h: 7.5, heading: 0.05, kind: 'chapel' },
+    { id: 'bakery', x: -168, z: 104, w: 13, d: 10, h: 5.5, heading: -0.18, kind: 'house' },
+    { id: 'farmhouse', x: -338, z: 176, w: 16, d: 12, h: 6, heading: 0.26, kind: 'house' },
+    { id: 'barn', x: -400, z: 238, w: 20, d: 14, h: 7, heading: 0.18, kind: 'barn' },
+    { id: 'quayhouse', x: 300, z: 170, w: 14, d: 11, h: 6, heading: -0.35, kind: 'house' },
+    { id: 'boathouse', x: 450, z: 240, w: 15, d: 12, h: 5.5, heading: 0.15, kind: 'boathouse' },
+    { id: 'guardhouse', x: -470, z: -320, w: 10, d: 9, h: 5.2, heading: -0.75, kind: 'guard' }
   ]
 
   const obstacles = [
@@ -164,6 +164,7 @@
   for (const q of [[-410, 194, 56, .8, .1], [-350, 280, 48, .8, .1], [292, 146, 34, .8, .15], [-185, 150, 28, .8, 1.55]]) obstacles.push({ x: q[0], z: q[1], w: q[2], d: q[3], h: 2.2, heading: q[4], kind: 'fence' })
   obstacles.push({ x: 424, z: 215, w: 7.2, d: 34, h: 1, heading: 0, kind: 'dock' })
   obstacles.push({ x: 510, z: 78, w: 7.2, d: 34, h: 1, heading: Math.PI / 2, kind: 'dock' })
+  obstacles.push({ x: 388, z: 215, w: 4.4, d: 72, h: 1, heading: Math.PI / 2, kind: 'gangway' })
 
   root.AFMap = {
     name: 'Meridian Coast', objectives, spawns, vehicleSpawns, buildings, obstacles, roads, nearTrees,
