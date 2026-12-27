@@ -59,19 +59,21 @@
     // Do not paint a full-screen backing plate: this canvas is composited
     // above the WebGL world and must leave the windshield open.
     // Three broad windshield panes and armored mullions.
-    windshield(c,92,44,816,290,state);
+    windshield(c,92,44,816,365,state);
     const heading=((state.heading||0)%tau+tau)%tau;
     if(state.type==='boat')boatHelm(c,state,heading);
     if(state.type==='tank')tankPeriscope(c,state);
-    poly(c,'#111923',0,0,78,0,92,44,92,334,0,380);
-    poly(c,'#111923',1000,0,922,0,908,44,908,334,1000,380);
-    box(c,478,40,44,300,'#141b24');box(c,484,48,9,280,'#45515b');
-    line(c,'#8b7564',3,90,44,478,40);line(c,'#8b7564',3,522,40,910,44);
-    for(const [sx,sy] of [[88,55],[912,55],[88,329],[912,329],[480,43],[520,43]])screw(c,sx,sy,4);
+    poly(c,'#111923',0,0,78,0,92,44,92,409,0,455);
+    poly(c,'#111923',1000,0,922,0,908,44,908,409,1000,455);
+    if(state.type!=='tank'){box(c,592,40,18,375,'#141b24');box(c,595,48,3,355,'#45515b');}
+    line(c,'#8b7564',3,90,44,592,40);line(c,'#8b7564',3,610,40,910,44);
+    for(const [sx,sy] of [[88,55],[912,55],[88,404],[912,404],[594,43],[608,43]])screw(c,sx,sy,4);
     // A moving sightline and windshield wipers make the scene feel attached to
     // the vehicle state while leaving the terrain renderer visible behind it.
     line(c,'rgba(143,230,191,.8)',2,420,245,500,245,580,245);text(c,`${String(Math.round(heading*180/Math.PI)%360).padStart(3,'0')}°`,500,270,16,mint);
-    const wipe=Math.sin((state.time||0)*.7)*.28;line(c,'#26313a',8,485,324,250+wipe*120,228);line(c,'#26313a',8,515,324,750-wipe*120,228);
+    const wipe=Math.sin((state.time||0)*.7)*.28;line(c,'#26313a',8,485,399,250+wipe*120,303);line(c,'#26313a',8,515,399,750-wipe*120,303);
+    // Lower dashboard keeps the forward horizon and weapon sight unobstructed.
+    ctx.save();ctx.translate(0,75);
     // Glare shield and instrument bench.
     poly(c,'#151d27',0,345,112,318,888,318,1000,345,1000,680,0,680);
     for(let i=0;i<700;i++){let px=(i*83.13)%1000,py=365+(i*43.79)%267;box(c,px,py,1+(i%3),1,i%2?'#303946':'#101923');}line(c,'#78695e',4,0,346,112,319,888,319,1000,346);line(c,'#394550',3,0,360,1000,360);
@@ -103,7 +105,7 @@
     // Lower lip and fasteners frame the driver's view.
     poly(c,'#0a1017',0,625,220,606,780,606,1000,625,1000,680,0,680);line(c,'#7a675c',3,0,625,220,607,780,607,1000,625);
     for(let sx=24;sx<980;sx+=72)screw(c,sx,648,3);
-    ctx.restore();
+    ctx.restore();ctx.restore();
   }
   globalThis.drawGroundCockpit=drawGroundCockpit;
   if(typeof module!=='undefined')module.exports={drawGroundCockpit};

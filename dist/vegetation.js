@@ -102,14 +102,15 @@
     n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0
     return ((n ^ (n >>> 16)) >>> 0) / 4294967296
   }
-  function coverInstances() {
+  function coverInstances(cx = 0, cz = 0) {
     const out = [], map = root.AFMap
-    // Four-metre spacing gives a visible meadow carpet inside the 70 m draw
-    // radius without prebuilding a world-sized field. Road/building margins
-    // stay open, so the visual cover cannot become collision cover.
-    for (let ix = -138; ix <= 137; ix++) for (let iz = -80; iz <= 82; iz++) {
+    // Rebuild a deterministic local patch only when the camera crosses a 10 m cell.
+    // Shared world-grid seeds keep individual tufts stable across patch changes.
+    const baseX = Math.floor(cx / 10) * 4, baseZ = Math.floor(cz / 10) * 4
+    for (let dx = -22; dx <= 22; dx++) for (let dz = -22; dz <= 22; dz++) {
+      const ix = baseX + dx, iz = baseZ + dz
       const r = hash(ix, iz), s = hash(iz + 91, ix - 37)
-      const x = -550 + ix * 4 + (r - .5) * 2.8, z = -320 + iz * 4 + (s - .5) * 2.8
+      const x = ix * 2.5 + (r - .5) * 1.8, z = iz * 2.5 + (s - .5) * 1.8
       if (map?.roadDistance) { const road = map.roadDistance(x, z); if (road.distance < road.width * 1.15) continue }
       if (map?.buildings?.some(b => (Math.abs(x - b.x) < b.w * .9 && Math.abs(z - b.z) < b.d * .9))) continue
       const y = typeof root.ground === 'function' ? root.ground(x, z) : (map?.height ? map.height(x, z) : 18)
@@ -119,7 +120,7 @@
     return out
   }
   function groveSpecies(g, i) {
-    const h = g[i + 1], q = g[i + 6], w = g[i + 5], biome = g[i + 8]
+    const h = g[i + 1], q = g[i + 6], w = g[i + 4], biome = g[i + 9]
     const kind = biome + .45 * (q - .5)
     return kind < .245 || h > 445 || w < .11 ? 3 : kind > .565 ? 1 : kind < .415 ? 2 : 0
   }
@@ -156,9 +157,9 @@
       groups[5].push([t.x, t.y + .035, t.z, t.scale * .16, t.species * .71])
     }
     const stats = { total: all.length, groups: groups.slice(0, 4).map(g => g.length), cover: groups[4].length, shadows: groups[5].length, colliders: root.AFMap.obstacles.filter(o => o.kind === 'tree-trunk').length, range: 270 }
-    renderer.attachVegetation({ geometries: speciesMeshes(), instances: groups, capacity: Math.max(1, ...groups.map(g => g.length)), range: 270, stats })
+    renderer.attachVegetation({ geometries: speciesMeshes(), instances: groups, capacity: Math.max(2304, ...groups.map(g => g.length)), range: 270, stats })
     root.AFVegetation.ready = true; root.AFVegetation.stats = stats; root.AFVegetation.instances = all
     return stats
   }
-  root.AFVegetation = { ready: false, stats: null, prepare }
+  root.AFVegetation = { ready: false, stats: null, prepare, coverAt: coverInstances }
 })(typeof self !== 'undefined' ? self : globalThis)

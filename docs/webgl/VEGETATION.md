@@ -24,12 +24,9 @@ instanced meshes, and appends narrow `tree-trunk` obstacles to
 with its spatial bins; iterating every tree for every path sample defeats the
 purpose of the instanced draw.
 
-The renderer uploads one static mesh per species and updates only a small
-per-frame instance buffer. It culls by a 270 m horizontal radius and a modest
-front cone. The central billboard shader uses a hard 270 m ground-level ring
-so a dither mask cannot expose a checkerboard gap between atlas sprites and
-their physical counterparts. At high altitude the atlas remains visible for
-the continuous aerial silhouette.
+The renderer uploads one static mesh per species and updates small per-frame instance buffers. Trees are culled within 270 m and use complementary ordered coverage between 230–270 m, with an altitude transition back to the original atlas. Atlas species selection uses the same biome channel and random variation as the physical trees.
+
+Grass and leaf litter use a deterministic 2.5 m world grid in a local patch, rebuilt only when the camera crosses a 10 m cell. Heights come from the actual terrain sampler; roads, water and buildings are excluded. This keeps cover available throughout the map without retaining millions of instances. Soft, mottled violet canopy patches conform to the heightfield and blend over the ground; they are an inexpensive approximation, not full shadow maps.
 
 Run the review after the page has integrated the script and prepare call:
 

@@ -5,8 +5,8 @@ Research performed 2026-12-26 against official documentation and npm package met
 | Component | Tested version | License | Decision |
 | --- | --- | --- | --- |
 | @dimforge/rapier3d-compat | 0.21.0 | Apache-2.0 | Use for terrain, obstacles, actor collision and projectile queries. Self-contained WASM compatibility module works with native browser dynamic imports. |
-| recast-navigation | 0.44.0 | MIT (wrapper); retain upstream Recast/Detour notices | Recommended for AI pathfinding. Navmesh generation, path query and crowd movement integration probe passed. |
-| @loaders.gl/core and @loaders.gl/gltf | both 4.5.5 | MIT | Recommended for optional existing GLB import/build conversion. Rifle, soldier and jeep parsed successfully. Preserve matching versions. |
+| recast-navigation | 0.44.0 | MIT (wrapper); retain upstream Recast/Detour notices | Used for AI pathfinding. Navmesh generation, path query and crowd movement integration probe passed. |
+| @loaders.gl/core and @loaders.gl/gltf | both 4.5.5 | MIT | Evaluated for optional existing GLB import/build conversion; not shipped. Rifle, soldier and jeep parsed successfully. Preserve matching versions. |
 | gl-matrix | 3.4.4 | MIT | Optional: established renderer already has its own vector/matrix API. Tested perspective matrix generation. |
 
 Rapier's Apache-2.0 package license differs from old assumptions that all Rapier builds are Apache/MIT dual licensed. Retain the installed package's actual license. Current loaders.gl online docs now describe `@loaders.gl/scene/gltf` v5; they do not match the legacy `@loaders.gl/gltf` v4 package. Do not mix core v5 with gltf v4.
@@ -45,3 +45,5 @@ Rapier 0.21 compatibility note: a horizontal sphere sweep across a sloped height
 Characters now have `setCrouch(id,on)`: it resizes the capsule while preserving foot height and returns `{x,y,z,crouched,height,blocked?}`. Standing up first queries the taller capsule and remains crouched if obstructed. Gameplay must adopt the returned Y and crouch state. Bots use a controller without automatic stair stepping; player autostep remains enabled. This avoids unnecessary contact probes in crowds without removing building/terrain/actor collision.
 
 Integrated profiling found severe initial overlapping-bot spawn collisions (all teammates were placed at exactly their objective centre). With distributed spawn positions and the bot controller, sampled actual-map bot movement fell from roughly 2–3.8ms/call to 0.01–0.04ms/call. Avoid spawning multiple actors at the same point; low-level flat-terrain microbenchmarks do not reveal this failure.
+
+The shipped model converter is a deliberately limited offline decoder for the retained, known GLB and OBJ sources, not a general-purpose runtime asset loader. loaders.gl successfully parsed representative sources during evaluation; runtime glTF loading was unnecessary after baking static meshes.
