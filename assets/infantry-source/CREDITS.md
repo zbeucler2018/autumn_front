@@ -1,0 +1,21 @@
+# Asset credits: unmodified staging kit
+
+- Jeep — Zsky; https://poly.pizza/m/AcSdGGrgYP; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/). File: models/jeep.glb.
+- Military Boat — Zsky; https://poly.pizza/m/wouBxOe3CD; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/). File: models/boat.glb.
+- Helicopter — Zsky; https://poly.pizza/m/hG2Qr0A3zR; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/). File: models/helicopter.glb.
+- Tank — Zsky; https://poly.pizza/m/7GG1xDtc8l; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/). File: models/tankpoly.glb.
+- Character Soldier — Quaternius; https://poly.pizza/m/PpLF4rt4ah; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/soldier.glb.
+- Assault Rifle — Quaternius; https://poly.pizza/m/Bgvuu4CUMV; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/rifle.glb.
+- Rifle — Quaternius; https://poly.pizza/m/neEjwx9bBJ; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/rifle2.glb.
+- Sack Trench — Quaternius; https://poly.pizza/m/LW3jwpPfiN; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/sandbags.glb.
+- Barrier — KolosStudios; https://poly.pizza/m/SCaRjzjzSk; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/). File: models/barrier.glb.
+- Animated Tank 1 — Quaternius; https://poly.pizza/m/jWS1CLA0RO; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/tank-animated-1.glb.
+- Animated Tank 2 — Quaternius; https://poly.pizza/m/cW3zvvkMOM; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/tank-animated-2.glb.
+- Animated Tank 3 — Quaternius; https://poly.pizza/m/FA5daiyZQq; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/tank-animated-3.glb.
+- Animated Tank 4 — Quaternius; https://poly.pizza/m/uYHpj7lz1J; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/tank-animated-4.glb.
+- Forest Ground 01 — Rob Tuytel / Poly Haven; https://polyhaven.com/a/forrest_ground_01; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: textures/forrest_ground_01_diff_1k.jpg.
+- Forest Ground 01 — Rob Tuytel / Poly Haven; https://polyhaven.com/a/forrest_ground_01; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: textures/forrest_ground_01_nor_gl_1k.jpg.
+- Forest Ground 01 — Rob Tuytel / Poly Haven; https://polyhaven.com/a/forrest_ground_01; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: textures/forrest_ground_01_arm_1k.jpg.
+- WRAD ARMS — wriks; https://github.com/wwwriks/wrad-arms; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/wrad-arms.glb.
+- Universal Animation Library (Standard) — Quaternius; https://quaternius.com/packs/universalanimationlibrary.html; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/universal-animations.glb.
+- Low Poly Soldier — Mint; https://mint.gg/free-3d-models/low-poly-soldier; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). File: models/soldier-mint-static.glb.
