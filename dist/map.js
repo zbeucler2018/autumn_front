@@ -48,7 +48,7 @@
   // Structural collision hints mirror the silhouettes authored in scene.js;
   // foliage remains visual-only so infantry can move through tree edges.
   for (const b of buildings) obstacles.push({ x: b.x, z: b.z, w: b.w, d: b.d, h: b.h, heading: b.heading, kind: 'building' })
-  for (const q of [[280, 185, 6, 6], [328, 214, 5, 5], [474, 196, 6, 6], [515, 121, 5, 5], [200, 108, 5, 5], [-240, 302, 6, 6], [-70, -108, 5, 5], [174, -135, 5, 5]]) obstacles.push({ x: q[0], z: q[1], w: q[2], d: q[3], h: 2.5, heading: 0, kind: 'rock' })
+  for (const q of [[280, 185, 6, 6], [328, 214, 5, 5], [474, 196, 6, 6], [515, 121, 5, 5], [200, 108, 5, 5], [-240, 302, 6, 6], [-70, -108, 5, 5], [174, -135, 5, 5], [-390, 120, 4, 4], [-315, 315, 5, 5], [74, 310, 4, 4], [372, -148, 5, 5], [560, 250, 4, 4], [-570, 70, 4, 4]]) obstacles.push({ x: q[0], z: q[1], w: q[2], d: q[3], h: 2.5, heading: 0, kind: 'rock' })
 
   const spawns = [
     { x: -520, z: -230, heading: 0.82 },
@@ -61,7 +61,8 @@
     { type: 'jeep', team: 0, x: -470, z: -210, heading: 0.78 },
     { type: 'tank', team: 0, x: -422, z: -186, heading: 0.78 },
     { type: 'jet', team: 0, x: -520, z: -275, heading: 0.78 },
-    { type: 'boat', team: 0, x: 416, z: 210, heading: -1.40 },
+    // Keep the boat in the open water lane beside the west dock and gangway.
+    { type: 'boat', team: 0, x: 440, z: 210, heading: -1.40 },
     { type: 'jeep', team: 1, x: 500, z: -180, heading: -2.30 },
     { type: 'tank', team: 1, x: 540, z: -220, heading: -2.30 },
     { type: 'boat', team: 1, x: 560, z: 70, heading: 2.70 }
@@ -161,7 +162,23 @@
   }
   for (const t of nearTrees) obstacles.push({ x: t.x, z: t.z, w: 2.4 * t.scale, d: 2.4 * t.scale, h: 8 * t.scale, heading: t.heading, kind: 'tree-trunk' })
   for (const q of [[-287, 103], [0, 83], [280, -57], [-470, -335]]) obstacles.push({ x: q[0], z: q[1], w: 13, d: 3, h: 2, heading: 0, kind: 'sandbags' })
-  for (const q of [[-410, 194, 56, .8, .1], [-350, 280, 48, .8, .1], [292, 146, 34, .8, .15], [-185, 150, 28, .8, 1.55]]) obstacles.push({ x: q[0], z: q[1], w: q[2], d: q[3], h: 2.2, heading: q[4], kind: 'fence' })
+  // Fence rails and posts preserve the central field gates shown by scene.js.
+  for (const q of [[-410, 194, 56, .1, 5], [-350, 280, 48, .1, 5], [292, 146, 34, .15, 4], [-185, 150, 28, 1.55, 4]]) {
+    const span = q[2] / (q[4] - 1), gap = q[4] > 3 ? Math.floor(q[4] / 2) : -1
+    for (let i = 0; i < q[4]; i++) {
+      const local = -q[2] / 2 + i * span
+      obstacles.push({ x: q[0] + Math.cos(q[3]) * local, z: q[1] - Math.sin(q[3]) * local, w: .55, d: .65, h: 2.4, heading: q[3], kind: 'fence-post' })
+    }
+    for (let i = 0; i < q[4] - 1; i++) if (i !== gap) {
+      const local = -q[2] / 2 + (i + .5) * span
+      obstacles.push({ x: q[0] + Math.cos(q[3]) * local, z: q[1] - Math.sin(q[3]) * local, w: span + .2, d: .8, h: 2.2, heading: q[3], kind: 'fence' })
+    }
+  }
+  for (const q of [[-69, 110, 'crate'], [-37, 112, 'crate'], [-181, 116, 'crate'], [82, -23, 'crate'], [116, -18, 'crate'], [286, 160, 'crate'], [-45, 110, 'barrel'], [120, -21, 'barrel'], [286, 155, 'barrel'], [422, 208, 'crate'], [428, 224, 'barrel'], [506, 72, 'crate'], [518, 84, 'barrel']]) {
+    obstacles.push({ x: q[0], z: q[1], w: q[2] === 'crate' ? 1.7 : 1.35, d: q[2] === 'crate' ? 1.5 : 1.35, h: 1.4, heading: 0, kind: q[2] })
+  }
+  for (const q of [[-88, 95], [2, 88], [165, 30], [292, 137], [350, 188]]) obstacles.push({ x: q[0], z: q[1], w: .7, d: .7, h: 4.6, heading: 0, kind: 'lamp' })
+  for (const q of [[-215, 170], [-148, 185], [190, 102], [254, 128]]) obstacles.push({ x: q[0], z: q[1], w: .9, d: .9, h: 7, heading: 0, kind: 'pole' })
   obstacles.push({ x: 424, z: 215, w: 7.2, d: 34, h: 1, heading: 0, kind: 'dock' })
   obstacles.push({ x: 510, z: 78, w: 7.2, d: 34, h: 1, heading: Math.PI / 2, kind: 'dock' })
   obstacles.push({ x: 388, z: 215, w: 4.4, d: 72, h: 1, heading: Math.PI / 2, kind: 'gangway' })

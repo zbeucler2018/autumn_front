@@ -10,7 +10,7 @@
     wood: [.31, .20, .23], woodLight: [.56, .34, .27], stone: [.34, .32, .40],
     stoneLight: [.53, .48, .49], window: [.23, .48, .57], windowGlow: [.92, .55, .37],
     road: [.20, .18, .26], roadEdge: [.43, .31, .33], sand: [.72, .52, .39],
-    grass: [.24, .36, .28], reed: [.37, .46, .29], iron: [.14, .15, .22],
+    grass: [.24, .36, .28], meadow: [.31, .43, .27], reed: [.37, .46, .29], iron: [.14, .15, .22],
     leafRed: [.67, .17, .20], leafOrange: [.90, .35, .13], leafGold: [.95, .62, .19],
     leafPlum: [.36, .16, .26], leafGreen: [.18, .34, .27]
   }
@@ -215,30 +215,65 @@
   }
   function groundCoverChunk(cx, cz, ground, seed) {
     const a = [], random = () => ((seed = (M.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296)
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 40; i++) {
       const x = (random() - .5) * 34, z = (random() - .5) * 34, wx = cx + x, wz = cz + z
-      const y = groundAt(ground, wx, wz) + .04, h = .55 + random() * .6, w = .10 + random() * .14
-      const col = i % 5 === 0 ? C.leafGold : (i % 3 === 0 ? C.reed : C.grass)
+      const y = groundAt(ground, wx, wz) + .04, h = .7 + random() * .9, w = .12 + random() * .18
+      const col = i % 9 === 0 ? C.leafGold : (i % 5 === 0 ? C.meadow : (i % 3 === 0 ? C.reed : C.grass))
       tri(a, pos(x - w, y, z), pos(x + w * .5, y + h, z + .03), pos(x + w, y, z + .08), col)
       tri(a, pos(x, y, z - w), pos(x + .04, y + h * .8, z + w), pos(x + .08, y, z + w), col)
       if (i % 4 === 0) {
-        const r = .16 + random() * .2
-        quad(a, pos(x - r, y + .015, z - r * .5), pos(x - r * .2, y + .02, z + r), pos(x + r, y + .02, z + r * .35), pos(x + r * .3, y + .015, z - r), i % 8 === 0 ? C.leafOrange : C.leafRed)
+        const r = .18 + random() * .3
+        quad(a, pos(x - r, y + .015, z - r * .5), pos(x - r * .2, y + .02, z + r), pos(x + r, y + .02, z + r * .35), pos(x + r * .3, y + .015, z - r), i % 8 === 0 ? C.leafOrange : (i % 3 === 0 ? C.leafGold : C.leafRed))
       }
     }
     return mesh(a)
   }
   function fenceMesh(length, posts = 4) {
     const a = []
-    for (let i = 0; i < posts; i++) box(a, -length / 2 + i * length / (posts - 1), 0, 0, .34, 2.1 + (i % 2) * .3, .34, C.wood)
-    box(a, 0, 1.25, 0, length, .22, .22, C.woodLight)
-    box(a, 0, .58, 0, length, .18, .2, C.woodLight)
+    const gap = posts > 3 ? Math.floor(posts / 2) : -1, span = length / (posts - 1)
+    for (let i = 0; i < posts; i++) box(a, -length / 2 + i * span, 0, 0, .34, 2.1 + (i % 2) * .3, .34, C.wood)
+    for (let i = 0; i < posts - 1; i++) if (i !== gap) {
+      const x = -length / 2 + (i + .5) * span
+      box(a, x, 1.25, 0, span + .18, .22, .22, C.woodLight)
+      box(a, x, .58, 0, span + .18, .18, .2, C.woodLight)
+    }
     return mesh(a)
   }
   function rockMesh(size = 1) {
     const a = []
-    sphere(a, 0, size * .6, 0, size, C.stone, 3, 7)
-    box(a, 0, size * 1.05, 0, size * 1.2, .12, size * .7, C.stoneLight)
+    ellipsoid(a, 0, size * .52, 0, size * 1.0, size * .58, size * .76, C.stone, 3, 7)
+    ellipsoid(a, -.28 * size, size * .72, .12 * size, size * .45, size * .3, size * .32, C.stoneLight, 2, 6)
+    return mesh(a)
+  }
+  function crateMesh() {
+    const a = []
+    box(a, 0, 0, 0, 1.4, 1.2, 1.2, C.wood)
+    box(a, 0, .18, -.63, 1.5, .13, .12, C.trim); box(a, -.63, .18, 0, .12, .13, 1.3, C.trim)
+    box(a, 0, .82, -.63, 1.5, .13, .12, C.trim); box(a, .63, .18, 0, .12, .13, 1.3, C.trim)
+    return mesh(a)
+  }
+  function barrelMesh() {
+    const a = []
+    cylinder(a, 0, 0, 0, .58, 1.2, C.wood, 8)
+    for (const y of [.18, .6, 1.02]) cylinder(a, 0, y, 0, .61, .08, C.iron, 8)
+    return mesh(a)
+  }
+  function lampMesh() {
+    const a = []
+    cylinder(a, 0, 0, 0, .12, 4.2, C.iron, 7)
+    box(a, 0, 4.1, 0, 1.1, .12, .12, C.iron)
+    box(a, 0, 4.14, 0, .52, .6, .52, C.windowGlow)
+    roof(a, .66, .66, 4.74, .2, C.roof, C.iron)
+    return mesh(a)
+  }
+  function poleMesh() {
+    const a = []
+    cylinder(a, 0, 0, 0, .16, 6.8, C.wood, 7)
+    box(a, 0, 6.45, 0, 2.3, .16, .16, C.woodLight)
+    for (const x of [-.85, .85]) {
+      cylinder(a, x, 6.5, 0, .11, .32, C.iron, 6)
+      box(a, x, 6.83, 0, .18, .12, .18, C.iron)
+    }
     return mesh(a)
   }
   function dockMesh() {
@@ -319,22 +354,43 @@
     add(fenceMesh(34, 4), 292, 146, groundAt(ground, 292, 146), .15, 20, 'fence')
     add(fenceMesh(28, 4), -185, 150, groundAt(ground, -185, 150), 1.55, 17, 'fence')
 
+    // Working settlement details sit just off the road shoulders.  These are
+    // small, readable silhouettes for infantry scale, with collision entries
+    // mirrored in AFMap below.
+    const crate = crateMesh(), barrel = barrelMesh(), lamp = lampMesh(), pole = poleMesh()
+    for (const q of [[-69, 110, .08], [-37, 112, -.12], [-181, 116, .2], [82, -23, .1], [116, -18, -.16], [286, 160, .08]]) {
+      add(crate, q[0], q[1], groundAt(ground, q[0], q[1]) + .05, q[2], 2.2, 'crate')
+    }
+    for (const q of [[-45, 110], [120, -21], [286, 155]]) {
+      add(barrel, q[0], q[1], groundAt(ground, q[0], q[1]) + .05, 0, 1.7, 'barrel')
+    }
+    for (const q of [[-88, 95], [2, 88], [165, 30], [292, 137], [350, 188]]) {
+      add(lamp, q[0], q[1], groundAt(ground, q[0], q[1]), 0, 4.8, 'lamp')
+    }
+    for (const q of [[-215, 170, .06], [-148, 185, -.04], [190, 102, .12], [254, 128, -.1]]) {
+      add(pole, q[0], q[1], groundAt(ground, q[0], q[1]), q[2], 7.5, 'pole')
+    }
+
     const dock = dockMesh()
     add(dock, 424, 215, 1.15, 0, 24, 'dock')
     add(dock, 510, 78, 1.0, M.PI / 2, 24, 'dock')
     add(gangwayMesh(72), 388, 215, 1.05, M.PI / 2, 38, 'dock')
+    add(crate, 422, 208, 1.55, .12, 2.2, 'crate')
+    add(barrel, 428, 224, 1.55, 0, 1.7, 'barrel')
+    add(crate, 506, 72, 1.42, -.08, 2.2, 'crate')
+    add(barrel, 518, 84, 1.42, 0, 1.7, 'barrel')
     // Reeds, boulders, and shore lamps mark the waterline without changing the
     // water shader's continuous lake surface.
     const rock = rockMesh(1)
-    for (const q of [[280, 185, 1.5], [328, 214, 1.0], [474, 196, 1.4], [515, 121, 1.2], [200, 108, 1.0], [-240, 302, 1.4], [-70, -108, 1.0], [174, -135, 1.3]]) add(rock, q[0], q[1], groundAt(ground, q[0], q[1]) + .05, 0, q[2] * 1.4, 'rock', q[2])
+    for (const q of [[280, 185, 1.5], [328, 214, 1.0], [474, 196, 1.4], [515, 121, 1.2], [200, 108, 1.0], [-240, 302, 1.4], [-70, -108, 1.0], [174, -135, 1.3], [-390, 120, .8], [-315, 315, 1.1], [74, 310, .7], [372, -148, 1.2], [560, 250, .9], [-570, 70, .8]]) add(rock, q[0], q[1], groundAt(ground, q[0], q[1]) + .05, 0, q[2] * 1.4, 'rock', q[2])
     const reed = grassMesh()
     let reedSeed = 42591
     const reedRandom = () => ((reedSeed = (Math.imul(reedSeed, 1664525) + 1013904223) >>> 0) / 4294967296)
     for (const q of [[250, 190], [295, 218], [350, 226], [465, 175], [500, 115], [190, 100], [420, 155], [520, 40], [-50, 330], [-430, 320]]) add(reed, q[0], q[1], M.max(0, groundAt(ground, q[0], q[1])), reedRandom() * TAU, 4, 'grass', 1.2)
     for (const q of [[-287, 80], [0, 60], [280, -80]]) add(sandbagWall(13), q[0], q[1] + 23, groundAt(ground, q[0], q[1] + 23) + .25, .0, 11, 'sandbags')
     // Baked ground-cover chunks keep the near field lively after billboard
-    // trees are culled.  Each chunk contains 25 irregular tufts and leaf
-    // patches, for roughly 1,500 authored tufts with a modest draw count.
+    // trees are culled. Each chunk contains 40 irregular tufts and leaf
+    // patches, for roughly 2,400 authored tufts with a modest draw count.
     const cover = [[-520, -230], [-420, -170], [-330, -90], [-260, 40], [-180, 110], [-80, 80], [20, 120], [120, 30], [220, -40], [300, -100], [-470, 80], [-360, 150], [-250, 250], [-120, 260], [40, 250], [160, 210], [300, 190], [420, 180], [-520, 280], [-370, 340], [-170, 360], [50, 350], [250, 340], [450, 320], [560, -80], [460, -220], [300, -280], [100, -260], [-100, -250], [-300, -300], [-500, -350], [-610, 120], [600, 180], [620, -300], [-600, -80], [520, 360], [-260, -160], [40, -160], [200, 100], [-50, 180], [-430, 240], [370, 80], [-90, 330], [180, 330], [-580, 350], [580, 20], [-380, -40], [360, -220], [80, -330], [-170, -340], [500, -340], [-40, 20], [230, 260], [-230, 330], [380, 300], [-520, 20], [520, -20], [-340, 340], [340, -340], [0, -340]]
     for (let i = 0; i < cover.length; i++) {
       const q = cover[i], y = groundAt(ground, q[0], q[1])
