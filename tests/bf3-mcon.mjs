@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import {writeFile} from 'node:fs/promises';
-const browser=await chromium.launch({headless:false,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});
+const browser=await chromium.launch({headless:process.env.QA_HEADLESS==='1',args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});
 const page=await browser.newPage({viewport:{width:1440,height:900}}),checks=[],errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(()=>{globalThis.testPad={connected:true,index:0,id:'OHSNAP MCON I',mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};navigator.getGamepads=()=>[testPad]});
