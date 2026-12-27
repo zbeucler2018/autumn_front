@@ -32,6 +32,27 @@
     line(c,'rgba(239,212,156,.75)',2,x,y+h*.65,x+w,y+h*.58);
     line(c,'rgba(31,40,43,.45)',7,x,y+h*.78,x+w,y+h*.7);
   }
+  function boatHelm(c,state,heading){
+    // A low marine brow and a binnacle make the patrol boat read as a helm,
+    // while the glazing stays open to the rendered water and shoreline.
+    line(c,'#273f47',7,105,326,220,306,780,306,895,326);
+    line(c,'#8ca59b',2,109,321,220,301,780,301,891,321);
+    box(c,420,82,160,54,'rgba(7,24,31,.72)');line(c,'#5b8c8a',2,420,82,580,82,580,136,420,136,420,82);
+    text(c,'NAV / SEA',500,97,12,mint);text(c,`${String(Math.round(heading*180/Math.PI)%360).padStart(3,'0')}°`,500,116,21,pale);
+    for(const [label,a] of [['N',-Math.PI/2],['E',0],['S',Math.PI/2],['W',Math.PI]])text(c,label,500+Math.cos(a)*55,109+Math.sin(a)*17,9,amber);
+    for(const x of [126,874]){line(c,'#78949a',3,x,86,x+(x<500?35:-35),315);line(c,'#263c44',8,x+2,86,x+(x<500?37:-37),315);}
+  }
+  function tankPeriscope(c,state){
+    // Heavy split armor and a narrow periscope slit distinguish the tank seat
+    // from the open jeep/boat windshield without painting a fake background.
+    poly(c,'#101820',370,44,438,44,451,314,392,314);
+    poly(c,'#101820',630,44,562,44,549,314,608,314);
+    line(c,'#756c61',3,370,44,438,44,451,314);line(c,'#756c61',3,630,44,562,44,549,314);
+    box(c,466,74,68,74,'rgba(7,12,16,.78)');box(c,476,86,48,26,'#2b3439');box(c,482,91,36,10,'#03070a');
+    line(c,'#a08c72',2,466,74,534,74,534,148,466,148,466,74);
+    text(c,'PERISCOPE',500,130,8,amber);
+    for(const [sx,sy] of [[380,60],[620,60],[405,290],[595,290],[474,82],[526,82]])screw(c,sx,sy,3);
+  }
   function drawGroundCockpit(ctx,w,h,state={}){
     const s=Math.max(.45,Math.min(w/1000,h/680)), W=1000*s,H=680*s, x=(w-W)/2,y=(h-H)/2;
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);const c=ctx;
@@ -39,6 +60,9 @@
     // above the WebGL world and must leave the windshield open.
     // Three broad windshield panes and armored mullions.
     windshield(c,92,44,816,290,state);
+    const heading=((state.heading||0)%tau+tau)%tau;
+    if(state.type==='boat')boatHelm(c,state,heading);
+    if(state.type==='tank')tankPeriscope(c,state);
     poly(c,'#111923',0,0,78,0,92,44,92,334,0,380);
     poly(c,'#111923',1000,0,922,0,908,44,908,334,1000,380);
     box(c,478,40,44,300,'#141b24');box(c,484,48,9,280,'#45515b');
@@ -46,7 +70,7 @@
     for(const [sx,sy] of [[88,55],[912,55],[88,329],[912,329],[480,43],[520,43]])screw(c,sx,sy,4);
     // A moving sightline and windshield wipers make the scene feel attached to
     // the vehicle state while leaving the terrain renderer visible behind it.
-    const heading=((state.heading||0)%tau+tau)%tau;line(c,'rgba(143,230,191,.8)',2,420,245,500,245,580,245);text(c,`${String(Math.round(heading*180/Math.PI)%360).padStart(3,'0')}°`,500,270,16,mint);
+    line(c,'rgba(143,230,191,.8)',2,420,245,500,245,580,245);text(c,`${String(Math.round(heading*180/Math.PI)%360).padStart(3,'0')}°`,500,270,16,mint);
     const wipe=Math.sin((state.time||0)*.7)*.28;line(c,'#26313a',8,485,324,250+wipe*120,228);line(c,'#26313a',8,515,324,750-wipe*120,228);
     // Glare shield and instrument bench.
     poly(c,'#151d27',0,345,112,318,888,318,1000,345,1000,680,0,680);
@@ -59,6 +83,8 @@
     // Center console, switches, and a readable digital status strip.
     box(c,424,388,152,172,'#29343d');box(c,433,397,134,154,'#10171e');
     text(c,(state.type||'jeep').toUpperCase(),500,416,16,amber);text(c,`THR ${Math.round(throttle*100)}%`,500,441,14,mint);text(c,`SPD ${Math.round(speed)}`,500,466,14,pale);text(c,`HULL ${Math.round(health*100)}%`,500,491,14,health<.3?red:mint);
+    if(state.type==='boat'){box(c,442,500,116,42,'#10262d');text(c,'BILGE  OK',500,514,10,mint);text(c,'DEPTH  018 M',500,534,10,pale);}
+    if(state.type==='tank'){box(c,442,500,116,42,'#252a2c');text(c,'ARMOR  READY',500,514,10,mint);text(c,'TRACK  L / R',500,534,10,pale);}
     for(let i=0;i<5;i++){const on=i<Math.ceil(throttle*5);box(c,449+i*22,516,15,14,on?amber:'#2e3740');screw(c,456+i*22,543,2);}
     // Recessed ancillary panels: radio, switch guards and warning annunciators.
     for(let px of[128,690]){box(c,px,548,182,48,'#090f17');line(c,'#56616a',1,px,596,px,548,px+182,548);for(let i=0;i<4;i++){let xx=px+24+i*43;box(c,xx-13,558,26,24,'#313b43');box(c,xx-8,562,16,15,'#0a1018');line(c,'#9a9c91',3,xx,575,xx+2,563);screw(c,xx-10,553,1.5);text(c,['LTS','PUMP','AUX','IGN'][i],xx,590,7,pale);}}
