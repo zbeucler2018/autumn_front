@@ -213,13 +213,19 @@ layout(location=2)in vec3 details;
 
 out vec2 uv;
 out vec3 at;
-out float light;
+out float light,fade;
 void main(){
  vec2 p=tree.xz;
  float h=tree.y;
  vec4 rn=variety;
  vec4 b=vec4(details.xy,details.z,1.);
  float d=length(p-eye.xz);
+ // Near ground the instanced counterparts own the whole central grove. A
+ // Bayer dissolve here left a checkerboard ring where the atlas sprite was
+ // already gone but a physical crown had not filled the sprite's silhouette.
+ // Keep the atlas as a hard outer ring and restore it for aerial views.
+ float aerial=smoothstep(30.,60.,eye.y-height(eye.xz));
+ fade=(abs(p.x)<850.&&abs(p.y)<650.)?mix(step(270.,d),1.,aerial):1.;
  vec2 tc=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);
  float kind=b.z+.45*(rn.a-.5);
  float index=kind<.245||h>445.||rn.g<.11?3.:(kind>.565?1.:(kind<.415?2.:0.));
@@ -233,10 +239,35 @@ void main(){
  light=1.-max(b.x*.75,cloudShadow(p)*.43);
  gl_Position=project(pos);
 }`
-const treeF=frag+`in vec2 uv;in vec3 at;in float light;
-void main(){vec4 c=texture(atlas,uv);if(c.a<.5)discard;
+const treeF=frag+`in vec2 uv;in vec3 at;in float light,fade;
+void main(){vec4 c=texture(atlas,uv);if(c.a<.5||fade<bayer()+.5)discard;
  vec3 col=mix(c.rgb*vec3(.42,.43,.62)+rgb(30.,26.,55.),c.rgb,light);
  outColor=vec4(stepColor(haze(col,at)),1.);
+}`
+// Close forest counterparts use real faceted geometry while the atlas remains
+// responsible for distant woodland. Instances are culled on the CPU to keep
+// the near-field draw under a few hundred trees at a time.
+const vegetationV=`layout(location=0)in vec3 position;
+layout(location=1)in vec3 norm;
+layout(location=2)in vec3 color;
+layout(location=3)in vec4 instance;
+layout(location=4)in float heading;
+out vec3 tint,worldPos,worldNorm;
+void main(){
+ float c=cos(heading),s=sin(heading);
+ vec3 q=position*instance.w;
+ q.xz=vec2(q.x*c-q.z*s,q.x*s+q.z*c);
+ worldPos=instance.xyz+q;
+ worldNorm=normalize(vec3(norm.x*c-norm.z*s,norm.y,norm.x*s+norm.z*c));
+ float lit=dot(worldNorm,sun);
+ float band=floor(clamp(lit*.58+.56+worldNorm.y*.16,0.,1.)*5.+.5)/5.;
+ tint=color*mix(vec3(.49,.48,.68),vec3(1.18,1.04,.90),band);
+ gl_Position=project(worldPos);
+}`
+const vegetationF=frag+`in vec3 tint,worldPos,worldNorm;
+void main(){
+ vec3 col=tint+vec3(.025,.018,.035)*max(worldNorm.y,0.);
+ outColor=vec4(stepColor(haze(col,worldPos)),1.);
 }`
 const cloudV=`
 out vec2 uv;
@@ -327,6 +358,7 @@ class Renderer{
  texture(3,makeAtlas(),0,gl.NEAREST)
  this.sky=program(skyV,skyF);this.land=program(terrainV,terrainF);this.water=program(waterV,waterF);this.trees=program(treeV,treeF);this.clouds=program(cloudV,cloudF);this.jet=program(jetV,jetF)
  this.biome=biome
+ this.vegetation=null
  this.groves=new Map()
  this.treesData=new Float32Array(4*10*22000)
  this.vaTrees=buffer(this.treesData,[3,4,3])
@@ -351,6 +383,7 @@ class Renderer{
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW)
  this.meshes=[aircraft.body,...aircraft.missiles].map(m=>buffer(m,[3,3,3]))
  this.setupFX(program,buffer)
+ globalThis.AFRenderer=this
  }
  grove(a,b){
  let key=a+','+b,g=this.groves.get(key)
@@ -367,6 +400,47 @@ class Renderer{
  }
  g=new Float32Array(list);this.groves.set(key,g);return g
  }
+ attachVegetation(data){
+  const gl=this.gl,groups=[]
+  const p=(this.vegetationProgram||(this.vegetationProgram=(()=>{
+   let id=gl.createProgram()
+   for(let [src,type] of [[vegetationV,gl.VERTEX_SHADER],[vegetationF,gl.FRAGMENT_SHADER]]){
+    let shader=gl.createShader(type);gl.shaderSource(shader,shaderHead+src);gl.compileShader(shader)
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+    gl.attachShader(id,shader);gl.deleteShader(shader)
+   }
+   gl.linkProgram(id);if(!gl.getProgramParameter(id,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(id))
+   gl.useProgram(id);let out={id};for(let i=0;i<gl.getProgramParameter(id,gl.ACTIVE_UNIFORMS);i++){let name=gl.getActiveUniform(id,i).name;out[name]=gl.getUniformLocation(id,name)}return out
+  })()))
+  for(const geometry of data.geometries){
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao)
+   const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(geometry),gl.STATIC_DRAW)
+   const stride=9*4;for(const [loc,size,off] of [[0,3,0],[1,3,12],[2,3,24]]){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,off)}
+   const ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(Math.max(1,data.capacity)*5),gl.DYNAMIC_DRAW)
+   gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,4,gl.FLOAT,false,20,0);gl.vertexAttribDivisor(3,1)
+   gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,1,gl.FLOAT,false,20,16);gl.vertexAttribDivisor(4,1)
+   groups.push({vao,ib,vertexCount:geometry.length/9,instances:data.instances[groups.length],scratch:new Float32Array(Math.max(1,data.capacity)*5)})
+  }
+  gl.bindVertexArray(null);this.vegetation={program:p,groups,range:data.range||270,stats:data.stats||{}}
+ }
+ drawVegetation(cam,s,w,h){
+  const v=this.vegetation;if(!v)return
+  const gl=this.gl,p=v.program,dir=cam.m[2],range=v.range,range2=range*range
+  gl.useProgram(p.id);if(p.eye)gl.uniform3fv(p.eye,cam.o);if(p.view)gl.uniformMatrix3fv(p.view,false,cam.m.flat());if(p.screen)gl.uniform2f(p.screen,w,h);if(p.F)gl.uniform1f(p.F,cam.f*h);if(p.T)gl.uniform1f(p.T,s.time);if(p.jet)gl.uniform3fv(p.jet,s.isJet?s.o:[0,-10000,0]);if(p.model)gl.uniformMatrix3fv(p.model,false,s.m.flat())
+  let total=0
+  for(const group of v.groups){
+   let n=0,src=group.instances,dst=group.scratch
+   for(const q of src){
+    const dx=q[0]-cam.o[0],dz=q[2]-cam.o[2],d2=dx*dx+dz*dz
+    if(d2>range2)continue
+    if(dx*dir[0]+dz*dir[2]<-35)continue
+    const k=n*5;dst[k]=q[0];dst[k+1]=q[1];dst[k+2]=q[2];dst[k+3]=q[3];dst[k+4]=q[4];n++
+   }
+   if(!n)continue
+   gl.bindVertexArray(group.vao);gl.bindBuffer(gl.ARRAY_BUFFER,group.ib);gl.bufferSubData(gl.ARRAY_BUFFER,0,dst.subarray(0,n*5));gl.drawArraysInstanced(gl.TRIANGLES,0,group.vertexCount,n);total+=n
+  }
+  gl.bindVertexArray(null);v.stats.visible=total;v.stats.lastRange=range
+ }
  forest(cam,aspect){
  let gl=this.gl,D=this.treesData,count=0,[x,y,z]=cam.o,dir=cam.m[2],cs=Math.cos(Math.atan(Math.hypot(1,aspect)*.5/cam.f)+.03)
  if(y>3000)return
@@ -379,7 +453,7 @@ class Renderer{
  let g=this.grove(a,b)
  for(let j=0;j<g.length;j+=10){
  let px=g[j]-x,py=g[j+1]+12-y,pz=g[j+2]-z
- if((px*px+pz*pz<140*140 && y-ground(x,z)<45 && Math.abs(g[j])<850 && Math.abs(g[j+2])<650)||px*px+pz*pz>1820*1820||px*dir[0]+py*dir[1]+pz*dir[2]+25<cs*Math.sqrt(px*px+py*py+pz*pz))continue
+ if((px*px+pz*pz<100*100 && y-ground(x,z)<45 && Math.abs(g[j])<850 && Math.abs(g[j+2])<650)||px*px+pz*pz>1820*1820||px*dir[0]+py*dir[1]+pz*dir[2]+25<cs*Math.sqrt(px*px+py*py+pz*pz))continue
  if(count>=D.length)break
  for(let l=0;l<10;l++)D[count+l]=D[count+l+10]=D[count+l+20]=D[count+l+30]=g[j+l]
  count+=40
@@ -413,6 +487,7 @@ class Renderer{
  }
  gl.bindVertexArray(null);use(this.water);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
  use(this.trees);this.forest(cam,w/h);gl.bindVertexArray(null)
+ this.drawVegetation(cam,s,w,h)
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);use(this.clouds);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,144);gl.disable(gl.BLEND)
  if(cam.show){
  use(this.jet)
