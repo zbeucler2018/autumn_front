@@ -1,0 +1,71 @@
+/* Ground vehicle interior.  Canvas coordinates are derived from the current
+ * viewport, so the same art works in the Jeep, tank, and patrol boat seats. */
+'use strict';
+(function(){
+  const tau=Math.PI*2, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const ink='#070b12', shell='#202936', edge='#65727a', pale='#d8d7c5', amber='#ffb24f', mint='#8fe6bf', red='#e65b4d';
+  function line(c,col,w,...p){c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+  function poly(c,col,...p){c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fillStyle=col;c.fill()}
+  function box(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+  function circle(c,x,y,r,col,stroke=0){c.beginPath();c.arc(x,y,r,0,tau);if(stroke){c.strokeStyle=col;c.lineWidth=stroke;c.stroke()}else{c.fillStyle=col;c.fill()}}
+  function text(c,s,x,y,size,col=pale){c.font=`700 ${size}px "Courier New",monospace`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y)}
+  function screw(c,x,y,r=3){circle(c,x,y+1,r+1,ink);circle(c,x,y,r,'#727b7e');line(c,ink,1,x-r*.62,y-r*.62,x+r*.62,y+r*.62)}
+  function gauge(c,x,y,r,label,value,min,max,col=amber){
+    circle(c,x,y,r+6,ink);circle(c,x,y,r+3,'#4b555b');circle(c,x,y,r,'#0b1119');
+    for(let i=0;i<=10;i++){const a=(-2.35+i*.47), danger=i>8;line(c,danger?red:pale,danger?2:1.3,x+Math.cos(a)*(r-8),y+Math.sin(a)*(r-8),x+Math.cos(a)*(r-3),y+Math.sin(a)*(r-3));}
+    const f=clamp((value-min)/(max-min)); const a=-2.35+f*4.7;
+    line(c,ink,5,x,y,x+Math.cos(a)*(r-12),y+Math.sin(a)*(r-12));line(c,col,2,x,y,x+Math.cos(a)*(r-12),y+Math.sin(a)*(r-12));circle(c,x,y,4,'#9aa1a1');circle(c,x,y,2,ink);
+    text(c,label,x,y+r*.48,Math.max(9,r*.19),pale);text(c,String(Math.round(value)).padStart(3,'0'),x,y-r*.25,Math.max(10,r*.22),col);
+  }
+  function windshield(c,x,y,w,h,state){
+    const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,state.type==='boat'?'#315d6b':'#536c75');g.addColorStop(.48,'#9b9e88');g.addColorStop(1,'#6d563c');box(c,x,y,w,h,g);
+    const t=state.time||0;
+    for(let i=0;i<6;i++){const px=x+((i*97+t*12)%w), py=y+16+(i*23%Math.max(20,h*.6));circle(c,px,py,18+i*4,'rgba(222,221,185,.12)');}
+    line(c,'rgba(239,212,156,.75)',2,x,y+h*.65,x+w,y+h*.58);
+    line(c,'rgba(31,40,43,.45)',7,x,y+h*.78,x+w,y+h*.7);
+  }
+  function drawGroundCockpit(ctx,w,h,state={}){
+    const s=Math.max(.45,Math.min(w/1000,h/680)), W=1000*s,H=680*s, x=(w-W)/2,y=(h-H)/2;
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);const c=ctx;
+    box(c,0,0,1000,680,'#0c1118');
+    // Three broad windshield panes and armored mullions.
+    windshield(c,92,44,816,290,state);
+    poly(c,'#111923',0,0,78,0,92,44,92,334,0,380);
+    poly(c,'#111923',1000,0,922,0,908,44,908,334,1000,380);
+    box(c,478,40,44,300,'#141b24');box(c,484,48,9,280,'#45515b');
+    line(c,'#8b7564',3,90,44,478,40);line(c,'#8b7564',3,522,40,910,44);
+    for(const [sx,sy] of [[88,55],[912,55],[88,329],[912,329],[480,43],[520,43]])screw(c,sx,sy,4);
+    // A moving sightline and windshield wipers make the scene feel attached to
+    // the vehicle state while leaving the terrain renderer visible behind it.
+    const heading=((state.heading||0)%tau+tau)%tau;line(c,'rgba(143,230,191,.8)',2,420,245,500,245,580,245);text(c,`${String(Math.round(heading*180/Math.PI)%360).padStart(3,'0')}°`,500,270,16,mint);
+    const wipe=Math.sin((state.time||0)*.7)*.28;line(c,'#26313a',8,485,324,250+wipe*120,228);line(c,'#26313a',8,515,324,750-wipe*120,228);
+    // Glare shield and instrument bench.
+    poly(c,'#151d27',0,345,112,318,888,318,1000,345,1000,680,0,680);
+    line(c,'#78695e',4,0,346,112,319,888,319,1000,346);line(c,'#394550',3,0,360,1000,360);
+    const speed=Number(state.speed)||0, health=clamp(Number(state.health??1)), throttle=clamp(Number(state.throttle)||0);
+    gauge(c,184,454,82,'SPD',speed,0,state.type==='boat'?70:100,mint);
+    gauge(c,350,454,82,'HDG',((heading*180/Math.PI)%360+360)%360,0,360,amber);
+    gauge(c,650,454,82,'TEMP',45+throttle*45,0,120,amber);
+    gauge(c,816,454,82,'HULL',health*100,0,100,health<.3?red:mint);
+    // Center console, switches, and a readable digital status strip.
+    box(c,424,388,152,172,'#29343d');box(c,433,397,134,154,'#10171e');
+    text(c,(state.type||'jeep').toUpperCase(),500,416,16,amber);text(c,`THR ${Math.round(throttle*100)}%`,500,441,14,mint);text(c,`SPD ${Math.round(speed)}`,500,466,14,pale);text(c,`HULL ${Math.round(health*100)}%`,500,491,14,health<.3?red:mint);
+    for(let i=0;i<5;i++){const on=i<Math.ceil(throttle*5);box(c,449+i*22,516,15,14,on?amber:'#2e3740');screw(c,456+i*22,543,2);}
+    // Steering wheel hub and spokes are placed in front of the center console.
+    const steerX=500,steerY=595, wheelR=75;ctx.save();ctx.translate(steerX,steerY);ctx.rotate(Math.sin(heading)*.08);
+    circle(c,0,0,wheelR,ink,14);circle(c,0,0,wheelR-9,'#4a5358',3);
+    for(const a of [0,2.094,4.189]){line(c,'#5d676b',10,0,0,Math.cos(a)*(wheelR-13),Math.sin(a)*(wheelR-13));line(c,'#1b232b',4,0,0,Math.cos(a)*(wheelR-13),Math.sin(a)*(wheelR-13));}
+    circle(c,0,0,17,'#5f696c');circle(c,0,0,9,ink);ctx.restore();
+    // Side armor, bolts, and the throttle quadrant.
+    box(c,32,410,74,212,'#27313b');box(c,894,410,74,212,'#27313b');
+    for(const sx of [48,952])for(let sy=430;sy<610;sy+=35)screw(c,sx,sy,4);
+    box(c,76,490,33,100,ink);box(c,82,500,8,75,edge);const leverY=582-throttle*68;line(c,ink,10,92,585,92,leverY);circle(c,92,leverY,9,amber);text(c,'THR',92,608,11,pale);
+    box(c,891,490,33,100,ink);box(c,899,500,8,75,edge);const brake=clamp((100-health)*.01);line(c,ink,10,908,585,908,585-brake*54);circle(c,908,585-brake*54,9,red);text(c,'BRAKE',908,608,11,pale);
+    // Lower lip and fasteners frame the driver's view.
+    poly(c,'#0a1017',0,625,220,606,780,606,1000,625,1000,680,0,680);line(c,'#7a675c',3,0,625,220,607,780,607,1000,625);
+    for(let sx=24;sx<980;sx+=72)screw(c,sx,648,3);
+    ctx.restore();
+  }
+  globalThis.drawGroundCockpit=drawGroundCockpit;
+  if(typeof module!=='undefined')module.exports={drawGroundCockpit};
+})();
