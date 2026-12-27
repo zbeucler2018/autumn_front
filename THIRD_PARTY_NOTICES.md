@@ -1,3 +1,7 @@
+# Active WebGL release
+
+The browser build uses the dependencies and assets listed in [docs/webgl/DEPENDENCIES.md](docs/webgl/DEPENDENCIES.md) and [docs/webgl/ASSETS.md](docs/webgl/ASSETS.md), with shipped attribution at `dist/credits.html`. The historical notes below describe retained sources from the former Godot project; they do not imply that every listed asset is loaded by the browser game.
+
 # Third-party notices
 
 This game includes the third-party software and assets below. WASD Engine keeps the marked sections up to date when it installs or removes an add-on; text outside them is yours to edit.

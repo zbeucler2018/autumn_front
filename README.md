@@ -18,7 +18,7 @@ The server binds only loopback and the machine's existing Tailscale address. It 
 
 ## Match
 
-Default battles contain 32 active combatants (you plus 31 bots), split 16 versus 16. Both teams start with 360 tickets. Capture by standing within a sector without hostile opposition. Holding more sectors drains enemy tickets; eliminations also consume tickets. The battle ends at zero tickets or after twelve minutes. Friendly sectors replenish reserve ammunition. Health regenerates after six seconds without damage. Death returns you to your selected friendly sector, falling back to HQ if it was lost.
+Default battles contain 32 active combatants (you plus 31 bots), split 16 versus 16. The deployment selector also offers 32 versus 32 (64 active combatants). Both teams start with 360 tickets. Capture by standing within a sector without hostile opposition. Holding more sectors drains enemy tickets; eliminations also consume tickets. The battle ends at zero tickets or after twelve minutes. Friendly sectors replenish reserve ammunition. Health regenerates after six seconds without damage. Death returns you to your selected friendly sector, falling back to HQ if it was lost.
 
 Choose assault or support, then deploy on foot or directly into an available friendly vehicle. The fighter deployment starts airborne. Nearby unoccupied vehicles can be entered; friendly AI crews relinquish their vehicle when you take over. Destroyed vehicles leave wreckage and respawn after a delay. The same existing soldiers crew AI vehicles: crews are not extra decorative combatants.
 
@@ -33,10 +33,10 @@ Choose assault or support, then deploy on foot or directly into an available fri
 | Cameras | C switches chase/interior while in a vehicle |
 | Fighter | W/S pitch up/down, A/D bank, Q/E yaw, T/G throttle, Shift afterburner, left mouse or Space missile |
 | General | Escape or P pause/resume, M mute |
-| Controller | Left stick move/steer/fly, right stick aim, RT fire, LT aim, A jump, B crouch, X reload, Y enter/exit, View camera, Menu pause, LB afterburner, RB brake, D-pad weapon selection |
+| Controller | Left stick move/steer/fly, right stick aim, RT fire, LT aim, A jump, B crouch, X reload, Y enter/exit, View camera, Menu pause, LB boost/afterburner, RB brake, D-pad weapon selection |
 | Touch | Left thumb pad moves/steers, drag world to aim, labeled action buttons; best in landscape |
 
-Controller and touch mappings are implemented, but physical controller hardware and an actual iPhone/Safari device were not available for full validation. Jet throttle is initially set for flight; keyboard T/G provides precise adjustment.
+Controller and touch mappings are implemented, but physical controller hardware and an actual iPhone/Safari device were not available for full validation. Jet throttle is initially set for flight; keyboard T/G or vertical right stick adjusts throttle, while horizontal right stick controls yaw.
 
 ## Development and verification
 
