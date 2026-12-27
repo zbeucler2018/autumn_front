@@ -23,3 +23,10 @@ artifacts/vehicles/main-jet-cockpit-marker.png
 artifacts/vehicles/npc-crew-final.json
 artifacts/vehicles/title-fresh.png
 artifacts/vehicles/*.png
+
+# Archived prior implementation and local development state
+preservation/
+node_modules/
+.runtime/
+artifacts/webgl/*.webm
+artifacts/webgl/*.mp4
