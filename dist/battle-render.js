@@ -20,28 +20,21 @@ Renderer.prototype.object=function(mesh,o,m,color=[1,1,1],shadow=false){
  if(p.wind)gl.uniform1f(p.wind,mesh.wind||0);gl.uniform3fv(p.origin,o);gl.uniformMatrix3fv(p.model,false,m.flat());if(p.colorMul)gl.uniform3fv(p.colorMul,color);gl.bindVertexArray(mesh.id);gl.drawArrays(gl.TRIANGLES,0,mesh.count);this.renderStats.drawCalls++;this.renderStats.triangles+=mesh.count/3;
 };
 Renderer.prototype.drawBattle=function(state,camera,use){
- if(!this.battleP||!globalThis.AFGame)return;const G=AFGame,gl=this.gl;this.renderStats.drawCalls=0;this.renderStats.triangles=0;
+ if(!this.battleP||!globalThis.AFGame)return;const G=AFGame,gl=this.gl;this.renderStats.drawCalls=0;this.renderStats.triangles=0;AFCharacters.stats={draws:0,triangles:0,poses:0,lods:[0,0,0]};
  const visible=this.cells.filter(c=>Math.hypot(c.x-camera.o[0],c.z-camera.o[2])<1550);
  const ents=G.entities.filter(e=>e.alive&&Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<1100&&(e!==G.player||G.vehicle)&&!e.vehicle);
  const vehicles=G.vehicles.filter(e=>Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<5000);
  use(this.shadowP);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LESS);
  for(const c of visible)if(Math.hypot(c.x-camera.o[0],c.z-camera.o[2])<450)this.object(c.mesh,[0,0,0],axes(0,0,0),undefined,true);
- for(const e of [...ents,...vehicles])if(Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<400){let mesh=e.type==='soldier'?this.modelBank.soldierTorso:e.type==='jet'?this.meshes[0]:this.modelBank[e.type];this.object(mesh,[e.x,e.y,e.z],axes(e.heading||0,0,0),undefined,true)}
+ for(const e of ents)if(Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<85)AFCharacters.draw(this,e,state.time,camera,use,true);use(this.shadowP);
+ for(const e of vehicles)if(Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<400){let mesh=e.type==='soldier'?this.modelBank.soldierTorso:e.type==='jet'?this.meshes[0]:this.modelBank[e.type];this.object(mesh,[e.x,e.y,e.z],axes(e.heading||0,0,0),undefined,true)}
  gl.disable(gl.BLEND);gl.depthFunc(gl.LEQUAL);use(this.battleP);
  for(const c of visible)this.object(c.mesh,[0,0,0],axes(0,0,0));
  for(const e of vehicles){if(e===G.vehicle&&G.cameraMode===1)continue;const basis=axes(e.heading,e.pitch||0,e.roll||0),color=e.alive?[1,1,1]:[.28,.25,.34];if(e.type==='jet'){this.object(this.meshes[0],[e.x,e.y,e.z],basis,color);if(e.alive)for(let i=0;i<4;i++)if(e.slots[i]<=0)this.object(this.meshes[i+1],[e.x,e.y,e.z],basis,color)}else if(e.type==='tank'&&this.modelBank.tankHull){this.object(this.modelBank.tankHull,[e.x,e.y,e.z],basis,color);const aim=e===G.vehicle?playerVehicleAim(e).dir:null,localAim=aim?basis.map(a=>dot(a,aim)):null,yaw=localAim?Math.atan2(localAim[0],localAim[2]):(e.aiYaw||0),pitch=localAim?Math.atan2(localAim[1],Math.hypot(localAim[0],localAim[2])):(e.aiPitch||0),pivot=[0,1.95,.48],pivotWorld=local([e.x,e.y,e.z],basis,pivot);const mat=y=>axes(yaw,y,0).map(axis=>local([0,0,0],basis,axis));for(let [key,pm] of [['tankTurret',mat(0)],['tankBarrel',mat(pitch)]]){const origin=add(pivotWorld,local([0,0,0],pm,pivot),-1);this.object(this.modelBank[key],origin,pm,color);}}else this.object(this.modelBank[e.type],[e.x,e.y,e.z],basis,color);}
- for(const e of ents){this.drawSoldier(e,state.time)}
- for(const e of G.corpses){if(Math.hypot(e.x-camera.o[0],e.z-camera.o[2])>400)continue;let m=axes(e.heading,1.5,.1);this.object(this.modelBank.soldierTorso,[e.x,e.y+.25,e.z],m,[.6,.6,.7])}
+ for(const e of ents){AFCharacters.draw(this,e,state.time,camera,use)}
+ for(const e of G.characterTransitions||[]){const v=e.anchor,u=clamp((G.time-e.transitionAt)/1.2),seat=local([v.x,v.y,v.z],axes(v.heading,0,0),[-.35,v.seat-.45,.25]);const moved={...e,x:mix(e.x,seat[0],u),y:mix(e.y,seat[1],u),z:mix(e.z,seat[2],u)};AFCharacters.draw(this,moved,state.time,camera,use);e._character=moved._character;}
+ for(const e of G.corpses)AFCharacters.draw(this,e,state.time,camera,use);use(this.battleP);
  // Objective masts are small authored geometry; flag state is drawn by UI markers.
-};
-Renderer.prototype.drawSoldier=function(e,t){
- const b=this.modelBank,m=axes(e.heading,0,0),o=[e.x,e.y-.9,e.z],color=e.team===0?[.80,1.05,1.1]:[1.17,.79,.70];
- const stride=Math.sin(e.walk||t*9)*Math.min(1,e.speed/3),crouch=e.crouch?.35:0;
- const part=(mesh,p,pitch=0)=>{let mat=axes(e.heading,pitch,0);this.object(mesh,local(o,m,p),mat,color)};
- part(b.soldierTorso,[0,.95-crouch,0]);part(b.soldierHead,[0,1.55-crouch,0]);
- part(b.soldierArm,[-.28,1.25-crouch,.08],-.65+stride*.08);part(b.soldierArm,[.28,1.25-crouch,.08],-.65-stride*.08);
- part(b.soldierLeg,[-.13,.78-crouch*.5,0],stride*.65);part(b.soldierLeg,[.13,.78-crouch*.5,0],-stride*.65);
- part(b.rifle,[.19,1.12-crouch,.28],0);
 };
 Renderer.prototype.drawWeapon=function(G,camera){
  if(!this.battleP||!G.player?.alive||G.vehicle||G.mode==='menu')return;let gl=this.gl,p=this.battleP;gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(p.id);

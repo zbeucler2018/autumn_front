@@ -146,10 +146,10 @@ for clip,source,loop in clip_specs:
     shoulder=posed[upper].translation;l1=(rest[lowerarm].translation-rest[upper].translation).length;l2=(rest[hand].translation-rest[lowerarm].translation).length
     elbow=two_bone(shoulder,target,l1,l2,shoulder+Vector((sg*.3,.10,-.38)))
     posed[upper]=aim_bone(upper,shoulder,elbow,rest[upper]);posed[lowerarm]=aim_bone(lowerarm,elbow,target,rest[lowerarm]);posed[hand]=aim_bone(hand,target,target+Vector((0,-.10,-.025)),rest[hand])
-  # Retain character soles at physical root except death, whose fall is animated.
+  # Keep soles (or the fallen body's lowest surface) on the physical ground.
   floor=0
-  if clip!='death':
-   ids=np.flatnonzero(verts[:,2]<.23);trans=np.zeros((len(ids),4))
+  if True:
+   ids=np.flatnonzero(verts[:,2]<.23) if clip!='death' else np.arange(len(verts));trans=np.zeros((len(ids),4))
    for j,n in enumerate(names):
     w=weight_array[ids,j]
     if np.any(w):trans+=(verts4[ids]@np.array(posed[n]@invrest[n]).T)*w[:,None]
