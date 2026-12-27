@@ -17,6 +17,10 @@ cd ~/repos/autumn-front
 
 The server binds only loopback and the machine's existing Tailscale address. It does not publish the game or change firewall/Tailscale settings. The private address is this machine's current address; `launch.sh` prints it again. Access requires an authorized device on the existing tailnet. A desktop Chromium browser with WebGL2 is the tested configuration. Press any controller button to activate controller navigation, then select a deployment with A / ✕. Menu / Options opens the field manual. Browser audio restrictions may require one initial click or tap to enable sound.
 
+## Infantry overhaul
+
+The approved Mint soldier now uses a fitted 22-bone skeleton, retargeted UAL locomotion, a rifle upper-body layer and GPU skinning with three distance LODs. Movement has acceleration and braking, ceiling-aware jumping, crouch clearance and actual-travel animation. Bots stop to aim between tactical moves. See [infantry pipeline](docs/webgl/INFANTRY-PIPELINE.md), [validation](docs/webgl/INFANTRY-VALIDATION.md), [credits](CREDITS.md) and the private field report for before/after media. The pre-overhaul checkpoint is `pre-infantry-overhaul-20261227`.
+
 ## Match
 
 Default battles contain 32 active combatants (you plus 31 bots), split 16 versus 16. The deployment selector also offers 32 versus 32 (64 active combatants). Both teams start with 360 tickets. Capture by standing within a sector without hostile opposition. Holding more sectors drains enemy tickets; eliminations also consume tickets. The battle ends at zero tickets or after twelve minutes. Friendly sectors replenish reserve ammunition. Health regenerates after six seconds without damage. Death returns you to your selected friendly sector, falling back to HQ if it was lost.
@@ -92,4 +96,4 @@ The former Godot project is recoverable at Git tag `pre-webgl2-20261227`. A veri
 
 ## Scope
 
-This is an early playable game, not a finished commercial release. Vehicle movement uses custom handling with Rapier collision sweeps, rather than full suspension or aerodynamic rigid-body simulation. Soldier animations are articulated procedural poses. Buildings are exterior cover; they have no navigable interiors or structural destruction. No multiplayer, helicopter, carriers, GIS map, campaign, or persistent progression is included. The map data API leaves room for future imported heightfields. See validation for the tested behavior and remaining limitations.
+This is an early playable game, not a finished commercial release. Vehicle movement uses custom handling with Rapier collision sweeps, rather than full suspension or aerodynamic rigid-body simulation. Soldiers use the approved Mint mesh with retargeted skeletal animation; simplified hands and short vehicle boarding transitions still need further polish. Buildings are exterior cover; they have no navigable interiors or structural destruction. No multiplayer, helicopter, carriers, GIS map, campaign, or persistent progression is included. The map data API leaves room for future imported heightfields. See validation for the tested behavior and remaining limitations.

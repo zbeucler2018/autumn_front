@@ -1,5 +1,7 @@
 # Validation record
 
+**Infantry update:** see [INFANTRY-VALIDATION.md](INFANTRY-VALIDATION.md) for the current rig, controller, physics, browser and performance results. The original release measurements and recordings below are retained as historical evidence; they are not substituted for the new measurements.
+
 Tests ran on box's NVIDIA GeForce RTX 4070 Ti through headed Chromium, ANGLE OpenGL, using the actual WebGL2 game at its private server URL. GPU identity was queried from the browser. The internal render height is normally 340 pixels. These are measured browser frame times, not an extrapolated GPU benchmark.
 
 ## Frozen-build regression
@@ -41,13 +43,13 @@ The screenshot gallery uses explicitly positioned inspection fixtures. Its destr
 
 ## Device limits
 
-Chromium touch emulation passed at 844×390 and 390×844. A WebKit browser was downloaded into the repository cache, but could not launch because the host lacks its `libevent-2.1-7t64` and `libwoff1` runtime dependencies. No system packages or network security settings were changed. **Actual iPhone/Safari and physical controller hardware remain untested.** Gamepad tests inject a standard mapped controller through the browser API.
+Chromium touch emulation passed at 844×390 and 390×844. The original release could not launch WebKit because of missing host libraries. The infantry update supplied those libraries locally inside the repository cache and now passes WebKit mobile startup and touch deployment. No system packages or network security settings were changed. **Actual iPhone/Safari and physical controller hardware remain untested.** Gamepad tests inject a standard mapped controller through the browser API.
 
 ## Known limitations
 
 - Handling is custom force/kinematic simulation with Rapier collision queries, not full rigid-body suspension or a high-fidelity aerodynamic solver.
 - The underlying heightfield has 16 m sample spacing. Ground props and grading improve local presentation; this is not sub-meter GIS terrain.
-- Soldier poses are procedural articulated animation. Buildings provide exterior cover, not traversable interiors or structural destruction.
+- The infantry update replaces procedural soldier parts with a skinned Mint mesh and retargeted animation. Buildings provide exterior cover, not traversable interiors or structural destruction.
 - Shadows use projected geometry. Vegetation collisions approximate trunks, not individual branches.
 - AI is designed for this map; crowded cover and road encounters can produce hesitation and reversing. There are no AI fighter pilots.
 - Desktop Chromium was verified with keyboard/mouse and emulated standard gamepad input. Physical controller hardware remains untested; browser autoplay restrictions can require an initial click or tap for sound.

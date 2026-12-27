@@ -1,0 +1,5550 @@
+{
+  "integration": {
+    "build": "97637568af1a9611f5fa6fc0804eac8f26eaab88",
+    "startedBuild": {
+      "commit": "97637568af1a9611f5fa6fc0804eac8f26eaab88",
+      "status": "M README.md\n M docs/webgl/VALIDATION.md\n M tools/build-gallery.mjs\n M tools/infantry/package_media.py\n?? artifacts/infantry/firefight-capture.json\n?? dist/media/infantry-ads.png\n?? dist/media/infantry-before.png\n?? dist/media/infantry-crash.png\n?? dist/media/infantry-entry.gif\n?? dist/media/infantry-entry.png\n?? dist/media/infantry-factions.png\n?? dist/media/infantry-firefight.png\n?? dist/media/infantry-hip.png\n?? dist/media/infantry-jet.png\n?? dist/media/infantry-reload-complete.png\n?? dist/media/infantry-reload.gif\n?? dist/media/infantry-reload.png\n?? dist/media/infantry-running.gif\n?? dist/media/infantry-soldier.png\n?? tools/infantry/build-report.mjs",
+      "trackedDiffSHA256": "7a5dda5663fddfa920c7cbdeb31a8c7eb3185298739c91c6e34a22ae2fd58bb6"
+    },
+    "finishedBuild": {
+      "commit": "97637568af1a9611f5fa6fc0804eac8f26eaab88",
+      "status": "M README.md\n M docs/webgl/INFANTRY-PIPELINE.md\n M docs/webgl/VALIDATION.md\n M tools/build-gallery.mjs\n M tools/infantry/package_media.py\n?? artifacts/infantry/firefight-capture.json\n?? dist/media/infantry-ads.png\n?? dist/media/infantry-before.png\n?? dist/media/infantry-crash.png\n?? dist/media/infantry-entry.gif\n?? dist/media/infantry-entry.png\n?? dist/media/infantry-factions.png\n?? dist/media/infantry-firefight.gif\n?? dist/media/infantry-firefight.png\n?? dist/media/infantry-hip.png\n?? dist/media/infantry-jet.png\n?? dist/media/infantry-reload-complete.png\n?? dist/media/infantry-reload.gif\n?? dist/media/infantry-reload.png\n?? dist/media/infantry-running.gif\n?? dist/media/infantry-soldier.png\n?? tools/infantry/build-report.mjs\n?? tools/infantry/requirements.txt",
+      "trackedDiffSHA256": "959f6e9dac3d9c1756ac5b749b2160e6a5654e6c3a86bc2f2194b39df3a7b1d4"
+    },
+    "gpu": {
+      "vendor": "Google Inc. (NVIDIA Corporation)",
+      "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+    },
+    "headless": false,
+    "stressRequested": true,
+    "date": "2026-12-27T21:05:38.490Z",
+    "performanceRequested": true,
+    "mobileRequested": true,
+    "spawnProtection": "Infinity",
+    "pass": true,
+    "results": [
+      {
+        "name": "Keyboard acceleration and braking (isolated road position)",
+        "pass": true,
+        "start": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.99999384044713,
+          "y": 17.196981981382123,
+          "z": 25.00008401961668,
+          "speed": 0.00022896795422306567,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        },
+        "early": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.9989150895708,
+          "y": 17.193943448597565,
+          "z": 25.078478261828423,
+          "speed": 1.8739613607794545,
+          "vx": 0,
+          "vz": 1.8666666666666667,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        },
+        "cruise": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.99665360260406,
+          "y": 17.1448167078197,
+          "z": 26.32725192606449,
+          "speed": 4.500809370804192,
+          "vx": 0,
+          "vz": 4.5,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        },
+        "braking": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.9960222169466,
+          "y": 17.13491842756048,
+          "z": 26.564322657883167,
+          "speed": 2.606205684440233,
+          "vx": 0,
+          "vz": 2.6,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        },
+        "stopped": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.99495844054445,
+          "y": 17.132604750615428,
+          "z": 26.63286409471266,
+          "speed": 0.00022890953134500336,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        }
+      },
+      {
+        "name": "Normal jump and gravity landing",
+        "pass": true,
+        "jump": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.9949645996094,
+          "y": 17.93927113711834,
+          "z": 26.632863998413086,
+          "speed": 0,
+          "vx": 0,
+          "vz": 0,
+          "vy": 2.900000000000002,
+          "grounded": false,
+          "crouch": false
+        },
+        "land": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.99495844102785,
+          "y": 17.132680673865252,
+          "z": 26.63297853701988,
+          "speed": 0.00022887138897666447,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        }
+      },
+      {
+        "name": "Jump stops at low ceiling (collider fixture)",
+        "pass": true,
+        "state": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.99495851237134,
+          "y": 17.132600427925354,
+          "z": 26.632982368349076,
+          "speed": 0.00043470672665401103,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        }
+      },
+      {
+        "name": "Crouch capsule and standing clearance (roof fixture)",
+        "pass": true,
+        "crouch": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.9949584415108,
+          "y": 16.77288907438924,
+          "z": 26.633161641916104,
+          "speed": 0.0002289016747440605,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": true
+        },
+        "blocked": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.9949581619985,
+          "y": 16.772848876047647,
+          "z": 26.633196125605537,
+          "speed": 0.0002587950268298856,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": true
+        },
+        "stand": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.99495844110925,
+          "y": 17.132689073725487,
+          "z": 26.63323412067257,
+          "speed": 0.0002289126751991322,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        }
+      },
+      {
+        "name": "Normal walking blocks at thin wall without skating (collider fixture)",
+        "pass": true,
+        "state": {
+          "mode": "play",
+          "focused": true,
+          "locked": true,
+          "x": -449.9865677127091,
+          "y": 17.096653788205003,
+          "z": 27.535293388755235,
+          "speed": 0.0195383696472159,
+          "vx": 0,
+          "vz": 4.5,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        }
+      },
+      {
+        "name": "F enter, drive, exit jeep",
+        "pass": true
+      },
+      {
+        "name": "Approved jet flight and actual missile launch",
+        "pass": true,
+        "distance": 250.30631161597506,
+        "alive": true,
+        "ammo": 3,
+        "shots": 1
+      },
+      {
+        "name": "MCON-style standard-layout stick and shoulder fire (API fixture)",
+        "pass": true,
+        "before": {
+          "mode": "play",
+          "focused": true,
+          "locked": false,
+          "x": -450,
+          "y": 17.266017198562622,
+          "z": 25,
+          "speed": 0,
+          "vx": 0,
+          "vz": 0,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        },
+        "after": {
+          "mode": "play",
+          "focused": true,
+          "locked": false,
+          "x": -449.4038035683334,
+          "y": 17.093081803061068,
+          "z": 26.70722483098507,
+          "speed": 4.50057843478822,
+          "vx": 2.4021274748270427,
+          "vz": 3.805231082954234,
+          "vy": 0,
+          "grounded": true,
+          "crouch": false
+        },
+        "ammo": 27,
+        "fired": true,
+        "controller": true,
+        "padId": "MCON standard-layout QA fixture",
+        "physicalHardwareTested": false
+      },
+      {
+        "name": "64 active combatants natural 90s RAF sample",
+        "pass": true,
+        "fixture": "Natural spawn layout, protected stationary player, active conquest AI",
+        "count": 64,
+        "alive": 59,
+        "moved": 53,
+        "fired": 20,
+        "damaged": 7,
+        "elapsed": 89.99999999999618,
+        "tickets": [
+          345,
+          325.4183333333466
+        ],
+        "startTickets": [
+          360,
+          360
+        ],
+        "frames": 5399,
+        "fps": 60.0024227686906,
+        "p50ms": 16.69999999999709,
+        "p95ms": 16.70000000001164,
+        "p99ms": 16.80000000000291,
+        "maxms": 16.80000000000291,
+        "samples": [
+          {
+            "at": 0.016666666666666666,
+            "alive": 64,
+            "fired": 0,
+            "moved": 0,
+            "heap": 180387583,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 272,
+              "triangles": 258592
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 1.016666666666668,
+            "alive": 64,
+            "fired": 0,
+            "moved": 2,
+            "heap": 177260207,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256662
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 2.033333333333331,
+            "alive": 64,
+            "fired": 0,
+            "moved": 29,
+            "heap": 175129875,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256662
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 3.049999999999994,
+            "alive": 64,
+            "fired": 0,
+            "moved": 30,
+            "heap": 163994823,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 254732
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 4.049999999999991,
+            "alive": 64,
+            "fired": 0,
+            "moved": 30,
+            "heap": 187166348,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253012
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 5.066666666666654,
+            "alive": 64,
+            "fired": 0,
+            "moved": 30,
+            "heap": 181931108,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253012
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 6.083333333333317,
+            "alive": 64,
+            "fired": 0,
+            "moved": 30,
+            "heap": 178371480,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253222
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 7.0833333333333135,
+            "alive": 64,
+            "fired": 0,
+            "moved": 30,
+            "heap": 173555708,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253222
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 8.083333333333314,
+            "alive": 64,
+            "fired": 0,
+            "moved": 31,
+            "heap": 167229572,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253222
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 9.100000000000032,
+            "alive": 64,
+            "fired": 0,
+            "moved": 32,
+            "heap": 166160004,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253222
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 10.116666666666749,
+            "alive": 64,
+            "fired": 0,
+            "moved": 35,
+            "heap": 187533304,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253222
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 11.116666666666799,
+            "alive": 64,
+            "fired": 0,
+            "moved": 37,
+            "heap": 180235452,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253222
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 12.133333333333516,
+            "alive": 64,
+            "fired": 0,
+            "moved": 36,
+            "heap": 173960012,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 255152
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 13.150000000000233,
+            "alive": 64,
+            "fired": 0,
+            "moved": 36,
+            "heap": 167892228,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 255152
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 14.150000000000283,
+            "alive": 64,
+            "fired": 0,
+            "moved": 38,
+            "heap": 188152784,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 255152
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 15.166666666667,
+            "alive": 64,
+            "fired": 0,
+            "moved": 40,
+            "heap": 181747504,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 255152
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 16.16666666666703,
+            "alive": 64,
+            "fired": 0,
+            "moved": 40,
+            "heap": 174518460,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 255152
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 17.18333333333364,
+            "alive": 64,
+            "fired": 0,
+            "moved": 43,
+            "heap": 168025824,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 255152
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 18.183333333333582,
+            "alive": 64,
+            "fired": 0,
+            "moved": 44,
+            "heap": 188415920,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 19.183333333333525,
+            "alive": 64,
+            "fired": 0,
+            "moved": 45,
+            "heap": 180921776,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 20.200000000000134,
+            "alive": 64,
+            "fired": 0,
+            "moved": 45,
+            "heap": 174666644,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 21.200000000000077,
+            "alive": 64,
+            "fired": 0,
+            "moved": 44,
+            "heap": 177568027,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 22.216666666666686,
+            "alive": 64,
+            "fired": 0,
+            "moved": 45,
+            "heap": 171605900,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 23.21666666666663,
+            "alive": 64,
+            "fired": 0,
+            "moved": 48,
+            "heap": 164389644,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 24.23333333333324,
+            "alive": 64,
+            "fired": 0,
+            "moved": 49,
+            "heap": 185479128,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 25.249999999999847,
+            "alive": 64,
+            "fired": 0,
+            "moved": 51,
+            "heap": 179548640,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 26.266666666666456,
+            "alive": 64,
+            "fired": 0,
+            "moved": 52,
+            "heap": 173262044,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 27.283333333333065,
+            "alive": 64,
+            "fired": 0,
+            "moved": 52,
+            "heap": 167184112,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 28.299999999999674,
+            "alive": 64,
+            "fired": 0,
+            "moved": 52,
+            "heap": 188499768,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 29.316666666666283,
+            "alive": 64,
+            "fired": 0,
+            "moved": 54,
+            "heap": 182261720,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 253432
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 30.33333333333289,
+            "alive": 64,
+            "fired": 0,
+            "moved": 54,
+            "heap": 176402784,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 270,
+              "triangles": 255152
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 31.3499999999995,
+            "alive": 64,
+            "fired": 0,
+            "moved": 53,
+            "heap": 170160492,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 32.34999999999945,
+            "alive": 64,
+            "fired": 0,
+            "moved": 53,
+            "heap": 162549387,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 33.34999999999939,
+            "alive": 64,
+            "fired": 0,
+            "moved": 56,
+            "heap": 183341627,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 34.366666666666,
+            "alive": 64,
+            "fired": 0,
+            "moved": 56,
+            "heap": 177933231,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 35.38333333333261,
+            "alive": 64,
+            "fired": 0,
+            "moved": 56,
+            "heap": 173275871,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 36.39999999999922,
+            "alive": 64,
+            "fired": 1,
+            "moved": 56,
+            "heap": 169748583,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 37.416666666665826,
+            "alive": 63,
+            "fired": 1,
+            "moved": 56,
+            "heap": 171021943,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              358
+            ]
+          },
+          {
+            "at": 38.41666666666577,
+            "alive": 63,
+            "fired": 1,
+            "moved": 56,
+            "heap": 162093423,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              358
+            ]
+          },
+          {
+            "at": 39.43333333333238,
+            "alive": 63,
+            "fired": 1,
+            "moved": 56,
+            "heap": 188557543,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              358
+            ]
+          },
+          {
+            "at": 40.43333333333232,
+            "alive": 63,
+            "fired": 1,
+            "moved": 56,
+            "heap": 186413247,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              358
+            ]
+          },
+          {
+            "at": 41.44999999999893,
+            "alive": 63,
+            "fired": 1,
+            "moved": 56,
+            "heap": 186340191,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              358
+            ]
+          },
+          {
+            "at": 42.44999999999887,
+            "alive": 63,
+            "fired": 1,
+            "moved": 56,
+            "heap": 183804215,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              358
+            ]
+          },
+          {
+            "at": 43.46666666666548,
+            "alive": 61,
+            "fired": 1,
+            "moved": 56,
+            "heap": 183957495,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              356
+            ]
+          },
+          {
+            "at": 44.466666666665425,
+            "alive": 62,
+            "fired": 1,
+            "moved": 56,
+            "heap": 184774679,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              356
+            ]
+          },
+          {
+            "at": 45.46666666666537,
+            "alive": 62,
+            "fired": 1,
+            "moved": 56,
+            "heap": 184650483,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              356
+            ]
+          },
+          {
+            "at": 46.46666666666531,
+            "alive": 62,
+            "fired": 2,
+            "moved": 56,
+            "heap": 184869739,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              356
+            ]
+          },
+          {
+            "at": 47.48333333333192,
+            "alive": 59,
+            "fired": 2,
+            "moved": 56,
+            "heap": 186860319,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 30,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 48.49999999999853,
+            "alive": 59,
+            "fired": 2,
+            "moved": 56,
+            "heap": 164586143,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 49.49999999999847,
+            "alive": 59,
+            "fired": 2,
+            "moved": 56,
+            "heap": 167676259,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 50.51666666666508,
+            "alive": 61,
+            "fired": 2,
+            "moved": 56,
+            "heap": 170339779,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 51.516666666665024,
+            "alive": 61,
+            "fired": 2,
+            "moved": 56,
+            "heap": 174730603,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 52.53333333333163,
+            "alive": 61,
+            "fired": 2,
+            "moved": 56,
+            "heap": 175971123,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 53.54999999999824,
+            "alive": 61,
+            "fired": 2,
+            "moved": 56,
+            "heap": 177379899,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 54.56666666666485,
+            "alive": 64,
+            "fired": 2,
+            "moved": 56,
+            "heap": 179901103,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 55.566666666664794,
+            "alive": 64,
+            "fired": 4,
+            "moved": 56,
+            "heap": 184250299,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 56.5833333333314,
+            "alive": 64,
+            "fired": 5,
+            "moved": 56,
+            "heap": 183660747,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 57.59999999999801,
+            "alive": 64,
+            "fired": 6,
+            "moved": 56,
+            "heap": 160460287,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              353
+            ]
+          },
+          {
+            "at": 58.599999999997955,
+            "alive": 63,
+            "fired": 8,
+            "moved": 57,
+            "heap": 160731839,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              359,
+              353
+            ]
+          },
+          {
+            "at": 59.5999999999979,
+            "alive": 59,
+            "fired": 11,
+            "moved": 57,
+            "heap": 162404799,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 256872
+            },
+            "resolution": 340,
+            "tickets": [
+              359,
+              349
+            ]
+          },
+          {
+            "at": 60.61666666666451,
+            "alive": 59,
+            "fired": 11,
+            "moved": 57,
+            "heap": 168586491,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 272,
+              "triangles": 258592
+            },
+            "resolution": 340,
+            "tickets": [
+              359,
+              349
+            ]
+          },
+          {
+            "at": 61.633333333331116,
+            "alive": 58,
+            "fired": 12,
+            "moved": 57,
+            "heap": 174224003,
+            "characters": {
+              "draws": 30,
+              "triangles": 37590,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 272,
+              "triangles": 258592
+            },
+            "resolution": 340,
+            "tickets": [
+              358,
+              349
+            ]
+          },
+          {
+            "at": 62.649999999997725,
+            "alive": 57,
+            "fired": 13,
+            "moved": 57,
+            "heap": 177278519,
+            "characters": {
+              "draws": 29,
+              "triangles": 36337,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                29
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 271,
+              "triangles": 257339
+            },
+            "resolution": 340,
+            "tickets": [
+              358,
+              348
+            ]
+          },
+          {
+            "at": 63.64999999999767,
+            "alive": 56,
+            "fired": 14,
+            "moved": 57,
+            "heap": 181512995,
+            "characters": {
+              "draws": 28,
+              "triangles": 35084,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                28
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 254366
+            },
+            "resolution": 340,
+            "tickets": [
+              358,
+              347
+            ]
+          },
+          {
+            "at": 64.66666666666428,
+            "alive": 55,
+            "fired": 14,
+            "moved": 57,
+            "heap": 185274631,
+            "characters": {
+              "draws": 28,
+              "triangles": 35084,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                28
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 254366
+            },
+            "resolution": 340,
+            "tickets": [
+              357,
+              346
+            ]
+          },
+          {
+            "at": 65.66666666666423,
+            "alive": 55,
+            "fired": 16,
+            "moved": 57,
+            "heap": 185116127,
+            "characters": {
+              "draws": 28,
+              "triangles": 35084,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                28
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 254366
+            },
+            "resolution": 340,
+            "tickets": [
+              357,
+              346
+            ]
+          },
+          {
+            "at": 66.66666666666417,
+            "alive": 58,
+            "fired": 16,
+            "moved": 57,
+            "heap": 185108571,
+            "characters": {
+              "draws": 25,
+              "triangles": 31325,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                25
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 250607
+            },
+            "resolution": 340,
+            "tickets": [
+              357,
+              345
+            ]
+          },
+          {
+            "at": 67.68333333333078,
+            "alive": 59,
+            "fired": 17,
+            "moved": 55,
+            "heap": 160559199,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 268,
+              "triangles": 253580
+            },
+            "resolution": 340,
+            "tickets": [
+              357,
+              344.92416666666674
+            ]
+          },
+          {
+            "at": 68.69999999999739,
+            "alive": 59,
+            "fired": 18,
+            "moved": 55,
+            "heap": 160256143,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 268,
+              "triangles": 253580
+            },
+            "resolution": 340,
+            "tickets": [
+              357,
+              343.263333333334
+            ]
+          },
+          {
+            "at": 69.69999999999733,
+            "alive": 59,
+            "fired": 19,
+            "moved": 56,
+            "heap": 157672699,
+            "characters": {
+              "draws": 25,
+              "triangles": 31325,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                25
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 267,
+              "triangles": 252327
+            },
+            "resolution": 340,
+            "tickets": [
+              356,
+              342.6133333333346
+            ]
+          },
+          {
+            "at": 70.69999999999727,
+            "alive": 60,
+            "fired": 19,
+            "moved": 57,
+            "heap": 157831827,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 255300
+            },
+            "resolution": 340,
+            "tickets": [
+              356,
+              341.9633333333352
+            ]
+          },
+          {
+            "at": 71.71666666666388,
+            "alive": 60,
+            "fired": 19,
+            "moved": 57,
+            "heap": 157969111,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 255300
+            },
+            "resolution": 340,
+            "tickets": [
+              356,
+              340.30250000000245
+            ]
+          },
+          {
+            "at": 72.71666666666383,
+            "alive": 59,
+            "fired": 19,
+            "moved": 56,
+            "heap": 158207031,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 269,
+              "triangles": 255300
+            },
+            "resolution": 340,
+            "tickets": [
+              356,
+              337.65250000000304
+            ]
+          },
+          {
+            "at": 73.73333333333044,
+            "alive": 59,
+            "fired": 19,
+            "moved": 57,
+            "heap": 158242911,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 3,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 268,
+              "triangles": 253580
+            },
+            "resolution": 340,
+            "tickets": [
+              356,
+              336.9916666666703
+            ]
+          },
+          {
+            "at": 74.73333333333038,
+            "alive": 60,
+            "fired": 19,
+            "moved": 57,
+            "heap": 183974771,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 267,
+              "triangles": 251860
+            },
+            "resolution": 340,
+            "tickets": [
+              356,
+              336.3416666666709
+            ]
+          },
+          {
+            "at": 75.74999999999699,
+            "alive": 57,
+            "fired": 19,
+            "moved": 56,
+            "heap": 158712923,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 21,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 267,
+              "triangles": 251860
+            },
+            "resolution": 340,
+            "tickets": [
+              352,
+              335.68083333333817
+            ]
+          },
+          {
+            "at": 76.74999999999693,
+            "alive": 57,
+            "fired": 19,
+            "moved": 56,
+            "heap": 183775251,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 267,
+              "triangles": 251860
+            },
+            "resolution": 340,
+            "tickets": [
+              352,
+              335.03083333333876
+            ]
+          },
+          {
+            "at": 77.76666666666354,
+            "alive": 58,
+            "fired": 19,
+            "moved": 56,
+            "heap": 181414055,
+            "characters": {
+              "draws": 25,
+              "triangles": 31325,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                25
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 250607
+            },
+            "resolution": 340,
+            "tickets": [
+              352,
+              334.37000000000603
+            ]
+          },
+          {
+            "at": 78.78333333333015,
+            "alive": 58,
+            "fired": 19,
+            "moved": 58,
+            "heap": 182317579,
+            "characters": {
+              "draws": 25,
+              "triangles": 31325,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                25
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 250607
+            },
+            "resolution": 340,
+            "tickets": [
+              350,
+              333.7091666666733
+            ]
+          },
+          {
+            "at": 79.79999999999676,
+            "alive": 58,
+            "fired": 19,
+            "moved": 57,
+            "heap": 183365395,
+            "characters": {
+              "draws": 25,
+              "triangles": 31325,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                25
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 250607
+            },
+            "resolution": 340,
+            "tickets": [
+              350,
+              333.04833333334057
+            ]
+          },
+          {
+            "at": 80.81666666666337,
+            "alive": 58,
+            "fired": 19,
+            "moved": 56,
+            "heap": 184875007,
+            "characters": {
+              "draws": 24,
+              "triangles": 30072,
+              "poses": 19,
+              "lods": [
+                0,
+                0,
+                24
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 251284
+            },
+            "resolution": 340,
+            "tickets": [
+              350,
+              332.38750000000783
+            ]
+          },
+          {
+            "at": 81.83333333332997,
+            "alive": 61,
+            "fired": 19,
+            "moved": 54,
+            "heap": 161976219,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 268,
+              "triangles": 253790
+            },
+            "resolution": 340,
+            "tickets": [
+              349,
+              331.7266666666751
+            ]
+          },
+          {
+            "at": 82.83333333332992,
+            "alive": 61,
+            "fired": 19,
+            "moved": 54,
+            "heap": 164994415,
+            "characters": {
+              "draws": 26,
+              "triangles": 32578,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                26
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 268,
+              "triangles": 253790
+            },
+            "resolution": 340,
+            "tickets": [
+              349,
+              331.0766666666757
+            ]
+          },
+          {
+            "at": 83.83333333332986,
+            "alive": 61,
+            "fired": 19,
+            "moved": 53,
+            "heap": 173858304,
+            "characters": {
+              "draws": 24,
+              "triangles": 30072,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                24
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 251284
+            },
+            "resolution": 340,
+            "tickets": [
+              349,
+              330.4266666666763
+            ]
+          },
+          {
+            "at": 84.8333333333298,
+            "alive": 60,
+            "fired": 20,
+            "moved": 52,
+            "heap": 179068812,
+            "characters": {
+              "draws": 24,
+              "triangles": 30072,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                24
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 251284
+            },
+            "resolution": 340,
+            "tickets": [
+              346,
+              329.7766666666769
+            ]
+          },
+          {
+            "at": 85.84999999999641,
+            "alive": 60,
+            "fired": 20,
+            "moved": 54,
+            "heap": 162164492,
+            "characters": {
+              "draws": 24,
+              "triangles": 30072,
+              "poses": 1,
+              "lods": [
+                0,
+                0,
+                24
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 266,
+              "triangles": 251284
+            },
+            "resolution": 340,
+            "tickets": [
+              346,
+              329.11583333334414
+            ]
+          },
+          {
+            "at": 86.86666666666302,
+            "alive": 59,
+            "fired": 20,
+            "moved": 53,
+            "heap": 167970528,
+            "characters": {
+              "draws": 23,
+              "triangles": 28819,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                23
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 265,
+              "triangles": 250031
+            },
+            "resolution": 340,
+            "tickets": [
+              345,
+              328.4550000000114
+            ]
+          },
+          {
+            "at": 87.88333333332963,
+            "alive": 59,
+            "fired": 20,
+            "moved": 53,
+            "heap": 174473764,
+            "characters": {
+              "draws": 22,
+              "triangles": 27566,
+              "poses": 17,
+              "lods": [
+                0,
+                0,
+                22
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 264,
+              "triangles": 248778
+            },
+            "resolution": 340,
+            "tickets": [
+              345,
+              326.7941666666787
+            ]
+          },
+          {
+            "at": 88.88333333332957,
+            "alive": 59,
+            "fired": 20,
+            "moved": 52,
+            "heap": 178672460,
+            "characters": {
+              "draws": 22,
+              "triangles": 27566,
+              "poses": 0,
+              "lods": [
+                0,
+                0,
+                22
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 263,
+              "triangles": 245690
+            },
+            "resolution": 340,
+            "tickets": [
+              345,
+              326.14416666667927
+            ]
+          },
+          {
+            "at": 89.89999999999618,
+            "alive": 59,
+            "fired": 20,
+            "moved": 53,
+            "heap": 184070676,
+            "characters": {
+              "draws": 21,
+              "triangles": 26313,
+              "poses": 2,
+              "lods": [
+                0,
+                0,
+                21
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 262,
+              "triangles": 244437
+            },
+            "resolution": 340,
+            "tickets": [
+              345,
+              325.48333333334654
+            ]
+          }
+        ],
+        "nav": {
+          "ready": true,
+          "buildMs": 610.7999999523163,
+          "vertices": 138876,
+          "triangles": 206398,
+          "paths": 1752,
+          "failed": 0,
+          "obstacleChecks": 362243,
+          "obstacleBuckets": 1327
+        },
+        "characters": {
+          "draws": 21,
+          "triangles": 26313,
+          "poses": 2,
+          "lods": [
+            0,
+            0,
+            21
+          ]
+        },
+        "render": {
+          "staticCells": 138,
+          "drawCalls": 262,
+          "triangles": 244437
+        }
+      },
+      {
+        "name": "64 active combatants positioned close/medium 30s stress fixture",
+        "pass": true,
+        "fixture": "Existing 64 combatants repositioned 13–53m ahead; active AI, weapons, damage and navigation retained",
+        "count": 64,
+        "alive": 64,
+        "moved": 63,
+        "fired": 58,
+        "damaged": 0,
+        "elapsed": 29.98333333333291,
+        "tickets": [
+          330,
+          331
+        ],
+        "startTickets": [
+          360,
+          360
+        ],
+        "frames": 1799,
+        "fps": 60.00246813932314,
+        "p50ms": 16.69999999999709,
+        "p95ms": 16.70000000001164,
+        "p99ms": 16.80000000000291,
+        "maxms": 16.80000000000291,
+        "samples": [
+          {
+            "at": 0,
+            "alive": 64,
+            "fired": 0,
+            "moved": 0,
+            "heap": 182109681,
+            "characters": {
+              "draws": 63,
+              "triangles": 770416,
+              "poses": 63,
+              "lods": [
+                31,
+                32,
+                0
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 420,
+              "triangles": 1429962
+            },
+            "resolution": 340,
+            "tickets": [
+              360,
+              360
+            ]
+          },
+          {
+            "at": 1.016666666666668,
+            "alive": 42,
+            "fired": 58,
+            "moved": 4,
+            "heap": 175023445,
+            "characters": {
+              "draws": 59,
+              "triangles": 693296,
+              "poses": 20,
+              "lods": [
+                27,
+                32,
+                0
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 364,
+              "triangles": 1162314
+            },
+            "resolution": 340,
+            "tickets": [
+              351,
+              347
+            ]
+          },
+          {
+            "at": 2.033333333333331,
+            "alive": 30,
+            "fired": 58,
+            "moved": 17,
+            "heap": 184899333,
+            "characters": {
+              "draws": 49,
+              "triangles": 625434,
+              "poses": 18,
+              "lods": [
+                26,
+                23,
+                0
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 330,
+              "triangles": 1008196
+            },
+            "resolution": 340,
+            "tickets": [
+              342,
+              344
+            ]
+          },
+          {
+            "at": 3.049999999999994,
+            "alive": 24,
+            "fired": 58,
+            "moved": 22,
+            "heap": 163576873,
+            "characters": {
+              "draws": 43,
+              "triangles": 537518,
+              "poses": 16,
+              "lods": [
+                22,
+                21,
+                0
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 312,
+              "triangles": 876522
+            },
+            "resolution": 340,
+            "tickets": [
+              336,
+              344
+            ]
+          },
+          {
+            "at": 4.049999999999991,
+            "alive": 20,
+            "fired": 58,
+            "moved": 23,
+            "heap": 163799725,
+            "characters": {
+              "draws": 39,
+              "triangles": 502044,
+              "poses": 18,
+              "lods": [
+                21,
+                18,
+                0
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 300,
+              "triangles": 812576
+            },
+            "resolution": 340,
+            "tickets": [
+              332,
+              344
+            ]
+          },
+          {
+            "at": 5.066666666666654,
+            "alive": 19,
+            "fired": 58,
+            "moved": 23,
+            "heap": 175022099,
+            "characters": {
+              "draws": 38,
+              "triangles": 482764,
+              "poses": 20,
+              "lods": [
+                20,
+                18,
+                0
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 297,
+              "triangles": 786178
+            },
+            "resolution": 340,
+            "tickets": [
+              331,
+              344
+            ]
+          },
+          {
+            "at": 6.06666666666665,
+            "alive": 19,
+            "fired": 58,
+            "moved": 23,
+            "heap": 175298407,
+            "characters": {
+              "draws": 38,
+              "triangles": 482764,
+              "poses": 20,
+              "lods": [
+                20,
+                18,
+                0
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 297,
+              "triangles": 786178
+            },
+            "resolution": 340,
+            "tickets": [
+              331,
+              344
+            ]
+          },
+          {
+            "at": 7.0833333333333135,
+            "alive": 37,
+            "fired": 58,
+            "moved": 42,
+            "heap": 177592215,
+            "characters": {
+              "draws": 46,
+              "triangles": 470616,
+              "poses": 18,
+              "lods": [
+                19,
+                17,
+                10
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 307,
+              "triangles": 771164
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              343
+            ]
+          },
+          {
+            "at": 8.099999999999982,
+            "alive": 48,
+            "fired": 58,
+            "moved": 51,
+            "heap": 180999183,
+            "characters": {
+              "draws": 53,
+              "triangles": 461360,
+              "poses": 18,
+              "lods": [
+                18,
+                17,
+                18
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 312,
+              "triangles": 754580
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              342
+            ]
+          },
+          {
+            "at": 9.1166666666667,
+            "alive": 51,
+            "fired": 58,
+            "moved": 55,
+            "heap": 164601883,
+            "characters": {
+              "draws": 54,
+              "triangles": 400242,
+              "poses": 21,
+              "lods": [
+                15,
+                15,
+                24
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 306,
+              "triangles": 662192
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              337
+            ]
+          },
+          {
+            "at": 10.116666666666749,
+            "alive": 54,
+            "fired": 58,
+            "moved": 55,
+            "heap": 169066995,
+            "characters": {
+              "draws": 57,
+              "triangles": 385974,
+              "poses": 21,
+              "lods": [
+                14,
+                15,
+                28
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 312,
+              "triangles": 649406
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              336
+            ]
+          },
+          {
+            "at": 11.116666666666799,
+            "alive": 52,
+            "fired": 58,
+            "moved": 55,
+            "heap": 173540467,
+            "characters": {
+              "draws": 55,
+              "triangles": 343269,
+              "poses": 21,
+              "lods": [
+                12,
+                14,
+                29
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 305,
+              "triangles": 586437
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              333
+            ]
+          },
+          {
+            "at": 12.133333333333516,
+            "alive": 50,
+            "fired": 58,
+            "moved": 55,
+            "heap": 176268351,
+            "characters": {
+              "draws": 53,
+              "triangles": 318591,
+              "poses": 15,
+              "lods": [
+                11,
+                13,
+                29
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 299,
+              "triangles": 547103
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 13.133333333333566,
+            "alive": 51,
+            "fired": 58,
+            "moved": 55,
+            "heap": 178453655,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 15,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 300,
+              "triangles": 548356
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 14.150000000000283,
+            "alive": 53,
+            "fired": 58,
+            "moved": 55,
+            "heap": 184434403,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 13,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 301,
+              "triangles": 550286
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 15.166666666667,
+            "alive": 55,
+            "fired": 58,
+            "moved": 56,
+            "heap": 159265443,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 20,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 301,
+              "triangles": 550286
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 16.16666666666703,
+            "alive": 59,
+            "fired": 58,
+            "moved": 59,
+            "heap": 163750875,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 12,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 299,
+              "triangles": 546846
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 17.18333333333364,
+            "alive": 60,
+            "fired": 58,
+            "moved": 60,
+            "heap": 169565295,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 15,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 296,
+              "triangles": 541476
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 18.183333333333582,
+            "alive": 63,
+            "fired": 58,
+            "moved": 62,
+            "heap": 174107851,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 15,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 296,
+              "triangles": 541266
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 19.20000000000019,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 179859983,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 13,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 295,
+              "triangles": 539336
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 20.200000000000134,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 184360407,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 13,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 293,
+              "triangles": 535896
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 21.216666666666743,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 162720615,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 20,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 293,
+              "triangles": 535896
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 22.216666666666686,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 167104839,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 20,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 293,
+              "triangles": 535896
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 23.233333333333295,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 169689335,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 12,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 290,
+              "triangles": 530526
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 24.249999999999904,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 171254603,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 15,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 290,
+              "triangles": 530526
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 25.249999999999847,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 174173791,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 15,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 291,
+              "triangles": 532246
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 26.24999999999979,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 174144407,
+            "characters": {
+              "draws": 54,
+              "triangles": 319844,
+              "poses": 15,
+              "lods": [
+                11,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 291,
+              "triangles": 532246
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 27.2666666666664,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 175067651,
+            "characters": {
+              "draws": 53,
+              "triangles": 300564,
+              "poses": 12,
+              "lods": [
+                10,
+                13,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 290,
+              "triangles": 512966
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 28.266666666666342,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 173448667,
+            "characters": {
+              "draws": 49,
+              "triangles": 237326,
+              "poses": 9,
+              "lods": [
+                7,
+                12,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 285,
+              "triangles": 447798
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          },
+          {
+            "at": 29.266666666666286,
+            "alive": 64,
+            "fired": 58,
+            "moved": 63,
+            "heap": 169271383,
+            "characters": {
+              "draws": 45,
+              "triangles": 174088,
+              "poses": 6,
+              "lods": [
+                4,
+                11,
+                30
+              ]
+            },
+            "render": {
+              "staticCells": 138,
+              "drawCalls": 281,
+              "triangles": 384560
+            },
+            "resolution": 340,
+            "tickets": [
+              330,
+              331
+            ]
+          }
+        ],
+        "nav": {
+          "ready": true,
+          "buildMs": 610.7999999523163,
+          "vertices": 138876,
+          "triangles": 206398,
+          "paths": 2224,
+          "failed": 0,
+          "obstacleChecks": 362243,
+          "obstacleBuckets": 1327
+        },
+        "characters": {
+          "draws": 44,
+          "triangles": 168690,
+          "poses": 8,
+          "lods": [
+            4,
+            10,
+            30
+          ]
+        },
+        "render": {
+          "staticCells": 138,
+          "drawCalls": 279,
+          "triangles": 377232
+        }
+      },
+      {
+        "name": "WebKit mobile startup and real touch deployment",
+        "pass": true,
+        "ready": true,
+        "mode": "play",
+        "wasm": "object",
+        "secureContext": true,
+        "gamepadAPI": "function",
+        "actualIPhoneTested": false,
+        "actualMCONTested": false
+      },
+      {
+        "name": "No browser exceptions or console errors",
+        "pass": true,
+        "errors": [],
+        "consoleErrors": []
+      }
+    ]
+  },
+  "combat": {
+    "date": "2026-12-27T20:41:21.511Z",
+    "method": "Normal input plus explicitly labelled collision/combat/deployment fixtures; no physical controller or iPhone test",
+    "headless": true,
+    "stressSkipped": true,
+    "results": [
+      {
+        "name": "startup",
+        "pass": true,
+        "graphics": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)"
+      },
+      {
+        "name": "normal keyboard infantry movement/grounding",
+        "pass": true,
+        "distance": 6.077940247512607,
+        "grounded": true,
+        "clearance": 0.9352611986174644
+      },
+      {
+        "name": "normal keyboard jump",
+        "pass": true,
+        "vy": 2.6000000000000023,
+        "grounded": false
+      },
+      {
+        "name": "mouse firing hitscan damage (positioned target fixture)",
+        "pass": true,
+        "health": 0,
+        "ammo": 24,
+        "kills": 1,
+        "shotHits": [
+          {
+            "origin": [
+              -449.99999384066587,
+              17.847243211056576,
+              25.00009546246838
+            ],
+            "dir": [
+              -0.707930804953196,
+              0.6966917575180521,
+              0.11599383778773453
+            ],
+            "hit": null
+          },
+          {
+            "origin": [
+              -449.99999384116836,
+              17.84720895678969,
+              25.000118352894788
+            ],
+            "dir": [
+              0.00443665332110855,
+              -0.1075627232186965,
+              0.9941884009990694
+            ],
+            "hit": {
+              "kind": "character",
+              "id": "s1",
+              "alive": true,
+              "team": 1,
+              "same": true,
+              "y": 17.12758150676373
+            }
+          },
+          {
+            "origin": [
+              -449.99999384193416,
+              17.84737306413921,
+              25.00014123989149
+            ],
+            "dir": [
+              0.0044892150570991374,
+              -0.11381649413077584,
+              0.9934916469764353
+            ],
+            "hit": {
+              "kind": "character",
+              "id": "s1",
+              "alive": true,
+              "team": 1,
+              "same": true,
+              "y": 17.085362118807385
+            }
+          },
+          {
+            "origin": [
+              -449.9999938411497,
+              17.84728525114735,
+              25.000164127352036
+            ],
+            "dir": [
+              -0.0034656747251279292,
+              -0.11108631222420738,
+              0.9938047194168106
+            ],
+            "hit": {
+              "kind": "character",
+              "id": "s1",
+              "alive": true,
+              "team": 1,
+              "same": true,
+              "y": 17.10389629513043
+            }
+          },
+          {
+            "origin": [
+              -449.99999384146804,
+              17.847050647321197,
+              25.0001870187848
+            ],
+            "dir": [
+              0.0007539136424769273,
+              -0.10186357614486209,
+              0.9947980918101922
+            ],
+            "hit": {
+              "kind": "character",
+              "id": "s1",
+              "alive": true,
+              "team": 1,
+              "same": true,
+              "y": 17.16610736403994
+            }
+          },
+          {
+            "origin": [
+              -449.9999938405376,
+              17.847182254666638,
+              25.000209903502764
+            ],
+            "dir": [
+              0.0064063773886258195,
+              -0.10436129785771552,
+              0.9945188172368623
+            ],
+            "hit": {
+              "kind": "terrain",
+              "same": false,
+              "y": 15.518984864846162
+            }
+          }
+        ],
+        "aimFixture": {
+          "origin": [
+            -449.99999384109924,
+            17.847180346462988,
+            25.0000916472477
+          ],
+          "dir": [
+            -0.0001450715391546503,
+            -0.10990597696509244,
+            0.9939419777741542
+          ],
+          "target": {
+            "x": -450.0015648437984,
+            "y": 16.922960548879928,
+            "z": 32.00006113100153
+          },
+          "hit": {
+            "kind": "character",
+            "entity": "s1",
+            "distance": 6.690500736236572
+          }
+        }
+      },
+      {
+        "name": "normal reload",
+        "pass": true
+      },
+      {
+        "name": "death and timed respawn (damage fixture)",
+        "pass": true
+      },
+      {
+        "name": "objective capture and ticket bleed (teleport fixture)",
+        "pass": true,
+        "owner": 0,
+        "progress": -1,
+        "tickets": [
+          360,
+          359.0250000000009
+        ],
+        "score": 250
+      },
+      {
+        "name": "F enter + W jeep drive (nearby teleport fixture)",
+        "pass": true,
+        "distance": 50.51263325016915,
+        "health": 260
+      },
+      {
+        "name": "F exit jeep",
+        "pass": true
+      },
+      {
+        "name": "jet continuous flight (air deployment)",
+        "pass": true,
+        "distance": 324.3961516121051,
+        "alive": true
+      },
+      {
+        "name": "jet terrain crash and persistent wreck (dive fixture)",
+        "pass": true,
+        "destroyed": true,
+        "wreckStillPresent": true,
+        "health": 0,
+        "playerAlive": false
+      },
+      {
+        "name": "match end (ticket exhaustion fixture)",
+        "pass": true
+      },
+      {
+        "name": "normal restart button",
+        "pass": true
+      },
+      {
+        "name": "browser console exceptions",
+        "pass": true,
+        "errors": []
+      }
+    ]
+  },
+  "controller": {
+    "method": "Emulated standard-mapped OHSNAP MCON I; fixture positions only for vehicle entry and airborne deployment; physical MCON untested",
+    "checks": [
+      {
+        "name": "MCON sandbox deployment and dual button labels",
+        "pass": true
+      },
+      {
+        "name": "R2 does not fire infantry weapon",
+        "pass": true
+      },
+      {
+        "name": "R1 fires infantry weapon",
+        "pass": true
+      },
+      {
+        "name": "L1 aims down sights",
+        "pass": true
+      },
+      {
+        "name": "Square starts reload",
+        "pass": true
+      },
+      {
+        "name": "Square reload completes",
+        "pass": true
+      },
+      {
+        "name": "Triangle selects sidearm",
+        "pass": true
+      },
+      {
+        "name": "Triangle restores selected primary",
+        "pass": true
+      },
+      {
+        "name": "L3 click keeps sprint active after release",
+        "pass": true
+      },
+      {
+        "name": "Stopping cancels sprint",
+        "pass": true
+      },
+      {
+        "name": "R3 crouches",
+        "pass": true
+      },
+      {
+        "name": "R3 stands",
+        "pass": true
+      },
+      {
+        "name": "Circle enters nearby jeep",
+        "pass": true
+      },
+      {
+        "name": "Left stick forward no longer accelerates jeep",
+        "pass": true
+      },
+      {
+        "name": "Analog R2 accelerates jeep without firing",
+        "pass": true
+      },
+      {
+        "name": "L2 brakes then reverses jeep",
+        "pass": true
+      },
+      {
+        "name": "L1 fires vehicle weapon",
+        "pass": true
+      },
+      {
+        "name": "R3 changes vehicle camera",
+        "pass": true
+      },
+      {
+        "name": "Circle exits vehicle",
+        "pass": true
+      },
+      {
+        "name": "Right stick banks and pull-back climbs",
+        "pass": true
+      },
+      {
+        "name": "R2 increases jet throttle without firing",
+        "pass": true
+      },
+      {
+        "name": "L2 decreases jet throttle",
+        "pass": true
+      },
+      {
+        "name": "Left stick supplies yaw rather than bank",
+        "pass": true
+      },
+      {
+        "name": "L3 toggles afterburner on",
+        "pass": true
+      },
+      {
+        "name": "L3 toggles afterburner off",
+        "pass": true
+      },
+      {
+        "name": "L1 launches missile",
+        "pass": true
+      },
+      {
+        "name": "R3 switches cockpit",
+        "pass": true
+      },
+      {
+        "name": "Circle ejects with parachute",
+        "pass": true
+      },
+      {
+        "name": "Manual shows BF3 profile and unavailable actions",
+        "pass": true
+      }
+    ],
+    "errors": []
+  },
+  "physics": {
+    "date": "2026-12-27T20:35:01.043Z",
+    "pass": true,
+    "results": [
+      {
+        "name": "idle contact, zero input and gravity remain grounded",
+        "pass": true,
+        "x": 3.3777780572563643e-10,
+        "y": 0.9350002951614442,
+        "z": 5.9162349685948357e-8,
+        "grounded": true,
+        "hitCeiling": false,
+        "groundNormal": {
+          "x": 0.0007508589187636971,
+          "y": 0.9999994039535522,
+          "z": 0.0007507534464821219
+        },
+        "movement": {
+          "x": 7.508589305871283e-8,
+          "y": -0.0001000218398985453,
+          "z": 7.507534149908679e-8
+        }
+      },
+      {
+        "name": "small stairs climb; tall obstacles block",
+        "pass": true,
+        "maxY": 1.8396122073754668,
+        "x": 8.114900250380742,
+        "y": 0.9350001427981738
+      },
+      {
+        "name": "jump hits low roof and reports ceiling without grounding",
+        "pass": true,
+        "hitCeiling": true,
+        "y": 1.3652880191802979
+      },
+      {
+        "name": "ballistic jump, gravity and landing remain above terrain",
+        "pass": true,
+        "highest": 1.9517669710330665,
+        "minFeet": 0.06843364834785459,
+        "landed": true
+      },
+      {
+        "name": "fast character motion cannot tunnel through thin building wall",
+        "pass": true,
+        "x": 2.554900884628296
+      },
+      {
+        "name": "crouch preserves feet, blocks standing under roof, releases outside",
+        "pass": true,
+        "standingHeight": 1.8
+      },
+      {
+        "name": "vehicle hull blocks character and excluded occupant can reenter safely",
+        "pass": true,
+        "x": 1,
+        "grounded": true
+      },
+      {
+        "name": "30 degree slope climb and descend",
+        "pass": true,
+        "top": 4.129337090998888,
+        "groundedDownhill": 60
+      },
+      {
+        "name": "60 degree slope reject climb",
+        "pass": true,
+        "x": -0.2201891974254977,
+        "y": 0.9388224849863036
+      }
+    ]
+  },
+  "assets": {
+    "pass": true,
+    "vertices": 13630,
+    "bones": 22,
+    "clips": {
+      "idle": {
+        "min": [
+          -0.38530340674395624,
+          0.0006811465233543812,
+          -0.3173342825214478
+        ],
+        "max": [
+          0.31572424560849655,
+          1.768060564994812,
+          0.794873145992802
+        ],
+        "frames": 61
+      },
+      "walk": {
+        "min": [
+          -0.3032552812521203,
+          -3.3683025257857935e-8,
+          -0.4987122635149177
+        ],
+        "max": [
+          0.25153243347560217,
+          1.7894821166992188,
+          0.8225907371107359
+        ],
+        "frames": 33
+      },
+      "jog": {
+        "min": [
+          -0.35748563251730126,
+          -2.488501080200045e-8,
+          -0.8409507048862537
+        ],
+        "max": [
+          0.2690006679154928,
+          1.6067105531692505,
+          0.8829979503173209
+        ],
+        "frames": 23
+      },
+      "sprint": {
+        "min": [
+          -0.37884903261630143,
+          -3.2407429934044885e-9,
+          -0.7333150463440017
+        ],
+        "max": [
+          0.26864064961780443,
+          1.567173957824707,
+          0.9868423255385859
+        ],
+        "frames": 17
+      },
+      "crouchIdle": {
+        "min": [
+          -0.32789487217818714,
+          0.0035044273617436464,
+          -0.2337802121683481
+        ],
+        "max": [
+          0.3046396988099209,
+          1.1186392169799078,
+          0.9932018898080319
+        ],
+        "frames": 71
+      },
+      "crouchWalk": {
+        "min": [
+          -0.3411336978830377,
+          -1.0303431580149791e-8,
+          -0.44656070730156827
+        ],
+        "max": [
+          0.3447706186578898,
+          1.163934379717677,
+          0.9965770080527783
+        ],
+        "frames": 49
+      },
+      "jumpStart": {
+        "min": [
+          -0.4680910059731289,
+          0.0003783597568641217,
+          -0.4119600710822233
+        ],
+        "max": [
+          0.38556231146570497,
+          1.8911683559417725,
+          0.9018727715371038
+        ],
+        "frames": 33
+      },
+      "jump": {
+        "min": [
+          -0.32578327130397344,
+          0.007949997033940948,
+          -0.34737058756125805
+        ],
+        "max": [
+          0.39624152633420096,
+          1.8102003335952759,
+          0.7442986966302574
+        ],
+        "frames": 61
+      },
+      "land": {
+        "min": [
+          -0.4511724571443887,
+          0.00006837577688878493,
+          -0.3168051939083538
+        ],
+        "max": [
+          0.34150348377001993,
+          1.7700021266937256,
+          0.97317837734005
+        ],
+        "frames": 31
+      },
+      "death": {
+        "min": [
+          -0.6291691735483338,
+          -2.434475354640142e-8,
+          -1.2415482600953056
+        ],
+        "max": [
+          0.540127144154801,
+          1.7731767892837524,
+          1.0016186331828578
+        ],
+        "frames": 59
+      },
+      "hit": {
+        "min": [
+          -0.3862876752925892,
+          0.0006805855727189114,
+          -0.36838586057805855
+        ],
+        "max": [
+          0.30883397868012974,
+          1.7925949096679688,
+          0.7854557408171474
+        ],
+        "frames": 9
+      },
+      "enter": {
+        "min": [
+          -0.3850896048831469,
+          0.0006284861598024488,
+          -0.3167305399976401
+        ],
+        "max": [
+          0.3659165779069422,
+          1.7646491527557373,
+          0.5967210720742768
+        ],
+        "frames": 32
+      },
+      "exit": {
+        "min": [
+          -0.4387832964059424,
+          0.0006796573545805179,
+          -0.3167977591571711
+        ],
+        "max": [
+          0.36819638423170886,
+          1.7646491527557373,
+          0.7049306631088257
+        ],
+        "frames": 26
+      },
+      "driving": {
+        "min": [
+          -0.3372060495683451,
+          0.0008379005826911895,
+          -0.32489778290048577
+        ],
+        "max": [
+          0.291593224775454,
+          1.4775224924087524,
+          0.5820098970286569
+        ],
+        "frames": 41
+      },
+      "reload": {
+        "min": [
+          -0.38530282774696545,
+          0.0006811500044006658,
+          -0.31733303441085425
+        ],
+        "max": [
+          0.31572433501546104,
+          1.7680070400238037,
+          0.783067394660437
+        ],
+        "frames": 51
+      },
+      "aim": {
+        "min": [
+          -0.38530340674395624,
+          0.0006811465233543812,
+          -0.3173342825214478
+        ],
+        "max": [
+          0.31572424560849655,
+          1.768060564994812,
+          0.794873145992802
+        ],
+        "frames": 61
+      },
+      "fire": {
+        "min": [
+          -0.38529388705024914,
+          0.0006811676242014925,
+          -0.3171656419362403
+        ],
+        "max": [
+          0.31545742542411137,
+          1.7678766250610352,
+          0.7919975801426884
+        ],
+        "frames": 6
+      }
+    },
+    "lods": [
+      {
+        "name": "near",
+        "vertices": 13630,
+        "triangles": 19280,
+        "vertexFile": "near.vertices.bin",
+        "indexFile": "near.indices.bin"
+      },
+      {
+        "name": "mid",
+        "vertices": 5945,
+        "triangles": 5398,
+        "vertexFile": "mid.vertices.bin",
+        "indexFile": "mid.indices.bin"
+      },
+      {
+        "name": "far",
+        "vertices": 1545,
+        "triangles": 1253,
+        "vertexFile": "far.vertices.bin",
+        "indexFile": "far.indices.bin"
+      }
+    ]
+  },
+  "soak": {
+    "build": "c3123abc34f4dce66aab7c8820a24a53b5c189e8",
+    "workingTree": " M README.md\n M artifacts/infantry/asset-validation.json\n M assets/infantry-source/mint-rigged.blend\n M dist/battle-render.js\n M dist/build.json\n M dist/characters.js\n M dist/infantry/animations.bin\n M dist/viewmodel-assets.js\n M dist/viewmodel.js\n M docs/webgl/VALIDATION.md\n M tests/bf3-mcon.mjs\n M tests/gameplay.mjs\n M tests/soak64.mjs\n M tools/build-gallery.mjs\n M tools/infantry/build_soldier.py\n?? artifacts/infantry/capture-after.json\n?? artifacts/infantry/capture-before.json\n?? artifacts/infantry/combat-regression.json\n?? artifacts/infantry/gamepad-origin.json\n?? artifacts/infantry/integration.json\n?? artifacts/infantry/physics-before.json\n?? artifacts/infantry/ual-bones.json\n?? artifacts/infantry/webkit.json\n?? dist/media/infantry-ads.png\n?? dist/media/infantry-before.png\n?? dist/media/infantry-crash.png\n?? dist/media/infantry-entry.gif\n?? dist/media/infantry-entry.png\n?? dist/media/infantry-factions.png\n?? dist/media/infantry-hip.png\n?? dist/media/infantry-jet.png\n?? dist/media/infantry-reload.png\n?? dist/media/infantry-running.gif\n?? dist/media/infantry-soldier.png\n?? tests/infantry-before.mjs\n?? tests/infantry-capture.mjs\n?? tests/infantry-integration.mjs\n?? tests/infantry-review.mjs\n?? tools/infantry/package_media.py\n?? tools/viewmodel-bake.py\n",
+    "started": "2026-12-27T20:44:14.617Z",
+    "performanceValid": false,
+    "concurrentRunNote": "FUNCTIONAL FULL MATCH ONLY: concurrent art GPU work; frame timings deliberately omitted.",
+    "method": "Normal 720-second match rules and tickets; 64 entities including one protected stationary human observer. No accelerated timers, score edits or bot repositioning.",
+    "samples": [
+      {
+        "elapsed": 0,
+        "mode": "play",
+        "tickets": [
+          360,
+          360
+        ],
+        "alive": 64,
+        "total": 64,
+        "moved": 0,
+        "fired": 0,
+        "respawned": 0,
+        "injured": 0,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": true,
+            "health": 260,
+            "occupied": true
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": -1,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 4,
+          "shots": 0,
+          "hits": 0,
+          "routes": 0,
+          "blocked": 0
+        },
+        "navPaths": 28,
+        "navFailures": 0,
+        "wallSeconds": 0.002
+      },
+      {
+        "elapsed": 60.16666666666453,
+        "mode": "play",
+        "tickets": [
+          360,
+          352
+        ],
+        "alive": 63,
+        "total": 64,
+        "moved": 57,
+        "fired": 13,
+        "respawned": 7,
+        "injured": 7,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 790,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": -1,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 4,
+          "shots": 26,
+          "hits": 10,
+          "routes": 3,
+          "blocked": 158
+        },
+        "navPaths": 1241,
+        "navFailures": 0,
+        "wallSeconds": 60.185
+      },
+      {
+        "elapsed": 120.28333333332779,
+        "mode": "play",
+        "tickets": [
+          348,
+          292.2508333333631
+        ],
+        "alive": 57,
+        "total": 64,
+        "moved": 54,
+        "fired": 32,
+        "respawned": 30,
+        "injured": 4,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 426,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 6,
+          "shots": 50,
+          "hits": 13,
+          "routes": 8,
+          "blocked": 582
+        },
+        "navPaths": 2369,
+        "navFailures": 0,
+        "wallSeconds": 120.365
+      },
+      {
+        "elapsed": 180.4833333333691,
+        "mode": "play",
+        "tickets": [
+          330,
+          237.1208333333987
+        ],
+        "alive": 60,
+        "total": 64,
+        "moved": 55,
+        "fired": 36,
+        "respawned": 41,
+        "injured": 3,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": true,
+            "health": 244,
+            "occupied": true
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 0,
+            "contested": true
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 7,
+          "shots": 88,
+          "hits": 24,
+          "routes": 13,
+          "blocked": 1440
+        },
+        "navPaths": 3512,
+        "navFailures": 0,
+        "wallSeconds": 180.558
+      },
+      {
+        "elapsed": 240.75000000008373,
+        "mode": "play",
+        "tickets": [
+          298.31166666667457,
+          188.73416666675695
+        ],
+        "alive": 58,
+        "total": 64,
+        "moved": 55,
+        "fired": 41,
+        "respawned": 43,
+        "injured": 2,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 1,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 8,
+          "shots": 137,
+          "hits": 51,
+          "routes": 30,
+          "blocked": 4697
+        },
+        "navPaths": 4620,
+        "navFailures": 0,
+        "wallSeconds": 240.928
+      },
+      {
+        "elapsed": 299.8666666667226,
+        "mode": "play",
+        "tickets": [
+          249.88583333337618,
+          161.73416666675695
+        ],
+        "alive": 60,
+        "total": 64,
+        "moved": 58,
+        "fired": 45,
+        "respawned": 46,
+        "injured": 3,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 793,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": true,
+            "health": 260,
+            "occupied": true
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 1,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 10,
+          "shots": 152,
+          "hits": 51,
+          "routes": 39,
+          "blocked": 6697
+        },
+        "navPaths": 5687,
+        "navFailures": 0,
+        "wallSeconds": 300.045
+      },
+      {
+        "elapsed": 360.0166666666679,
+        "mode": "play",
+        "tickets": [
+          223.00000000005912,
+          131.33916666677368
+        ],
+        "alive": 63,
+        "total": 64,
+        "moved": 55,
+        "fired": 45,
+        "respawned": 49,
+        "injured": 0,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": true,
+            "health": 260,
+            "occupied": true
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 10,
+          "shots": 172,
+          "hits": 56,
+          "routes": 52,
+          "blocked": 11318
+        },
+        "navPaths": 6833,
+        "navFailures": 0,
+        "wallSeconds": 360.206
+      },
+      {
+        "elapsed": 420.18333333327985,
+        "mode": "play",
+        "tickets": [
+          197.00000000005912,
+          83.23083333342899
+        ],
+        "alive": 62,
+        "total": 64,
+        "moved": 58,
+        "fired": 48,
+        "respawned": 51,
+        "injured": 4,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": true,
+            "health": 260,
+            "occupied": true
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 11,
+          "shots": 182,
+          "hits": 56,
+          "routes": 91,
+          "blocked": 17666
+        },
+        "navPaths": 7974,
+        "navFailures": 0,
+        "wallSeconds": 420.365
+      },
+      {
+        "elapsed": 480.33333333322514,
+        "mode": "play",
+        "tickets": [
+          186.00000000005912,
+          29.133333333429437
+        ],
+        "alive": 60,
+        "total": 64,
+        "moved": 56,
+        "fired": 48,
+        "respawned": 51,
+        "injured": 5,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 11,
+          "shots": 222,
+          "hits": 78,
+          "routes": 114,
+          "blocked": 21184
+        },
+        "navPaths": 9127,
+        "navFailures": 0,
+        "wallSeconds": 480.63
+      },
+      {
+        "elapsed": 511.3166666665303,
+        "mode": "ended",
+        "tickets": [
+          173.00000000005912,
+          0
+        ],
+        "alive": 62,
+        "total": 64,
+        "moved": 55,
+        "fired": 49,
+        "respawned": 53,
+        "injured": 6,
+        "vehicles": [
+          {
+            "type": "jeep",
+            "team": 0,
+            "alive": true,
+            "health": 260,
+            "occupied": false
+          },
+          {
+            "type": "tank",
+            "team": 0,
+            "alive": true,
+            "health": 800,
+            "occupied": true
+          },
+          {
+            "type": "jet",
+            "team": 0,
+            "alive": true,
+            "health": 330,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 0,
+            "alive": true,
+            "health": 400,
+            "occupied": false
+          },
+          {
+            "type": "jeep",
+            "team": 1,
+            "alive": true,
+            "health": 260,
+            "occupied": true
+          },
+          {
+            "type": "tank",
+            "team": 1,
+            "alive": false,
+            "health": 0,
+            "occupied": false
+          },
+          {
+            "type": "boat",
+            "team": 1,
+            "alive": true,
+            "health": 400,
+            "occupied": true
+          }
+        ],
+        "objectives": [
+          {
+            "id": "orchard",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "crossroads",
+            "owner": 0,
+            "contested": false
+          },
+          {
+            "id": "harbour",
+            "owner": 1,
+            "contested": false
+          }
+        ],
+        "heap": 177000000,
+        "vehicleAI": {
+          "assigned": 12,
+          "shots": 230,
+          "hits": 78,
+          "routes": 115,
+          "blocked": 21413
+        },
+        "navPaths": 9712,
+        "navFailures": 0,
+        "wallSeconds": 511.705
+      }
+    ],
+    "errors": [],
+    "oldCrew": "s2",
+    "takeover": {
+      "pass": true,
+      "oldCrewAlive": true,
+      "oldCrewOnFoot": true,
+      "playerDriving": "tank"
+    },
+    "result": {
+      "ended": true,
+      "elapsed": 511.3166666665303,
+      "tickets": [
+        173.00000000005912,
+        0
+      ],
+      "title": "COAST SECURED",
+      "resultVisible": true
+    },
+    "restart": {
+      "pass": true,
+      "mode": "play",
+      "entities": 64,
+      "tickets": [
+        360,
+        360
+      ]
+    },
+    "finishedBuild": "1576312210adeaf2c000910e36368691dffb2818",
+    "finished": "2026-12-27T20:52:50.532Z",
+    "pass": true
+  },
+  "viewmodel": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "rifle finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 1930
+      },
+      {
+        "name": "body finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 1806
+      },
+      {
+        "name": "magazine finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 124
+      },
+      {
+        "name": "hipleft finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "hipright finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "adsleft finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "adsright finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "reachleft finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "reachright finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "extractleft finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "extractright finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "lowleft finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "lowright finite triangles and normalized normals",
+        "pass": true,
+        "triangles": 598
+      },
+      {
+        "name": "Magazine partition preserves all authored rifle triangles exactly",
+        "pass": true,
+        "magazineTriangles": 124,
+        "bodyTriangles": 1806
+      },
+      {
+        "name": "left pose arrays share blend topology",
+        "pass": true
+      },
+      {
+        "name": "right pose arrays share blend topology",
+        "pass": true
+      },
+      {
+        "name": "Reload bends support arm rather than reusing idle pose",
+        "pass": true,
+        "maximumVertexDisplacement": 0.3677249036027396
+      }
+    ]
+  },
+  "reload": {
+    "fixture": "normal fire + R reload with spawnProtection",
+    "startingAmmo": 30,
+    "preReloadAmmo": 25,
+    "reloadTime": 2.1,
+    "timeline": [
+      {
+        "elapsed": 94,
+        "reload": 2.016666666666667,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 192,
+        "reload": 1.9166666666666674,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 266,
+        "reload": 1.8333333333333344,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 350,
+        "reload": 1.7333333333333347,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 449,
+        "reload": 1.633333333333335,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 549,
+        "reload": 1.5333333333333354,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 644,
+        "reload": 1.466666666666669,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 742,
+        "reload": 1.3666666666666694,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 831,
+        "reload": 1.2666666666666697,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 933,
+        "reload": 1.16666666666667,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1026,
+        "reload": 1.0666666666666704,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1105,
+        "reload": 0.9833333333333373,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1181,
+        "reload": 0.9166666666666704,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1279,
+        "reload": 0.8166666666666701,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1371,
+        "reload": 0.7333333333333365,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1459,
+        "reload": 0.6333333333333362,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1632,
+        "reload": 0.4666666666666691,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1728,
+        "reload": 0.3833333333333358,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1826,
+        "reload": 0.2833333333333358,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1908,
+        "reload": 0.2000000000000025,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 1995,
+        "reload": 0.10000000000000253,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 2090,
+        "reload": 0.016666666666669213,
+        "ammo": 25,
+        "reserve": 180
+      },
+      {
+        "elapsed": 2177,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 175.20000000000005
+      },
+      {
+        "elapsed": 2274,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 175.5000000000001
+      },
+      {
+        "elapsed": 2365,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 175.80000000000018
+      },
+      {
+        "elapsed": 2465,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 176.10000000000025
+      },
+      {
+        "elapsed": 2559,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 176.3500000000003
+      },
+      {
+        "elapsed": 2641,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 176.60000000000036
+      },
+      {
+        "elapsed": 2725,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 176.85000000000042
+      },
+      {
+        "elapsed": 2815,
+        "reload": 0,
+        "ammo": 30,
+        "reserve": 177.1500000000005
+      }
+    ],
+    "finalAmmo": {
+      "ammo": 30,
+      "reserve": 177.40000000000055,
+      "reload": 0
+    },
+    "errors": []
+  }
+}

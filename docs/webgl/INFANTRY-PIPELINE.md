@@ -8,7 +8,7 @@ The checked-in output is self-contained. Normal release builds require only `npm
 
 ## Rebuild the soldier
 
-Use Python 3.11 and the pinned PyPI `bpy==4.3.0` package (Blender) with `numpy==1.26.4` and Pillow. A repository-local environment was used on box, without modifying system Python:
+Use Python 3.11 and the pinned PyPI `bpy==4.3.0` package (Blender) with `numpy==1.26.4` and `Pillow==13.0.0` (pinned in `tools/infantry/requirements.txt`). A repository-local environment was used on box, without modifying system Python:
 
 ```sh
 PYTHONPATH=.tools/bpy .tools/python-runtime/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11 tools/infantry/build_soldier.py
