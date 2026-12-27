@@ -11,10 +11,10 @@
   ]
 
   const roads = [
-    { name: 'coast road', width: 20, points: [[-610, 130], [-430, 115], [-280, 80], [-120, 70], [0, 60], [150, 10], [280, -80], [505, -135]] },
+    { name: 'coast road', width: 20, points: [[-610, 130], [-430, 115], [-280, 80], [-120, 70], [0, 60], [150, 10], [280, -80], [360, -95]] },
     { name: 'north lane', width: 16, points: [[-250, 450], [-230, 280], [-150, 180], [0, 60], [115, 20], [180, -40]] },
     { name: 'orchard lane', width: 14, points: [[-280, 80], [-355, 165], [-460, 215], [-560, 230]] },
-    { name: 'quay lane', width: 14, points: [[150, 10], [250, 70], [365, 132], [440, 184]] },
+    { name: 'quay lane', width: 14, points: [[150, 10], [250, 70], [285, 100]] },
     { name: 'airstrip road', width: 18, points: [[-505, -260], [-420, -185], [-350, -110], [-280, 80]] }
   ]
 
@@ -52,7 +52,7 @@
 
   const spawns = [
     { x: -520, z: -230, heading: 0.82 },
-    { x: 520, z: 160, heading: -2.25 },
+    { x: 520, z: -260, heading: -2.25 },
     { x: -460, z: 350, heading: -0.78 },
     { x: 430, z: -260, heading: 2.40 }
   ]
@@ -62,9 +62,9 @@
     { type: 'tank', team: 0, x: -422, z: -186, heading: 0.78 },
     { type: 'jet', team: 0, x: -520, z: -275, heading: 0.78 },
     { type: 'boat', team: 0, x: 416, z: 210, heading: -1.40 },
-    { type: 'jeep', team: 1, x: 470, z: 118, heading: -2.30 },
-    { type: 'tank', team: 1, x: 510, z: 158, heading: -2.30 },
-    { type: 'boat', team: 1, x: 470, z: -10, heading: 2.70 }
+    { type: 'jeep', team: 1, x: 500, z: -180, heading: -2.30 },
+    { type: 'tank', team: 1, x: 540, z: -220, heading: -2.30 },
+    { type: 'boat', team: 1, x: 560, z: 70, heading: 2.70 }
   ]
 
   const dist2 = (ax, az, bx, bz) => {
@@ -93,9 +93,13 @@
   // This function only shapes the playable coastal shelf and route margins.
   function height(x, z, original) {
     let h = Number.isFinite(original) ? original : 18
-    const shelf = Math.exp(-((x / 720) ** 2 + ((z + 25) / 540) ** 2))
+    // The authored arena is a broad coastal shelf.  The baseline massif has
+    // deep fjord cuts through this area, so use a smooth playable-region mask
+    // rather than leaving route endpoints on the original lake bed.
+    const region = Math.sqrt((x / 760) ** 2 + ((z + 25) / 540) ** 2)
+    const shelf = smooth((1.16 - region) / .34)
     const target = 19 + 4 * Math.sin(x * 0.006) * Math.cos(z * 0.004) + 2.2 * Math.sin((x + z) * 0.021)
-    h = h * (1 - shelf * 0.78) + target * shelf * 0.78
+    h = h * (1 - shelf) + target * shelf
 
     const lake = Math.sqrt(((x - 470) / 190) ** 2 + ((z - 160) / 150) ** 2)
     const inlet = Math.sqrt(((x - 505) / 210) ** 2 + ((z + 150) / 105) ** 2)
@@ -105,12 +109,17 @@
     const road = roadDistance(x, z)
     if (road.distance < road.width * 0.72) {
       const t = 1 - smooth(road.distance / (road.width * 0.72))
-      h = h * (1 - t * 0.92) + (16.5 + 1.2 * Math.sin(x * 0.015 + z * 0.01)) * t * 0.92
+      h = h * (1 - t) + (16.5 + 1.2 * Math.sin(x * 0.015 + z * 0.01)) * t
     }
     for (const b of buildings) {
       const q = Math.sqrt(((x - b.x) / (b.w * 0.62)) ** 2 + ((z - b.z) / (b.d * 0.62)) ** 2)
-      if (q < 1) { const t = 1 - smooth(q); h = h * (1 - t * 0.88) + 18 * t * 0.88 }
+      if (q < 1) { const t = 1 - smooth(q); h = h * (1 - t) + 18 * t }
     }
+    // Keep route margins and infantry deployment pads above the lake bed even
+    // where the original massif has a deep fjord cut.  The water mask remains
+    // authoritative for the actual lake and inlet.
+    const playable = smooth((1.28 - region) / .28)
+    if (waterMask < .25 && playable > 0) h = Math.max(h, 8 + playable * 3)
     return h
   }
 
@@ -125,8 +134,39 @@
     return 1
   }
 
+  // Keep visual trunks and collision hints in lockstep.  The scene consumes
+  // this layout instead of generating a second, subtly different forest.
+  const nearTrees = []
+  let treeSeed = 812731
+  const treeRandom = () => ((treeSeed = (Math.imul(treeSeed, 1664525) + 1013904223) >>> 0) / 4294967296)
+  const treeClear = (x, z) => {
+    const rd = roadDistance(x, z)
+    if (rd.distance < rd.width * 2.1) return false
+    for (const p of [...objectives, ...spawns]) if (dist2(x, z, p.x, p.z) < 34 ** 2) return false
+    if (forestMask(x, z) === 0) return false
+    for (const b of buildings) if (((x - b.x) / (b.w * .7)) ** 2 + ((z - b.z) / (b.d * .7)) ** 2 < 1) return false
+    return true
+  }
+  for (let i = 0; i < 500 && nearTrees.length < 104; i++) {
+    const x = -650 + treeRandom() * 1260, z = -430 + treeRandom() * 900
+    if (!treeClear(x, z)) continue
+    const scale = .78 + treeRandom() * .4, heading = treeRandom() * Math.PI * 2
+    nearTrees.push({ x, z, scale, heading, kind: i % 4 })
+  }
+  // Small authored groves keep the near-field readable after distant
+  // billboards are culled around the player.
+  for (const q of [[-185, 280], [-105, 300], [90, 285], [175, 250], [-205, -55], [-175, -115], [150, -165], [380, -180], [390, -270], [-390, 300], [-420, 360], [390, 320], [600, -40], [-620, 40]]) {
+    if (!treeClear(q[0], q[1])) continue
+    nearTrees.push({ x: q[0], z: q[1], scale: .86 + (nearTrees.length % 3) * .08, heading: (nearTrees.length * 1.7) % (Math.PI * 2), kind: nearTrees.length % 4 })
+  }
+  for (const t of nearTrees) obstacles.push({ x: t.x, z: t.z, w: 2.4 * t.scale, d: 2.4 * t.scale, h: 8 * t.scale, heading: t.heading, kind: 'tree-trunk' })
+  for (const q of [[-287, 103], [0, 83], [280, -57], [-470, -335]]) obstacles.push({ x: q[0], z: q[1], w: 13, d: 3, h: 2, heading: 0, kind: 'sandbags' })
+  for (const q of [[-410, 194, 56, .8, .1], [-350, 280, 48, .8, .1], [292, 146, 34, .8, .15], [-185, 150, 28, .8, 1.55]]) obstacles.push({ x: q[0], z: q[1], w: q[2], d: q[3], h: 2.2, heading: q[4], kind: 'fence' })
+  obstacles.push({ x: 424, z: 215, w: 7.2, d: 34, h: 1, heading: 0, kind: 'dock' })
+  obstacles.push({ x: 510, z: 78, w: 7.2, d: 34, h: 1, heading: Math.PI / 2, kind: 'dock' })
+
   root.AFMap = {
-    name: 'Meridian Coast', objectives, spawns, vehicleSpawns, buildings, obstacles, roads,
+    name: 'Meridian Coast', objectives, spawns, vehicleSpawns, buildings, obstacles, roads, nearTrees,
     lake: { x: 470, z: 160, rx: 190, rz: 150 },
     height, forestMask, roadDistance,
     // Explicitly exported for the worker's biome pass and simple smoke tests.

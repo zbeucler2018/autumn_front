@@ -21,6 +21,10 @@ const rgb = {
 };
 
 function clampColor(c) { return c.map(v => Math.max(0, Math.min(1, Number(v) || 0))); }
+// Blender MTL/glTF base colors are linear factors.  The preserved WebGL
+// renderer consumes the same display-space colors as the original aircraft
+// payload, so bake the transfer curve once during conversion.
+function toDisplayColor(c) { return clampColor(c).map(v => v <= .0031308 ? 12.92*v : 1.055*Math.pow(v,1/2.4)-.055); }
 function normal(a,b,c) {
   const x=b[0]-a[0], y=b[1]-a[1], z=b[2]-a[2];
   const X=c[0]-a[0], Y=c[1]-a[1], Z=c[2]-a[2];
@@ -64,7 +68,7 @@ function glbParts(buf) {
   }
   const mats=(json.materials||[]).map(m=>{
     const p=m.pbrMetallicRoughness?.baseColorFactor;
-    if(p) return clampColor(p.slice(0,3));
+    if(p) return toDisplayColor(p.slice(0,3));
     // The infantry GLB stores its fabric colors in image textures.  The raw
     // renderer has no texture sampler, so retain the authored material intent
     // with stable palette colors when a factor is absent.
@@ -101,7 +105,7 @@ function glbParts(buf) {
 
 function parseMtl(text) {
   const out={}, lines=text.split(/\r?\n/); let name='default';
-  for(const line of lines){const s=line.trim().split(/\s+/); if(s[0]==='newmtl'){name=s[1]||name;out[name]=[.52,.53,.50]} else if(s[0]==='Kd'&&s.length>=4) out[name]=clampColor(s.slice(1,4).map(Number));}
+  for(const line of lines){const s=line.trim().split(/\s+/); if(s[0]==='newmtl'){name=s[1]||name;out[name]=[.52,.53,.50]} else if(s[0]==='Kd'&&s.length>=4) out[name]=toDisplayColor(s.slice(1,4).map(Number));}
   return out;
 }
 function parseObj(text,mtlText,transform,scale=1) {
@@ -119,7 +123,7 @@ function centerAndGround(data,scale=1) {
   for(let i=0;i<data.length;i+=9){minX=Math.min(minX,data[i]);maxX=Math.max(maxX,data[i]);minY=Math.min(minY,data[i+1]);maxY=Math.max(maxY,data[i+1]);minZ=Math.min(minZ,data[i+2]);maxZ=Math.max(maxZ,data[i+2]);}
   const cx=(minX+maxX)/2,cz=(minZ+maxZ)/2;
   for(let i=0;i<data.length;i+=9){data[i]=(data[i]-cx)*scale;data[i+1]=(data[i+1]-minY)*scale;data[i+2]=(data[i+2]-cz)*scale;}
-  return {scale,offset:[-cx,-minY,-cz],bounds:[maxX-minX,maxY-minY,maxZ-minZ]};
+  return {scale,offset:[-cx,-minY,-cz],bounds:[(maxX-minX)*scale,(maxY-minY)*scale,(maxZ-minZ)*scale]};
 }
 function flipZ(data) { for(let i=0;i<data.length;i+=9){data[i+2]*=-1;data[i+5]*=-1;} }
 function base64(data) { const b=Buffer.from(new Float32Array(data).buffer); return b.toString('base64'); }

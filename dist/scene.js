@@ -101,6 +101,17 @@
       box(a, xx, h * .46, -d / 2 - .16, winW, winH, .22, C.window)
       box(a, xx, h * .46 + winH / 2 - .13, -d / 2 - .31, winW + .28, .18, .12, C.trim)
       box(a, xx, h * .46 - .05, -d / 2 - .31, .14, winH + .22, .12, C.trim)
+      box(a, xx, h * .46, d / 2 + .16, winW, winH, .22, C.window)
+      box(a, xx, h * .46 + winH / 2 - .13, d / 2 + .31, winW + .28, .18, .12, C.trim)
+      box(a, xx, h * .46 - .05, d / 2 + .31, .14, winH + .22, .12, C.trim)
+    }
+    const sideRows = b.kind === 'barn' ? 1 : 2
+    for (let i = 0; i < sideRows; i++) {
+      const zz = (i - (sideRows - 1) / 2) * (d / (sideRows + .2))
+      box(a, -w / 2 - .16, h * .48, zz, .22, winH, winW, C.window)
+      box(a, w / 2 + .16, h * .48, zz, .22, winH, winW, C.window)
+      box(a, -w / 2 - .31, h * .48 + winH / 2 - .13, zz, .12, .18, winW + .28, C.trim)
+      box(a, w / 2 + .31, h * .48 + winH / 2 - .13, zz, .12, .18, winW + .28, C.trim)
     }
     box(a, 0, .05, -d / 2 - .21, b.kind === 'chapel' ? 3.2 : 2.8, h * .44, .42, C.wood)
     box(a, 0, .18, -d / 2 - .46, b.kind === 'chapel' ? 3.6 : 3.2, .16, 1.2, C.trim)
@@ -222,17 +233,10 @@
     // physical authored meshes near the action; the original billboard grove
     // still fills the far range.
     const treeKinds = [treeMesh(0), treeMesh(1), treeMesh(2), treeMesh(3)]
-    let seed = 812731
-    const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296)
-    let trees = 0
-    for (let i = 0; i < 230 && trees < 104; i++) {
-      const x = -650 + random() * 1260, z = -430 + random() * 900
-      if (map.forestMask && map.forestMask(x, z) === 0) continue
-      let clear = true
-      for (const b of map.buildings) if (((x - b.x) / (b.w * .7)) ** 2 + ((z - b.z) / (b.d * .7)) ** 2 < 1) clear = false
-      if (!clear) continue
-      const s = .78 + random() * .4, y = groundAt(ground, x, z)
-      add(treeKinds[i % treeKinds.length], x, z, y, random() * TAU, 8 * s, 'tree', s); trees++
+    const treeLayout = map.nearTrees || []
+    for (const t of treeLayout) {
+      const y = groundAt(ground, t.x, t.z)
+      add(treeKinds[t.kind % treeKinds.length], t.x, t.z, y, t.heading, 8 * t.scale, 'tree', t.scale)
     }
     // Orchard rails and a few explicit field gates make the settlement read as
     // occupied without placing collision blockers over the route.
@@ -249,7 +253,9 @@
     const rock = rockMesh(1)
     for (const q of [[280, 185, 1.5], [328, 214, 1.0], [474, 196, 1.4], [515, 121, 1.2], [200, 108, 1.0], [-240, 302, 1.4], [-70, -108, 1.0], [174, -135, 1.3]]) add(rock, q[0], q[1], groundAt(ground, q[0], q[1]) + .05, 0, q[2] * 1.4, 'rock', q[2])
     const reed = grassMesh()
-    for (const q of [[250, 190], [295, 218], [350, 226], [465, 175], [500, 115], [190, 100], [420, 155], [520, 40], [-50, 330], [-430, 320]]) add(reed, q[0], q[1], M.max(0, groundAt(ground, q[0], q[1])), random() * TAU, 4, 'grass', 1.2)
+    let reedSeed = 42591
+    const reedRandom = () => ((reedSeed = (Math.imul(reedSeed, 1664525) + 1013904223) >>> 0) / 4294967296)
+    for (const q of [[250, 190], [295, 218], [350, 226], [465, 175], [500, 115], [190, 100], [420, 155], [520, 40], [-50, 330], [-430, 320]]) add(reed, q[0], q[1], M.max(0, groundAt(ground, q[0], q[1])), reedRandom() * TAU, 4, 'grass', 1.2)
     for (const q of [[-287, 80], [0, 60], [280, -80]]) add(sandbagWall(13), q[0], q[1] + 23, groundAt(ground, q[0], q[1] + 23) + .25, .0, 11, 'sandbags')
 
     const soldier = soldierMesh(), rifle = rifleMesh()

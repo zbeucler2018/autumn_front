@@ -17,8 +17,9 @@ ten `Float32Array` meshes:
 | `soldierLeg` | same GLB left leg kit, placed twice by the renderer; local pivot 0.78 m | 1.00; canonical left leg centered at x=0 and translated down 0.78 m |
 
 Each mesh is interleaved as `position.xyz, normal.xyz, color.rgb` per vertex,
-with unindexed triangles. Colors are linearized material colors from the source
-materials; there are no texture or engine dependencies. Coordinates are metres,
+with unindexed triangles. Source linear material factors are baked through the
+sRGB display curve expected by the renderer, so dark metal and olive surfaces
+retain readable highlights; there are no texture or engine dependencies. Coordinates are metres,
 `+Y` up, `+Z` forward, and vehicle origins are ground-plane centers. The source
 soldier is split by its authored names before baking, so a caller can render
 arms and legs as independent objects and rotate their roots for walk, recoil,
