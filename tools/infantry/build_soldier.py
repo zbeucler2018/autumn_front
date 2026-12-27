@@ -134,10 +134,10 @@ for clip,source,loop in clip_specs:
    base.translation.z-=.13 if clip=='sprint' else 0
    lower=0
    if clip=='fire':base.translation.y+=.045*math.exp(-sec*22)
-   right=base@Vector((0,0,-lower));left=base@Vector((.035,-.31,.025-lower))
+   right=base@Vector((0,.055,.015-lower));left=base@Vector((.02,-.25,.075-lower))
    if clip=='reload':
     # Magazine extraction, fresh magazine insertion, fore-end return.
-    k=[(0,(.035,-.31,.025)),(.18,(.03,-.08,-.10)),(.36,(.02,-.04,-.40)),(.60,(.02,-.04,-.40)),(.78,(.03,-.08,-.10)),(1,(.035,-.31,.025))]
+    k=[(0,(.02,-.25,.075)),(.18,(.03,-.08,-.10)),(.36,(.02,-.04,-.40)),(.60,(.02,-.04,-.40)),(.78,(.03,-.08,-.10)),(1,(.02,-.25,.075))]
     for (a,v),(b,w) in zip(k,k[1:]):
      if a<=phase<=b:
       f=(phase-a)/(b-a);f=f*f*(3-2*f);left=base@Vector(tuple(v[i]+(w[i]-v[i])*f for i in range(3)));break
