@@ -21,12 +21,12 @@ const api={
    const heights=new Float32Array((n+1)*(n+1));
    for(let x=0;x<=n;x++)for(let z=0;z<=n;z++)heights[z+x*(n+1)]=source[(x%n)+(z%n)*n];
    tag(world.createCollider(R.ColliderDesc.heightfield(n,n,heights,{x:n*spacing,y:1,z:n*spacing})), 'terrain',null,'terrain');
-  }else tag(world.createCollider(R.ColliderDesc.cuboid(8192,.1,8192).setTranslation(0,-.1,0)),'terrain',null,'terrain');
+  }else tag(world.createCollider(R.ColliderDesc.heightfield(32,32,new Float32Array(33*33),{x:16384,y:1,z:16384})),'terrain',null,'terrain');
   for(const [i,o] of (options.map?.obstacles||[]).entries()){
    const base=o.y??groundFn(o.x,o.z),q={x:0,y:Math.sin((o.heading||0)/2),z:0,w:Math.cos((o.heading||0)/2)};
    const c=world.createCollider(R.ColliderDesc.cuboid(o.w/2,o.h/2,o.d/2).setTranslation(o.x,base+o.h/2,o.z).setRotation(q));tag(c,'obstacle-'+i,o,'obstacle');
   }
-  controller=world.createCharacterController(.035);controller.enableAutostep(.45,.18,true);controller.enableSnapToGround(.35);controller.setMaxSlopeClimbAngle(Math.PI*.28);controller.setMinSlopeSlideAngle(Math.PI*.32);
+  controller=world.createCharacterController(.035);controller.enableAutostep(.4,.25,false);controller.enableSnapToGround(.35);controller.setMaxSlopeClimbAngle(Math.PI/4);controller.setMinSlopeSlideAngle(Math.PI*5/18);
   botController=world.createCharacterController(.035);botController.enableSnapToGround(.35);botController.setMaxSlopeClimbAngle(Math.PI*.28);botController.setMinSlopeSlideAngle(Math.PI*.32);
   world.step();api.ready=true;return api;
  },
@@ -39,7 +39,16 @@ const api={
   api.remove(id);const e=vec(halfExtents),p=vec(position);const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,halfExtents:e,kind:'vehicle'};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;
  },
  moveCharacter(id,delta,dt){
-  const a=actors.get(id);if(!a)return null;const control=a.entity?.player===false?botController:controller;control.computeColliderMovement(a.collider,vec(delta),undefined,undefined,c=>ignored(id,c));const p=plus(a.collider.translation(),control.computedMovement());a.collider.setTranslation(p);return {...p,grounded:control.computedGrounded()};
+  const a=actors.get(id);if(!a)return null;const bot=a.entity?.player===false,control=bot?botController:controller,d=vec(delta);
+  // A tiny downward request maintains contact when callers provide zero Y.
+  // Never snap an ascending jump back onto the floor.
+  if(!bot&&d.y===0)d.y=-.001;
+  control.computeColliderMovement(a.collider,d,undefined,undefined,c=>ignored(id,c));
+  const movement=control.computedMovement(),p=plus(a.collider.translation(),movement);a.collider.setTranslation(p);
+  let hitCeiling=false,groundNormal=null;
+  if(!bot||d.y>0)for(let i=0;i<control.numComputedCollisions();i++){const hit=control.computedCollision(i);if(hit.normal1.y<-.5&&d.y>0)hitCeiling=true;if(hit.normal1.y>Math.cos(Math.PI/4)&&(!groundNormal||hit.normal1.y>groundNormal.y))groundNormal={...hit.normal1};}
+  const grounded=d.y<=0&&control.computedGrounded();a.grounded=grounded;
+  return {...p,grounded,hitCeiling,groundNormal,movement:{x:movement.x,y:movement.y,z:movement.z}};
  },
  moveVehicle(id,delta,heading=0){
   const a=actors.get(id);if(!a)return null;const p=a.collider.translation(),d=vec(delta),q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
@@ -57,6 +66,9 @@ const api={
   if(!on&&world.intersectionWithShape(next,identity,shape,undefined,undefined,a.collider,undefined,c=>ignored(id,c)))return {...p,crouched:true,height:a.height,blocked:true};
   a.collider.setShape(shape);a.collider.setTranslation(next);a.height=height;a.crouched=!!on;return {...next,crouched:a.crouched,height};
  },
+ // Useful for spawn/vehicle-exit candidates: test the current stance's full
+ // capsule, not a centre ray. The caller selects terrain-following positions.
+ canPlaceCharacter(id,position){const a=actors.get(id);if(!a||a.kind!=='character')return false;return !world.intersectionWithShape(vec(position),identity,a.collider.shape,undefined,undefined,a.collider,undefined,c=>ignored(id,c));},
  setPosition(id,p,rotation){const a=actors.get(id);if(a){a.collider.setTranslation(vec(p));if(rotation)a.collider.setRotation(rotation);} },
  setEnabled(id,on){actors.get(id)?.collider.setEnabled(on);},
  position(id){return actors.get(id)?.collider.translation();},

@@ -35,3 +35,8 @@ artifacts/webgl/*.mp4
 artifacts/webgl/*.png
 artifacts/webgl/effects-frames/
 artifacts/webgl/controller-play/
+
+# Infantry iteration captures; curated media and JSON validation are retained.
+artifacts/infantry/*.png
+artifacts/infantry/*.log
+artifacts/infantry/*-frames/
