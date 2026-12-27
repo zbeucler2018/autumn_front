@@ -8,7 +8,7 @@ The checked-in output is self-contained. Normal release builds require only `npm
 
 ## Rebuild the soldier
 
-Use Python 3.11 and the pinned PyPI `bpy==4.3.0` package (Blender) with NumPy and Pillow. A repository-local environment was used on box, without modifying system Python:
+Use Python 3.11 and the pinned PyPI `bpy==4.3.0` package (Blender) with `numpy==1.26.4` and Pillow. A repository-local environment was used on box, without modifying system Python:
 
 ```sh
 PYTHONPATH=.tools/bpy .tools/python-runtime/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11 tools/infantry/build_soldier.py
@@ -27,3 +27,7 @@ Locomotion time follows actual Rapier displacement, including collisions. Reload
 ## Review
 
 `tests/infantry-review.mjs` is an inspection fixture with positioned actors, frozen AI and high internal resolution for joint review. Release media uses the normal 340 px internal resolution and is labelled separately from ordinary-input gameplay. Functional physics, bot, controller and integration tests are under `tests/infantry-*`. Performance must run without another GPU browser competing for focus or resources.
+
+## First-person rifle
+
+The CC0 WRAD mesh keeps its authored arm and finger topology. Blender fits its bicep, forearm and wrist chains to the rifle grips and bakes five distinct poses. The viewmodel interpolates those poses into two reused dynamic GPU buffers; it does not allocate meshes every frame. The authored 124-triangle magazine is extracted by connected geometry from the 1,930-triangle rifle, leaving an 1,806-triangle body. Reload moves that original magazine and the support hand through matching extraction/insertion keys. ADS uses the model's actual iron sights, calibrated to the camera. Sprint and weapon switching lower the complete assembly. The less-refined secondary weapons retain their previous presentation.
