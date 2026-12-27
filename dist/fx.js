@@ -55,12 +55,12 @@ Renderer.prototype.renderFX=function(s,cam,fx,use){
  quad(a,b,v,u,c,alpha);a=u;b=v
  }}
  for(let e of fx.blast){
- let t=e.t,p=e.p
+ let t=e.t,p=e.p,sc=e.scale||1
  if(e.water){
- if(t<4)for(let i=0;i<3;i++)ring(p,Math.max(1,98*Math.sqrt(t)-i*14),5-i,0xe3fffc,.87*(1-t/4))
+ if(t<4)for(let i=0;i<3;i++)ring(p,Math.max(1,(98*Math.sqrt(t)-i*14)*sc),(5-i)*sc,0xe3fffc,.87*(1-t/4))
  }else{
- if(t<1.4)ring(p,136*t,4,0xffdea8,.84-t*.58,true)
- if(t<14)for(let i=1;i<6;i++)ring(p,i*6,7,0x332335,.79-t*.054,true)
+ if(t<1.4)ring(p,136*t*sc,4*sc,0xffdea8,.84-t*.58,true)
+ if(t<14)for(let i=1;i<6;i++)ring(p,i*6*sc,7*sc,0x332335,.79-t*.054,true)
  }
  }
  for(let e of fx.dust){
@@ -69,14 +69,14 @@ Renderer.prototype.renderFX=function(s,cam,fx,use){
  ball(e.p,r,e.c,a*e.alpha,e.stretch*r)
  }
  for(let e of fx.blast){
- let t=e.t,p=e.p
- if(t<.22)ball(add(p,[0,14,0]),(1-t/.22)*75,0xfff5c5,.94)
+ let t=e.t,p=e.p,sc=e.scale||1
+ if(t<.22)ball(add(p,[0,14*sc,0]),(1-t/.22)*75*sc,0xfff5c5,.94)
  if(!e.water&&t<1.45){
  for(let i=0;i<14;i++){
  let r=(.34+Math.min(t*3,1))*(1-t/1.45),a=i*5.7
- let o=add(p,[cos(a)*23*r,12+29*t+14*sin(i*8),sin(a)*25*r])
- ball(o,(14+i%5*3)*r,i%2?0xe84c10:0xff8220,.95)
- ball(add(o,cam.m[2],-3),13*r,t<.54?0xfff699:0xffb928,.97)
+ let o=add(p,[cos(a)*23*r,12+29*t+14*sin(i*8),sin(a)*25*r].map(n=>n*sc))
+ ball(o,(14+i%5*3)*r*sc,i%2?0xe84c10:0xff8220,.95)
+ ball(add(o,cam.m[2],-3*sc),13*r*sc,t<.54?0xfff699:0xffb928,.97)
  }}
  }
  if(s.practice)for(let p of fx.targets)if(!p.dead){
@@ -126,10 +126,11 @@ class Effects{
  if(this.dust.length<(c===0xffe8d1?620:1120))this.dust.push({p,vel,r,t:0,life,c,grow,alpha,gravity,stretch})
  }
  target(x,z){this.targets.push({o:[x,Math.max(0,ground(x,z))+3,z],dead:false})}
- impact(x,z){
+ impact(x,z,scale=1){
+ const firstDust=this.dust.length;
  let y=ground(x,z),water=y<0,p=[x,Math.max(y,0)+1,z],R=Math.random
  sound.effect(water?'water':'land',Math.hypot(x-s.x,z-s.z,s.y-p[1]))
- this.blast.push({p,t:0,water})
+ this.blast.push({p,t:0,water,scale})
  if(this.blast.length>9)this.blast.shift()
  if(water)for(let i=0;i<55;i++){
  let a=R()*6.28,v=R()*95+20
@@ -147,6 +148,7 @@ class Effects{
  if(i<37)this.puff(p.slice(),[v*cos(a)*.86+8,26+R()*72,v*sin(a)*.86],8+R()*11,2+R()*3,i%2?0x484154:0x6a5360,1.68,1)
  else this.puff(p.slice(),[v*cos(a),R()*103,v*sin(a)],1.4+R()*2,1+R(),i%2?0xff6424:0xffdb61,-.23,1,85,1.56)
  }}
+ for(let i=firstDust;i<this.dust.length;i++){let d=this.dust[i];d.r*=scale;d.vel=d.vel.map(v=>v*scale);d.gravity*=scale;}
  if(s.practice)for(let q of this.targets)if(!q.dead&&Math.hypot(q.o[0]-x,q.o[2]-z)<110){
  q.dead=true;s.score+=100;sound.effect('hit');notice(this.targets.every(t=>t.dead)?'RANGE CLEAR   /   '+s.score+' PTS':'DIRECT HIT   +100')
  }
