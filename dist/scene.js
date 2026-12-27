@@ -32,12 +32,15 @@
   function quad(a, p, q, r, s, col) { tri(a, p, q, r, col); tri(a, p, r, s, col) }
   function box(a, x, y, z, w, h, d, col) {
     const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, y1 = y + h
-    quad(a, pos(x0, y, z0), pos(x1, y, z0), pos(x1, y1, z0), pos(x0, y1, z0), col)
-    quad(a, pos(x1, y, z1), pos(x0, y, z1), pos(x0, y1, z1), pos(x1, y1, z1), col)
-    quad(a, pos(x0, y, z1), pos(x0, y, z0), pos(x0, y1, z0), pos(x0, y1, z1), col)
-    quad(a, pos(x1, y, z0), pos(x1, y, z1), pos(x1, y1, z1), pos(x1, y1, z0), col)
-    quad(a, pos(x0, y1, z0), pos(x1, y1, z0), pos(x1, y1, z1), pos(x0, y1, z1), col)
-    quad(a, pos(x0, y, z1), pos(x1, y, z1), pos(x1, y, z0), pos(x0, y, z0), col)
+    // The position order is intentionally reversed from the usual cuboid
+    // helper: this keeps every outward face normal aligned with the shader's
+    // sun lighting (front/back, sides, roof, and floor).
+    quad(a, pos(x0, y, z0), pos(x0, y1, z0), pos(x1, y1, z0), pos(x1, y, z0), col)
+    quad(a, pos(x1, y, z1), pos(x1, y1, z1), pos(x0, y1, z1), pos(x0, y, z1), col)
+    quad(a, pos(x0, y, z1), pos(x0, y1, z1), pos(x0, y1, z0), pos(x0, y, z0), col)
+    quad(a, pos(x1, y, z0), pos(x1, y1, z0), pos(x1, y1, z1), pos(x1, y, z1), col)
+    quad(a, pos(x0, y1, z0), pos(x0, y1, z1), pos(x1, y1, z1), pos(x1, y1, z0), col)
+    quad(a, pos(x0, y, z1), pos(x0, y, z0), pos(x1, y, z0), pos(x1, y, z1), col)
   }
   function cylinder(a, x, y, z, r, h, col, sides = 8) {
     for (let i = 0; i < sides; i++) {
@@ -45,8 +48,8 @@
       const a0 = pos(x + cos(p) * r, y, z + sin(p) * r), a1 = pos(x + cos(q) * r, y, z + sin(q) * r)
       const b0 = pos(a0[0], y + h, a0[2]), b1 = pos(a1[0], y + h, a1[2])
       quad(a, a0, a1, b1, b0, col)
-      tri(a, pos(x, y, z), a1, a0, col)
-      tri(a, pos(x, y + h, z), b0, b1, col)
+      tri(a, pos(x, y, z), a0, a1, col)
+      tri(a, pos(x, y + h, z), b1, b0, col)
     }
   }
   function cone(a, x, y, z, r0, r1, h, col, sides = 8) {
