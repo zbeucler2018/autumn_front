@@ -12,7 +12,7 @@
   function screw(c,x,y,r=3){circle(c,x,y+1,r+1,ink);circle(c,x,y,r,'#727b7e');line(c,ink,1,x-r*.62,y-r*.62,x+r*.62,y+r*.62)}
   function gauge(c,x,y,r,label,value,min,max,col=amber){
     circle(c,x,y,r+6,ink);circle(c,x,y,r+3,'#4b555b');circle(c,x,y,r,'#0b1119');circle(c,x-1,y-1,r-2,'#78817d',1);circle(c,x+1,y+2,r-4,'#020710',2);for(let a of[-2.35,-.78,.78,2.35])screw(c,x+Math.cos(a)*(r+3),y+Math.sin(a)*(r+3),2);
-    for(let i=0;i<=10;i++){const a=(-2.35+i*.47), danger=i>8;line(c,danger?red:pale,danger?2:1.3,x+Math.cos(a)*(r-8),y+Math.sin(a)*(r-8),x+Math.cos(a)*(r-3),y+Math.sin(a)*(r-3));}
+    for(let i=0;i<=10;i++){const a=(-2.35+i*.47), danger=i>8;line(c,danger?red:pale,danger?2:1.3,x+Math.cos(a)*(r-8),y+Math.sin(a)*(r-8),x+Math.cos(a)*(r-3),y+Math.sin(a)*(r-3));if(i%2===0)text(c,String(Math.round(min+(max-min)*i/10)),x+Math.cos(a)*(r-21),y+Math.sin(a)*(r-21),7,'#a7afa8');}
     const f=clamp((value-min)/(max-min)); const a=-2.35+f*4.7;
     line(c,ink,5,x,y,x+Math.cos(a)*(r-12),y+Math.sin(a)*(r-12));line(c,col,2,x,y,x+Math.cos(a)*(r-12),y+Math.sin(a)*(r-12));circle(c,x,y,4,'#9aa1a1');circle(c,x,y,2,ink);
     text(c,label,x,y+r*.48,Math.max(9,r*.19),pale);text(c,String(Math.round(value)).padStart(3,'0'),x,y-r*.25,Math.max(10,r*.22),col);
@@ -83,8 +83,8 @@
     // Center console, switches, and a readable digital status strip.
     box(c,424,388,152,172,'#29343d');box(c,433,397,134,154,'#10171e');
     text(c,(state.type||'jeep').toUpperCase(),500,416,16,amber);text(c,`THR ${Math.round(throttle*100)}%`,500,441,14,mint);text(c,`SPD ${Math.round(speed)}`,500,466,14,pale);text(c,`HULL ${Math.round(health*100)}%`,500,491,14,health<.3?red:mint);
-    if(state.type==='boat'){box(c,442,500,116,42,'#10262d');text(c,'BILGE  OK',500,514,10,mint);text(c,'DEPTH  018 M',500,534,10,pale);}
-    if(state.type==='tank'){box(c,442,500,116,42,'#252a2c');text(c,'ARMOR  READY',500,514,10,mint);text(c,'TRACK  L / R',500,534,10,pale);}
+    if(state.type==='boat'){box(c,442,500,116,42,'#10262d');text(c,health<.3?'HULL WARNING':'BILGE  OK',500,514,10,health<.3?red:mint);text(c,`DEPTH ${Math.round(state.depth||0)} M`,500,534,10,pale);}
+    if(state.type==='tank'){box(c,442,500,116,42,'#252a2c');text(c,state.cooldown>0?'LOADING':'GUN READY',500,514,10,state.cooldown>0?amber:mint);text(c,`ARMOR ${Math.round(health*100)}%`,500,534,10,pale);}
     for(let i=0;i<5;i++){const on=i<Math.ceil(throttle*5);box(c,449+i*22,516,15,14,on?amber:'#2e3740');screw(c,456+i*22,543,2);}
     // Recessed ancillary panels: radio, switch guards and warning annunciators.
     for(let px of[128,690]){box(c,px,548,182,48,'#090f17');line(c,'#56616a',1,px,596,px,548,px+182,548);for(let i=0;i<4;i++){let xx=px+24+i*43;box(c,xx-13,558,26,24,'#313b43');box(c,xx-8,562,16,15,'#0a1018');line(c,'#9a9c91',3,xx,575,xx+2,563);screw(c,xx-10,553,1.5);text(c,['LTS','PUMP','AUX','IGN'][i],xx,590,7,pale);}}

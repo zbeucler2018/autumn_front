@@ -160,7 +160,7 @@
     if (!treeClear(q[0], q[1])) continue
     nearTrees.push({ x: q[0], z: q[1], scale: .86 + (nearTrees.length % 3) * .08, heading: (nearTrees.length * 1.7) % (Math.PI * 2), kind: nearTrees.length % 4 })
   }
-  for (const t of nearTrees) obstacles.push({ x: t.x, z: t.z, w: 2.4 * t.scale, d: 2.4 * t.scale, h: 8 * t.scale, heading: t.heading, kind: 'tree-trunk' })
+  for (const t of nearTrees) obstacles.push({ x: t.x, z: t.z, w: .76 * t.scale, d: .76 * t.scale, h: 7.2 * t.scale, heading: t.heading, kind: 'tree-trunk' })
   for (const q of [[-287, 103], [0, 83], [280, -57], [-470, -335]]) obstacles.push({ x: q[0], z: q[1], w: 13, d: 3, h: 2, heading: 0, kind: 'sandbags' })
   // Fence rails and posts preserve the central field gates shown by scene.js.
   for (const q of [[-410, 194, 56, .1, 5], [-350, 280, 48, .1, 5], [292, 146, 34, .15, 4], [-185, 150, 28, 1.55, 4]]) {
