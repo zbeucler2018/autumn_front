@@ -1,0 +1,271 @@
+'use strict';
+
+// Authored Meridian Coast set dressing.  Every mesh uses interleaved
+// position/normal/rgb floats, matching the Amber Skies WebGL vertex layout.
+(function (root) {
+  const M = Math, sin = M.sin, cos = M.cos, TAU = M.PI * 2
+  const C = {
+    wall: [.48, .30, .30], wallLight: [.63, .39, .34], plaster: [.68, .50, .46],
+    trim: [.88, .59, .43], roof: [.18, .14, .22], roofLit: [.30, .20, .25],
+    wood: [.31, .20, .23], woodLight: [.56, .34, .27], stone: [.34, .32, .40],
+    stoneLight: [.53, .48, .49], window: [.23, .48, .57], windowGlow: [.92, .55, .37],
+    road: [.20, .18, .26], roadEdge: [.43, .31, .33], sand: [.72, .52, .39],
+    grass: [.24, .36, .28], reed: [.37, .46, .29], iron: [.14, .15, .22],
+    leafRed: [.67, .17, .20], leafOrange: [.90, .35, .13], leafGold: [.95, .62, .19],
+    leafPlum: [.36, .16, .26], leafGreen: [.18, .34, .27]
+  }
+  const id = (a) => a instanceof Float32Array ? a : new Float32Array(a)
+  const clamp = (v, a, b) => M.max(a, M.min(b, v))
+  const basis = (h, scale = 1) => {
+    const x = cos(h) * scale, z = sin(h) * scale
+    return [[x, 0, -z], [0, scale, 0], [z, 0, x]]
+  }
+  const ident = () => [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+  const pos = (x, y, z) => [x, y, z]
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+  const unit = (v) => { const l = M.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l] }
+  function tri(a, p, q, r, col) {
+    const n = unit(cross(sub(q, p), sub(r, p)))
+    for (const v of [p, q, r]) a.push(v[0], v[1], v[2], n[0], n[1], n[2], col[0], col[1], col[2])
+  }
+  function quad(a, p, q, r, s, col) { tri(a, p, q, r, col); tri(a, p, r, s, col) }
+  function box(a, x, y, z, w, h, d, col) {
+    const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, y1 = y + h
+    quad(a, pos(x0, y, z0), pos(x1, y, z0), pos(x1, y1, z0), pos(x0, y1, z0), col)
+    quad(a, pos(x1, y, z1), pos(x0, y, z1), pos(x0, y1, z1), pos(x1, y1, z1), col)
+    quad(a, pos(x0, y, z1), pos(x0, y, z0), pos(x0, y1, z0), pos(x0, y1, z1), col)
+    quad(a, pos(x1, y, z0), pos(x1, y, z1), pos(x1, y1, z1), pos(x1, y1, z0), col)
+    quad(a, pos(x0, y1, z0), pos(x1, y1, z0), pos(x1, y1, z1), pos(x0, y1, z1), col)
+    quad(a, pos(x0, y, z1), pos(x1, y, z1), pos(x1, y, z0), pos(x0, y, z0), col)
+  }
+  function cylinder(a, x, y, z, r, h, col, sides = 8) {
+    for (let i = 0; i < sides; i++) {
+      const p = i / sides * TAU, q = (i + 1) / sides * TAU
+      const a0 = pos(x + cos(p) * r, y, z + sin(p) * r), a1 = pos(x + cos(q) * r, y, z + sin(q) * r)
+      const b0 = pos(a0[0], y + h, a0[2]), b1 = pos(a1[0], y + h, a1[2])
+      quad(a, a0, a1, b1, b0, col)
+      tri(a, pos(x, y, z), a1, a0, col)
+      tri(a, pos(x, y + h, z), b0, b1, col)
+    }
+  }
+  function cone(a, x, y, z, r0, r1, h, col, sides = 8) {
+    for (let i = 0; i < sides; i++) {
+      const p = i / sides * TAU, q = (i + 1) / sides * TAU
+      const a0 = pos(x + cos(p) * r0, y, z + sin(p) * r0), a1 = pos(x + cos(q) * r0, y, z + sin(q) * r0)
+      const b0 = pos(x + cos(p) * r1, y + h, z + sin(p) * r1), b1 = pos(x + cos(q) * r1, y + h, z + sin(q) * r1)
+      quad(a, a0, a1, b1, b0, col); tri(a, pos(x, y, z), a1, a0, col)
+    }
+  }
+  function roof(a, w, d, y, rise, col, trim) {
+    const x = w / 2, z = d / 2
+    const ridge0 = pos(0, y + rise, -z), ridge1 = pos(0, y + rise, z)
+    quad(a, pos(-x, y, -z), pos(0, y + rise, -z), ridge1, pos(-x, y, z), col)
+    quad(a, pos(0, y + rise, -z), pos(x, y, -z), pos(x, y, z), ridge1, col)
+    quad(a, pos(-x, y, z), ridge1, ridge0, pos(-x, y, -z), trim)
+    quad(a, ridge1, pos(x, y, z), pos(x, y, -z), ridge0, trim)
+    box(a, 0, y + rise - .42, 0, .78, .52, d + .8, trim)
+  }
+  function sphere(a, x, y, z, r, col, bands = 5, sides = 8) {
+    for (let j = 0; j < bands; j++) {
+      const p0 = -M.PI / 2 + j / bands * M.PI, p1 = -M.PI / 2 + (j + 1) / bands * M.PI
+      for (let i = 0; i < sides; i++) {
+        const q0 = i / sides * TAU, q1 = (i + 1) / sides * TAU
+        const v = (p, q) => pos(x + cos(p) * cos(q) * r, y + sin(p) * r, z + cos(p) * sin(q) * r)
+        quad(a, v(p0, q0), v(p0, q1), v(p1, q1), v(p1, q0), col)
+      }
+    }
+  }
+  function mesh(a) { return id(a) }
+  function object(meshData, x, y, z, heading = 0, radius = 8, kind = 'prop', scale = 1) {
+    return { mesh: meshData, o: [x, y, z], m: basis(heading, scale), radius, kind }
+  }
+  function groundAt(ground, x, z) {
+    try { const v = ground && ground(x, z); if (Number.isFinite(v)) return v } catch (e) {}
+    return root.AFMap && root.AFMap.height ? root.AFMap.height(x, z, 18) : 18
+  }
+
+  function buildingMesh(b) {
+    const a = [], w = b.w, d = b.d, h = b.h
+    const plaster = b.kind === 'chapel' ? C.plaster : (b.kind === 'barn' ? C.wood : C.wall)
+    box(a, 0, 0, 0, w, h, d, plaster)
+    box(a, -w / 2 - .18, .3, -d / 2 - .1, .36, h - .4, .25, C.trim)
+    box(a, w / 2 + .18, .3, -d / 2 - .1, .36, h - .4, .25, C.trim)
+    roof(a, w + .8, d + .8, h, b.kind === 'chapel' ? 7 : 5.4, C.roof, C.roofLit)
+    // Front windows, mullions, and a recessed doorway give each silhouette a
+    // readable human scale at the tactical camera height.
+    const winW = b.kind === 'barn' ? 2.4 : 3.4, winH = b.kind === 'chapel' ? 5.5 : 3.1
+    const rows = b.kind === 'barn' ? 2 : (w > 35 ? 3 : 2)
+    for (let i = 0; i < rows; i++) {
+      const xx = (i - (rows - 1) / 2) * (w / (rows + .2))
+      box(a, xx, h * .46, -d / 2 - .16, winW, winH, .22, C.window)
+      box(a, xx, h * .46 + winH / 2 - .13, -d / 2 - .31, winW + .28, .18, .12, C.trim)
+      box(a, xx, h * .46 - .05, -d / 2 - .31, .14, winH + .22, .12, C.trim)
+    }
+    box(a, 0, .05, -d / 2 - .21, b.kind === 'chapel' ? 3.2 : 2.8, h * .44, .42, C.wood)
+    box(a, 0, .18, -d / 2 - .46, b.kind === 'chapel' ? 3.6 : 3.2, .16, 1.2, C.trim)
+    if (b.kind !== 'barn') {
+      box(a, -w * .28, .02, d / 2 + .2, .22, h * .7, .22, C.trim)
+      box(a, w * .28, .02, d / 2 + .2, .22, h * .7, .22, C.trim)
+      box(a, 0, h * .38, d / 2 + .2, w * .62, .16, .2, C.trim)
+    }
+    // Roof shingles are authored as alternating narrow bands, which catch the
+    // renderer's violet shadow tint and keep the roof from reading as a cube.
+    for (let i = 0; i < 5; i++) {
+      const yy = h + .5 + i * .86
+      const span = w * (1 - i / 6) + .6
+      box(a, -span * .22, yy, -d * .18, span * .48, .13, .34, C.roofLit)
+      box(a, span * .22, yy, d * .18, span * .48, .13, .34, C.roofLit)
+    }
+    if (b.kind !== 'boathouse' && b.kind !== 'guard') {
+      box(a, w * .27, h + 1.2, d * .12, 2.3, 3.2, 2.3, C.stone)
+      box(a, w * .27, h + 4.2, d * .12, 2.8, .32, 2.8, C.stoneLight)
+    }
+    if (b.kind === 'chapel') {
+      cylinder(a, 0, h + 7.0, -d / 2 - .15, .72, 5.2, C.trim, 6)
+      box(a, 0, h + 11.6, -d / 2 - .15, .18, 2.8, .18, C.trim)
+      box(a, 0, h + 12.7, -d / 2 - .15, 1.7, .18, .18, C.trim)
+    }
+    if (b.kind === 'boathouse') {
+      box(a, 0, 1.2, -d / 2 - 1.1, w * .72, .18, 2.2, C.woodLight)
+      box(a, -w * .3, 1.25, -d / 2 - 1.8, .18, 1.7, .18, C.iron)
+      box(a, w * .3, 1.25, -d / 2 - 1.8, .18, 1.7, .18, C.iron)
+    }
+    return mesh(a)
+  }
+
+  function treeMesh(kind) {
+    const a = [], leaf = kind === 0 ? C.leafOrange : (kind === 1 ? C.leafRed : (kind === 2 ? C.leafGold : C.leafPlum))
+    cylinder(a, 0, 0, 0, 1.05, 8.5, C.wood, 7)
+    cylinder(a, -.1, 5.8, 0, .38, 6.8, C.woodLight, 6)
+    cylinder(a, .1, 5.2, .1, .25, 4.8, C.wood, 6)
+    for (const q of [[0, 10, 0, 6.7], [-3.6, 13, .2, 4.7], [3.5, 13, -.4, 4.9], [-.5, 16, 0, 4.2], [0, 19, 0, 3.0]]) sphere(a, q[0], q[1], q[2], q[3], leaf, 4, 8)
+    for (const q of [[-2.8, 12.8, 2.7], [2.2, 14, 2.4], [-1, 17.2, -2.4], [2.5, 17.5, -.8]]) sphere(a, q[0], q[1], q[2], 1.15, kind === 2 ? C.leafOrange : C.leafGold, 3, 7)
+    return mesh(a)
+  }
+
+  function roadMesh(width, len) {
+    const a = []
+    box(a, 0, 0, 0, width, .32, len, C.road)
+    box(a, -width * .47, .32, 0, .42, .06, len, C.roadEdge)
+    box(a, width * .47, .32, 0, .42, .06, len, C.roadEdge)
+    for (let z = -len / 2 + 5; z < len / 2; z += 11) box(a, 0, .34, z, .34, .045, 4.8, C.sand)
+    return mesh(a)
+  }
+  function fenceMesh(length, posts = 4) {
+    const a = []
+    for (let i = 0; i < posts; i++) box(a, -length / 2 + i * length / (posts - 1), 0, 0, .34, 2.1 + (i % 2) * .3, .34, C.wood)
+    box(a, 0, 1.25, 0, length, .22, .22, C.woodLight)
+    box(a, 0, .58, 0, length, .18, .2, C.woodLight)
+    return mesh(a)
+  }
+  function rockMesh(size = 1) {
+    const a = []
+    sphere(a, 0, size * .6, 0, size, C.stone, 3, 7)
+    box(a, 0, size * 1.05, 0, size * 1.2, .12, size * .7, C.stoneLight)
+    return mesh(a)
+  }
+  function dockMesh() {
+    const a = []
+    box(a, 0, 0, 0, 7.2, .38, 34, C.woodLight)
+    for (let z = -15; z <= 15; z += 3.2) box(a, 0, .2, z, 7.5, .11, .16, C.wood)
+    for (const x of [-2.8, 2.8]) for (const z of [-13, 13]) cylinder(a, x, -4.5, z, .35, 4.7, C.wood, 7)
+    for (const z of [-13, 13]) { box(a, -3.8, 1.0, z, .24, 1.8, .24, C.iron); box(a, 3.8, 1.0, z, .24, 1.8, .24, C.iron) }
+    return mesh(a)
+  }
+  function sandbagWall(length, bags = 7) {
+    const a = []
+    for (let i = 0; i < bags; i++) {
+      const x = -length / 2 + (i + .5) * length / bags
+      sphere(a, x, .65, 0, .72, C.sand, 4, 7); sphere(a, x, 1.72, .04, .67, C.sand, 4, 7)
+    }
+    return mesh(a)
+  }
+  function grassMesh() {
+    const a = []
+    for (let i = 0; i < 12; i++) {
+      const x = (i % 4 - 1.5) * .45, z = (M.floor(i / 4) - 1) * .42, h = .9 + (i % 3) * .22
+      tri(a, pos(x, 0, z), pos(x - .16, h, z), pos(x + .06, h * .72, z), C.grass)
+      tri(a, pos(x, 0, z), pos(x + .2, h * .82, z + .04), pos(x - .03, h, z), C.reed)
+    }
+    return mesh(a)
+  }
+  function soldierMesh() {
+    const a = []
+    box(a, 0, .9, 0, 1.25, 2.4, .72, C.wood)
+    sphere(a, 0, 3.85, 0, .52, C.plaster, 4, 8)
+    box(a, 0, 4.25, 0, 1.08, .22, .92, C.leafPlum)
+    box(a, -.76, 1.05, .04, .32, 1.9, .34, C.woodLight); box(a, .76, 1.05, .04, .32, 1.9, .34, C.woodLight)
+    box(a, -.32, -.95, .02, .36, 1.9, .46, C.iron); box(a, .32, -.95, .02, .36, 1.9, .46, C.iron)
+    return mesh(a)
+  }
+  function rifleMesh() { const a = []; box(a, 0, 0, 0, .18, .18, 2.5, C.iron); box(a, 0, .18, -.42, .3, .24, .76, C.wood); box(a, 0, .1, .86, .1, .38, .2, C.iron); return mesh(a) }
+
+  function build(ground, renderer) {
+    const staticObjects = [], map = root.AFMap || { buildings: [], roads: [], obstacles: [] }
+    const add = (m, x, z, y = groundAt(ground, x, z), h = 0, r = 8, kind = 'prop', scale = 1) => staticObjects.push(object(m, x, y, z, h, r, kind, scale))
+    const buildingMeshes = new Map()
+    for (const b of map.buildings) {
+      const m = buildingMeshes.get(b.kind) || buildingMesh(b); buildingMeshes.set(b.kind, m)
+      add(m, b.x, b.z, M.max(0, groundAt(ground, b.x, b.z) + .1), b.heading, M.max(b.w, b.d) * .75, 'building')
+    }
+    for (const road of map.roads) for (let i = 1; i < road.points.length; i++) {
+      const a = road.points[i - 1], b = road.points[i], dx = b[0] - a[0], dz = b[1] - a[1]
+      const len = M.hypot(dx, dz), heading = M.atan2(dz, dx), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2
+      add(roadMesh(road.width, len), x, z, groundAt(ground, x, z) + .18, heading, len * .55, 'road')
+    }
+    // Airstrip and its faded center dashes.
+    add(roadMesh(26, 220), -520, -275, groundAt(ground, -520, -275) + .2, .78, 120, 'airstrip')
+    for (const b of map.buildings) if (b.kind === 'guard') add(sandbagWall(18), b.x, b.z - 15, groundAt(ground, b.x, b.z - 15) + .2, b.heading, 14, 'sandbags')
+
+    // A deterministic ring of orchards and shoreline woodland.  Trees are
+    // physical authored meshes near the action; the original billboard grove
+    // still fills the far range.
+    const treeKinds = [treeMesh(0), treeMesh(1), treeMesh(2), treeMesh(3)]
+    let seed = 812731
+    const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296)
+    let trees = 0
+    for (let i = 0; i < 230 && trees < 104; i++) {
+      const x = -650 + random() * 1260, z = -430 + random() * 900
+      if (map.forestMask && map.forestMask(x, z) === 0) continue
+      let clear = true
+      for (const b of map.buildings) if (((x - b.x) / (b.w * .7)) ** 2 + ((z - b.z) / (b.d * .7)) ** 2 < 1) clear = false
+      if (!clear) continue
+      const s = .78 + random() * .4, y = groundAt(ground, x, z)
+      add(treeKinds[i % treeKinds.length], x, z, y, random() * TAU, 8 * s, 'tree', s); trees++
+    }
+    // Orchard rails and a few explicit field gates make the settlement read as
+    // occupied without placing collision blockers over the route.
+    add(fenceMesh(56, 5), -410, 194, groundAt(ground, -410, 194), .1, 31, 'fence')
+    add(fenceMesh(48, 5), -350, 280, groundAt(ground, -350, 280), .1, 27, 'fence')
+    add(fenceMesh(34, 4), 292, 146, groundAt(ground, 292, 146), .15, 20, 'fence')
+    add(fenceMesh(28, 4), -185, 150, groundAt(ground, -185, 150), 1.55, 17, 'fence')
+
+    const dock = dockMesh()
+    add(dock, 424, 215, 1.15, 0, 24, 'dock')
+    add(dock, 510, 78, 1.0, M.PI / 2, 24, 'dock')
+    // Reeds, boulders, and shore lamps mark the waterline without changing the
+    // water shader's continuous lake surface.
+    const rock = rockMesh(1)
+    for (const q of [[280, 185, 1.5], [328, 214, 1.0], [474, 196, 1.4], [515, 121, 1.2], [200, 108, 1.0], [-240, 302, 1.4], [-70, -108, 1.0], [174, -135, 1.3]]) add(rock, q[0], q[1], groundAt(ground, q[0], q[1]) + .05, 0, q[2] * 1.4, 'rock', q[2])
+    const reed = grassMesh()
+    for (const q of [[250, 190], [295, 218], [350, 226], [465, 175], [500, 115], [190, 100], [420, 155], [520, 40], [-50, 330], [-430, 320]]) add(reed, q[0], q[1], M.max(0, groundAt(ground, q[0], q[1])), random() * TAU, 4, 'grass', 1.2)
+    for (const q of [[-287, 80], [0, 60], [280, -80]]) add(sandbagWall(13), q[0], q[1] + 23, groundAt(ground, q[0], q[1] + 23) + .25, .0, 11, 'sandbags')
+
+    const soldier = soldierMesh(), rifle = rifleMesh()
+    return {
+      staticObjects,
+      meshes: { soldier, rifle, lmg: rifle, pistol: rifle },
+      // Root may use this when it wants articulated infantry.  It is deliberately
+      // self-contained and does not read gameplay state.
+      soldierParts(entity, time) {
+        const x = Number(entity && (entity.x ?? entity.o?.[0])) || 0, z = Number(entity && (entity.z ?? entity.o?.[2])) || 0
+        const y = Number(entity && (entity.y ?? entity.o?.[1])) || groundAt(ground, x, z), h = Number(entity && (entity.heading ?? entity.h)) || 0
+        const stride = sin((Number(time) || 0) * 8 + x * .02) * .16
+        return [{ mesh: soldier, o: [x, y, z], m: basis(h), radius: 2.2 }, { mesh: rifle, o: [x + sin(h) * .48, y + 2.1, z + cos(h) * .48], m: basis(h), radius: 1.4 }, { mesh: grassMesh(), o: [x, y + stride, z], m: ident(), radius: 1.5 }]
+      }
+    }
+  }
+
+  root.AFScene = { build, helpers: { buildingMesh, treeMesh, roadMesh } }
+})(typeof self !== 'undefined' ? self : globalThis)
