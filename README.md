@@ -29,24 +29,35 @@ Select **Game mode → Solo sandbox** on the deployment screen. You start alone 
 
 Press **D-pad right** while playing to spawn an enemy soldier on nearby navigable land (up to 16 active enemies). Enemies fight back but do not automatically respawn after death. **Menu / Options → Spawn enemy / Clear enemies** provides the same tools through the controller menu. Keyboard fallback: N spawns, Escape pauses. **Change mode / Deployment** returns to setup and resets the session; **Restart match** resets the current mode.
 
-## Controller controls
+## Controller controls — BF3 PS3 default
 
-The deployment screen, pause menu, sandbox tools and result screen all support controller navigation. Prompts switch automatically between Xbox and PlayStation labels. Disconnecting a controller pauses play.
+The default mapping now follows Battlefield 3's PS3 layout for implemented actions, including its different infantry and vehicle shoulder controls. MCON uses the same physical positions in its default **X-Input** mode; leave the Nintendo face-button swap disabled. The game shows MCON labels alongside their PS3 equivalents when the device identifies as MCON. DS4 mode also works when the browser exposes a standard gamepad mapping. No physical MCON was available for validation.
 
-| Context | Controls (Xbox / PlayStation) |
-| --- | --- |
-| Menus | D-pad or left stick navigate; left/right adjust options and volume; A / ✕ select; B / ○ resume from pause |
-| Infantry | Left stick move, right stick aim, L3 sprint, A / ✕ jump, B / ○ toggle crouch |
-| Weapons | RT / R2 fire, LT / L2 aim, X / □ reload |
-| Weapon selection | D-pad up primary, down LMG, left pistol |
-| Interaction | Y / △ enter/exit; in flight, eject with parachute |
-| Vehicles | Left stick drive/steer, right stick aim, RT / R2 fire, RB / R1 brake |
-| Cameras | View / Create switches chase/interior |
-| Fighter | Left stick pitch/bank, right stick throttle/yaw, LB / L1 afterburner, RT / R2 missile |
-| Sandbox | D-pad right spawns an enemy; pause menu also offers Clear enemies |
-| General | Menu / Options pauses/resumes; volume and mute in the pause menu |
+| Action | PS3 | MCON (standard layout) |
+| --- | --- | --- |
+| Move / look | Left / right stick | Left / right stick |
+| Sprint | Click L3 while moving forward | Click left stick |
+| Crouch / stand | Click R3 | Click right stick |
+| Jump | ✕ | A |
+| Infantry aim / fire | L1 / R1 | LB / RB |
+| Reload | □ | X |
+| Primary / sidearm | △ | Y |
+| Enter / exit / eject | ○ | B |
+| Vehicle accelerate / brake-reverse | R2 / L2 | RT / LT |
+| Vehicle steer / aim | Left / right stick | Left / right stick |
+| Vehicle fire | L1 | LB |
+| Vehicle camera | R3 | Click right stick |
+| Jet pitch / bank | Right stick (pull back to climb) | Right stick |
+| Jet yaw | Left stick horizontal | Left stick horizontal |
+| Jet throttle up / down | R2 / L2 | RT / LT |
+| Jet afterburner toggle | L3 | Click left stick |
+| Pause / resume | Start | Menu |
 
-Controller-only menu and gameplay flows were verified using an emulated standard gamepad. Physical controller hardware and an actual iPhone/Safari device were not available for validation. Browser autoplay restrictions may require an initial click or tap for audio.
+Menus: D-pad or left stick navigates; left/right adjusts options and volume; ✕ / A selects; ○ / B resumes from pause. Disconnecting pauses play. **Sandbox extension:** D-pad right spawns an enemy; the pause menu provides Clear enemies. Select/View is reserved rather than changing cameras. Choose Assault or Support at deployment to set the primary weapon.
+
+Prone, vaulting, grenades, knife, gadgets, spotting, alternate vehicle weapons and seat switching are not implemented; this is a mapping of available actions, not a complete reproduction of BF3 mechanics. Infantry L2/LT and R2/RT are reserved for grenade/melee rather than assigned unrelated actions. Vehicle R1/RB is reserved for future countermeasures. Browser autoplay restrictions may require an initial click or tap for audio.
+
+References: [EA's PS3 manual, pages 3–5](https://eaassets-a.akamaihd.net/eahelp/manuals/battlefield-3-manuals_Sony%20Playstation%203.pdf), [official guide author's flight tutorial](https://primagames.com/news/battlefield-3-how-fly), [Ohsnap MCON input modes](https://ohsnap.com/pages/mcon-tutorial).
 
 Keyboard/mouse remain available: WASD move, mouse aim, Shift sprint, Ctrl/Z crouch, Space jump/brake, left/right mouse fire/aim, R reload, 1–3 weapons, F enter/exit, C camera, Escape pause, M mute, N sandbox enemy. Fighter: W/S pitch, A/D bank, Q/E yaw, T/G throttle, Shift afterburner. Touch uses the left thumb pad, world dragging to aim and labeled action buttons.
 
@@ -63,6 +74,7 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/playwright npx playwright install chromium
 PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/gameplay.mjs
 PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/vehicle-ai.mjs
 PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/controller-native.mjs
+PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/bf3-mcon.mjs
 PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/sandbox.mjs
 node tests/physics-probe.mjs
 node tests/navigation-probe.mjs

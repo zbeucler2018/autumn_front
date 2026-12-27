@@ -1,7 +1,7 @@
 /* Desktop, controller and dual-stick touch share the same action state. */
-const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0,y:0,lookX:0,lookY:0},touch:{x:0,y:0},prior:[],touchLook:null,controller:false,padId:'',menuMode:null,menuFocus:null,navHeld:0,navTimer:0,crouchToggle:false,
+const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0,y:0,lookX:0,lookY:0},touch:{x:0,y:0},prior:[],touchLook:null,controller:false,padId:'',menuMode:null,menuFocus:null,navHeld:0,navTimer:0,crouchToggle:false,sprintToggle:false,boostToggle:false,
  down(code){return !!this.keys[code]},take(code){let b=this.pressed.has(code);this.pressed.delete(code);return b},
- clear(){this.crouchToggle=false;if(globalThis.AFGame?.mode==='play')document.activeElement?.blur();this.keys={};this.pressed.clear();this.fire=this.aim=false;this.mx=this.my=0;this.touch.x=this.touch.y=0},
+ clear(){this.crouchToggle=this.sprintToggle=this.boostToggle=false;this.padFire=this.padAim=false;if(globalThis.AFGame?.mode==='play')document.activeElement?.blur();this.keys={};this.pressed.clear();this.fire=this.aim=false;this.mx=this.my=0;this.touch.x=this.touch.y=0},
  lock(){if(this.controller)return;try{world.requestPointerLock?.()?.catch?.(()=>{})}catch{}},
  poll(dt){let p;try{p=[...navigator.getGamepads()].find(x=>x?.connected)}catch{}const a=this.pad;a.x=a.y=a.lookX=a.lookY=0;if(!p){this.padFire=this.padAim=false;for(let k of ['PadCrouch','PadSprint','PadBoost','PadBrake'])this.keys[k]=false;this.prior=[];if(this.connected&&globalThis.AFGame?.mode==='play'){pause();notice('CONTROLLER DISCONNECTED • RECONNECT TO RESUME',4)}this.connected=false;return;}
  this.connected=true;this.padId=p.id;
@@ -10,12 +10,23 @@ const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0
  if(b.some(Boolean)||p.axes.some(x=>Math.abs(x)>.25)){this.controller=true;document.body.dataset.input='controller';}
  if(this.controller&&globalThis.AFGame?.mode!=='play'){this.padFire=this.padAim=false;this.keys.PadCrouch=this.keys.PadSprint=this.keys.PadBoost=this.keys.PadBrake=false;this.menuPoll(dt,b,edge,p.axes);a.x=a.y=a.lookX=a.lookY=0;this.prior=b;return;}
  this.menuMode=null;document.querySelectorAll('.pad-focus').forEach(e=>e.classList.remove('pad-focus'));
- if(edge(1))this.crouchToggle=!this.crouchToggle;
- this.padFire=!!b[7];this.padAim=!!b[6];this.keys.PadCrouch=this.crouchToggle;this.keys.PadSprint=!!b[10];this.keys.PadBoost=!!b[4];this.keys.PadBrake=!!b[5];
- for(let [i,key] of [[0,'Space'],[2,'KeyR'],[3,'KeyF'],[8,'KeyC'],[9,'Escape'],[12,'Digit1'],[13,'Digit2'],[14,'Digit3'],[15,'KeyN']])if(edge(i))this.pressed.add(key);
+ // BF3 PS3 default: shoulder fire/aim on foot; trigger throttle in vehicles.
+ const vehicle=globalThis.AFGame?.vehicle,jet=vehicle?.type==='jet';
+ if(edge(11)){if(vehicle)this.pressed.add('KeyC');else this.crouchToggle=!this.crouchToggle;}
+ if(edge(10)){if(jet)this.boostToggle=!this.boostToggle;else this.sprintToggle=!this.sprintToggle;}
+ this.padFire=!!b[vehicle?4:5];this.padAim=!vehicle&&!!b[4];
+ if(!vehicle&&(a.y<.2||this.padAim||this.crouchToggle))this.sprintToggle=false;
+ this.keys.PadCrouch=!vehicle&&this.crouchToggle;this.keys.PadSprint=!vehicle&&this.sprintToggle;
+ this.keys.PadBoost=jet?this.boostToggle:!!vehicle&&!!b[10];this.keys.PadBrake=false;
+ if(vehicle){const throttle=(p.buttons[7]?.value||0)-(p.buttons[6]?.value||0);
+   if(jet){a.x=ax(2);a.y=ax(3);a.lookX=ax(0);a.lookY=throttle;}
+   else a.y=throttle;
+ }
+ for(let [i,key] of [[0,'Space'],[1,'KeyF'],[2,'KeyR'],[9,'Escape'],[15,'KeyN']])if(edge(i))this.pressed.add(key);
+ if(!vehicle&&edge(3))this.pressed.add(globalThis.AFGame.player.weapon==='pistol'?'Digit1':'Digit3');
  this.prior=b;
  },
- label(button){const ps=/dualsense|dualshock|playstation|054c/i.test(this.padId);return (ps?{a:'✕',b:'○',x:'□',y:'△',lt:'L2',rt:'R2',lb:'L1',rb:'R1',view:'Create',menu:'Options'}:{a:'A',b:'B',x:'X',y:'Y',lt:'LT',rt:'RT',lb:'LB',rb:'RB',view:'View',menu:'Menu'})[button]||button;},
+ label(button){const ps=/dualsense|dualshock|playstation|054c/i.test(this.padId),mcon=/mcon|ohsnap/i.test(this.padId);const xbox={a:'A',b:'B',x:'X',y:'Y',lt:'LT',rt:'RT',lb:'LB',rb:'RB',view:'View',menu:'Menu'},sony={a:'✕',b:'○',x:'□',y:'△',lt:'L2',rt:'R2',lb:'L1',rb:'R1',view:'Select',menu:'Start'};return mcon?(xbox[button]&&sony[button]?xbox[button]+'/'+sony[button]:button):(ps?sony:xbox)[button]||button;},
  menuPoll(dt,b,edge,axes){
  const G=globalThis.AFGame;if(!G||!['menu','paused','ended'].includes(G.mode))return;
  const panel=document.getElementById(G.mode==='menu'?'deploy':G.mode==='paused'?'pausePanel':'result');
