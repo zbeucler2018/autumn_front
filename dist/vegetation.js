@@ -19,7 +19,10 @@
     const n = unit(cross(sub(q, p), sub(r, p)))
     for (const v of [p, q, r]) a.push(v[0], v[1], v[2], n[0], n[1], n[2], c[0], c[1], c[2])
   }
-  function quad(a, p, q, r, s, c) { tri(a, p, q, r, c); tri(a, p, r, s, c) }
+  // All authored faces use counter-clockwise outside winding. This matters for
+  // the faceted light bands: an inward normal would make trunks bright on the
+  // shaded side and crowns dark toward the sun.
+  function quad(a, p, q, r, s, c) { tri(a, p, r, q, c); tri(a, p, s, r, c) }
   function cylinder(a, x, y, z, radius, height, c, sides = 7) {
     for (let i = 0; i < sides; i++) {
       const p = i / sides * TAU, q = (i + 1) / sides * TAU
@@ -83,7 +86,7 @@
     return a
   }
   function shadowMesh() {
-    const a = [], c = [.34, .32, .42]
+    const a = [], c = [.42, .40, .48]
     for (let i = 0; i < 12; i++) {
       const p = i / 12 * TAU, q = (i + 1) / 12 * TAU
       const r0 = 1 + .12 * M.sin(i * 2.3), r1 = 1 + .12 * M.sin((i + 1) * 2.3)
@@ -149,7 +152,7 @@
     }
     for (let i = 0; i < all.length; i += 2) {
       const t = all[i]
-      groups[5].push([t.x, t.y + .035, t.z, t.scale * .24, t.species * .71])
+      groups[5].push([t.x, t.y + .035, t.z, t.scale * .16, t.species * .71])
     }
     const stats = { total: all.length, groups: groups.slice(0, 4).map(g => g.length), cover: groups[4].length, shadows: groups[5].length, colliders: root.AFMap.obstacles.filter(o => o.kind === 'tree-trunk').length, range: 270 }
     renderer.attachVegetation({ geometries: speciesMeshes(), instances: groups, capacity: Math.max(1, ...groups.map(g => g.length)), range: 270, stats })

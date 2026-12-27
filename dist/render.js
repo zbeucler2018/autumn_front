@@ -274,7 +274,7 @@ void main(){
  vec3 leafCol=mix(tint*vec3(.60,.66,.80),tint*vec3(1.14,1.08,.88),step(.47,fleck));
  leafCol*=mix(.76,1.,smoothstep(-.22,.42,worldNorm.y));
  float barkBand=step(.5,fract(worldPos.y*2.7+n(worldPos.xz*2.3)*.35));
- vec3 bark=tint*mix(.72,1.12,barkBand)+vec3(.018,.012,.025)*max(worldNorm.y,0.);
+ vec3 bark=tint*mix(.82,1.10,barkBand)+vec3(.018,.012,.025)*max(worldNorm.y,0.);
  vec3 cover=tint*mix(.78,1.16,step(.52,grain));
  float isCover=1.-step(.72,worldPos.y);
  vec3 col=mix(bark,leafCol,leaf);
@@ -422,7 +422,7 @@ class Renderer{
     gl.attachShader(id,shader);gl.deleteShader(shader)
    }
    gl.linkProgram(id);if(!gl.getProgramParameter(id,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(id))
-   gl.useProgram(id);let out={id};for(let i=0;i<gl.getProgramParameter(id,gl.ACTIVE_UNIFORMS);i++){let name=gl.getActiveUniform(id,i).name;out[name]=gl.getUniformLocation(id,name)}return out
+   gl.useProgram(id);let out={id};for(let i=0;i<gl.getProgramParameter(id,gl.ACTIVE_UNIFORMS);i++){let name=gl.getActiveUniform(id,i).name;out[name]=gl.getUniformLocation(id,name)};['heightMap','biome','noiseMap','atlas'].forEach((name,i)=>{if(out[name])gl.uniform1i(out[name],i)});return out
   })()))
   for(const geometry of data.geometries){
    const vao=gl.createVertexArray();gl.bindVertexArray(vao)
