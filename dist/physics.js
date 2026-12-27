@@ -3,7 +3,7 @@
  */
 (function(root){
 'use strict';
-let R,world,groundFn,controller; const actors=new Map(), tags=new Map();
+let R,world,groundFn,controller,botController; const actors=new Map(), tags=new Map();
 const vec=v=>Array.isArray(v)||ArrayBuffer.isView(v)?{x:v[0],y:v[1],z:v[2]}:{x:v.x,y:v.y,z:v.z};
 const plus=(a,b)=>({x:a.x+b.x,y:a.y+b.y,z:a.z+b.z});
 const identity={x:0,y:0,z:0,w:1};
@@ -27,18 +27,19 @@ const api={
    const c=world.createCollider(R.ColliderDesc.cuboid(o.w/2,o.h/2,o.d/2).setTranslation(o.x,base+o.h/2,o.z).setRotation(q));tag(c,'obstacle-'+i,o,'obstacle');
   }
   controller=world.createCharacterController(.035);controller.enableAutostep(.45,.18,true);controller.enableSnapToGround(.35);controller.setMaxSlopeClimbAngle(Math.PI*.28);controller.setMinSlopeSlideAngle(Math.PI*.32);
+  botController=world.createCharacterController(.035);botController.enableSnapToGround(.35);botController.setMaxSlopeClimbAngle(Math.PI*.28);botController.setMinSlopeSlideAngle(Math.PI*.32);
   world.step();api.ready=true;return api;
  },
  createCharacter(id,position,entity,options={}){
   api.remove(id);const radius=options.radius||.35,height=options.height||1.8;
   const collider=world.createCollider(R.ColliderDesc.capsule(Math.max(.01,height/2-radius),radius).setTranslation(...Object.values(vec(position))));
-  const a={id,collider,entity,height,radius,kind:'character'};actors.set(id,a);tag(collider,id,entity,'character');return a;
+  const a={id,collider,entity,height,standingHeight:height,radius,crouched:false,kind:'character'};actors.set(id,a);tag(collider,id,entity,'character');return a;
  },
  createVehicle(id,position,halfExtents,entity){
   api.remove(id);const e=vec(halfExtents),p=vec(position);const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,halfExtents:e,kind:'vehicle'};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;
  },
  moveCharacter(id,delta,dt){
-  const a=actors.get(id);if(!a)return null;controller.computeColliderMovement(a.collider,vec(delta),undefined,undefined,c=>ignored(id,c));const p=plus(a.collider.translation(),controller.computedMovement());a.collider.setTranslation(p);return {...p,grounded:controller.computedGrounded()};
+  const a=actors.get(id);if(!a)return null;const control=a.entity?.player===false?botController:controller;control.computeColliderMovement(a.collider,vec(delta),undefined,undefined,c=>ignored(id,c));const p=plus(a.collider.translation(),control.computedMovement());a.collider.setTranslation(p);return {...p,grounded:control.computedGrounded()};
  },
  moveVehicle(id,delta,heading=0){
   const a=actors.get(id);if(!a)return null;const p=a.collider.translation(),d=vec(delta),q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
@@ -47,6 +48,14 @@ const api={
   // Buildings, vegetation and actors still block the entire frame's travel.
   const hit=world.castShape(p,q,d,a.collider.shape,.035,1,true,undefined,undefined,a.collider,undefined,c=>tags.get(c.handle)?.kind!=='terrain'&&ignored(id,c));
   const fraction=hit?Math.max(0,hit.time_of_impact-.002):1;const end=plus(p,{x:d.x*fraction,y:d.y*fraction,z:d.z*fraction});a.collider.setTranslation(end);a.collider.setRotation(q);return {...end,grounded:Math.abs(end.y-a.halfExtents.y-groundFn(end.x,end.z))<.6,hit:hit?{...tags.get(hit.collider.handle),normal:hit.normal1,fraction}:null};
+ },
+ setCrouch(id,on){
+  const a=actors.get(id);if(!a||a.kind!=='character')return null;
+  if(a.crouched===!!on)return {...a.collider.translation(),crouched:a.crouched,height:a.height};
+  const height=on?Math.max(a.radius*2+.1,a.standingHeight*.60):a.standingHeight;
+  const p=a.collider.translation(),next={x:p.x,y:p.y+(height-a.height)/2,z:p.z},shape=new R.Capsule(Math.max(.01,height/2-a.radius),a.radius);
+  if(!on&&world.intersectionWithShape(next,identity,shape,undefined,undefined,a.collider,undefined,c=>ignored(id,c)))return {...p,crouched:true,height:a.height,blocked:true};
+  a.collider.setShape(shape);a.collider.setTranslation(next);a.height=height;a.crouched=!!on;return {...next,crouched:a.crouched,height};
  },
  setPosition(id,p,rotation){const a=actors.get(id);if(a){a.collider.setTranslation(vec(p));if(rotation)a.collider.setRotation(rotation);} },
  setEnabled(id,on){actors.get(id)?.collider.setEnabled(on);},

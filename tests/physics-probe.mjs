@@ -31,4 +31,9 @@ const ridge=(x,z)=>Math.max(0,x*2+30);const rh=Float32Array.from({length:sn*sn},
 await P.init({RAPIER:R,heights:rh,size:sn,spacing:4,ground:ridge});
 const crash=P.sweepSphere({x:-20,y:40,z:0},{x:50,y:0,z:0},2);
 assert.equal(crash.kind,'terrain');assert(crash.fraction>0 && crash.fraction<.5);
+await P.init({RAPIER:R});P.createCharacter('crouch',{x:0,y:.94,z:0},{});P.step();
+let crouch=P.setCrouch('crouch',true);assert(crouch.crouched);assert(Math.abs(crouch.y-crouch.height/2-.04)<.001);P.step();
+const ceiling=P.world.createCollider(R.ColliderDesc.cuboid(2,.15,2).setTranslation(0,1.5,0));P.step();
+let stand=P.setCrouch('crouch',false);assert(stand.blocked&&stand.crouched,'low ceiling prevents standing');
+P.world.removeCollider(ceiling,true);P.step();stand=P.setCrouch('crouch',false);assert(!stand.crouched&&Math.abs(stand.y-.94)<.001);
 console.log('PASS: wall slide, grounded capsule, ray attribution/exclusion, sphere sweep, vehicle slope driving/building/actor collision, aircraft terrain sweep, disabled actor, asymmetric heightfield indexing.');
