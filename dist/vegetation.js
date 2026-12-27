@@ -76,9 +76,9 @@
     // Crossed, tapered blades give the near ground a readable pixel silhouette
     // without paying for a separate mesh per tuft. The flat leaf shards break
     // up the grass color with the same autumn palette as the crowns.
-    for (const [x, z, h, c] of [[-.18, 0, .72, grass], [.08, .04, .94, grassLight], [.25, -.03, .62, grass], [-.04, .16, .54, grassLight]]) {
-      quad(a, [x - .025, 0, z], [x + .025, 0, z], [x + .07, h, z + .015], [x - .06, h, z - .015], c)
-      quad(a, [x, 0, z - .025], [x, 0, z + .025], [x + .015, h, z + .07], [x - .015, h, z - .06], c)
+    for (const [x, z, h, c] of [[-.18, 0, .38, grass], [.08, .04, .56, grassLight], [.25, -.03, .34, grass], [-.04, .16, .29, grassLight]]) {
+      tri(a, [x - .025, 0, z], [x + .025, 0, z], [x + .035, h, z + .018], c)
+      tri(a, [x, 0, z - .025], [x, 0, z + .025], [x + .018, h, z + .035], c)
     }
     for (const [x, z, sx, sz, c] of [[-.32, -.24, .13, .07, [.68, .29, .16]], [.28, -.2, .11, .06, [.84, .44, .17]], [-.23, .25, .09, .06, [.47, .23, .20]], [.22, .22, .12, .055, [.76, .31, .13]]]) {
       quad(a, [x - sx, .012, z], [x, .018, z + sz], [x + sx, .012, z], [x, .008, z - sz], c)
@@ -114,7 +114,7 @@
       if (map?.buildings?.some(b => (Math.abs(x - b.x) < b.w * .9 && Math.abs(z - b.z) < b.d * .9))) continue
       const y = typeof root.ground === 'function' ? root.ground(x, z) : (map?.height ? map.height(x, z) : 18)
       if (y < 5) continue
-      out.push([x, y + .02, z, 1.05 + r * .85, r * TAU])
+      out.push([x, y + .02, z, .72 + r * .55, r * TAU])
     }
     return out
   }
