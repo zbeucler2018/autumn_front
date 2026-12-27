@@ -1,1 +1,29 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autumn Front · Credits</title><style>body{background:#182438;color:#eee1c6;font:16px/1.7 monospace;margin:40px auto;padding:0 24px;max-width:850px}h1,h2{color:#ffd07b}a{color:#9fe7da}li{margin:15px 0}small{color:#bcc7c7}</style><a href="/">← Return to battlefield</a><h1>AUTUMN FRONT</h1><p>Meridian Coast · an original offline combined-arms game, built from the project owner's Amber Skies source.</p><h2>Art and sound</h2><ul><li>Aircraft geometry, sky, terrain, water, procedural tree atlas, cockpit and effects: preserved and adapted from <strong>Amber Skies</strong>, provided by the project owner. Original Site remains unchanged.</li><li>Jeep, Light Tank and Military Boat: <a href="https://zsky2000.itch.io/low-poly-military-vehicles">Low Poly Military Vehicles</a> by <strong>Zsky (@Zsky_01)</strong>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted through scaling, axis conversion, material color conversion and mesh baking. <a href="licenses/ZSKY-LICENSE.txt">Original notice</a>. Zsky does not endorse this game.</li><li>Assault rifle and pistol: <strong>Quaternius Ultimate Gun Pack</strong>, <a href="licenses/QUATERNIUS-LICENSE.txt">CC0 1.0</a>. Adapted to game coordinates and baked vertex colors.</li><li>Soldier, LMG, environment, vehicle panels and game interface: original Autumn Front project work. Soldier movement uses procedural articulation.</li><li>Sound effects and ambience: original procedural Web Audio synthesis, extending Amber Skies audio. No music or commercial game recordings.</li></ul><h2>Software</h2><ul><li>Rapier 0.21.0: <a href="vendor/RAPIER-LICENSE">Apache-2.0</a>, terrain and gameplay collision.</li><li>Recast Navigation JS 0.44.0: <a href="vendor/RECAST-JS-LICENSE">MIT wrapper</a>, <a href="vendor/RECAST-WASM-LICENSE">WASM wrapper notice</a>, <a href="vendor/RECAST-UPSTREAM-LICENSE">upstream Recast/Detour license</a>, navigation mesh and path queries.</li><li>gl-matrix 3.4.4: <a href="vendor/GL-MATRIX-LICENSE">MIT</a>, evaluated dependency; existing renderer math remains in use.</li><li>Development: Playwright and esbuild. Runtime files are self-contained; no CDN requests.</li></ul><p><small>Other preserved source assets and historical prototype documentation in the repository are not loaded by this browser game. Detailed provenance and conversion manifests live in docs/webgl/ and assets/third_party/.</small></p></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autumn Front · Credits</title>
+<style>body{background:#182438;color:#eee1c6;font:16px/1.7 monospace;margin:40px auto;padding:0 24px;max-width:850px}h1,h2{color:#ffd07b}a{color:#9fe7da}li{margin:15px 0}small{color:#bcc7c7}</style>
+<a href="/">← Return to battlefield</a>
+<h1>AUTUMN FRONT</h1>
+<p>Meridian Coast · an original offline combined-arms game, built from the project owner's Amber Skies source.</p>
+<h2>Art and sound</h2>
+<ul>
+  <li>Aircraft geometry, sky, terrain, water, procedural tree atlas, cockpit and effects: preserved and adapted from <strong>Amber Skies</strong>, provided by the project owner. Original site and flight systems remain unchanged.</li>
+  <li>Jeep, Light Tank and Military Boat: <a href="https://zsky2000.itch.io/low-poly-military-vehicles">Low Poly Military Vehicles</a> by <strong>Zsky (@Zsky_01)</strong>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted through scaling, axis conversion, material color conversion and mesh baking. <a href="licenses/ZSKY-LICENSE.txt">Original notice</a>. Zsky does not endorse this game.</li>
+  <li><strong>Mint Low Poly Soldier</strong>: exact approved visual source from <a href="https://mint.gg/free-3d-models/low-poly-soldier">Mint</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Rigged in Blender 4.3 with heat weights, manual cleanup and 22 fitted bones.</li>
+  <li><strong>Universal Animation Library</strong>: <a href="https://quaternius.com/packs/universalanimationlibrary.html">Quaternius</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Retargeted to Mint with a custom two-handed rifle upper-body layer.</li>
+  <li><strong>WRAD FPS arms</strong>: <a href="https://github.com/wwwriks/wrad-arms">wriks</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Authored arms used by the infantry viewmodel.</li>
+  <li><strong>Assault Rifle</strong>: <a href="https://poly.pizza/m/Bgvuu4CUMV">Quaternius via Poly Pizza</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Current mesh/material refinement is in progress.</li>
+  <li>Infantry runtime: GPU skinning with three indexed LODs and quaternion blending through bundled <strong>gl-matrix 3.4.4</strong>.</li>
+  <li>Sound effects and ambience: original procedural Web Audio synthesis, extending Amber Skies audio. No music or commercial game recordings.</li>
+</ul>
+<h2>Software</h2>
+<ul>
+  <li>Rapier 0.21.0: <a href="vendor/RAPIER-LICENSE">Apache-2.0</a>, terrain and gameplay collision.</li>
+  <li>Recast Navigation JS 0.44.0: <a href="vendor/RECAST-JS-LICENSE">MIT wrapper</a>, <a href="vendor/RECAST-WASM-LICENSE">WASM wrapper notice</a>, <a href="vendor/RECAST-UPSTREAM-LICENSE">upstream Recast/Detour license</a>, navigation mesh and path queries.</li>
+  <li>gl-matrix 3.4.4: <a href="vendor/GL-MATRIX-LICENSE">MIT</a>, runtime quaternion interpolation for skinned infantry.</li>
+  <li>Development: Playwright and esbuild. Runtime files are self-contained; no CDN requests.</li>
+</ul>
+<p><small>Rigify and the Retarget Blender extension were researched but were not used to create the shipped rig. BarcodeGames' attribution-gated M4 pack was researched, not downloaded or shipped. Detailed provenance and conversion manifests live in <code>docs/webgl/INFANTRY-SOURCES.md</code> and <code>assets/infantry-source/</code>.</small></p>
+</html>

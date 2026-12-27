@@ -1,22 +1,32 @@
 # Autumn Front credits
 
-This file records the infantry overhaul sources staged for the WebGL build. The complete pipeline and verification notes are in [`docs/webgl/INFANTRY-SOURCES.md`](docs/webgl/INFANTRY-SOURCES.md). Source files are retained under `assets/infantry-source/` with the hashes documented there.
+This file records the sources and licenses for the current WebGL build. Detailed infantry provenance and hashes are in [`docs/webgl/INFANTRY-SOURCES.md`](docs/webgl/INFANTRY-SOURCES.md).
 
-## Infantry assets
+## Infantry
 
-- **Mint Low Poly Soldier** — Mint, [model page](https://mint.gg/free-3d-models/low-poly-soldier), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Staged as `assets/infantry-source/models/soldier-mint-static.glb`. This is the approved visual target; the staged file is static and will be rigged and animated as a derivative.
-- **Universal Animation Library (Standard)** — Quaternius, [library page](https://quaternius.com/packs/universalanimationlibrary.html), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Staged as `assets/infantry-source/models/universal-animations.glb` for retargeting onto the Mint mesh.
-- **WRAD Arms** — wriks, [repository](https://github.com/wwwriks/wrad-arms), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Staged as `assets/infantry-source/models/wrad-arms.glb`.
-- **Assault Rifle** — Quaternius via [Poly Pizza](https://poly.pizza/m/Bgvuu4CUMV), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Staged as `assets/infantry-source/models/rifle.glb`.
-- **Rifle** — Quaternius via [Poly Pizza](https://poly.pizza/m/neEjwx9bBJ), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Staged as `assets/infantry-source/models/rifle2.glb`.
+- **Mint Low Poly Soldier** — Mint, [model page](https://mint.gg/free-3d-models/low-poly-soldier), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The exact Mint mesh is the visible soldier source. It was rigged in Blender 4.3 with heat weights, manual cleanup, and 22 fitted bones, then exported as `assets/models/characters/infantry_soldier.glb`.
+- **Universal Animation Library** — Quaternius, [library page](https://quaternius.com/packs/universalanimationlibrary.html), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). UAL actions were retargeted to the Mint armature; the shipped animation set includes in-place locomotion/reactions and a custom two-handed rifle upper-body layer.
+- **WRAD FPS arms** — wriks, [repository](https://github.com/wwwriks/wrad-arms), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Authored first-person arms used by the infantry viewmodel.
+- **Assault Rifle** — Quaternius via [Poly Pizza](https://poly.pizza/m/Bgvuu4CUMV), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Selected rifle source, with current mesh/material refinement in progress.
+- **Alternative Rifle** — Quaternius via [Poly Pizza](https://poly.pizza/m/neEjwx9bBJ), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Verified fallback source.
 
-The Quaternius character model in the staging directory is credited in [`assets/infantry-source/CREDITS.md`](assets/infantry-source/CREDITS.md), but it is a rejected cartoon visual and is not the final soldier.
+The browser renders the Mint derivative with GPU skinning and three indexed LODs. Runtime quaternion blending uses the bundled `gl-matrix` 3.4.4 MIT library. Blender, Rigify, and the Retarget extension are build-time research or authoring references only; they are not runtime dependencies.
 
-## Build-time tools
+## Original project work
 
-- [Blender Rigify](https://docs.blender.org/manual/en/latest/addons/rigify/index.html) is Blender's GPL-licensed build-time rigging add-on.
-- [Retarget Blender Extension](https://extensions.blender.org/add-ons/retarget/) is GPLv3+ build-time tooling. Neither tool is a runtime dependency of the game.
+The environment, aircraft, flight mechanics, sky, water, atmosphere, procedural tree atlas, and vehicle presentation are preserved and adapted from the project owner's Amber Skies source. Original site and flight systems remain unchanged by the infantry overhaul.
 
-## Attribution-gated candidate
+## Sound
 
-[BarcodeGames M4 FPS Weapon Animations Pack V1](https://sketchfab.com/3d-models/m4-fps-weapon-animations-pack-v1-662fc74dda2646cfb48fc610705768ef) is listed as Creative Commons Attribution. It is not part of the verified CC0 staging set. If it is integrated, preserve the creator attribution required by the source license and recheck the download terms before release.
+Sound effects and ambience are original procedural Web Audio synthesis extending the Amber Skies audio approach. No music or commercial game recordings are shipped.
+
+## Attribution-gated content not shipped
+
+[BarcodeGames M4 FPS Weapon Animations Pack V1](https://sketchfab.com/3d-models/m4-fps-weapon-animations-pack-v1-662fc74dda2646cfb48fc610705768ef) was researched as a Creative Commons Attribution candidate. It was not downloaded or included in the build, so it creates no shipped asset or attribution obligation.
+
+## Software
+
+- Rapier 0.21.0: [Apache-2.0](dist/vendor/RAPIER-LICENSE), terrain and gameplay collision.
+- Recast Navigation JS 0.44.0: [MIT wrapper](dist/vendor/RECAST-JS-LICENSE), [WASM wrapper notice](dist/vendor/RECAST-WASM-LICENSE), and [upstream license](dist/vendor/RECAST-UPSTREAM-LICENSE).
+- gl-matrix 3.4.4: [MIT](dist/vendor/GL-MATRIX-LICENSE), runtime quaternion interpolation for skinned infantry.
+- Development: Playwright and esbuild. Runtime files are self-contained; no CDN requests.

@@ -1,62 +1,50 @@
-# Infantry source, license, and animation plan
+# Infantry sources, licenses, and integrated pipeline
 
-Reviewed 2026-12-27. The files below are the provenance record for the infantry overhaul. The hashes are for the copies in `assets/infantry-source/models/`; a changed hash means the source must be re-verified before it is shipped.
+Reviewed 2026-12-27. This document records the assets actually used by the infantry build, the build-time tools researched versus used, and the resulting browser runtime.
 
-## Approved visual target
+## Integrated result
 
-The final third-person soldier is the **Mint Low Poly Soldier** mesh. It is the realistic, military-proportioned model approved for Autumn Front. The Quaternius character in the staging kit is useful as a rig and animation inspection fallback, but it is cartoon-proportioned and must not replace the Mint appearance.
+The shipped third-person soldier is the exact Mint Low Poly Soldier visual, normalized to 1.8 m and exported as a skinned derivative. Blender 4.3 was used at build time for heat-based weights, manual weight cleanup, and fitting a 22-bone humanoid armature. Quaternius UAL clips were retargeted onto that armature, with a custom two-handed rifle upper-body layer authored for aim, fire, and reload.
 
-| Asset | Source and license | Staged file and SHA-256 | Use |
+The browser uses GPU skinning with three indexed LOD meshes (`near`, `mid`, and `far`). Runtime pose sampling uses in-place clips, quaternion interpolation and crossfades through the bundled `gl-matrix` 3.4.4 MIT library. The browser does not load Blender, Rigify, the Retarget add-on, or any other authoring tool.
+
+The original Amber Skies environment, aircraft, flight mechanics, sky, water, and atmosphere remain unchanged by the infantry pipeline.
+
+## Verified source assets
+
+| Asset | Source and license | Verified staged file and SHA-256 | Integration status |
 | --- | --- | --- | --- |
-| Mint Low Poly Soldier | [Mint model page](https://mint.gg/free-3d-models/low-poly-soldier), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `models/soldier-mint-static.glb` — `9e916e2811b7a634e0e137194e1c5cb356f49177b67daf881b157dae2a1737f9` | Exact target mesh and materials. |
-| Quaternius Universal Animation Library, Standard GLB | [UAL page](https://quaternius.com/packs/universalanimationlibrary.html), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [staged direct GLB](https://github.com/WaviestSun/atelier-packs/releases/download/characters-1/UAL1_Standard.glb) | `models/universal-animations.glb` — `69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997` | Animation source only; retarget to Mint. |
+| Mint Low Poly Soldier | [Mint model page](https://mint.gg/free-3d-models/low-poly-soldier), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `assets/infantry-source/models/soldier-mint-static.glb` — `9e916e2811b7a634e0e137194e1c5cb356f49177b67daf881b157dae2a1737f9` | Exact visual source; rigged derivative is `assets/models/characters/infantry_soldier.glb` — `04a51b86efe9af799641c7f6aa1cfa813dd278faf56ce6bc463b12f4bb6a32e0`. |
+| Universal Animation Library, Standard GLB | [Quaternius UAL page](https://quaternius.com/packs/universalanimationlibrary.html), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [staged GLB](https://github.com/WaviestSun/atelier-packs/releases/download/characters-1/UAL1_Standard.glb) | `assets/infantry-source/models/universal-animations.glb` — `69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997` | Retargeted source for locomotion, crouch, jump, hit, death, vehicle, and base weapon-ready actions. The staged file contains 43 verified actions; the page describes the complete library as 120+. |
+| WRAD FPS arms | [wrad-arms repository](https://github.com/wwwriks/wrad-arms), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `assets/infantry-source/models/wrad-arms.glb` — `580efbb0852bf0b41f82dd3e17eafec86b3d2a48f4a7acaa7e64d60e850f565d` | Authored first-person arms used for the infantry viewmodel; their retro styling is kept coherent with the approved rifle treatment. |
+| Quaternius Assault Rifle | [Poly Pizza source page](https://poly.pizza/m/Bgvuu4CUMV), [direct GLB](https://static.poly.pizza/9a0e478c-de82-4773-9b70-a0219bb0057c.glb), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `assets/infantry-source/models/rifle.glb` — `a6b90047927c65d0026bb19b5d4625b5ed3270e4ea5e39619cc50f0770aa6259`; refined runtime export `assets/models/weapons/quaternius_rifle.glb` — `91f7dc70dd007a2b51cb6e966eed82fba25a58356b98b1cc042851d2feb5acad` | Selected rifle source. Mesh/material refinement is ongoing; the source and license remain unchanged. |
+| Quaternius alternative rifle | [Poly Pizza source page](https://poly.pizza/m/neEjwx9bBJ), [direct GLB](https://static.poly.pizza/da83f4f9-7a4e-4739-9033-79d688aa3b5e.glb), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `assets/infantry-source/models/rifle2.glb` — `44a923b9358ca07247f125521a85bce03654ae802984f6333b876c75ae2d0507` | Verified fallback; not the selected runtime rifle. |
 
-Mint's page identifies the downloaded model as a static GLB. It has no usable skeleton or animation actions, so importing it and translating the object would not satisfy the infantry requirement. Preserve its geometry and textures, add the armature and weights in Blender, and export a new skinned derivative. The page reports approximately 1.91 m standing height; measure the imported bounds and apply one uniform scale to reach the game's approximately 1.8 m human height. Do not stretch individual axes or alter the approved proportions.
+Mint's source page describes the downloaded GLB as a static 19,280-triangle model with embedded textures and a delivered height of about 1.91 m. The derivative preserves the approved silhouette and materials while adding the fitted armature and cleaned heat weights. No cartoon replacement soldier is loaded by the browser.
 
-The UAL page describes a universal humanoid rig and 120+ animations in the complete library. The staged Standard GLB contains the verified subset used by this project (43 actions). The complete page/source kit and the staged release are separate distribution forms; the runtime should depend only on the checked-in, hashed GLB unless another download is separately verified.
+## Actual authoring and animation pipeline
 
-Useful staged UAL actions include idle, walk, jog, sprint, crouch idle/forward, jump start/loop/land, hit reactions, death, driving/sitting, swimming, and pistol actions. The pistol actions are not a rifle animation set. Do not present a pistol reload or pistol firing pose as a finished rifle solution without checking the hands, stock, magazine, and muzzle alignment.
+1. Blender 4.3 imported the static Mint GLB, applied a uniform scale to 1.8 m, and fitted 22 deform bones: pelvis, three spine bones, neck/head, paired clavicle/upper-arm/lower-arm/hand chains, and paired thigh/calf/foot/ball chains.
+2. Heat-based automatic weights were generated, then manually cleaned around shoulders, elbows, wrists, hips, knees, ankles, neck, helmet, vest, pouches, backpack, and rifle grip. Pose checks covered standing, crouch, sprint, jump/land, hit, death, and vehicle seating.
+3. UAL locomotion and reaction actions were retargeted to the fitted Mint armature. Locomotion stays in place so the gameplay controller owns horizontal movement. A custom upper-body layer supplies the two-handed rifle aim, firing, and reload posture instead of treating UAL pistol clips as rifle animation.
+4. Actions were baked and exported into the runtime animation buffers. The runtime blends named clips with quaternion slerp and uses upper-body rifle sockets while preserving the full-body pose.
+5. The GLB was reduced into three indexed LOD meshes and a shared atlas texture. `dist/infantry/soldier.json` records the 22 bones, source hash, clip mapping, and LOD triangle counts used by `dist/characters.js`.
 
-## Rigging and retargeting workflow
+## Research-only tools and license distinction
 
-Use Blender as a build-time authoring step and keep its add-ons out of the browser build.
+Rigify and the [Retarget Blender extension](https://extensions.blender.org/add-ons/retarget/) were researched as possible solutions, but they were **not used** to create the shipped Mint rig. They are not runtime dependencies and should not be listed as integrated game assets. The actual authoring step used Blender 4.3's built-in armature and heat-weight workflow plus project-specific cleanup and retarget/export scripts.
 
-1. Import `soldier-mint-static.glb`, measure its bounds, apply the uniform height scale, and keep the mesh in a `MintTarget` collection. Apply object scale before binding.
-2. Build a humanoid target armature. A Rigify human meta-rig is a good starting point, or duplicate the UAL skeleton and align it to the Mint mesh. In either case, fit bones in Edit Mode to the actual shoulders, elbows, wrists, hips, knees, ankles, neck, and helmet. Add non-deforming attachment bones such as `weapon_r`, `weapon_l`, `muzzle`, and `backpack` after the deform chain is stable.
-3. For the UAL skeleton route, map the corresponding pelvis/root, spine chain, clavicles, upper/lower arms, hands, thighs, calves, feet/balls, neck, and head. Preserve a clear rest pose (T or relaxed A pose) on both source and target. Correct bone roll before retargeting; a wrong roll is a common cause of mirrored elbows and twisted wrists.
-4. Bind the Mint mesh with Armature Deform / Automatic Weights as a first pass, then inspect and weight-paint the shoulders, elbows, wrists, hips, knees, ankles, neck, helmet, vest, pouches, and backpack. Automatic weights are a starting point, not a deformation review. Test a 90-degree elbow and knee, crouch, sprint stride, jump, and prone-like lower-body pose before exporting.
-5. Retarget UAL actions with the open-source [Retarget Blender extension](https://extensions.blender.org/add-ons/retarget/) or a small project-local bone-map script. Bake the result onto the target armature and inspect the feet, hips, shoulders, and hands. If using Rokoko's optional [Blender retarget workflow](https://support.rokoko.com/hc/en-us/articles/4410463481489-Retarget-an-animation-in-Blender?page=1), use its normal documented setup only; do not bypass an account, download gate, or authentication requirement. A manual bone map is the reproducible fallback.
-6. Put the baked actions into Blender's NLA editor. Use an in-place lower-body locomotion track (`idle`, `walk`, `jog`, `sprint`, `crouch`) and a masked upper-body track for aim, fire, reload, hit, and weapon-ready poses. Keep the root/hips under game movement control for locomotion; retain vertical motion for jump/land only when the controller expects it. Remove horizontal root translation from clips that would fight the existing character controller.
-7. Export the skinned Mint mesh, armature, attachment bones, and baked actions as one GLB. Confirm that all intended actions survive export, materials remain linked, and there is no dependency on a Blender add-on at runtime.
+The browser uses [gl-matrix 3.4.4](https://github.com/toji/gl-matrix), distributed under MIT and recorded in `dist/vendor/GL-MATRIX-LICENSE`. It provides runtime quaternion interpolation; it is separate from Blender's build-time tooling.
 
-### Tool references
+## Weapon animation candidate that was not shipped
 
-- [Rigify manual](https://docs.blender.org/manual/en/latest/addons/rigify/index.html) — Blender's bundled procedural rigging add-on. Its human meta-rig expects roughly meter-scale characters; apply scale and align the meta-rig to the mesh before generating. Rigify itself is GPL-licensed build tooling; do not treat it as a game runtime dependency.
-- [Rigify basics: fitting a meta-rig](https://docs.blender.org/manual/en/5.3/addons/rigify/basics.html) — documents bone placement, scale, and the need to inspect generated deformation.
-- [Blender automatic weights](https://docs.blender.org/manual/en/5.4/animation/armatures/skinning/parenting.html) — documents Armature Deform with Automatic Weights and the need to correct the resulting vertex groups.
-- [Retarget Blender Extension](https://extensions.blender.org/add-ons/retarget/) — GPLv3+ build-time retargeting add-on. Pin the tested version if it is used in an authoring script; do not bundle it in the web game.
-- [Blender NLA overview](https://docs.blender.org/manual/th/5.3/editors/nla/introduction.html) — reusable Actions and layered tracks for lower-body locomotion plus upper-body weapon actions.
+[BarcodeGames M4 FPS Weapon Animations Pack V1](https://sketchfab.com/3d-models/m4-fps-weapon-animations-pack-v1-662fc74dda2646cfb48fc610705768ef) was researched and is listed as Creative Commons Attribution. It was not downloaded or shipped. No Barcode asset is included in the runtime, and no attribution obligation from that pack is being carried into the build.
 
-## Weapons and first-person arms
+## Acceptance record
 
-| Asset | Source and license | Staged file and SHA-256 | Notes |
-| --- | --- | --- | --- |
-| WRAD arms | [wrad-arms repository](https://github.com/wwwriks/wrad-arms), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `models/wrad-arms.glb` — `580efbb0852bf0b41f82dd3e17eafec86b3d2a48f4a7acaa7e64d60e850f565d` | Rigged low-poly first-person arms; test its stylized proportions against the Mint hands before pairing it with the rifle. |
-| Quaternius Assault Rifle | [Poly Pizza source page](https://poly.pizza/m/Bgvuu4CUMV), [direct GLB](https://static.poly.pizza/9a0e478c-de82-4773-9b70-a0219bb0057c.glb), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `models/rifle.glb` — `a6b90047927c65d0026bb19b5d4625b5ed3270e4ea5e39619cc50f0770aa6259` | Static rifle mesh, 1,930 triangles in the staged file. |
-| Quaternius alternative Rifle | [Poly Pizza source page](https://poly.pizza/m/neEjwx9bBJ), [direct GLB](https://static.poly.pizza/da83f4f9-7a4e-4739-9033-79d688aa3b5e.glb), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `models/rifle2.glb` — `44a923b9358ca07247f125521a85bce03654ae802984f6333b876c75ae2d0507` | Alternative static rifle mesh, 1,534 triangles in the staged file. |
-
-Parent the selected rifle to `weapon_r` (or the target arm's hand socket) and author the final rifle upper-body poses against that exact weapon. Do not rely on the animated Quaternius cartoon soldier as the shipped character.
-
-### Rifle animation candidate requiring attribution
-
-[BarcodeGames M4 FPS Weapon Animations Pack V1](https://sketchfab.com/3d-models/m4-fps-weapon-animations-pack-v1-662fc74dda2646cfb48fc610705768ef) advertises draw, single fire, reload, empty reload, and holster actions under **Creative Commons Attribution**. It is not CC0. It can be considered only if the downloaded files and Sketchfab terms are rechecked at integration time and the release includes the creator attribution required by that license. It is not part of the verified CC0 staging kit and must not be silently bundled as CC0.
-
-## Acceptance checks for the exported soldier
-
-- The render still shows the exact Mint silhouette and proportions in a neutral pose; no Quaternius mesh has replaced it.
-- Standing height is approximately 1.8 m after one uniform scale, with boots on the ground plane.
-- Shoulder, elbow, wrist, hip, knee, ankle, neck, helmet, vest, and backpack deformation passes pose tests without visible collapse or twisting.
-- Feet stay planted through walk, jog, sprint, crouch, jump, and land clips; locomotion clips are in place unless the controller explicitly requests root motion.
-- Rifle hands, stock, magazine, and muzzle remain aligned for aim, fire, and reload; pistol actions are not accepted as rifle actions without a deliberate retarget and review.
-- GLB inspection shows the skinned mesh, armature, attachment bones, materials, and intended actions with no Blender add-on required at runtime.
-- Source hashes and license links remain recorded in this document and the root `CREDITS.md`.
+- Mint remains the visible soldier mesh at all three LODs; the staged Quaternius character is not loaded.
+- The runtime manifest has 22 fitted bones, a 1.8 m character height, UAL-derived locomotion/reaction clips, and a custom two-handed rifle layer.
+- GPU skinning, indexed LOD selection, quaternion blending, and rifle socket placement run in the browser without Blender or add-on dependencies.
+- WRAD arms and the selected Quaternius rifle are credited as CC0 sources; rifle refinement does not change the source license.
+- BarcodeGames content is absent from the shipped files.
+- Source hashes and license links remain recorded here and in the root `CREDITS.md`.
