@@ -104,16 +104,17 @@
   }
   function coverInstances() {
     const out = [], map = root.AFMap
-    // One tuft every ~18 m is enough at a 90 m camera radius. Road/building
-    // margins stay open, so the visual cover cannot become collision cover.
-    for (let ix = -34; ix <= 34; ix++) for (let iz = -25; iz <= 25; iz++) {
+    // Four-metre spacing gives a visible meadow carpet inside the 70 m draw
+    // radius without prebuilding a world-sized field. Road/building margins
+    // stay open, so the visual cover cannot become collision cover.
+    for (let ix = -138; ix <= 137; ix++) for (let iz = -80; iz <= 82; iz++) {
       const r = hash(ix, iz), s = hash(iz + 91, ix - 37)
-      const x = -600 + ix * 18 + (r - .5) * 9, z = -330 + iz * 18 + (s - .5) * 9
+      const x = -550 + ix * 4 + (r - .5) * 2.8, z = -320 + iz * 4 + (s - .5) * 2.8
       if (map?.roadDistance) { const road = map.roadDistance(x, z); if (road.distance < road.width * 1.15) continue }
       if (map?.buildings?.some(b => (Math.abs(x - b.x) < b.w * .9 && Math.abs(z - b.z) < b.d * .9))) continue
-      const y = map?.height ? map.height(x, z) : 18
+      const y = typeof root.ground === 'function' ? root.ground(x, z) : (map?.height ? map.height(x, z) : 18)
       if (y < 5) continue
-      out.push([x, y + .02, z, .65 + r * .65, r * TAU])
+      out.push([x, y + .02, z, 1.05 + r * .85, r * TAU])
     }
     return out
   }
