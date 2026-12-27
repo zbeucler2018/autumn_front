@@ -36,12 +36,13 @@
       quad(a, a0, a1, b1, b0, c)
     }
   }
-  function ellipsoid(a, x, y, z, rx, ry, rz, c, bands = 3, sides = 7) {
+  function ellipsoid(a, x, y, z, rx, ry, rz, c, bands = 4, sides = 8) {
     for (let j = 0; j < bands; j++) {
       const p0 = -M.PI / 2 + j / bands * M.PI, p1 = -M.PI / 2 + (j + 1) / bands * M.PI
       for (let i = 0; i < sides; i++) {
         const q0 = i / sides * TAU, q1 = (i + 1) / sides * TAU
-        const v = (p, q) => v3(x + M.cos(p) * M.cos(q) * rx, y + M.sin(p) * ry, z + M.cos(p) * M.sin(q) * rz)
+        const wobble = 1 + .065 * M.sin(i * 2.37 + j * 1.71 + x * 13.1 + z * 9.7)
+        const v = (p, q) => v3(x + M.cos(p) * M.cos(q) * rx * wobble, y + M.sin(p) * ry, z + M.cos(p) * M.sin(q) * rz * (2 - wobble))
         quad(a, v(p0, q0), v(p0, q1), v(p1, q1), v(p1, q0), c)
       }
     }
@@ -67,9 +68,52 @@
     cone(a, -.08, .49, .03, .13, .018, .16, p.b, 7)
     return a
   }
+  function meadowMesh() {
+    const a = [], grass = [.22, .39, .24], grassLight = [.38, .52, .27]
+    // Crossed, tapered blades give the near ground a readable pixel silhouette
+    // without paying for a separate mesh per tuft. The flat leaf shards break
+    // up the grass color with the same autumn palette as the crowns.
+    for (const [x, z, h, c] of [[-.18, 0, .72, grass], [.08, .04, .94, grassLight], [.25, -.03, .62, grass], [-.04, .16, .54, grassLight]]) {
+      quad(a, [x - .025, 0, z], [x + .025, 0, z], [x + .07, h, z + .015], [x - .06, h, z - .015], c)
+      quad(a, [x, 0, z - .025], [x, 0, z + .025], [x + .015, h, z + .07], [x - .015, h, z - .06], c)
+    }
+    for (const [x, z, sx, sz, c] of [[-.32, -.24, .13, .07, [.68, .29, .16]], [.28, -.2, .11, .06, [.84, .44, .17]], [-.23, .25, .09, .06, [.47, .23, .20]], [.22, .22, .12, .055, [.76, .31, .13]]]) {
+      quad(a, [x - sx, .012, z], [x, .018, z + sz], [x + sx, .012, z], [x, .008, z - sz], c)
+    }
+    return a
+  }
+  function shadowMesh() {
+    const a = [], c = [.34, .32, .42]
+    for (let i = 0; i < 12; i++) {
+      const p = i / 12 * TAU, q = (i + 1) / 12 * TAU
+      const r0 = 1 + .12 * M.sin(i * 2.3), r1 = 1 + .12 * M.sin((i + 1) * 2.3)
+      tri(a, [0, .012, 0], [M.cos(p) * r0, .014, M.sin(p) * r0 * .62], [M.cos(q) * r1, .014, M.sin(q) * r1 * .62], c)
+    }
+    return a
+  }
   // Atlas index 3 is the evergreen silhouette; keep its narrow tiered canopy
   // distinct from the broad red/gold deciduous counterparts.
-  function speciesMeshes() { return [broadTree(0), broadTree(1), broadTree(3), conifer()] }
+  function speciesMeshes() { return [broadTree(0), broadTree(1), broadTree(3), conifer(), meadowMesh(), shadowMesh()] }
+  function hash(x, z) {
+    let n = (Math.imul(x, 374761393) ^ Math.imul(z, 668265263)) >>> 0
+    n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296
+  }
+  function coverInstances() {
+    const out = [], map = root.AFMap
+    // One tuft every ~18 m is enough at a 90 m camera radius. Road/building
+    // margins stay open, so the visual cover cannot become collision cover.
+    for (let ix = -34; ix <= 34; ix++) for (let iz = -25; iz <= 25; iz++) {
+      const r = hash(ix, iz), s = hash(iz + 91, ix - 37)
+      const x = -600 + ix * 18 + (r - .5) * 9, z = -330 + iz * 18 + (s - .5) * 9
+      if (map?.roadDistance) { const road = map.roadDistance(x, z); if (road.distance < road.width * 1.15) continue }
+      if (map?.buildings?.some(b => (Math.abs(x - b.x) < b.w * .9 && Math.abs(z - b.z) < b.d * .9))) continue
+      const y = map?.height ? map.height(x, z) : 18
+      if (y < 5) continue
+      out.push([x, y + .02, z, .65 + r * .65, r * TAU])
+    }
+    return out
+  }
   function groveSpecies(g, i) {
     const h = g[i + 1], q = g[i + 6], w = g[i + 5], biome = g[i + 8]
     const kind = biome + .45 * (q - .5)
@@ -77,7 +121,7 @@
   }
   function prepare(renderer) {
     if (root.AFVegetation?.ready) return root.AFVegetation.stats
-    const groups = [[], [], [], []], all = [], existing = (root.AFMap?.obstacles || []).filter(o => o.kind === 'tree-trunk')
+    const groups = [[], [], [], [], coverInstances(), []], all = [], existing = (root.AFMap?.obstacles || []).filter(o => o.kind === 'tree-trunk')
     const ranges = { minX: -850, maxX: 850, minZ: -650, maxZ: 650 }
     // Renderer grove cells are 240m wide. This exact range covers the authored
     // playable woodland and leaves the original atlas untouched beyond it.
@@ -98,11 +142,16 @@
       let duplicate = false
       for (const o of existing) if ((o.x - t.x) ** 2 + (o.z - t.z) ** 2 < 2.2 ** 2) { duplicate = true; break }
       if (!duplicate) {
-        root.AFMap.obstacles.push({ x: t.x, z: t.z, w: .76, d: .76, h: t.scale * .64, heading: 0, kind: 'tree-trunk' })
+        const trunk = .044 * t.scale
+        root.AFMap.obstacles.push({ x: t.x, z: t.z, w: trunk, d: trunk, h: t.scale * .64, heading: 0, kind: 'tree-trunk' })
         existing.push({ x: t.x, z: t.z })
       }
     }
-    const stats = { total: all.length, groups: groups.map(g => g.length), colliders: root.AFMap.obstacles.filter(o => o.kind === 'tree-trunk').length, range: 270 }
+    for (let i = 0; i < all.length; i += 2) {
+      const t = all[i]
+      groups[5].push([t.x, t.y + .035, t.z, t.scale * .24, t.species * .71])
+    }
+    const stats = { total: all.length, groups: groups.slice(0, 4).map(g => g.length), cover: groups[4].length, shadows: groups[5].length, colliders: root.AFMap.obstacles.filter(o => o.kind === 'tree-trunk').length, range: 270 }
     renderer.attachVegetation({ geometries: speciesMeshes(), instances: groups, capacity: Math.max(1, ...groups.map(g => g.length)), range: 270, stats })
     root.AFVegetation.ready = true; root.AFVegetation.stats = stats; root.AFVegetation.instances = all
     return stats

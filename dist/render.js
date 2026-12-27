@@ -266,7 +266,19 @@ void main(){
 }`
 const vegetationF=frag+`in vec3 tint,worldPos,worldNorm;
 void main(){
- vec3 col=tint+vec3(.025,.018,.035)*max(worldNorm.y,0.);
+ // Quantized multi-scale noise reads as painted leaf clusters at game scale;
+ // it also keeps every instanced crown from becoming one flat color blob.
+ float grain=.58*n(worldPos.xz*1.7+vec2(worldPos.y*.11))+.29*n(worldPos.xz*4.8-vec2(worldPos.y*.07))+.13*n(worldPos.xz*13.);
+ float leaf=step(1.05,tint.r+tint.g)*step(1.2,worldPos.y);
+ float fleck=floor(grain*5.)/5.;
+ vec3 leafCol=mix(tint*vec3(.60,.66,.80),tint*vec3(1.14,1.08,.88),step(.47,fleck));
+ leafCol*=mix(.76,1.,smoothstep(-.22,.42,worldNorm.y));
+ float barkBand=step(.5,fract(worldPos.y*2.7+n(worldPos.xz*2.3)*.35));
+ vec3 bark=tint*mix(.72,1.12,barkBand)+vec3(.018,.012,.025)*max(worldNorm.y,0.);
+ vec3 cover=tint*mix(.78,1.16,step(.52,grain));
+ float isCover=1.-step(.72,worldPos.y);
+ vec3 col=mix(bark,leafCol,leaf);
+ col=mix(col,cover,isCover);
  outColor=vec4(stepColor(haze(col,worldPos)),1.);
 }`
 const cloudV=`
@@ -419,7 +431,7 @@ class Renderer{
    const ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(Math.max(1,data.capacity)*5),gl.DYNAMIC_DRAW)
    gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,4,gl.FLOAT,false,20,0);gl.vertexAttribDivisor(3,1)
    gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,1,gl.FLOAT,false,20,16);gl.vertexAttribDivisor(4,1)
-   groups.push({vao,ib,vertexCount:geometry.length/9,instances:data.instances[groups.length],scratch:new Float32Array(Math.max(1,data.capacity)*5)})
+   groups.push({vao,ib,vertexCount:geometry.length/9,instances:data.instances[groups.length],cover:groups.length>=4,scratch:new Float32Array(Math.max(1,data.capacity)*5)})
   }
   gl.bindVertexArray(null);this.vegetation={program:p,groups,range:data.range||270,stats:data.stats||{}}
  }
@@ -429,10 +441,10 @@ class Renderer{
   gl.useProgram(p.id);if(p.eye)gl.uniform3fv(p.eye,cam.o);if(p.view)gl.uniformMatrix3fv(p.view,false,cam.m.flat());if(p.screen)gl.uniform2f(p.screen,w,h);if(p.F)gl.uniform1f(p.F,cam.f*h);if(p.T)gl.uniform1f(p.T,s.time);if(p.jet)gl.uniform3fv(p.jet,s.isJet?s.o:[0,-10000,0]);if(p.model)gl.uniformMatrix3fv(p.model,false,s.m.flat())
   let total=0
   for(const group of v.groups){
-   let n=0,src=group.instances,dst=group.scratch
+   let n=0,src=group.instances,dst=group.scratch,groupRange=group.cover?90:range,groupRange2=groupRange*groupRange
    for(const q of src){
     const dx=q[0]-cam.o[0],dz=q[2]-cam.o[2],d2=dx*dx+dz*dz
-    if(d2>range2)continue
+    if(d2>groupRange2)continue
     if(dx*dir[0]+dz*dir[2]<-35)continue
     const k=n*5;dst[k]=q[0];dst[k+1]=q[1];dst[k+2]=q[2];dst[k+3]=q[3];dst[k+4]=q[4];n++
    }
