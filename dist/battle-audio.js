@@ -3,6 +3,7 @@
    the inherited JetSound graph remains the approved aircraft sound source. */
 class BattleSound extends JetSound{
  constructor(){super();this.level=.6;this.intensity=1;this.stepAt=0;this.birdAt=0;this.lastSurface='earth';this.listener={x:0,y:0,z:0,heading:0};this.interior=false;this.eventTimes=new Map();this.remoteEngines=new Map();this.remoteEngineAt=0}
+ enable(on=true){if(!on){for(const voice of this.remoteEngines.values()){voice.osc.stop();voice.noise.stop();for(const node of Object.values(voice))node.disconnect();}this.remoteEngines.clear();this.remoteEngineAt=0;}return super.enable(on)}
  init(){super.init();const c=this.ctx;this.ambient=c.createGain();this.ambient.gain.value=0;this.ambient.connect(this.master);const source=c.createBufferSource();source.buffer=this.noise;source.loop=true;const low=c.createBiquadFilter();low.type='lowpass';low.frequency.value=680;source.connect(low);low.connect(this.ambient);source.start();this.engineIdle=this.layer('sine',84);this.engineDrive=this.layer('lowpass',150,2.2);this.engineTexture=this.layer('bandpass',340,.7);this.tread=this.layer('bandpass',680,.9)}
  setIntensity(v=1){this.intensity=Math.max(0,Math.min(1.25,Number(v)||0));return this.intensity}
  setVolume(v){this.level=Math.max(0,Math.min(1,Number(v)||0));if(this.ctx)this.master.gain.setTargetAtTime(this.on?this.level:0,this.ctx.currentTime,.04)}

@@ -1,0 +1,15 @@
+{
+  "pass": false,
+  "samples": 678,
+  "maximumGap": 0.04413634538650513,
+  "maximumMeshError": 0,
+  "phases": [
+    "hip",
+    "ads",
+    "fire",
+    "reload",
+    "sprint"
+  ],
+  "errors": [],
+  "method": "Actual uploaded WebGL vertex buffers and shader draw uniforms during normal game inputs; scope tube intentionally hidden at full magnification."
+}
