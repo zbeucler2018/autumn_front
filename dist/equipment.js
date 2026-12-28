@@ -48,14 +48,15 @@ const api={classes:CLASSES,optics:OPTICS,get selection(){return {...state}},stat
   const c=CLASSES[e.classId];if(!c)return false;
   if(c===CLASSES.engineer){
    const v=(G.vehicles||[]).filter(v=>v.alive&&v.team===e.team&&v.health<v.maxHealth&&dist(e,v)<9&&visible(e,v)).sort((a,b)=>dist(e,a)-dist(e,b))[0];
-   if(!v)return false;const gain=Math.min(120,v.maxHealth-v.health);v.health+=gain;e.equipmentReady=G.time+c.cooldown;return gain>0;
+   if(!v)return false;const gain=Math.min(180,v.maxHealth-v.health);v.health+=gain;e.equipmentReady=G.time+c.cooldown;return gain>0;
   }
   if(c===CLASSES.recon){
    const t=e.target;if(!t?.alive||t.team===e.team||!globalThis.AFAwareness?.canFire?.(e,t,G))return false;
    t.spottedUntil=G.time+12;t.spottedBy=e.team;t.spottedPosition={x:t.x,y:t.y,z:t.z,time:G.time};e.equipmentReady=G.time+c.cooldown;return true;
   }
   const kind=c===CLASSES.assault?'medical':'supply',allies=(G.entities||[]).filter(a=>a.alive&&!a.vehicle&&a.team===e.team&&dist(a,e)<=12);
-  const need=c===CLASSES.assault?allies.some(a=>a.health<72):allies.some(a=>{const w=globalThis.AFWeapons?.[a.weapon];return (w&&a.reserve<w.reserve*.35)||(a.rocketAmmo||0)<1});
+  const weaponSpec=a=>typeof AFWeapons!=='undefined'?AFWeapons[a.weapon]:null;
+  const need=c===CLASSES.assault?allies.some(a=>a.health<72):allies.some(a=>{const w=weaponSpec(a);return (w&&a.reserve<w.reserve*.35)||(a.classId==='engineer'&&(a.rocketAmmo||0)<1)});
   if(!need||!deployStation(e,G,kind))return false;e.equipmentReady=G.time+c.cooldown;return true;
  },
  // Engineer bots use the same ammunition, cooldown, projectile and damage path.
