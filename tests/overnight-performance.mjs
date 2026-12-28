@@ -7,11 +7,14 @@ const browser=await chromium.launch({headless:false,args:['--no-sandbox','--use-
 const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[],results=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
 try{
+ // Replace only the test page's profiler response so both builds use identical
+ // bounded instrumentation; the approved checkout/server files stay untouched.
+ await page.route('**/profile.js',route=>route.fulfill({path:'dist/profile.js',contentType:'application/javascript'}));
  await page.goto(process.env.AF_URL||'http://127.0.0.1:8788');await page.waitForFunction(()=>globalThis.AFGame?.ready,null,{timeout:90000});await page.bringToFront();
  // Older builds expose some adapters as lexical globals. Alias the same objects
  // for identical test-page instrumentation; no simulation behavior is replaced.
  await page.evaluate(()=>{if(typeof AFPhysics!=='undefined')globalThis.AFPhysics??=AFPhysics;if(typeof AFNavigation!=='undefined')globalThis.AFNavigation??=AFNavigation;if(typeof AFEquipment!=='undefined')globalThis.AFEquipment??=AFEquipment;});
- if(!await page.evaluate(()=>!!globalThis.AFProfile))await page.addScriptTag({path:'dist/profile.js'});
+ if(!await page.evaluate(()=>typeof globalThis.AFProfile?.install==='function'))await page.addScriptTag({path:'dist/profile.js'});
  await page.evaluate(()=>AFProfile.install());
  await page.click('#deployInfantry');await page.evaluate(async()=>{await sound.enable(true);await sound.ctx.resume();});
  const gpu=await page.evaluate(()=>{const gl=renderer.gl,e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)});
@@ -24,5 +27,5 @@ try{
   const sample=await page.evaluate(()=>{clearInterval(perfOvernight.timer);const frames=AFGame.frameTimes.slice(),sorted=frames.slice().sort((a,b)=>a-b),n=frames.length,percentile=p=>sorted[Math.min(n-1,Math.floor(n*p))];return {frames:n,mean:frames.reduce((a,b)=>a+b,0)/n,p50:percentile(.5),p95:percentile(.95),p99:percentile(.99),max:sorted.at(-1),over20ms:frames.filter(x=>x>20).length,over33ms:frames.filter(x=>x>33.334).length,over50ms:frames.filter(x=>x>50).length,cpu:AFProfile.report(),samples:perfOvernight.samples,mode:AFGame.mode,playerVehicle:AFGame.vehicle?.type,nav:{...AFNavigation.stats}};});
   results.push({...scenario,...sample});await page.screenshot({path:`artifacts/overnight/perf-${scenario.name}.png`});console.log(JSON.stringify({scenario:scenario.name,p50:sample.p50,p95:sample.p95,p99:sample.p99,frames:sample.frames}));
  }
- const report={testedLabel:process.env.AF_BUILD_LABEL||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),gpu,viewport:[1280,800],method:'Exclusive headed Chromium real-time RAF. Identical profiler injected into baseline browser when absent. Audio enabled. Ninety-second Conquest warmup (ten seconds for flight), then55-second sample per scenario. Conquest spectator and normal player jet. No simulation acceleration. CPU timings are inclusive; draw is submission CPU, not GPU execution. Active/resolution/heap sampled each second. No physical mobile/controller benchmark.',errors,results};await writeFile(process.env.QA_REPORT||'artifacts/overnight/performance.json',JSON.stringify(report,null,2));if(errors.length||results.some(r=>r.frames<100))process.exitCode=1;
+ const report={testedLabel:process.env.AF_BUILD_LABEL||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),gpu,viewport:[1280,800],method:'Exclusive headed Chromium real-time RAF. Identical profiler response supplied to both test pages; approved files unchanged. Audio enabled. Ninety-second Conquest warmup (ten seconds for flight), then55-second sample per scenario. Conquest spectator and normal player jet. No simulation acceleration. CPU timings are inclusive; draw is submission CPU, not GPU execution. Active/resolution/heap sampled each second. No physical mobile/controller benchmark.',errors,results};await writeFile(process.env.QA_REPORT||'artifacts/overnight/performance.json',JSON.stringify(report,null,2));if(errors.length||results.some(r=>r.frames<100))process.exitCode=1;
 }finally{await browser.close()}
