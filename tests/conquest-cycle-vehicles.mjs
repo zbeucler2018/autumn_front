@@ -29,7 +29,18 @@ try {
     report.vehicles[type] = { before, after, travel: Math.hypot(after.x - before.x, after.z - before.z) };
     await page.screenshot({ path: `${out}/${type}-after.png` });
   }
-  await page.evaluate(() => { AFGame.gameMode = 'conquest'; AFDebug.setupMatch(32); AFDebug.deploy(); AFGame.mode = 'play'; AFInput.clear(); globalThis.cycleStart = AFGame.vehicles.filter(v => v.type === 'jeep' || v.type === 'tank').map(v => ({ id: v.id, team: v.team, type: v.type, x: v.x, z: v.z })); });
+  await page.evaluate(() => {
+    AFGame.gameMode = 'conquest'; AFDebug.setupMatch(32); AFDebug.deploy(); AFGame.mode = 'play'; AFInput.clear();
+    const v = AFGame.vehicles.find(q => q.type === 'jeep' && q.team === 0);
+    const rock = AFMap.obstacles.find(q => q.kind === 'rock');
+    if (!v || !rock) throw new Error('vehicle obstacle fixture unavailable');
+    v.x = rock.x; v.z = rock.z - 12; v.heading = 0;
+    const pose = groundVehiclePose(v.type, v.x, v.z, v.heading); v.y = pose.y;
+    v.ai.path = [{ x: v.x, z: v.z }, { x: rock.x, z: rock.z + 24 }]; v.ai.waypoint = 1; v.ai.goal = { x: rock.x, z: rock.z + 24, id: 'qa-rock-goal' }; v.ai.repath = Infinity;
+    AFPhysics.setPosition(v.id, [v.x, v.y + v.half[1], v.z], { x: 0, y: 0, z: 0, w: 1 });
+    globalThis.cycleStart = AFGame.vehicles.filter(q => q.type === 'jeep' || q.type === 'tank').map(q => ({ id: q.id, team: q.team, type: q.type, x: q.x, z: q.z }));
+    globalThis.obstacleFixtureId = v.id;
+  });
   await page.waitForTimeout(30000);
   report.ai = await page.evaluate(() => {
     const ground = AFGame.vehicles.filter(v => v.type === 'jeep' || v.type === 'tank');
@@ -37,10 +48,12 @@ try {
       roster: ground.map(v => ({ id: v.id, type: v.type, team: v.team, ai: !!v.aiControlled, occupied: !!v.occupant, speed: v.speed, x: v.x, z: v.z, stuck: v.ai?.stuck || 0, blockedKind: v.ai?.blockedKind || null })),
       boatsWithAI: AFGame.vehicles.filter(v => v.type === 'boat' && v.aiControlled).length,
       moved: ground.filter(v => { const s = cycleStart.find(q => q.id === v.id); return s && Math.hypot(v.x - s.x, v.z - s.z) > 20; }).length,
+      expectedRoster: ['0:jeep', '0:tank', '1:jeep', '1:tank'].every(k => ground.some(v => `${v.team}:${v.type}` === k && v.aiControlled && v.occupant)),
+      obstacleRecovery: (() => { const v = ground.find(q => q.id === obstacleFixtureId); return { id: v?.id, blockedKind: v?.ai?.lastBlockedKind || v?.ai?.blockedKind || null, recoveryCount: v?.ai?.recoveryCount || 0 }; })(),
       stats: { ...AFVehicleAI.stats }
     };
   });
-  report.pass = Object.values(report.vehicles).every(v => v.travel > 5) && report.ai.boatsWithAI === 0 && report.ai.roster.filter(v => v.ai).every(v => v.occupied) && report.ai.moved >= 2 && errors.length === 0;
+  report.pass = Object.values(report.vehicles).every(v => v.travel > 5) && report.ai.boatsWithAI === 0 && report.ai.expectedRoster && report.ai.moved >= 2 && report.ai.obstacleRecovery.blockedKind === 'obstacle' && report.ai.obstacleRecovery.recoveryCount > 0 && errors.length === 0;
 } catch (error) {
   report.exception = error.stack;
   report.pass = false;
