@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:process.env.QA_HEADLESS==='1',args
 const page=await browser.newPage({viewport:{width:1280,height:800}}),results=[],errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});
 const record=(name,pass,data)=>{results.push({name,pass,...data});console.log(JSON.stringify(results.at(-1)));};
 const waitSim=async ms=>{const start=await page.evaluate(()=>AFGame.time);await page.waitForFunction(target=>AFGame.time>=target||!['play','deployment'].includes(AFGame.mode),start+ms/1000,{timeout:180000});};
-const key=async(k,ms)=>{await page.keyboard.down(k);await waitSim(ms);await page.keyboard.up(k);};
+const key=async(k,ms)=>{const start=await page.evaluate(()=>({time:AFGame.time,mode:AFGame.mode}));await page.keyboard.down(k);await waitSim(ms);await page.keyboard.up(k);const end=await page.evaluate(()=>({time:AFGame.time,mode:AFGame.mode}));if(start.mode!=='play'||end.mode!=='play'||end.time-start.time<ms/1000-.02)throw Error('Keyboard fixture lost active play/input time; serialize headed browser runs: '+JSON.stringify({k,start,end}));};
 try{
 await page.goto((process.env.AF_URL||'http://127.0.0.1:8787/'));await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});await page.bringToFront();await page.click('#deployInfantry');await waitSim(1200);
 record('startup',true,{graphics:await page.evaluate(()=>{let g=document.querySelector('#world').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e.UNMASKED_RENDERER_WEBGL);})});

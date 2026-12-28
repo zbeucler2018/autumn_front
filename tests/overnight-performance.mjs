@@ -19,7 +19,8 @@ try{
  await page.click('#deployInfantry');await page.evaluate(async()=>{await sound.enable(true);await sound.ctx.resume();});
  const gpu=await page.evaluate(()=>{const gl=renderer.gl,e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)});
  const scenarios=process.env.AF_GROUND_VIEW==='1'?[{name:'ground-frontline-64',count:64,groundView:true}]:[{name:'conquest-24',count:24},{name:'conquest-32',count:32},{name:'conquest-64',count:64},{name:'fighter',count:24,jet:true}];
- for(const scenario of scenarios){
+ const selected=process.env.AF_ONLY_SCENARIO?scenarios.filter(s=>s.name===process.env.AF_ONLY_SCENARIO):scenarios;if(!selected.length)throw Error('Unknown AF_ONLY_SCENARIO');
+ for(const scenario of selected){
   await page.evaluate(scenario=>{AFGame.gameMode='conquest';setupMatch(scenario.count);deploy(scenario.jet?'jet':undefined);AFInput.controller=true;document.exitPointerLock?.();AFGame.mode='play';AFInput.clear();if(!scenario.jet)openDeployment(true);if(scenario.groundView){const normalCamera=cameraStep;cameraStep=function(dt){normalCamera(dt);cam.o=[-25,ground(-25,40)+1.7,40];cam.m=axes(Math.atan2(25,20),0,0);cam.f=.67;s.focal=cam.f*glass.height;};}},scenario);
   // Conquest samples begin after the initial advance, during live fighting.
   await page.waitForTimeout(scenario.jet?10000:90000);
