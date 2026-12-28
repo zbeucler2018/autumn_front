@@ -2,6 +2,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
+const awarenessSource = await readFile(new URL('../dist/awareness.js', import.meta.url), 'utf8');
 const source = await readFile(new URL('../dist/vehicle-ai.js', import.meta.url), 'utf8');
 
 function scenario() {
@@ -30,6 +31,7 @@ function scenario() {
     globalThis: null
   };
   sandbox.globalThis = sandbox;
+  vm.runInNewContext(awarenessSource, sandbox, { filename: 'dist/awareness.js' });
   vm.runInNewContext(source, sandbox, { filename: 'dist/vehicle-ai.js' });
   sandbox.AFVehicleAI.init(G);
   // init leaves an occupied vehicle alone; give it a deterministic AI clock.
@@ -39,11 +41,13 @@ function scenario() {
     G, target,
     setVisible(value) { visible = value; },
     tick(time) { G.time = time; sandbox.AFVehicleAI.update(.01, G); return vehicle.ai.target === target; },
-    state() { return { think: vehicle.ai.think, target: vehicle.ai.target?.id ?? null, seen: vehicle.ai.seen }; }
+    state() { return { think: vehicle.ai.think, target: vehicle.ai.target?.id ?? null, seen: vehicle.ai.seen, shots:sandbox.AFVehicleAI.stats.shots }; }
   };
 }
 
 const report = { cases: {}, pass: false };
+for (const [name,z,crouch] of [['standing50',50,false],['standing80',80,false],['crouched50',50,true]]) { const s=scenario();s.target.z=z;s.target.crouch=crouch;const acquired=[];for(let i=0;i<8;i++)acquired.push(s.tick(i*.56));report.cases[name]=acquired;}
+const marginal=scenario();marginal.target.z=67;report.cases.marginal=[0,.56,1.12,1.68,2.24].map(t=>marginal.tick(t));
 const delayed = scenario();
 report.cases.delayed = [delayed.tick(0), delayed.tick(.55), delayed.tick(1.10)];
 
@@ -67,7 +71,9 @@ gap.tick(0); gap.tick(.55); gap.setVisible(false); const gapDrop = gap.tick(1.40
 const gapRestart = [gap.tick(1.96), gap.tick(2.52), gap.tick(3.08)];
 report.cases.expiryAfterGap = { lost: gapDrop, restart: gapRestart };
 
-report.pass = report.cases.delayed.join(',') === 'false,false,true' &&
+const stale=scenario();stale.tick(0);stale.tick(.55);stale.tick(1.1);const shotsBefore=stale.state().shots;stale.target.z=80;stale.tick(1.3);report.cases.freshSizeGate={shotsBefore,shotsAfter:stale.state().shots};
+
+report.pass = report.cases.freshSizeGate.shotsBefore>0 && report.cases.freshSizeGate.shotsBefore===report.cases.freshSizeGate.shotsAfter && report.cases.standing50.some(Boolean) && !report.cases.standing80.some(Boolean) && !report.cases.crouched50.some(Boolean) && report.cases.marginal.join(',') === 'false,false,false,true,true' && report.cases.delayed.join(',') === 'false,false,true' &&
   !report.cases.losReset.lost && report.cases.losReset.restart.join(',') === 'false,false,true' &&
   !report.cases.fovReset.lost && report.cases.fovReset.restart.join(',') === 'false,false,true' &&
   !report.cases.rangeReset.lost && report.cases.rangeReset.restart.join(',') === 'false,false,true' &&
