@@ -1,0 +1,182 @@
+{
+  "sets": {
+    "before": {
+      "method": "Final gameplay seconds of real recordings; full WebM retained",
+      "clips": {
+        "jeep-uphill": {
+          "durationSeconds": 10.04,
+          "startSeconds": 4.839999999999999,
+          "sampleSeconds": 5.2,
+          "webm": "jeep-uphill.webm",
+          "gif": "jeep-uphill.gif",
+          "stills": [
+            "jeep-uphill-start.png",
+            "jeep-uphill-middle.png",
+            "jeep-uphill-end.png"
+          ]
+        },
+        "jeep-downhill": {
+          "durationSeconds": 10.2,
+          "startSeconds": 4.999999999999999,
+          "sampleSeconds": 5.2,
+          "webm": "jeep-downhill.webm",
+          "gif": "jeep-downhill.gif",
+          "stills": [
+            "jeep-downhill-start.png",
+            "jeep-downhill-middle.png",
+            "jeep-downhill-end.png"
+          ]
+        },
+        "jeep-cross-road": {
+          "durationSeconds": 13.16,
+          "startSeconds": 4.76,
+          "sampleSeconds": 8.4,
+          "webm": "jeep-cross-road.webm",
+          "gif": "jeep-cross-road.gif",
+          "stills": [
+            "jeep-cross-road-start.png",
+            "jeep-cross-road-middle.png",
+            "jeep-cross-road-end.png"
+          ]
+        },
+        "tank-road": {
+          "durationSeconds": 13.56,
+          "startSeconds": 4.960000000000001,
+          "sampleSeconds": 8.6,
+          "webm": "tank-road.webm",
+          "gif": "tank-road.gif",
+          "stills": [
+            "tank-road-start.png",
+            "tank-road-middle.png",
+            "tank-road-end.png"
+          ]
+        },
+        "infantry-road": {
+          "durationSeconds": 11.88,
+          "startSeconds": 4.780000000000001,
+          "sampleSeconds": 7.1,
+          "webm": "infantry-road.webm",
+          "gif": "infantry-road.gif",
+          "stills": [
+            "infantry-road-start.png",
+            "infantry-road-middle.png",
+            "infantry-road-end.png"
+          ]
+        },
+        "jeep-occupant": {
+          "durationSeconds": 9.28,
+          "startSeconds": 4.9799999999999995,
+          "sampleSeconds": 4.3,
+          "webm": "jeep-occupant.webm",
+          "gif": "jeep-occupant.gif",
+          "stills": [
+            "jeep-occupant-start.png",
+            "jeep-occupant-middle.png",
+            "jeep-occupant-end.png"
+          ]
+        },
+        "jeep-npc-transitions": {
+          "durationSeconds": 9.12,
+          "startSeconds": 5.52,
+          "sampleSeconds": 3.6,
+          "webm": "jeep-npc-transitions.webm",
+          "gif": "jeep-npc-transitions.gif",
+          "stills": [
+            "jeep-npc-transitions-start.png",
+            "jeep-npc-transitions-middle.png",
+            "jeep-npc-transitions-end.png"
+          ]
+        }
+      }
+    },
+    "after": {
+      "method": "Final gameplay seconds of real recordings; full WebM retained",
+      "clips": {
+        "jeep-uphill": {
+          "durationSeconds": 9.96,
+          "startSeconds": 4.760000000000001,
+          "sampleSeconds": 5.2,
+          "webm": "jeep-uphill.webm",
+          "gif": "jeep-uphill.gif",
+          "stills": [
+            "jeep-uphill-start.png",
+            "jeep-uphill-middle.png",
+            "jeep-uphill-end.png"
+          ]
+        },
+        "jeep-downhill": {
+          "durationSeconds": 10.08,
+          "startSeconds": 4.88,
+          "sampleSeconds": 5.2,
+          "webm": "jeep-downhill.webm",
+          "gif": "jeep-downhill.gif",
+          "stills": [
+            "jeep-downhill-start.png",
+            "jeep-downhill-middle.png",
+            "jeep-downhill-end.png"
+          ]
+        },
+        "jeep-cross-road": {
+          "durationSeconds": 13.24,
+          "startSeconds": 4.84,
+          "sampleSeconds": 8.4,
+          "webm": "jeep-cross-road.webm",
+          "gif": "jeep-cross-road.gif",
+          "stills": [
+            "jeep-cross-road-start.png",
+            "jeep-cross-road-middle.png",
+            "jeep-cross-road-end.png"
+          ]
+        },
+        "tank-road": {
+          "durationSeconds": 13.4,
+          "startSeconds": 4.800000000000001,
+          "sampleSeconds": 8.6,
+          "webm": "tank-road.webm",
+          "gif": "tank-road.gif",
+          "stills": [
+            "tank-road-start.png",
+            "tank-road-middle.png",
+            "tank-road-end.png"
+          ]
+        },
+        "infantry-road": {
+          "durationSeconds": 11.84,
+          "startSeconds": 4.74,
+          "sampleSeconds": 7.1,
+          "webm": "infantry-road.webm",
+          "gif": "infantry-road.gif",
+          "stills": [
+            "infantry-road-start.png",
+            "infantry-road-middle.png",
+            "infantry-road-end.png"
+          ]
+        },
+        "jeep-occupant": {
+          "durationSeconds": 9.08,
+          "startSeconds": 4.78,
+          "sampleSeconds": 4.3,
+          "webm": "jeep-occupant.webm",
+          "gif": "jeep-occupant.gif",
+          "stills": [
+            "jeep-occupant-start.png",
+            "jeep-occupant-middle.png",
+            "jeep-occupant-end.png"
+          ]
+        },
+        "jeep-npc-transitions": {
+          "durationSeconds": 9.16,
+          "startSeconds": 5.5600000000000005,
+          "sampleSeconds": 3.6,
+          "webm": "jeep-npc-transitions.webm",
+          "gif": "jeep-npc-transitions.gif",
+          "stills": [
+            "jeep-npc-transitions-start.png",
+            "jeep-npc-transitions-middle.png",
+            "jeep-npc-transitions-end.png"
+          ]
+        }
+      }
+    }
+  }
+}
