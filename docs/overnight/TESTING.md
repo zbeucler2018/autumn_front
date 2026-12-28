@@ -16,3 +16,16 @@ The browser suite executes the public sandbox memory regression and normal keybo
 Existing browser harnesses now accept `AF_URL`, preventing an isolated worktree from accidentally testing the approved server. Do not infer that an unsupported environment variable redirects a test: check the script and recorded server/build identity.
 
 `launch-dev.sh` and `stop-dev.sh` use a separate `autumn-front-dev` service and default to port 8788. The launcher rejects port 8787. The server binds only loopback and an existing Tailscale address; it does not open a public listener or alter firewall settings. Root's approved `launch.sh` remains for the approved release.
+
+Additional integration and platform checks:
+
+```sh
+AF_URL=http://127.0.0.1:8788 npm run test:integration
+AF_URL=http://127.0.0.1:8788 npm run test:webkit
+AF_URL=http://127.0.0.1:8788 node tests/aircraft-browser.mjs
+AF_URL=http://127.0.0.1:8788 AF_COMBATANTS=64 node tests/conquest-live.mjs
+```
+
+The aircraft browser test uses an explicitly arranged opposing pair after checking natural startup. The uninterrupted Conquest test does not arrange combat. Capture scripts disclose fixtures and observer camera overrides. `tests/server-media.mjs` verifies range requests and video seeking independently of gameplay.
+
+For hardware timings, close all other game browsers, reserve the GPU, and run `AF_EXCLUSIVE_GPU=1 AF_URL=<approved-or-development> node tests/overnight-performance.mjs` with headed Chromium. It samples ten seconds of warmup followed by55 seconds in24/64-slot spectator battles and player flight. The same bounded CPU profiler is injected into the approved browser page if absent; no approved files are edited. CPU timings are inclusive and must not be summed. Desktop streaming services remain running equally for both builds. Physical mobile performance requires a later device test.

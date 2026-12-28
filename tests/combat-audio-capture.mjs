@@ -23,23 +23,23 @@ const capture=await page.evaluate(async(durationMs)=>{
   const draw=()=>{paint.fillStyle='#101827';paint.fillRect(0,0,canvas.width,canvas.height);paint.drawImage(world,0,0,canvas.width,canvas.height);paint.drawImage(glass,0,0,canvas.width,canvas.height);paint.fillStyle='#ffe0a3';paint.font='bold 20px monospace';paint.fillText(label,24,34);paint.fillStyle='#d5dfd8';paint.font='13px monospace';paint.fillText('CONTROLLED AUDIO EVIDENCE · '+Math.round((performance.now()-started)/1000)+'s',24,57);requestAnimationFrame(draw)};
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.start(250);draw();
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const mark=async(name,fn,ms)=>{label=name;labels.push({name,start:sound.ctx.currentTime});fn();await wait(ms);labels.at(-1).end=sound.ctx.currentTime};
+  const mark=async(name,fn,ms)=>{label=name;labels.push({name,start:sound.ctx.currentTime});await fn();await wait(ms);labels.at(-1).end=sound.ctx.currentTime};
   const p=AFGame.player;
   const slice=durationMs/4;
   await mark('1 / NORMAL CLOSE RIFLE FIRE',()=>{p.fireAt=0;fireWeapon(p);},slice);
-  const enemy=AFGame.entities.find(e=>e.alive&&!e.player);
-  await mark('2 / DISTANT REAL WEAPON REPORT',()=>{
-    if(enemy){enemy.x=p.x+260;enemy.y=p.y;enemy.z=p.z+70;enemy.fireAt=0;}
-    sound.weaponReport(Math.hypot((enemy?.x||p.x+260)-p.x,(enemy?.z||p.z+70)-p.z),enemy?.weapon||'rifle',false,enemy||{x:p.x+260,y:p.y,z:p.z+70});
+  await mark('2 / DISTANT REPORT · SOUND INTERFACE FIXTURE',()=>{
+    sound.weaponReport(270,'lmg',false,{x:p.x+260,y:p.y,z:p.z+70});
   },slice);
   const building=AFBuildings.buildings[0],old={x:p.x,y:p.y,z:p.z};
   await mark('3 / INSIDE BUILDING FIRE',()=>{
-    if(building){AFDebug.teleport(building.x,building.z,building.baseY+1);sound.update({paused:false,isJet:false});}
+    if(building){AFDebug.teleport(building.x,building.z,building.baseY+1);cameraStep(0);sound.update({paused:false,isJet:false});}
     p.fireAt=0;fireWeapon(p);
   },slice);
   if(building)AFDebug.teleport(old.x,old.z,old.y);
   const vehicle=AFGame.vehicles.find(v=>v.alive&&v!==AFGame.vehicle&&v.type==='jeep');
-  await mark('4 / NEARBY VEHICLE DESTRUCTION',()=>{if(vehicle)damageEntity(vehicle,vehicle.health+1,p)},slice);
+  await mark('4 / VEHICLE DESTRUCTION · POSITIONED OBSERVER',()=>{if(vehicle){
+    const x=vehicle.x-12,z=vehicle.z-10;AFDebug.teleport(x,z,ground(x,z)+.95);p.heading=Math.atan2(vehicle.x-p.x,vehicle.z-p.z);p.pitch=.04;cameraStep(0);sound.update({paused:false,isJet:false});damageEntity(vehicle,vehicle.health+1,p);
+  }},slice);
   recorder.stop();await new Promise(resolve=>recorder.onstop=resolve);
   const blob=new Blob(chunks,{type:mime||'video/webm'}),binary=[...new Uint8Array(await blob.arrayBuffer())];
   videoStream.getTracks().forEach(t=>t.stop());audioDestination.stream.getTracks().forEach(t=>t.stop());

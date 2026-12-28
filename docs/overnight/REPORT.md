@@ -1,30 +1,79 @@
-# Overnight development report — in progress
+# Overnight development — December 28, 2026
 
-The approved v0.3.0 release remains at c0fe228 on main and its original service. Development is isolated on `overnight/2026-12-28`; draft review: [PR #14](https://github.com/zbeucler2018/autumn_front/pull/14). This document will be finalized after the independent workstreams are reviewed and integrated.
+This is an unmerged development build, not a replacement release. Approved `main`, `autumn-front-webgl-v0.3.0`, commit `c0fe228a9c27f234e41ab603a268c7f40b2da402`, and the port8787 service remain unchanged. Integration branch: `overnight/2026-12-28`; [draft PR #14](https://github.com/zbeucler2018/autumn_front/pull/14). Private development launch uses `./launch-dev.sh`, port8788, and the existing Tailnet address printed by the launcher. No public listener or network security change is required.
 
-## Shared correctness and validation checkpoint
+## What changed from v0.3.0
 
-- Corrected environmental, self and friendly kill credit; projectile sources snapshot firing team/crew.
-- Removed live player goals from public sandbox spawning and exact shared contacts for unrecognized silhouettes. Lost targets retain value snapshots. Recognition follows the adaptive world framebuffer.
-- Respawn clears stale cover/boarding/aim state.
-- Aircraft missile damage and explosions now use actual impact height, rather than ground beneath an aerial hit. A normal Space-launch test against a positioned airborne target reduced its health from330 to38.74 with an explosion at235.64m; player aircraft remained alive. This is a controlled target fixture, not an autonomous dogfight.
-- Added deterministic component suites, browser URL isolation, clean-checkout CI, bounded CPU profiling, fixed approved flight trajectories, and separate private development launch/stop commands.
-- Local hardware and software-WebGL gameplay regressions pass. Remote CI exposed unsupported ubuntu-latest/Playwright combinations and wall-clock timing assumptions; the runner is pinned to Ubuntu24.04 and gameplay checks wait on simulation progress. Final remote result remains to be recorded.
+| Area | Approved release | Reviewed development implementation |
+| --- | --- | --- |
+| Jeep/tank contact | Manual terrain fitting and Rapier queries | Native dynamic chassis, four suspension rays, spring/damping, traction, braking and physical collision response |
+| Buildings | Enterable, solid walls and working doors | Destructible wall sections, windows, doors and cover; bounded physical rubble; collision and local Recast rebuild |
+| Infantry | Approved rigged soldier and modular rifle | Filtered recoil/sway, sprint/ADS transitions, reload handling and an interactive interior training route |
+| NPC coordination | Fair recognition and basic squads | Snapshot-only shared observations, defensive reserves, class support and corrected respawn/economy rules |
+| Aircraft | Excellent player fighter | Four autonomous fighters using existing roster pilots, flight equations and missile collision/effects |
+| Sound | Original procedural battle audio | Weapon differentiation, position/distance/occlusion filtering, indoor response, ground engines and suspension events |
+| Validation | Prior release scripts | Independent suites, approved flight trajectories, slow-renderer CI checks, WebKit browser checks and separate deployment tooling |
 
-## Pre-integration match observations
+The Amber Skies renderer, terrain, water, fighter geometry and player flight equations are preserved. No engine migration, new commercial assets, protected music, multiplayer or Bear Island work was undertaken.
 
-These establish the corrected baseline, not the final integrated build's performance or balance.
+## Parallel contributions and integration review
 
-| Method | Roster | Duration | Final tickets Raven:Ember | Objective changes | Reinforcements | Activity |
-| --- | --- | --- | --- | --- | --- | --- |
-| Uninterrupted real-time spectator |24 slots,23 NPCs |450.32s |313.36:0 |5 |Recorded in local report |All23 NPCs traveled over20m |
-| Fixed-step scheduling, normal rules |64 slots,63 NPCs |451.75s |212.12:0 |3 |249 |All63 NPCs traveled over20m |
-| Fixed-step scheduling, normal rules |64 slots,63 NPCs |446.68s |214.54:0 |3 |261 |All63 NPCs traveled over20m |
+Every Luna worked in an independent Git worktree with a dedicated branch and separate local server. Root owned integration. The additional proving-course task addresses a weak initial vehicle diagnostics implementation rather than claiming that timed inputs constitute a playable course.
 
-Both factions captured the central objective. The real-time match recorded51 soldier deaths and four assigned vehicle crews;10 infantry actors fired recorded primary shots. Crew weapon and rocket activity are separate. Raven won all three samples, so balance is still a concern. Travel excludes respawn relocation. Fixed-step scheduling accelerates execution without modifying rules; it is not an FPS benchmark. Browser errors were absent and restart passed.
+| Workstream | Branch | Principal reviewed source commits | Integration notes |
+| --- | --- | --- | --- |
+| Luna1 dynamics | `overnight/luna-1-vehicles` | `ba4187`, `c02e3fb`, `e5dfdf5`, `30c22ec` | Root added independent native contact/grade/collision tests, signed speed, crew driving/reversing, upright respawn and explicit recovery |
+| Luna2 destruction | `overnight/luna-2-destruction` | `635e18a`, `986dc06`, `d30d7fd` | Root fixed shader binding, lexical renderer hook, quaternion/mesh origin, debris lifecycle and actual breach traversal |
+| Luna3 infantry | `overnight/luna-3-infantry` | `63fefd0`, `03eac60` | Root aligned the course to real building coordinates, verified stairs with normal input and recorded actual optic hits/reload |
+| Luna4 intelligence/economy | `overnight/luna-4-ai-conquest` | `600cfc4`, `6c70331` | Root rejected omniscient threat selection, corrected own-team radio contacts and integrated single-charge reinforcement spending |
+| Luna5 sound | `overnight/luna-5-sound` | `c9f5fcd`, `aa18954` | Original fighter audio retained; root corrected listener yaw, ground weapon positions and suspension triggers |
+| Luna6 aircraft | `overnight/luna-6-aircraft` | `a36d3e8` through `97c0444` | Duplicate flight/terrain clamping rejected; final controller uses shared flight, roster pilots and remembered observations. Root fixed damaged-airframe handoff and reassigned-pilot ownership |
+| Luna7 proving course | `overnight/luna-7-proving` | Pending final review | Course acceptance and evidence pending |
 
-## Independent workstreams
+Individual implementation/research notes are in `LUNA-1.md` through `LUNA-7.md` where delivered. The approved asset licenses remain in `CREDITS.md`; pinned runtime dependencies and source evaluations remain in `docs/webgl/DEPENDENCIES.md` and the workstream notes.
 
-Dynamic vehicles, destruction and infantry handling are under active review. NPC/economy, sound and autonomous aircraft will follow as agent slots become available. No prototype is accepted solely because an API or debug command exists. Physical controller/iPhone testing is unavailable; browser input emulation will be labeled separately.
+## Evidence and test interpretation
 
-Final frame-time percentiles, integrated match results, playable development URL, curated footage, contribution commits and remaining limitations are pending.
+- **Vehicle comparison:** `dist/media/overnight-jeep-comparison.gif`, with separate approved/development WebM clips. Same normal driving sequence on the two builds, initial positioning explicitly arranged. Native fixtures separately measure suspension and collision; the GIF is not a performance measurement.
+- **Destruction:** `dist/media/overnight-destruction-live.gif`. An Engineer rocket consumes ammunition, creates four damage events and16 native rubble bodies, then ordinary movement/jump crosses the new breach. No post-shot relocation. Before/after Recast route length changes from10.018m around the wall to4m through the opening and returns on reset.
+- **Infantry:** `overnight-infantry-movement.webm`, `overnight-infantry-combat-reload.webm`, and `overnight-infantry-cover.webm`. Controlled targets and initial positions; normal mapped input thereafter. Seven rounds kill the positioned24m enemy and the real reload restores30 rounds. No invulnerability or fabricated combat animation.
+- **Optics:** Eight desktop/mobile captures. Virtual MCON L1/R1 aim/fire at a25m target reduces health100→71. Physical optic aperture projection remains within0.05px of the aim center; scoped camera FOV provides genuine magnification.
+- **Interior route:** Normal W/F/ADS input enters the farmhouse, opens its door, climbs stairs and finishes five checkpoints in7.17 simulated seconds. No intermediate teleport. `overnight-infantry-upper-floor.png` shows the actual destination.
+- **Aircraft:** Controlled browser acceptance begins with natural Conquest startup, then arranges an opposing pair360m apart. Shared missiles produce3 launches,2 hits,2 deaths and2 respawns; the player joins a separate fighter, and an AI airframe can be taken over and returned. This fixture does not establish natural-match dogfight frequency. The replacement `autonomous-dogfight-spectator.webm` shows a labeled camera-only chase view, missile trail/impact, and return to normal player flight. The spectator capture hides the infantry viewmodel without changing the simulated aircraft.
+- **Audio:** A controlled2.16s recording has measurable decoded signal (RMS0.069, peak0.995), positional near/far routes, interior filtering, vehicle destruction, a36-voice cap and decay to one voice. Some events invoke the production sound interface directly. It is not an unscripted battle or a listening-quality benchmark; the synchronized12s `combat-audio-capture.webm` adds actual world/HUD video and an audio track, with each controlled scenario labeled.
+
+Native Rapier tests settle on four contacts, accelerate, brake, reverse, preserve rotated collider offsets, stop at walls and transfer momentum between vehicles. On a0.2 gradient (11.3°), the jeep reaches x20.12 and tank x19.09 before a wall at x22; maximum pitch is0.237/0.264rad. Minimum sampled root clearance is−0.019/−0.094m, with the tank retaining four contacts. A driven jeep transfers a peak2.52m/s to a stationary braked tank without passing through it. These deterministic fixtures do not claim arbitrary off-road stability.
+
+## Autonomous match results
+
+All rows use normal tickets, capture and respawn rules. Real-time rows run uninterrupted with an observing player; no forced ownership, invulnerability, ticket reduction or direct stepping. Travel excludes respawn relocation.
+
+| Build/method | Roster | Simulated duration | Raven:Ember final tickets | Ownership changes | Activity |
+| --- | --- | --- | --- | --- | --- |
+| Corrected baseline, real time |24 slots |450.32s |313.36:0 |5 |All23 NPCs traveled over20m |
+| Corrected baseline, fixed-step scheduling |64 slots |451.75s |212.12:0 |3 |All63 NPCs active |
+| Corrected baseline, fixed-step scheduling |64 slots |446.68s |214.54:0 |3 |All63 NPCs active |
+| Ground integration `aefd531`, real time |64 slots |469.22s |215.21:0 |5 |All63 NPCs active;249 reinforcements,252 soldier deaths |
+| Air/ground integration `e8935d1`, real time |64 slots |575.58s |96.19:0 |5 |All63 NPCs active;308 reinforcements,310 soldier deaths |
+
+The air/ground run lasted588.34 wall-clock seconds, recorded312 credited eliminations (including vehicles),24 ground-crew shots/21 hit events, and4 autonomous missile launches/1 hit/1 aircraft respawn. Ember held the centre from108.9s to273.2s before Raven retook it. The old aircraft `destroyed` counter counted only flight crashes; a later telemetry-only correction separates total losses and crashes. Both factions captured territory in completed runs, and restart passed without browser errors. The early samples favor Raven; they are insufficient to declare faction balance. Fixed-step scheduling is not an FPS benchmark. Ground integration predates subsequent crew-driving and aircraft improvements.
+
+## Validation and performance
+
+Component, integrated gameplay, controller and browser checks are being finalized. Seven deterministic player flight trajectories exactly match approved c0fe228, including keyboard, virtual controller, mouse, boost, stall and terrain crash. Chromium software-WebGL gameplay passes after jump checks were corrected to observe the simulated trajectory rather than one late wall-clock sample.
+
+WebKit26 on Ubuntu passes WebGL2 startup, touch-layout deployment, real scoped FOV, movement through the onscreen stick, pause and enemy spawn in an844×390 mobile context. World framebuffer is736×340. This is browser emulation, not physical iPhone Safari or Bluetooth MCON testing. Controller tests use virtual standard-gamepad input; physical devices remain untested.
+
+Exclusive GPU frame-time results and the final CI run are pending. Concurrent functional browser runs are deliberately excluded from performance claims.
+
+## Remaining limitations and recommendations
+
+- This is a development build requiring owner review before any main merge or approved-service replacement.
+- Native ground vehicles are arcade suspension prototypes, with four rays approximating tracks. Track mesh animation, drivetrain detail and unrestricted extreme-slope recovery remain incomplete. Explicit recovery is a sandbox/diagnostic tool.
+- Destruction is authored partial damage, not structural simulation. Trees do not fall, buildings do not fully collapse, and rubble is capped/cleaned for performance. Other exterior-only buildings remain scenery.
+- Prone, vaulting, ragdoll deaths and a complete animation overhaul are deferred. Approved soldier and weapon assets remain intact.
+- Cover and squad decisions are compact; crowded intersections and ground vehicle route recovery still need longer playtesting. No multi-seat teammate transport or full tactical air/ground coordination.
+- Aircraft use a bounded patrol/pursuit controller, not human-quality tactics. Natural engagement frequency and faction balance require more samples. Missiles retain the existing guided behavior.
+- Audio remains original procedural synthesis; no claim of commercial recorded-audio quality. No music added.
+- No physical MCON, Bluetooth or iPhone test occurred. Mobile performance is not established by desktop browser emulation.
+- Final timing/capture results should be reviewed before treating a feature as production-ready. Preserved experimental branches remain available rather than forcing uncertain work into main.

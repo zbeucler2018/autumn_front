@@ -15,7 +15,7 @@ await mkdir(media, { recursive: true });
 await mkdir(work, { recursive: true });
 
 const browser = await chromium.launch({
-  headless: false,
+  headless: true,
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist']
 });
 const context = await browser.newContext({
@@ -53,7 +53,7 @@ await page.evaluate(() => {
     font: '600 14px system-ui, sans-serif', letterSpacing: '.08em'
   });
   document.body.append(label);
-  const note = document.createElement('div');
+  const note = document.createElement('div');note.id='aircraftSpectatorNote';
   note.textContent = 'CAMERA ONLY  •  FLIGHT / TARGETS / MISSILES UNMODIFIED';
   Object.assign(note.style, {
     position: 'fixed', left: '24px', top: '54px', zIndex: 20, color: '#d5e2ef',
@@ -77,7 +77,7 @@ await page.evaluate(() => {
     cam.f = .76;
     window.__aircraftObserverCamera = { id: v.id, eye: eye.slice(), focus: focus.slice() };
   }
-  draw = function spectatorDraw() { setObserverCamera(); nativeDraw(); };
+  draw = function spectatorDraw() { setObserverCamera(); renderer.draw(s,cam,fx);ctx.clearRect(0,0,glass.width,glass.height); };
 });
 
 await page.waitForTimeout(1000);
@@ -101,7 +101,7 @@ assert.ok(dogfight.stats.hits > 0, 'spectator course must show a real missile hi
 
 // End the observer segment and return to the unmodified player camera before
 // the player joins the existing fighter path.
-await page.evaluate(() => { draw = window.__aircraftNativeDraw; window.__aircraftSpectator = false; deploy('jet'); });
+await page.evaluate(() => { draw = window.__aircraftNativeDraw; window.__aircraftSpectator = false;document.querySelector('#aircraftSpectatorLabel')?.remove();document.querySelector('#aircraftSpectatorNote')?.remove(); deploy('jet'); });
 await page.waitForTimeout(2200);
 const joined = await page.evaluate(() => ({ mode: AFGame.mode, vehicle: AFGame.vehicle?.id, type: AFGame.vehicle?.type }));
 assert.equal(joined.mode, 'play');
@@ -110,8 +110,8 @@ assert.deepEqual(errors, []);
 await writeFile(`${work}/spectator-evidence.json`, JSON.stringify({ dogfight, joined, errors }, null, 2));
 
 await context.close();
-const videos = (await readdir(work)).filter(name => name.endsWith('.webm'));
-assert.ok(videos.length, 'Playwright must produce a WebM capture');
-await cp(`${work}/${videos.at(-1)}`, `${media}/autonomous-dogfight-spectator.webm`);
+const videoPath=await page.video().path();
+assert.ok(videoPath, 'Playwright must produce a WebM capture');
+await cp(videoPath, `${media}/autonomous-dogfight-spectator.webm`);
 await browser.close();
 console.log(JSON.stringify({ dogfight, joined, video: `${media}/autonomous-dogfight-spectator.webm`, errors }));
