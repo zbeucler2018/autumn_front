@@ -16,6 +16,12 @@ for(let t=1;t<=8;t++){G.time=t;context.AFSquads.update(G,1);}
 const plans=Object.values(G.squadPlans).filter(p=>p.team===0);
 assert.equal(plans.filter(p=>p.guard).length,3,'each owned sector gets one guard while remaining squads stay mobile');
 assert(plans.filter(p=>!p.guard).every(p=>['middle','east','west'].includes(p.objective?.id)));
+const baselineGuards=plans.filter(p=>p.guard).map(p=>p.id).join(',');
+for(const e of G.entities)if(e.team===1)e.x=-280,e.z=80;
+G.time=20;context.AFSquads.update(G,1);
+assert.equal(plans.filter(p=>p.guard).map(p=>p.id).join(','),baselineGuards,'unseen enemy movement cannot retarget strategic guards');
+G.objectives[0].contested=true;G.time=22;context.AFSquads.update(G,1);
+assert.equal(plans.find(p=>p.guard)?.objective?.id,'west','explicit contest state may prioritize a guard sector');
 
 const copied=context.AFAwareness.snapshotContact({x:4,y:2,z:9,time:3,targetId:'enemy',identified:true,visible:true,confidence:.8});
 assert.deepEqual(JSON.parse(JSON.stringify(copied)),{x:4,y:2,z:9,time:3,targetId:'enemy',identified:true,approximate:false,visible:true,confidence:.8});
