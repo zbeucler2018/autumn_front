@@ -295,6 +295,7 @@
   }
 
   function reattach(v, G) {
+    const fresh = v.aiRespawnPending || !v.alive;
     // A destroyed aircraft's pilot is respawned by the normal soldier roster.
     // Release that live, vehicle-less roster slot before selecting a replacement;
     // otherwise the generic respawn path leaves an aircraft permanently empty.
@@ -304,8 +305,7 @@
         p.availability = 'reserve';
       }
     }
-    if (v.pilot && v.pilot.vehicle !== v) {
-      v.pilot.vehicle = null;
+    if (v.pilot && !v.pilot.vehicle && !v.pilot.vehicleAssignment) {
       v.pilot.aircraft = false;
       v.pilot.availability = 'reserve';
     }
@@ -318,16 +318,21 @@
     v.pilot.vehicle = v;
     v.pilot.availability = 'assigned';
     v.ai = { patrolPhase: (v.ai?.patrolPhase || 0) + .37, target: null, seenAt: 0, lastSeen: 0, nextMissile: G.time + 1.5, ammo: 4 };
+    if (fresh) {
     v.speed = 155; v.throttle = .78; v.pitch = 0; v.roll = 0; v.burn = false;
     v.health = v.maxHealth; v.alive = true; v.y = Math.max(terrainFloor(v.x, v.z, G) + 220, v.y || 0);
     v.slots = [0, 0, 0, 0]; v.ammo = 4;
     stats.respawned++;
+    v.aiRespawnPending = false;
+    root.AFPhysics?.setPosition?.(v.id, [v.x, v.y, v.z]);
+    }
     return true;
   }
 
   function updateOne(v, dt, G) {
     if (v.type !== 'jet' || v === G.vehicle || !v.aiControlled) return;
     if (!v.alive) {
+      v.aiRespawnPending = true;
       if (G.time >= (v.respawnAt || Infinity)) reattach(v, G);
       return;
     }

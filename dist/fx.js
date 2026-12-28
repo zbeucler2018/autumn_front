@@ -165,7 +165,7 @@ class Effects{
  launchMissile(request){
   if(!request?.target?.alive||!Array.isArray(request.origin)||!Array.isArray(request.direction))return false
   this.shots.push({p:request.origin.slice(),dir:unit(request.direction),t:0,target:request.target,slot:Number.isInteger(request.slot)&&request.slot>=0?request.slot:0,bank:0,initial:request.speed||520,source:request.source||null,damage:request.damage||0,blastRadius:request.blastRadius||0,ttl:request.ttl||14,team:request.team,aircraft:true})
-  sound.effect('launch');return true
+  sound.effect('launch',0,request.origin);return true
  }
  update(dt){
  let t=s.time
@@ -207,7 +207,7 @@ class Effects{
  if(query||y<=Math.max(0,ground(x,z))+1||targetHit||practiceHit){
  if(targetHit){
   if(m.aircraft&&globalThis.AFAircraftAI?.stats)globalThis.AFAircraftAI.stats.hits++;
-  if(typeof damageEntity==='function')damageEntity(m.target,m.damage,m.source)
+  if(m.damage>0&&typeof damageEntity==='function')damageEntity(m.target,m.damage,m.source)
  }
  this.impact(x,z,m.source,y);this.shots.splice(i,1)
  }else if(m.t>(m.ttl||14))this.shots.splice(i,1)

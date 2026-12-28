@@ -138,3 +138,15 @@ function makeGame(c, vehicles) {
 }
 
 console.log('PASS aircraft AI roster, terrain avoidance, fair LOS, damage contract and respawn checks');
+
+// A former pilot reassigned to a jeep must not lose that assignment when the
+// airframe recruits a replacement. Taking over a damaged jet must not heal it.
+{
+ const c=harness(),G=makeGame(c,[]),[v]=c.AFAircraftAI.init(G,{count:1});
+ const old=v.pilot,jeep={id:'ground-crew',type:'jeep'};old.vehicle=jeep;old.vehicleAssignment=jeep.id;
+ v.occupant=null;v.health=90;const altitude=v.y;
+ G.time=1;c.AFAircraftAI.update(1/60,G);
+ assert.equal(old.vehicle,jeep);assert.equal(old.vehicleAssignment,jeep.id);
+ assert.notEqual(v.pilot,old);assert.equal(v.health,90);
+ assert(Math.abs(v.y-altitude)<2,'handoff preserves the flight position');
+}
