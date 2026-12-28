@@ -29,3 +29,14 @@ await P.init({RAPIER:R,ground,heights,size:n,spacing});
 const slopeCar={id:'slope-car',type:'jeep',x:-8,y:.1,z:0,heading:Math.PI/2,alive:true,occupant:{alive:true},half:[1,.65,2]};P.createVehicle(slopeCar.id,[-8,.75,0],slopeCar.half,slopeCar);P.createStaticBox('slope-wall',[22,ground(22,0)+2,0],[.2,2,8],0,{kind:'wall'});
 let maxPitch=0,minClearance=Infinity,maxHeight=0;for(let i=0;i<2400;i++){P.driveVehicle(slopeCar.id,{throttle:1,steer:0,brake:0},1/60);P.step(1/60);maxPitch=Math.max(maxPitch,Math.abs(slopeCar.pitch));minClearance=Math.min(minClearance,slopeCar.y-ground(slopeCar.x,slopeCar.z));maxHeight=Math.max(maxHeight,slopeCar.y);}
 console.log(JSON.stringify({slope:{x:slopeCar.x,y:slopeCar.y,maxPitch,minClearance,maxHeight,speed:slopeCar.speed}}));assert(slopeCar.x>19&&slopeCar.x<21,'dynamic suspension must climb incline and stop at wall');assert(maxPitch>.1&&maxPitch<.8,'body must physically pitch on incline');assert(minClearance>-.2,'slope chassis must remain above sampled ground');
+// The tracked chassis uses the same heightfield and obstacle, at its actual bounds.
+await P.init({RAPIER:R,ground,heights,size:n,spacing});
+const tank={id:'slope-tank',type:'tank',x:-8,y:.1,z:0,heading:Math.PI/2,alive:true,occupant:{alive:true},half:[2.2,1.1,3.2]};P.createVehicle(tank.id,[-8,1.2,0],tank.half,tank);P.createStaticBox('tank-wall',[22,ground(22,0)+2,0],[.2,2,8],0,{kind:'wall'});
+let tankPitch=0,tankClearance=Infinity;for(let i=0;i<2400;i++){P.driveVehicle(tank.id,{throttle:1,steer:0,brake:0},1/60);P.step(1/60);tankPitch=Math.max(tankPitch,Math.abs(tank.pitch));tankClearance=Math.min(tankClearance,tank.y-ground(tank.x,tank.z));}
+console.log(JSON.stringify({tankSlope:{x:tank.x,y:tank.y,pitch:tankPitch,clearance:tankClearance,contacts:tank.suspension.filter(w=>w.contact).length}}));
+assert(tank.x>17&&tank.x<20,'tank must climb the grade and stop before the wall');assert(tankPitch>.1&&tankPitch<.8);assert(tankClearance>-.2);
+await P.init({RAPIER:R,ground:()=>0});
+const ram={id:'ram-jeep',occupant:{alive:true},type:'jeep',x:0,y:.1,z:0,heading:0,alive:true,half:[1,.65,2]},parked={id:'parked-tank',type:'tank',x:0,y:.1,z:14,heading:0,alive:true,half:[2.2,1.1,3.2]};
+P.createVehicle(ram.id,[0,.75,0],ram.half,ram);P.createVehicle(parked.id,[0,1.2,14],parked.half,parked);
+let transferred=0;for(let i=0;i<480;i++){P.driveVehicle(ram.id,{throttle:1,steer:0,brake:0},1/60);P.step(1/60);transferred=Math.max(transferred,Math.abs(P.actors.get(parked.id).body.linvel().z));}
+assert(transferred>.5,'collision transfers momentum to a second dynamic chassis');assert(ram.z<parked.z-3,'vehicles do not pass through each other');console.log(JSON.stringify({vehicleCollision:{jeepZ:ram.z,tankZ:parked.z,peakTankSpeed:transferred}}));
