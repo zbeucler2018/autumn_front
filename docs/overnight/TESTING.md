@@ -14,3 +14,5 @@ Install browsers with `npx playwright install chromium webkit` if absent. This w
 The browser suite executes the public sandbox memory regression and normal keyboard/mouse gameplay, with explicitly labelled combat/collision fixtures. Reports and screenshots are local under `artifacts/`; the runner exits nonzero if any child fails. Full matches, media recording and exclusive hardware frame-time measurements remain separate from the fast CI checks.
 
 Existing browser harnesses now accept `AF_URL`, preventing an isolated worktree from accidentally testing the approved server. Do not infer that an unsupported environment variable redirects a test: check the script and recorded server/build identity.
+
+`launch-dev.sh` and `stop-dev.sh` use a separate `autumn-front-dev` service and default to port 8788. The launcher rejects port 8787. The server binds only loopback and an existing Tailscale address; it does not open a public listener or alter firewall settings. Root's approved `launch.sh` remains for the approved release.
