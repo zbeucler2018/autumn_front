@@ -9,6 +9,13 @@ const say=t=>{if(typeof notice==='function')notice(t,2.3)};
 const origin=e=>[e.x,e.y+(e.crouch?.32:.55),e.z];
 const direction=e=>[Math.sin(e.heading)*Math.cos(e.pitch||0),Math.sin(e.pitch||0),Math.cos(e.heading)*Math.cos(e.pitch||0)];
 function visible(a,b){const o=origin(a),p=[b.x,b.y+(b.type==='soldier'?.15:.5),b.z],d=p.map((v,i)=>v-o[i]),len=Math.hypot(...d);const h=AFPhysics.raycast(o,d,len+.3,a.id);return !h||h.entity===b;}
+function deployStation(owner,G,type){
+ const existing=api.stations.find(s=>s.owner===owner&&s.type===type&&s.expires>G.time);
+ if(existing&&dist(existing,owner)<12)return false;
+ api.stations=api.stations.filter(s=>s.owner!==owner||s.type!==type);
+ api.stations.push({x:owner.x,y:owner.y-(owner.crouch?.54:.9),z:owner.z,type,team:owner.team,owner,expires:G.time+24,pulse:0});
+ return true;
+}
 function launchRocket(p,G,d){api.rockets.push({p:origin(p),vel:d.map(x=>x*85),life:5,owner:combatSource(p)});p.rocketAmmo--;p.rocketReady=G.time+2.8;if(typeof sound!=='undefined'&&(p.player||dist(p,G.player)<220))sound.effect('launch');}
 function persist(){try{localStorage.setItem('autumn-field-kit-v1',JSON.stringify(state))}catch{}}
 const api={classes:CLASSES,optics:OPTICS,get selection(){return {...state}},stations:[],rockets:[],
@@ -30,8 +37,26 @@ const api={classes:CLASSES,optics:OPTICS,get selection(){return {...state}},stat
    if(!v){say('MOVE WITHIN 9m OF A DAMAGED FRIENDLY VEHICLE');return false;}const gain=Math.min(180,v.maxHealth-v.health);v.health+=gain;G.score+=Math.round(gain/10);say('VEHICLE REPAIRED +'+Math.round(gain));
   }else if(c===CLASSES.recon){
    const d=direction(p);let count=0;for(const e of [...G.entities,...G.vehicles]){if(!e.alive||e.team===p.team||e.vehicle)continue;const delta=[e.x-p.x,e.y-p.y,e.z-p.z],len=Math.hypot(...delta);if(len>260||len<1||delta.reduce((s,v,i)=>s+v*d[i],0)/len<.82||!visible(p,e))continue;e.spottedUntil=G.time+12;e.spottedBy=p.team;e.spottedPosition={x:e.x,y:e.y,z:e.z,time:G.time};count++;}if(!count){say('NO VISIBLE CONTACTS IN OBSERVATION CONE');return false;}say(count+' CONTACT'+(count===1?'':'S')+' MARKED');G.score+=count*5;
-  }else{api.stations=api.stations.filter(s=>s.owner!==p||s.type!==(c===CLASSES.assault?'medical':'supply'));api.stations.push({x:p.x,y:p.y-(p.crouch?.54:.9),z:p.z,type:c===CLASSES.assault?'medical':'supply',team:p.team,owner:p,expires:G.time+24,pulse:0});say(c===CLASSES.assault?'MEDICAL STATION • 12m HEALING RADIUS':'SUPPLY CACHE • 12m RESUPPLY RADIUS');}
+  }else{deployStation(p,G,c===CLASSES.assault?'medical':'supply');say(c===CLASSES.assault?'MEDICAL STATION • 12m HEALING RADIUS':'SUPPLY CACHE • 12m RESUPPLY RADIUS');}
   p.equipmentReady=G.time+c.cooldown;return true;
+ },
+ // Bots use the same authored class equipment, but only after a fair tactical
+ // trigger. The cooldown and line-of-sight checks are shared with the player;
+ // no class receives a hidden heal, resupply, repair, or observation pulse.
+ botUse(e,G){
+  if(!e||e.player||!e.alive||e.vehicle||G.mode&&G.mode!=='play'||G.time<(e.equipmentReady||0))return false;
+  const c=CLASSES[e.classId];if(!c)return false;
+  if(c===CLASSES.engineer){
+   const v=(G.vehicles||[]).filter(v=>v.alive&&v.team===e.team&&v.health<v.maxHealth&&dist(e,v)<9&&visible(e,v)).sort((a,b)=>dist(e,a)-dist(e,b))[0];
+   if(!v)return false;const gain=Math.min(120,v.maxHealth-v.health);v.health+=gain;e.equipmentReady=G.time+c.cooldown;return gain>0;
+  }
+  if(c===CLASSES.recon){
+   const t=e.target;if(!t?.alive||t.team===e.team||!globalThis.AFAwareness?.canFire?.(e,t,G))return false;
+   t.spottedUntil=G.time+12;t.spottedBy=e.team;t.spottedPosition={x:t.x,y:t.y,z:t.z,time:G.time};e.equipmentReady=G.time+c.cooldown;return true;
+  }
+  const kind=c===CLASSES.assault?'medical':'supply',allies=(G.entities||[]).filter(a=>a.alive&&!a.vehicle&&a.team===e.team&&dist(a,e)<=12);
+  const need=c===CLASSES.assault?allies.some(a=>a.health<72):allies.some(a=>{const w=globalThis.AFWeapons?.[a.weapon];return (w&&a.reserve<w.reserve*.35)||(a.rocketAmmo||0)<1});
+  if(!need||!deployStation(e,G,kind))return false;e.equipmentReady=G.time+c.cooldown;return true;
  },
  // Engineer bots use the same ammunition, cooldown, projectile and damage path.
  // Recognition and fresh LOS are required again at launch; no hidden-target aim.

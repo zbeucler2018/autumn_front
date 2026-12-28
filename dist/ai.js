@@ -24,7 +24,8 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
    else {const legacy=G.entities.filter(t=>t.alive&&t.team!==e.team&&!t.vehicle&&Math.hypot(t.x-e.x,t.z-e.z)<108).sort((a,b)=>Math.hypot(a.x-e.x,a.z-e.z)-Math.hypot(b.x-e.x,b.z-e.z));e.target=legacy.slice(0,4).find(t=>lineOfSight(e,t))||null;}
    e.contact=globalThis.AFSquads?.contactFor?.(e,G)||e.awareness?.focus||null;
    if(e.target!==previousTarget){e.aimReadyAt=G.time+.18+(i%4)*.035;e.combatMode='aim';e.tacticAt=G.time+1.3+(i%5)*.23;}
-   if(e.health<45&&e.target){let nearest=AFMap.obstacles.filter(o=>o.h>1&&Math.hypot(o.x-e.x,o.z-e.z)<28).sort((a,b)=>Math.hypot(a.x-e.x,a.z-e.z)-Math.hypot(b.x-e.x,b.z-e.z))[0];if(nearest){const d=unit([nearest.x-e.target.x,0,nearest.z-e.target.z]);e.cover={x:nearest.x+d[0]*(Math.max(nearest.w,nearest.d)*.5+2),y:nearest.y??ground(nearest.x,nearest.z)+1,z:nearest.z+d[2]*(Math.max(nearest.w,nearest.d)*.5+2)};e.coverUntil=G.time+3}}
+   globalThis.AFEquipment?.botUse?.(e,G);
+   if(e.health<70&&e.target){let nearest=AFMap.obstacles.filter(o=>o.h>1&&Math.hypot(o.x-e.x,o.z-e.z)<32).sort((a,b)=>Math.hypot(a.x-e.x,a.z-e.z)-Math.hypot(b.x-e.x,b.z-e.z))[0];if(nearest){const d=unit([nearest.x-e.target.x,0,nearest.z-e.target.z]);e.cover={x:nearest.x+d[0]*(Math.max(nearest.w,nearest.d)*.5+2),y:nearest.y??ground(nearest.x,nearest.z)+1,z:nearest.z+d[2]*(Math.max(nearest.w,nearest.d)*.5+2)};e.coverUntil=G.time+3}else if(G.time>=(e.repositionUntil||0)){const side=i%2?1:-1;e.repositionPoint={x:e.x+Math.cos(e.heading||0)*side*7,y:e.y,z:e.z-Math.sin(e.heading||0)*side*7};e.repositionUntil=G.time+2.5}}
   }
   const buildings=globalThis.AFBuildings;
   const goalInside=!!e.goal&&!!buildings?.buildings?.some(b=>buildings.contains(b,e,0)||buildings.contains(b,e.goal,0.5));
@@ -50,7 +51,8 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
      wantsCrouch=range<95;
     }
     else if(assaultMove){tx=assaultPoint.x;tz=assaultPoint.z;velocity=e.squadRole==='scout'?2.25:1.9;}
-    else{const side=(e.squadRole==='support'||i%2)?1:-1;tx=e.x+cos(e.heading)*side*4;tz=e.z-sin(e.heading)*side*4;velocity=1.55;}
+   else if(e.repositionPoint&&e.repositionUntil>G.time){tx=e.repositionPoint.x;tz=e.repositionPoint.z;velocity=1.75;}
+   else{const side=(e.squadRole==='support'||i%2)?1:-1;tx=e.x+cos(e.heading)*side*4;tz=e.z-sin(e.heading)*side*4;velocity=1.55;}
    }else if(assaultMove){tx=assaultPoint.x;tz=assaultPoint.z;velocity=2.4;}
    else{tx=e.target.x;tz=e.target.z;velocity=3;}
    const fireReady=globalThis.AFAwareness?.canFire?AFAwareness.canFire(e,e.target,G):lineOfSight(e,e.target);if(e.combatMode==='aim'&&fireReady&&G.time>=(e.aimReadyAt||0)&&G.time>=e.fireAt)G.pendingShots.push([e,e.target]);

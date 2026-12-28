@@ -45,7 +45,7 @@ function remember(e,t,G,heard=false){
  const a=e.awareness||(e.awareness={memory:new Map(),heard:null,lastContactAt:-Infinity});
  if(!a.memorySystem&&globalThis.AFYukaMemory){a.memorySystem=new AFYukaMemory.MemorySystem(e);a.memorySystem.memorySpan=MEMORY_SPAN;}
  let r=a.memorySystem?.getRecord(t)||a.memory?.get(t.id);
- if(!r){r={id:t.id,entity:t,lastSeenTime:-Infinity,lastSensedPosition:{x:t.x,y:t.y,z:t.z},visible:false,confidence:0};if(a.memorySystem){a.memorySystem.createRecord(t);r=a.memorySystem.getRecord(t);r.id=t.id;r.confidence=0;}else a.memory.set(t.id,r);}
+ if(!r){r={id:t.id,entity:t,entityId:t.id,entityType:t.type,team:t.team,lastSeenTime:-Infinity,lastSensedPosition:{x:t.x,y:t.y,z:t.z},visible:false,confidence:0};if(a.memorySystem){a.memorySystem.createRecord(t);r=a.memorySystem.getRecord(t);r.id=t.id;r.entityId=t.id;r.entityType=t.type;r.team=t.team;r.confidence=0;}else a.memory.set(t.id,r);}
  const metric=exposure(e,t,G), previous=r.lastSeenTime??-Infinity;
  const staleVision=G.time-previous>.8||!r.visible;
  if(staleVision){r.firstVisibleAt=G.time;r.exposureTime=0;}
@@ -53,13 +53,17 @@ function remember(e,t,G,heard=false){
  // bot can accumulate only the continuously visible interval since its last scan.
  const elapsed=staleVision?0:clamp(G.time-previous,0,.8);
  r.exposureTime=metric.eligible?(r.exposureTime||0)+elapsed/metric.delay:0;
- r.entity=t;r.lastSensedPosition={x:t.x,y:t.y,z:t.z};r.lastSensedHeading=t.heading||0;r.lastSensedHealth=t.health;r.visible=!heard;r.lastSeenTime=G.time;r.timeLastSensed=G.time;
+ // Keep the live entity only as an internal lookup key. Anything published to
+ // a squad is copied from this value snapshot, so a later move or respawn
+ // cannot rewrite a contact that was already shared.
+ r.entity=t;r.entityId=t.id;r.entityType=t.type;r.team=t.team;r.lastSensedPosition={x:t.x,y:t.y,z:t.z};r.lastSensedHeading=t.heading||0;r.lastSensedHealth=t.health;r.visible=!heard;r.lastSeenTime=G.time;r.timeLastSensed=G.time;
  r.pixels=metric.pixels;r.recognitionScore=metric.score;r.recognitionDelay=metric.delay;
  r.confidence=heard?.18:clamp(r.exposureTime*RECOGNIZABLE_CONFIDENCE,0,1);
  r.recognizable=!heard&&metric.eligible&&r.exposureTime>=1;r.source=heard?'sound':'vision';if(r.recognizable){r.identified=true;r.identifiedAt=G.time;r.identifiedPosition={x:t.x,y:t.y,z:t.z};a.lastContactAt=G.time;}return r;
 }
 function purge(e,G){const a=e.awareness;if(!a)return;if(a.memorySystem){for(const r of [...a.memorySystem.records])if(G.time-(r.lastSeenTime??r.timeLastSensed)>MEMORY_SPAN)a.memorySystem.deleteRecord(r.entity);}else for(const [id,r] of a.memory)if(G.time-r.lastSeenTime>MEMORY_SPAN)a.memory.delete(id);if(a.heard&&G.time-a.heard.time>HEARING_SPAN)a.heard=null;}
 function records(a){return a.memorySystem?.records||[...a.memory.values()];}
+function snapshotContact(c){if(!c||!Number.isFinite(c.x)||!Number.isFinite(c.z))return null;return {x:c.x,y:Number.isFinite(c.y)?c.y:0,z:c.z,time:Number.isFinite(c.time)?c.time:-Infinity,targetId:c.identified===true?c.targetId:undefined,identified:c.identified===true,approximate:c.approximate===true,visible:c.visible===true,confidence:Number.isFinite(c.confidence)?c.confidence:0};}
 function canFire(e,t,G=AFGame){const r=e.awareness&&records(e.awareness).find(x=>x.entity===t);return !!t?.alive&&!!r?.recognizable&&exposure(e,t,G).eligible&&headingDot(e,t)>=HALF_FOV_COS&&hasLOS(e,t,VISION_RANGE)&&G.time-(r.lastSeenTime??-Infinity)<=.6;}
 function stepBot(e,G=AFGame){init(G);const a=e.awareness||(e.awareness={memory:new Map(),heard:null,lastContactAt:-Infinity});purge(e,G);const scanned=new Set();const targets=e.classId==='engineer'&&e.rocketAmmo>0?[...G.entities,...(G.vehicles||[]).filter(v=>v.occupant)]:G.entities;const candidates=targets.filter(t=>t.alive&&t.team!==e.team&&!t.vehicle&&t!==e&&distance(e,t)<=VISION_RANGE&&headingDot(e,t)>=HALF_FOV_COS).sort((x,y)=>distance(e,x)-distance(e,y));let visible=null;for(const t of candidates.slice(0,6)){if(!exposure(e,t,G).eligible||!hasLOS(e,t))continue;scanned.add(t);const r=remember(e,t,G,false);if(r.recognizable){visible=t;break;}}
  for(const r of records(a))if(!scanned.has(r.entity)){r.visible=false;r.recognizable=false;r.exposureTime=0;}
@@ -69,5 +73,5 @@ function stepBot(e,G=AFGame){init(G);const a=e.awareness||(e.awareness={memory:n
  if(!visible){const own=records(a).filter(r=>r.identified&&G.time-r.identifiedAt<=MEMORY_SPAN).sort((x,y)=>y.identifiedAt-x.identifiedAt)[0];if(own)a.focus={...own.identifiedPosition,targetId:own.id,identified:true,visible:false,time:own.identifiedAt,confidence:own.confidence};else if(a.heard)a.focus={x:a.heard.x,y:a.heard.y,z:a.heard.z,approximate:true,visible:false,time:a.heard.time,confidence:.18};}
  if(root.AFSquads?.shareContact)root.AFSquads.shareContact(e,G,a.focus);return visible;}
 function contact(e){return e.awareness?.focus||null;}
-root.AFAwareness={VISION_RANGE,HALF_FOV_COS,MEMORY_SPAN,HEARING_SPAN,REACTION_DELAY,SOUND_ERROR_BOUND,SOUND_GRID,PROJECTED_HEIGHT,STANDING_HEIGHT,CROUCH_HEIGHT,exposure,RECOGNIZABLE_PIXELS,RECOGNIZABLE_CONFIDENCE,init,recordShot,hasLOS,canFire,stepBot,contact};
+root.AFAwareness={VISION_RANGE,HALF_FOV_COS,MEMORY_SPAN,HEARING_SPAN,REACTION_DELAY,SOUND_ERROR_BOUND,SOUND_GRID,PROJECTED_HEIGHT,STANDING_HEIGHT,CROUCH_HEIGHT,exposure,RECOGNIZABLE_PIXELS,RECOGNIZABLE_CONFIDENCE,init,recordShot,hasLOS,canFire,stepBot,contact,snapshotContact};
 })(globalThis);
