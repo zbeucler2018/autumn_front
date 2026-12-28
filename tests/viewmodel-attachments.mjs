@@ -22,9 +22,9 @@ for (const id of ['red', 'holo', 'scope']) {
   check(`${id} socket is finite`, socket.position.every(Number.isFinite), socket);
   check(`${id} base reaches measured rail plane`,
     Math.abs((base.baseBottom + socket.position[1]) - socket.railTop) < 1e-6,
-    { baseBottom: base.baseBottom, mountY: socket.position[1], railTop: socket.railTop, weaponScale: socket.weaponScale });
+    { baseBottom: base.baseBottom, mountY: socket.position[1], railTop: socket.railTop, modelScale: socket.modelScale });
   check(`${id} sight height includes socket correction`,
-    Math.abs(socket.sightHeight - (({ red: .382, holo: .391, scope: .397 }[id] * socket.weaponScale[1]) + socket.position[1])) < 1e-9,
+    Math.abs(socket.sightHeight - (({ red: .382, holo: .391, scope: .397 }[id] * socket.modelScale[1]) + socket.position[1])) < 1e-9,
     { sightHeight: socket.sightHeight });
 }
 
