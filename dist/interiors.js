@@ -148,7 +148,8 @@
     // Lower lip and fasteners frame the driver's view.
     poly(c,'#0a1017',0,625,220,606,780,606,1000,625,1000,680,0,680);line(c,'#7a675c',3,0,625,220,607,780,607,1000,625);
     for(let sx=24;sx<980;sx+=72)screw(c,sx,648,3);
-    ctx.restore();
+    ctx.restore(); // dashboard offset
+    ctx.restore(); // caller viewport and drawing state
   }
   globalThis.drawGroundCockpit=drawGroundCockpit;
   if(typeof module!=='undefined')module.exports={drawGroundCockpit};
