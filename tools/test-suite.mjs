@@ -6,6 +6,7 @@ const suite=process.argv[2]||'unit';
 const suites={
  unit:['dynamics-contract','destruction-transforms','infantry-feel','effect-anchors','flight-regression','profile-contract','combat-correctness','physics-probe','infantry-physics','ai-awareness','recognition','vehicle-perception','squad-allocation','conquest-ai','conquest-economy','equipment','infantry-assets','viewmodel-assets'],
  browser:['sandbox-memory','gameplay'],
+ integration:['destruction-navigation','destruction-live','infantry-optics','infantry-course-live','vehicle-ai-dynamics','vehicle-cannon','aerial-impact'],
  controls:['controller-native','bf3-mcon','deployment-browser','input-layout'],
 };
 if(!suites[suite])throw Error('Unknown suite: '+suite);
