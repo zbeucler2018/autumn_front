@@ -26,9 +26,10 @@ const browser = await chromium.launch({
   headless: true,
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist']
 });
+const runtimeCommit = process.env.RUNTIME_COMMIT || process.env.GIT_COMMIT || spawnSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
 const manifest = {
   started: new Date().toISOString(),
-  commit: process.env.GIT_COMMIT || 'aa63b0889d173f8794064bb5e4503358a44ec8',
+  commit: runtimeCommit,
   endpoints: { integrated: URL, frozen: FROZEN_URL },
   method: 'Real browser captures on the integrated and frozen localhost servers. Normal keyboard and mouse inputs drive and fire. Fixtures only set deployment mode, initial positions, and initial aim direction; no invulnerability, auto-aim, health, damage, ticket, or outcome overrides. Headless Chromium releases its deployment-time pointer lock and disables only the lock request so synthetic mouse button presses do not add a browser-only aim delta; mouse ADS/fire states remain the production input path.',
   clips: [],

@@ -1,0 +1,337 @@
+{
+  "started": "2026-12-28T17:03:30.870Z",
+  "commit": "73ce775",
+  "endpoints": {
+    "integrated": "http://127.0.0.1:8788",
+    "frozen": "http://127.0.0.1:8789"
+  },
+  "method": "Real browser captures on the integrated and frozen localhost servers. Normal keyboard and mouse inputs drive and fire. Fixtures only set deployment mode, initial positions, and initial aim direction; no invulnerability, auto-aim, health, damage, ticket, or outcome overrides. Headless Chromium releases its deployment-time pointer lock and disables only the lock request so synthetic mouse button presses do not add a browser-only aim delta; mouse ADS/fire states remain the production input path.",
+  "clips": [
+    {
+      "name": "integrated-infantry-firefight",
+      "url": "http://127.0.0.1:8788",
+      "durationSeconds": 7.753,
+      "state": {
+        "fixture": {
+          "player": {
+            "x": -350,
+            "y": 18.994483575224876,
+            "z": 145,
+            "heading": 0,
+            "pitch": -0.035
+          },
+          "enemies": [
+            {
+              "id": "s1",
+              "x": -352.2,
+              "y": 17.703714737892142,
+              "z": 199
+            },
+            {
+              "id": "s2",
+              "x": -347.8,
+              "y": 17.328202370405204,
+              "z": 203
+            }
+          ],
+          "aim": "Initial heading 0 and pitch -0.035 place the two sandbox enemies in the normal forward sight picture; all subsequent firing and ADS use browser mouse input."
+        },
+        "after": {
+          "player": {
+            "alive": false,
+            "health": 0,
+            "ammo": 21,
+            "reload": 0.7833333333333367
+          },
+          "kills": 0,
+          "enemies": [
+            {
+              "id": "s1",
+              "alive": true,
+              "health": 100,
+              "lastShot": 2.250066666666664
+            },
+            {
+              "id": "s2",
+              "alive": true,
+              "health": 100,
+              "lastShot": 2.1500666666666644
+            }
+          ]
+        },
+        "input": "right mouse ADS, left mouse fire, R reload, then left mouse fire again"
+      },
+      "errors": [],
+      "exception": null,
+      "webm": "dist/media/conquest-cycle/integrated-infantry-firefight.webm",
+      "gif": "dist/media/conquest-cycle/integrated-infantry-firefight.gif"
+    },
+    {
+      "name": "integrated-jeep",
+      "url": "http://127.0.0.1:8788",
+      "durationSeconds": 7.963,
+      "state": {
+        "endpoint": "http://127.0.0.1:8788",
+        "before": {
+          "x": -470,
+          "z": -210,
+          "heading": 0.7799999745859373,
+          "health": 260
+        },
+        "driven": {
+          "before": {
+            "x": -470,
+            "z": -210,
+            "heading": 0.7799999745859373,
+            "health": 260
+          },
+          "after": {
+            "x": -462.85426503380086,
+            "z": -212.72650112644257,
+            "heading": 2.455954685479384,
+            "speed": 5.216781118945163,
+            "health": 260
+          },
+          "travel": 7.648224408295933,
+          "turn": 1.6759547108934467
+        },
+        "interior": {
+          "cameraMode": 1,
+          "vehicle": "jeep",
+          "speed": 4.770604627771934
+        },
+        "input": "W+D for 2.6s, C to enter gunner interior, C to return"
+      },
+      "errors": [],
+      "exception": null,
+      "webm": "dist/media/conquest-cycle/integrated-jeep.webm",
+      "gif": null
+    },
+    {
+      "name": "frozen-jeep",
+      "url": "http://127.0.0.1:8789",
+      "durationSeconds": 7.942,
+      "state": {
+        "endpoint": "http://127.0.0.1:8789",
+        "before": {
+          "x": -470,
+          "z": -210,
+          "heading": 0.7799999745859373,
+          "health": 260
+        },
+        "driven": {
+          "before": {
+            "x": -470,
+            "z": -210,
+            "heading": 0.7799999745859373,
+            "health": 260
+          },
+          "after": {
+            "x": -462.8159848609095,
+            "z": -212.80817898522196,
+            "heading": 2.468778923628243,
+            "speed": 5.277933283574001,
+            "health": 260
+          },
+          "travel": 7.713361312146838,
+          "turn": 1.6887789490423057
+        },
+        "interior": {
+          "cameraMode": 1,
+          "vehicle": "jeep",
+          "speed": 4.828493843417391
+        },
+        "input": "W+D for 2.6s, C to enter gunner interior, C to return"
+      },
+      "errors": [],
+      "exception": null,
+      "webm": "dist/media/conquest-cycle/frozen-jeep.webm",
+      "gif": null
+    },
+    {
+      "name": "integrated-tank",
+      "url": "http://127.0.0.1:8788",
+      "durationSeconds": 8.085,
+      "state": {
+        "before": {
+          "x": -421.99583791045086,
+          "z": -186.0028436653368,
+          "heading": 0.7800344887315485,
+          "health": 800,
+          "shells": 0
+        },
+        "after": {
+          "x": -419.814031378169,
+          "z": -184.13412975449492,
+          "heading": 0.6934633391551266,
+          "speed": 1.6155545908407096,
+          "health": 800,
+          "shells": 1
+        },
+        "cameraMode": 1,
+        "travel": 2.8726941056927435,
+        "turn": 0.08657114957642187,
+        "input": "W+D for 2.2s, left mouse cannon fire, C to enter gunner console"
+      },
+      "errors": [],
+      "exception": null,
+      "webm": "dist/media/conquest-cycle/integrated-tank.webm",
+      "gif": null
+    },
+    {
+      "name": "combinedarms-64-observer",
+      "url": "http://127.0.0.1:8788",
+      "durationSeconds": 48.449,
+      "state": {
+        "before": {
+          "time": 120.99999999999442,
+          "tickets": [
+            292.5375000000368,
+            345
+          ],
+          "entities": 64,
+          "origin": [
+            -23,
+            23.026579529047012,
+            36
+          ],
+          "objectives": [
+            {
+              "id": "orchard",
+              "owner": 0,
+              "contested": false
+            },
+            {
+              "id": "crossroads",
+              "owner": 1,
+              "contested": false
+            },
+            {
+              "id": "harbour",
+              "owner": 1,
+              "contested": false
+            }
+          ]
+        },
+        "samples": [
+          {
+            "time": 122.09999999999435,
+            "tickets": [
+              290.82250000003745,
+              345
+            ],
+            "alive": 60,
+            "owners": [
+              0,
+              1,
+              1
+            ],
+            "shots": 26,
+            "vehicles": 4
+          },
+          {
+            "time": 126.09999999999413,
+            "tickets": [
+              286.2225000000398,
+              345
+            ],
+            "alive": 61,
+            "owners": [
+              0,
+              1,
+              1
+            ],
+            "shots": 27,
+            "vehicles": 4
+          },
+          {
+            "time": 130.09999999999567,
+            "tickets": [
+              283.6225000000422,
+              345
+            ],
+            "alive": 57,
+            "owners": [
+              0,
+              1,
+              1
+            ],
+            "shots": 28,
+            "vehicles": 5
+          },
+          {
+            "time": 134.16666666666558,
+            "tickets": [
+              279.97916666671125,
+              344
+            ],
+            "alive": 55,
+            "owners": [
+              0,
+              1,
+              1
+            ],
+            "shots": 28,
+            "vehicles": 5
+          },
+          {
+            "time": 138.16666666666876,
+            "tickets": [
+              274.3791666667136,
+              342
+            ],
+            "alive": 58,
+            "owners": [
+              0,
+              1,
+              1
+            ],
+            "shots": 28,
+            "vehicles": 5
+          }
+        ],
+        "after": {
+          "time": 141.18333333333783,
+          "tickets": [
+            271.41833333338207,
+            341
+          ],
+          "entities": 64,
+          "alive": 59,
+          "objectives": [
+            {
+              "id": "orchard",
+              "owner": 0,
+              "contested": false
+            },
+            {
+              "id": "crossroads",
+              "owner": 1,
+              "contested": false
+            },
+            {
+              "id": "harbour",
+              "owner": 1,
+              "contested": false
+            }
+          ]
+        },
+        "input": "Camera-only observer after setup; no actor movement, health, aim, ticket, or objective overrides during 20s capture."
+      },
+      "errors": [],
+      "exception": null,
+      "webm": "dist/media/conquest-cycle/combinedarms-64-observer.webm",
+      "gif": null
+    }
+  ],
+  "errors": [],
+  "finished": "2026-12-28T17:04:51.166Z",
+  "comparison": {
+    "gif": "jeep-before-after-dashboard.gif",
+    "method": "Sequential video-derived paired frames: integrated :8788 on the left, frozen :8789 on the right; each side preserves its captured gameplay timeline."
+  },
+  "limitations": [
+    "The infantry fixture sets initial position and aim only; the final state may be downed after the pre-down ADS/reload stills.",
+    "The integrated jeep interior now shows the restored dashboard; frozen :8789 is retained as the pre-fix comparison."
+  ]
+}
