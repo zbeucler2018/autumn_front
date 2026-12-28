@@ -158,7 +158,7 @@ class Effects{
  if(i<0||s.time-this.last<.31)return
  this.last=s.time;s.slots[i]=5.5;s.ammo--
  let p=local(s.o,s.m,aircraft.mounts[i]),d=s.m[2].slice(),target=lockOn()
- this.shots.push({p,dir:d,t:0,target,slot:i,bank:s.roll,initial:s.speed});sound.effect('launch')
+ this.shots.push({p,dir:d,t:0,target,slot:i,bank:s.roll,initial:s.speed,source:globalThis.AFGame?combatSource(AFGame.vehicle||AFGame.player):null});sound.effect('launch')
  }
  update(dt){
  let t=s.time
@@ -190,10 +190,10 @@ class Effects{
  for(let j=0;j<Math.ceil(dt*v/step);j++)this.puff(add(old,m.dir,j*step-3),[2,2,0],.72+Math.random()*.45,1.02,0xffe8d1,2.95,.58)
  }
  let [x,y,z]=m.p
- let query=globalThis.AFGame&&AFPhysics.ready?AFPhysics.sweepSphere(old,add(m.p,old,-1),.22,[AFGame.vehicle?.id,AFGame.player?.id]):null;
+ let query=globalThis.AFGame&&AFPhysics.ready?AFPhysics.sweepSphere(old,add(m.p,old,-1),.22,[m.source?.id,m.source?.creditActor?.id]):null;
  if(query){x=query.point.x;y=query.point.y;z=query.point.z;m.p=[x,y,z];}
  if(query||y<=Math.max(0,ground(x,z))+1||m.target&&Math.hypot(...add(m.p,m.target.o,-1))<12){
- this.impact(x,z);this.shots.splice(i,1)
+ this.impact(x,z,m.source);this.shots.splice(i,1)
  }else if(m.t>14)this.shots.splice(i,1)
  }
  }
