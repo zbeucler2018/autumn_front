@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
+const c=vm.createContext({console,Math,JetSound:class{},cam:{o:[100,80,200],m:[[1,0,0],[0,1,0],[1,0,0]]}});
+vm.runInContext(readFileSync('dist/battle-audio.js','utf8')+'\nglobalThis.TestSound=BattleSound;',c);
+const sound=new c.TestSound(),G={player:{x:1,y:2,z:3,heading:.5},lookYaw:1,cameraMode:0};
+assert.equal(sound._listener(G).heading,.5,'on-foot yaw must not add stale vehicle look');
+G.vehicle={x:4,y:5,z:6,heading:.3};assert.equal(sound._listener(G).heading,1.3);
+G.observing=true;assert.equal(sound._listener(G).x,100);assert.equal(sound._listener(G).heading,Math.PI/2);assert.equal(sound._inside(G),false);
+let bumps=0;sound.effect=(name)=>{assert.equal(name,'suspension');bumps++;};
+const v={id:'jeep',speed:5,suspension:[{length:.4,contact:true},{length:.4,contact:true}]};sound._suspension(v,1);v.suspension[0].length=.3;sound._suspension(v,1.05);assert.equal(bumps,1,'contact compression generates suspension sound');
+v.suspension[0].length=.5;sound._suspension(v,1.1);assert.equal(bumps,1,'extension is not a landing thump');
+v.speed=0;v.suspension[0].length=.1;sound._suspension(v,1.15);assert.equal(bumps,1,'stationary spring settling stays quiet');
+console.log('PASS listener orientation, observer camera and suspension event routing');
