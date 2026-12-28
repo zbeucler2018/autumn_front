@@ -70,7 +70,10 @@ try {
   // with an ordinary jump while moving through the demolished section.
   await page.evaluate(() => {const b=AFBuildings.buildings.find(b=>b.id===__destructionCourse.building);AFGame.player.heading=b.heading;AFGame.player.pitch=0;AFInput.mx=AFInput.my=0;});
   await page.keyboard.down('KeyW');
-  await page.waitForTimeout(300);await page.keyboard.press('Space');await page.waitForTimeout(1500);
+  await page.waitForTimeout(300);await page.keyboard.press('Space');
+  const traversalStart = await page.evaluate(() => AFGame.time);
+  await page.waitForFunction(start => globalThis.AFGame?.time >= start + 1.8, traversalStart, { timeout: 5000 });
+  const traversalEnd = await page.evaluate(() => AFGame.time);
   await page.keyboard.up('KeyW');
   await snap('entered');recording=false;if(sequenceTask)await sequenceTask;
   const entered = await page.evaluate(() => {
@@ -90,11 +93,12 @@ try {
       events: AFDestruction.events.length
     };
   });
+  entered.simElapsed = traversalEnd - traversalStart;
   await writeFile(`${dir}/debug.json`,JSON.stringify({fired,entered,details:await page.evaluate(()=>({parts:AFBuildings.buildings[0].destructibles.map(p=>({id:p.destructionId,destroyed:p.destroyed})),ray:(()=>{const h=AFPhysics.raycast(cam.o,cam.m[2],10,AFGame.player.id);return {kind:h?.kind,id:h?.id,part:h?.entity?.part?.destructionId,point:h?.point}})(),rubble:AFDestruction.active.map(r=>({id:r.id,origin:r.origin,half:r.half}))}))},null,2));
   assert.equal(entered.playerAlive, true, 'player should remain alive during breach entry');
   assert(entered.localZ > 3.5, `player did not cross the opened passage (local z ${entered.localZ})`);
   assert.equal(errors.length, 0, errors.join('\n'));
-  const report = { sequenceCount, url: page.url(), build, source: 'dist/index.html + normal engineer rocket input + normal WASD movement', errors, fired, entered };
+  const report = { sequenceCount, url: page.url(), build, source: 'dist/index.html + normal engineer rocket input + normal WASD movement', errors, fired, entered, traversal: { start: traversalStart, end: traversalEnd, elapsed: traversalEnd - traversalStart } };
   await writeFile(`${dir}/destruction-live.json`, JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 } finally {
