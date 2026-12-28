@@ -30,6 +30,13 @@ The new `infantry-quality` unit test verifies the weapon handling contract.
 No physical controller, iPhone Safari or GPU benchmark was claimed from this
 worktree.
 
+`tests/infantry-movement-quality-live.mjs` adds production Rapier coverage for
+edge-jump coyote acceptance and expiry, buffered landing jumps, double-jump
+rejection, forward-versus-backward sprint behavior, and stale jump-state reset
+on vehicle transitions and respawn. It also captures live gameplay evidence at
+`dist/evidence/gameplay-quality/infantry/sprint-live.png` and
+`dist/evidence/gameplay-quality/infantry/landing-live.png`.
+
 ## Remaining scope
 
 The authored optic socket fix, ground vehicle dynamics, AI, destruction and
