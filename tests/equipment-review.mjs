@@ -53,3 +53,18 @@ G.classId='invalid'; G.loadout='lmg'; const fallback=E.loadoutFor(player,G);
 check('Invalid player class falls back without losing selected primary',fallback.classId==='assault'&&fallback.primary==='lmg',fallback);
 
 console.log(JSON.stringify({pass:true,checks:results.length,results}));
+
+// Integration-owner checks: exercise production bot activation across mode changes,
+// with its real cooldown and pulses rather than injecting station objects.
+for(const mode of ['play','deployment']){
+ const owner=make('active-'+mode,0,{classId:'assault',health:40}),friend=make('friend-'+mode,0,{x:2,health:40});
+ const active={mode,time:100,score:0,entities:[owner,friend],vehicles:[],player};
+ E.onSpawn(owner,active);assert.equal(E.botUse(owner,active),true);E.update(.1,active);assert.equal(friend.health,52);assert.equal(active.score,0);
+ active.mode=mode==='play'?'deployment':'play';active.time=101;E.update(1,active);assert.equal(friend.health,64);assert.equal(E.botUse(owner,active),false,'mode switch does not bypass cooldown');
+ active.time=125;owner.health=40;assert.equal(E.botUse(owner,active),true,'class support stays active after switching active modes');
+}
+for(const team of [0,1]){
+ const owner=make('score-owner-'+team,team,{classId:'assault',health:40}),friend=make('score-friend-'+team,team,{health:40});const active={mode:'deployment',time:200,score:0,entities:[owner,friend],vehicles:[],player};E.onSpawn(owner,active);assert(E.botUse(owner,active));E.update(.1,active);assert.equal(friend.health,52);assert.equal(active.score,0,'neither faction NPC owns personal player points');
+}
+{const owner=make('credited-player',0,{player:true,classId:'assault',health:100}),friend=make('credited-ally',0,{health:40});const active={mode:'play',time:300,score:0,entities:[owner,friend],vehicles:[],player:owner,classId:'assault'};E.onSpawn(owner,active);assert(E.use(active));E.update(.1,active);assert.equal(active.score,2);E.update(.25,active);E.update(.25,active);assert.equal(active.score,2);assert.equal(friend.health,52);active.time=301;E.update(.51,active);assert.equal(active.score,4);assert.equal(friend.health,64);}
+console.log('PASS active-mode transitions, production NPC stations on both teams, and once-per-eligible-pulse personal credit');

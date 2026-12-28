@@ -8,7 +8,7 @@ function init(G,tickets=DEFAULT_TICKETS){
  G.tickets=[Math.max(0,Number(tickets)||0),Math.max(0,Number(tickets)||0)];
  G.respawns=0;G.reinforcementLog=[];G._economyCharges=new Set();return G;
 }
-function canRespawn(G,team){const t=teamOf(team);return !!G&&t!==null&&Array.isArray(G.tickets)&&G.tickets[t]>0&&G.mode!=='ended';}
+function canRespawn(G,team){const t=teamOf(team);return !!G&&t!==null&&Array.isArray(G.tickets)&&G.tickets[t]>=1&&G.tickets.every(n=>n>0)&&G.mode!=='ended'&&!(Number.isFinite(G.matchDuration)&&G.elapsed>=G.matchDuration);}
 function chargeRespawn(G,team,token='anonymous'){
  const t=teamOf(team);if(!canRespawn(G,t))return false;
  const key=`${t}:${String(token)}`;if(G._economyCharges?.has(key))return false;
