@@ -3,16 +3,19 @@
  */
 (function(root){
 'use strict';
-let R,world,groundFn,controller,botController; const actors=new Map(), tags=new Map();
+let R,world,groundFn,controller,botController; const actors=new Map(), tags=new Map(), vehicleControllers=new Map();
 const vec=v=>Array.isArray(v)||ArrayBuffer.isView(v)?{x:v[0],y:v[1],z:v[2]}:{x:v.x,y:v.y,z:v.z};
 const plus=(a,b)=>({x:a.x+b.x,y:a.y+b.y,z:a.z+b.z});
 const identity={x:0,y:0,z:0,w:1};
 function ignored(exclude,c){ const tag=tags.get(c.handle);return !(Array.isArray(exclude)?exclude.includes(tag?.id):exclude!==undefined&&exclude!==null&&tag?.id===exclude); }
 function tag(c,id,entity,kind){tags.set(c.handle,{id,entity,kind});return c;}
 function result(hit,origin,direction,distance){if(!hit)return null;const info=tags.get(hit.collider.handle)||{};return {...info,collider:hit.collider,distance,point:plus(origin,{x:direction.x*distance,y:direction.y*distance,z:direction.z*distance}),normal:hit.normal||hit.normal1};}
+function quatAxes(q){const x=q.x||0,y=q.y||0,z=q.z||0,w=q.w??1;return {forward:{x:2*(x*z+w*y),y:2*(y*z-w*x),z:1-2*(x*x+y*y)},right:{x:1-2*(y*y+z*z),y:2*(x*y+w*z),z:2*(x*z-w*y)},up:{x:2*(x*y-w*z),y:1-2*(x*x+z*z),z:2*(y*z+w*x)}};}
+function vehiclePose(a){const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q),f=b.forward,r=b.right,u=b.up,grounded=a.vehicle?[0,1,2,3].some(i=>a.vehicle.wheelIsInContact(i)):false;const root={x:p.x-u.x*a.halfExtents.y,y:p.y-u.y*a.halfExtents.y,z:p.z-u.z*a.halfExtents.y};return {x:root.x,y:root.y,z:root.z,heading:Math.atan2(f.x,f.z),pitch:Math.atan2(f.y,Math.hypot(f.x,f.z)),roll:Math.atan2(-r.y,u.y),bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),grounded:grounded||Math.abs(root.y-groundFn(root.x,root.z))<.5,wheels:a.vehicle?[0,1,2,3].map(i=>{const length=a.vehicle.wheelSuspensionLength(i);return {contact:a.vehicle.wheelIsInContact(i),compression:Math.max(0,a.rest-length),length,force:a.vehicle.wheelSuspensionForce(i)};}):[]};}
+function syncVehicle(a){const p=vehiclePose(a);a.lastHeading=p.heading;if(a.entity){a.entity.x=p.x;a.entity.y=p.y;a.entity.z=p.z;a.entity.heading=p.heading;a.entity.pitch=p.pitch;a.entity.roll=p.roll;a.entity.speed=Math.hypot(p.linvel.x,p.linvel.z);a.entity.vx=p.linvel.x;a.entity.vz=p.linvel.z;a.entity.grounded=p.grounded;a.entity.suspension=p.wheels;}return p;}
 const api={
  async init(options={}){
-  if(world)world.free(); actors.clear();tags.clear();
+  if(world)world.free(); actors.clear();tags.clear();vehicleControllers.clear();
   R=options.RAPIER||(await import(options.moduleURL||'/vendor/rapier.mjs')).default;await R.init();
   world=new R.World({x:0,y:-9.81,z:0});groundFn=options.ground||(()=>0);
   if(options.heights){
@@ -39,8 +42,38 @@ const api={
   const collider=world.createCollider(R.ColliderDesc.capsule(Math.max(.01,height/2-radius),radius).setTranslation(...Object.values(vec(position))));
   const a={id,collider,entity,height,standingHeight:height,radius,crouched:false,kind:'character'};actors.set(id,a);tag(collider,id,entity,'character');return a;
  },
- createVehicle(id,position,halfExtents,entity){
-  api.remove(id);const e=vec(halfExtents),p=vec(position);const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,halfExtents:e,kind:'vehicle'};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;
+ createVehicle(id,position,halfExtents,entity,options={}){
+  api.remove(id);const e=vec(halfExtents),p=vec(position),dynamic=options.dynamic!==false&&(entity?.type==='jeep'||entity?.type==='tank');
+  if(!dynamic){const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,halfExtents:e,kind:'vehicle',dynamic:false};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;}
+  const mass=options.mass??(entity?.type==='tank'?1200:650),rest=options.suspensionRest??(entity?.type==='tank' ? .62 : .48),radius=options.wheelRadius??(entity?.type==='tank' ? .48 : .34),heading=entity?.heading||0;
+  const q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
+  const desc=R.RigidBodyDesc.dynamic().setTranslation(p.x,p.y,p.z).setRotation(q).setAdditionalMass(mass).setLinearDamping(options.linearDamping??.18).setAngularDamping(options.angularDamping??1.8).setCcdEnabled(true);
+  desc.canSleep=false;
+  // Spawn with the same small clearance used by the wheel mounts. This keeps
+  // the first suspension frame from launching a heavy tank out of the ground.
+  desc.setTranslation(p.x,p.y+(entity?.type==='tank' ? -.2 : .22),p.z);
+  const body=world.createRigidBody(desc),collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setFriction(.95).setRestitution(.05),body);
+  const a={id,collider,body,entity,halfExtents:e,kind:'vehicle',dynamic:true,controls:{throttle:0,steer:0,brake:0},mass,rest,radius,lastHeading:heading};
+  const vc=world.createVehicleController(body);vc.indexUpAxis=1;vc.setIndexForwardAxis=2;
+  // The ray origin is the upper suspension mount. Keep a small chassis
+  // clearance above the terrain so the spring carries the vehicle's weight.
+  const wx=e.x*.82,wz=e.z*.74,wy=rest+radius-e.y-.07;
+  for(const [x,z] of [[-wx,wz],[wx,wz],[-wx,-wz],[wx,-wz]])vc.addWheel({x,y:wy,z},{x:0,y:-1,z:0},{x:-1,y:0,z:0},rest,radius);
+  for(let i=0;i<vc.numWheels();i++){vc.setWheelSuspensionStiffness(i,entity?.type==='tank'?230:180);vc.setWheelSuspensionCompression(i,entity?.type==='tank'?24:20);vc.setWheelSuspensionRelaxation(i,entity?.type==='tank'?30:25);vc.setWheelFrictionSlip(i,entity?.type==='tank'?2.8:2.2);vc.setWheelSideFrictionStiffness(i,1.5);}
+  a.vehicle=vc;vehicleControllers.set(id,vc);actors.set(id,a);tag(collider,id,entity,'vehicle');return a;
+ },
+ applyVehicleControls(a){
+  const c=a.controls,vc=a.vehicle,throttle=Math.max(-1,Math.min(1,c.throttle||0)),steer=Math.max(-1,Math.min(1,c.steer||0));
+  const engine=throttle*a.mass*(a.entity?.type==='tank'?1.1:1.45),brake=c.brake?a.mass*6*(world?.timestep||1/60)/4:0;
+  if(a.entity?.type==='tank'){
+   // Tracked vehicles turn by differential traction. Keeping all four rays
+   // driven makes a pivot turn possible without inventing a heading teleport.
+   const trackForce=a.mass*1.1,left=trackForce*(throttle-steer*5),right=trackForce*(throttle+steer*5);
+   for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,i%2?right:left);vc.setWheelBrake(i,brake);vc.setWheelSteering(i,0);}
+  }else for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,engine*(i<2?.42:.58));vc.setWheelBrake(i,brake);vc.setWheelSteering(i,i<2?steer*.58:0);}
+ },
+ driveVehicle(id,controls={},dt=1/60){
+  const a=actors.get(id);if(!a?.dynamic||!a.vehicle)return null;Object.assign(a.controls,controls);api.applyVehicleControls(a);a.lastDriveDt=dt;a.body.wakeUp();return vehiclePose(a);
  },
  moveCharacter(id,delta,dt){
   const a=actors.get(id);if(!a)return null;const bot=a.entity?.player===false,control=bot?botController:controller,d=vec(delta);
@@ -55,7 +88,8 @@ const api={
   return {...p,grounded,hitCeiling,groundNormal,movement:{x:movement.x,y:movement.y,z:movement.z}};
  },
  moveVehicle(id,delta,heading=0){
-  const a=actors.get(id);if(!a)return null;const p=a.collider.translation(),d=vec(delta),q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
+  const a=actors.get(id);if(!a)return null;const d=vec(delta),q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)},p=a.body?a.body.translation():a.collider.translation();
+  if(a.body){const hit=world.castShape(p,q,d,a.collider.shape,.035,1,true,undefined,undefined,undefined,undefined,c=>tags.get(c.handle)?.kind!=='terrain'&&ignored(id,c));const pose=vehiclePose(a);return {...pose,hit:hit?{...tags.get(hit.collider.handle),normal:hit.normal1,fraction:hit.time_of_impact}:null};}
   // Ground vehicles receive terrain-following Y from gameplay. Sweeping their
   // level chassis against an uphill heightfield would block ordinary driving.
   // Buildings, vegetation and actors still block the entire frame's travel.
@@ -73,11 +107,12 @@ const api={
  // Useful for spawn/vehicle-exit candidates: test the current stance's full
  // capsule, not a centre ray. The caller selects terrain-following positions.
  canPlaceCharacter(id,position){const a=actors.get(id);if(!a||a.kind!=='character')return false;return !world.intersectionWithShape(vec(position),identity,a.collider.shape,undefined,undefined,a.collider,undefined,c=>ignored(id,c));},
- setPosition(id,p,rotation){const a=actors.get(id);if(a){a.collider.setTranslation(vec(p));if(rotation)a.collider.setRotation(rotation);} },
+  setPosition(id,p,rotation){const a=actors.get(id);if(a){const q=rotation||null;if(a.body){a.body.setTranslation(vec(p),true);if(q)a.body.setRotation(q,true);a.body.setLinvel({x:0,y:0,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);if(a.controls)Object.assign(a.controls,{throttle:0,steer:0,brake:0});a.body.wakeUp();}else{a.collider.setTranslation(vec(p));if(q)a.collider.setRotation(q);}} },
+ setHeading(id,heading){const a=actors.get(id);if(!a?.body)return null;const q=a.body.rotation(),yaw=Math.atan2(2*(q.w*q.y+q.x*q.z),1-2*(q.y*q.y+q.z*q.z));let d=heading-yaw;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.025)a.body.setRotation({x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)},true);return vehiclePose(a);},
  setEnabled(id,on){actors.get(id)?.collider.setEnabled(on);},
  position(id){return actors.get(id)?.collider.translation();},
- remove(id){const a=actors.get(id);if(a){tags.delete(a.collider.handle);world.removeCollider(a.collider,true);actors.delete(id);}},
- step(dt=1/60){world.timestep=Math.min(.05,Math.max(.001,dt));world.step();},
+ remove(id){const a=actors.get(id);if(a){tags.delete(a.collider.handle);if(a.vehicle){vehicleControllers.delete(id);world.removeVehicleController(a.vehicle);}if(a.body)world.removeRigidBody(a.body);else world.removeCollider(a.collider,true);actors.delete(id);}},
+ step(dt=1/60){world.timestep=Math.min(.05,Math.max(.001,dt));for(const a of actors.values())if(a.dynamic&&a.vehicle){if(a.entity&&a.lastHeading!=null){let d=(a.entity.heading??a.lastHeading)-a.lastHeading;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.05)api.setHeading(a.id,a.entity.heading);}if(a.entity&&(!a.entity.alive||a.entity.occupant==null)){Object.assign(a.controls,{throttle:0,steer:0,brake:1});}api.applyVehicleControls(a);a.vehicle.updateVehicle(world.timestep,R.QueryFilterFlags?.EXCLUDE_SENSORS??undefined,undefined,c=>c.handle!==a.collider.handle);if(a.entity?.type==='tank'&&Math.abs(a.controls.throttle||0)<.8&&[0,1,2,3].filter(i=>a.vehicle.wheelIsInContact(i)).length>=2)a.body.applyTorqueImpulse({x:0,y:(a.controls.steer||0)*75000*world.timestep,z:0},true);}world.step();for(const a of actors.values())if(a.dynamic&&a.vehicle)syncVehicle(a);},
  raycast(origin,direction,max=1000,exclude){
   const p=vec(origin),d=vec(direction),len=Math.hypot(d.x,d.y,d.z);if(len<1e-9)return null;d.x/=len;d.y/=len;d.z/=len;
   const hit=world.castRayAndGetNormal(new R.Ray(p,d),max,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c));return result(hit,p,d,hit?.timeOfImpact);
@@ -94,6 +129,13 @@ const api={
   if(ray){const facing=-(ray.normal.x*direction.x+ray.normal.y*direction.y+ray.normal.z*direction.z),distance=Math.max(0,ray.distance-radius/Math.max(.05,facing));if(!answer||distance<answer.distance)answer={...ray,distance,point:plus(p,{x:direction.x*distance,y:direction.y*distance,z:direction.z*distance}),fraction:distance/length};}
   return answer;
  },
- get world(){return world;},get actors(){return actors;},get RAPIER(){return R;}
+ get world(){return world;},get actors(){return actors;},get RAPIER(){return R;},get vehicleControllers(){return vehicleControllers;},
+ createDynamicBody(id,position,shape,entity,options={}){api.remove(id);const p=vec(position),e=vec(shape),d=R.RigidBodyDesc.dynamic().setTranslation(p.x,p.y,p.z).setAdditionalMass(options.mass??10).setCcdEnabled(!!options.ccd);if(options.rotation)d.setRotation(options.rotation);if(options.linearDamping!=null)d.setLinearDamping(options.linearDamping);if(options.angularDamping!=null)d.setAngularDamping(options.angularDamping);const body=world.createRigidBody(d);if(options.linvel)body.setLinvel(vec(options.linvel),true);if(options.angvel)body.setAngvel(vec(options.angvel),true);const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setFriction(options.friction??.6).setRestitution(options.restitution??.05),body);const a={id,body,collider,entity,halfExtents:e,kind:options.kind||'debris',dynamicBody:true,center:true};actors.set(id,a);tag(collider,id,entity,a.kind);return a;},
+ createDynamicDebris(id,position,shape,entity,options={}){return api.createDynamicBody(id,position,shape,entity,{...options,kind:options.kind||'debris'});},
+ removeDynamicBody(id){api.remove(id);},
+ body(id){return actors.get(id)?.body||null;},
+ sleep(id){actors.get(id)?.body?.sleep();},
+ dynamicSnapshot(id){const a=actors.get(id);if(!a?.body)return null;if(a.dynamicBody){const p=a.body.translation(),q=a.body.rotation();return {id:a.id,x:p.x,y:p.y,z:p.z,bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),sleeping:a.body.isSleeping?.()??false,kind:a.kind};}return vehiclePose(a);},
+ recoverVehicle(id){const a=actors.get(id);if(!a?.body)return null;const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q);if(b.up.y>.35)return vehiclePose(a);const yaw=Math.atan2(b.forward.x,b.forward.z),h=groundFn(p.x,p.z)+a.halfExtents.y+.18;a.body.setTranslation({x:p.x,y:h,z:p.z},true);a.body.setRotation({x:0,y:Math.sin(yaw/2),z:0,w:Math.cos(yaw/2)},true);a.body.setLinvel({x:0,y:1.5,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);a.body.wakeUp();return vehiclePose(a);}
 };root.AFPhysics=api;
 })(globalThis);
