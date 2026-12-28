@@ -12,6 +12,8 @@ function ignored(exclude,c){ const tag=tags.get(c.handle);return !(Array.isArray
 function tag(c,id,entity,kind){tags.set(c.handle,{id,entity,kind});return c;}
 function result(hit,origin,direction,distance){if(!hit)return null;const info=tags.get(hit.collider.handle)||{};return {...info,collider:hit.collider,distance,point:plus(origin,{x:direction.x*distance,y:direction.y*distance,z:direction.z*distance}),normal:hit.normal||hit.normal1};}
 function quatAxes(q){const x=q.x||0,y=q.y||0,z=q.z||0,w=q.w??1;return {forward:{x:2*(x*z+w*y),y:2*(y*z-w*x),z:1-2*(x*x+y*y)},right:{x:1-2*(y*y+z*z),y:2*(x*y+w*z),z:2*(x*z-w*y)},up:{x:2*(x*y-w*z),y:1-2*(x*x+z*z),z:2*(y*z+w*x)}};}
+function quatMul(a,b){return {x:a.w*b.x+a.x*b.w+a.y*b.z-a.z*b.y,y:a.w*b.y-a.x*b.z+a.y*b.w+a.z*b.x,z:a.w*b.z+a.x*b.y-a.y*b.x+a.z*b.w,w:a.w*b.w-a.x*b.x-a.y*b.y-a.z*b.z};}
+function vehicleRotation(heading,pitch=0,roll=0){const yaw={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)},tilt={x:-Math.sin(pitch/2),y:0,z:0,w:Math.cos(pitch/2)},bank={x:0,y:0,z:-Math.sin(roll/2),w:Math.cos(roll/2)};return quatMul(quatMul(yaw,tilt),bank);}
 function vehiclePose(a){const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q),f=b.forward,r=b.right,u=b.up,grounded=a.vehicle?[0,1,2,3].some(i=>a.vehicle.wheelIsInContact(i)):false;const root={x:p.x-u.x*a.halfExtents.y,y:p.y-u.y*a.halfExtents.y,z:p.z-u.z*a.halfExtents.y};return {x:root.x,y:root.y,z:root.z,heading:Math.atan2(f.x,f.z),pitch:Math.atan2(f.y,Math.hypot(f.x,f.z)),roll:Math.atan2(-r.y,u.y),bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),grounded,wheels:a.vehicle?[0,1,2,3].map(i=>{const length=a.vehicle.wheelSuspensionLength(i);return {contact:a.vehicle.wheelIsInContact(i),compression:Math.max(0,a.rest-length),length,force:a.vehicle.wheelSuspensionForce(i),rotation:a.vehicle.wheelRotation(i)??0,steering:a.vehicle.wheelSteering(i)??0};}):[]};}
 function syncVehicle(a){const p=vehiclePose(a);a.lastHeading=p.heading;if(a.entity){a.entity.x=p.x;a.entity.y=p.y;a.entity.z=p.z;a.entity.heading=p.heading;a.entity.pitch=p.pitch;a.entity.roll=p.roll;a.entity.groundSpeed=Math.hypot(p.linvel.x,p.linvel.z);a.entity.speed=p.linvel.x*Math.sin(p.heading)+p.linvel.z*Math.cos(p.heading);a.entity.vx=p.linvel.x;a.entity.vz=p.linvel.z;a.entity.grounded=p.grounded;a.entity.suspension=p.wheels;}return p;}
 function dynamicHazards(a,dt){
@@ -82,12 +84,12 @@ const api={
   api.remove(id);const e=vec(halfExtents),p=vec(position),dynamic=options.dynamic!==false&&(entity?.type==='jeep'||entity?.type==='tank');
   if(!dynamic){const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,halfExtents:e,kind:'vehicle',dynamic:false};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;}
   const mass=options.mass??(entity?.type==='tank'?1200:650),rest=options.suspensionRest??(entity?.type==='tank' ? .62 : .48),radius=options.wheelRadius??(entity?.type==='tank' ? .48 : .34),heading=entity?.heading||0;
-  const q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
+  const q=vehicleRotation(heading,entity?.pitch||0,entity?.roll||0);
   const desc=R.RigidBodyDesc.dynamic().setTranslation(p.x,p.y,p.z).setRotation(q).setAdditionalMass(mass).setLinearDamping(options.linearDamping??.18).setAngularDamping(options.angularDamping??1.8).setCcdEnabled(true);
   desc.canSleep=false;
-  // Spawn with the same small clearance used by the wheel mounts. This keeps
-  // the first suspension frame from launching a heavy tank out of the ground.
-  desc.setTranslation(p.x,p.y+(entity?.type==='tank' ? -.2 : .22),p.z);
+  // groundVehiclePose already places the authored root at the wheel-mount
+  // clearance (.07 m). A second type-specific offset preloaded the tank's
+  // springs and launched it; start at the supplied support pose instead.
   const body=world.createRigidBody(desc),hull=R.ColliderDesc.cuboid(e.x*.96,e.y,e.z*.88).setFriction(entity?.type==='tank'?.82:.95).setRestitution(.05).setTranslation(0,entity?.type==='tank' ? .28 : .22,0),collider=world.createCollider(hull,body);
   const a={id,collider,body,entity,halfExtents:e,kind:'vehicle',dynamic:true,controls:{throttle:0,steer:0,brake:0},mass,rest,radius,lastHeading:heading,traction:entity?.type==='tank'?.86:.96,steeringAngle:0,antiRoll:entity?.type==='tank'?1.15:1.0};
   const vc=world.createVehicleController(body);vc.indexUpAxis=1;vc.setIndexForwardAxis=2;
