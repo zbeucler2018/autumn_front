@@ -17,6 +17,7 @@ function scenario() {
     console,
     AFMap: { roads: [{ points: [[0, 0], [100, 0]] }] },
     AFPhysics: {
+      actors: new Map(),
       raycast: () => visible ? { entity: target, point: { x: target.x, y: target.y, z: target.z } } : null,
       moveVehicle: () => ({ x: vehicle.x, y: vehicle.y, z: vehicle.z, hit: null }),
       setEnabled() {}

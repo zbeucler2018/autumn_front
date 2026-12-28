@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const suite=process.argv[2]||'unit';
 const suites={
- unit:['destruction-transforms','infantry-feel','effect-anchors','flight-regression','profile-contract','combat-correctness','physics-probe','infantry-physics','ai-awareness','recognition','vehicle-perception','squad-allocation','equipment','infantry-assets','viewmodel-assets'],
+ unit:['dynamics-contract','destruction-transforms','infantry-feel','effect-anchors','flight-regression','profile-contract','combat-correctness','physics-probe','infantry-physics','ai-awareness','recognition','vehicle-perception','squad-allocation','equipment','infantry-assets','viewmodel-assets'],
  browser:['sandbox-memory','gameplay'],
  controls:['controller-native','bf3-mcon','deployment-browser','input-layout'],
 };
