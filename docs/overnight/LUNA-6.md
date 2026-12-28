@@ -57,6 +57,8 @@ controller records `missingMissileHook` and does not claim a launch or hit.
 node --check dist/aircraft-ai.js
 node tests/aircraft-ai.mjs
 node tests/flight-regression.mjs
+# With the loopback server running and headed Chromium available:
+PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/aircraft-browser.mjs
 ```
 
 The headless checks cover roster and pilot availability, a ridge climb,
@@ -67,7 +69,12 @@ three missiles launched, two real missile hits reduced aircraft health to
 zero, both destroyed aircraft respawned with their roster pilots, and the
 player joined the existing jet while all four AI pilots remained assigned.
 The evidence JSON records `hits: 2`, `respawned: 2`, `missingMissileHook: 0`,
-and no browser errors; the WebM and PNG are ignored runtime artifacts.
+and no browser errors. The browser test records both natural Conquest startup
+and an explicitly arranged 360m opposing pair. The arrangement makes the
+missile and respawn assertions reproducible; it does not inject shots or call
+damage directly. The curated capture is
+`dist/media/autonomous-dogfight-respawn.webm`; the JSON and PNG are ignored
+runtime artifacts.
 
 ## Limits and review notes
 

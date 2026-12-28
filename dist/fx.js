@@ -206,7 +206,7 @@ class Effects{
  if(query?.entity===m.target)targetHit=true
  if(query||y<=Math.max(0,ground(x,z))+1||targetHit||practiceHit){
  if(targetHit){
-  if(globalThis.AFAircraftAI?.stats)globalThis.AFAircraftAI.stats.hits++;
+  if(m.aircraft&&globalThis.AFAircraftAI?.stats)globalThis.AFAircraftAI.stats.hits++;
   if(typeof damageEntity==='function')damageEntity(m.target,m.damage,m.source)
  }
  this.impact(x,z,m.source,y);this.shots.splice(i,1)
