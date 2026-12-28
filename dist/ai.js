@@ -77,7 +77,7 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
   if(goalInside)velocity=2.1;
   const seekingCover=e.cover&&e.coverUntil>G.time;
   const suppressed=e.suppressedUntil>G.time;
-  if(seekingCover){tx=e.cover.x;tz=e.cover.z;velocity=4.2;}
+  if(seekingCover){tx=e.cover.x;tz=e.cover.z;const sheltered=Math.hypot(e.x-tx,e.z-tz)<1.6;velocity=sheltered?0:4.2;wantsCrouch=sheltered;}
   else if(e.target){
    const range=Math.hypot(e.target.x-e.x,e.target.z-e.z);
    e.heading=Math.atan2(e.target.x-e.x,e.target.z-e.z);e.pitch=Math.atan2(e.target.y-e.y,range||1);
