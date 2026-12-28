@@ -85,6 +85,21 @@ try {
   assert(wall.blockedX < 1.46 && wall.position[0] < 1.46, 'capsule center must stay before near face minus radius')
   assert(wall.blockedWalk < .1, 'blocked movement must not accumulate a walking animation')
   assert(wall.stoppedSpeed < .1)
+  const jumpWall = await page.evaluate(() => {
+    qaInfantry.reset()
+    AFPhysics.createStaticBox('qa-jump-wall', [2, ground(2, 0) + 1.5, 0], [.2, 1.5, 2], 0, { type: 'wall' })
+    AFInput.pad.x = 1; qaInfantry.step(18)
+    const beforeJump = { x: AFGame.player.x, grounded: AFGame.player.grounded }
+    AFInput.pad.x = 1; AFInput.keys.Space = true; qaInfantry.step(1); AFInput.keys.Space = false
+    qaInfantry.step(30)
+    const airborne = { x: AFGame.player.x, grounded: AFGame.player.grounded, speed: Math.hypot(AFGame.player.vx, AFGame.player.vz) }
+    AFInput.pad.x = 0; qaInfantry.step(30)
+    const result = { beforeJump, airborne, finalX: AFGame.player.x, finalSpeed: Math.hypot(AFGame.player.vx, AFGame.player.vz) }
+    AFPhysics.remove('qa-jump-wall'); return result
+  })
+  assert(jumpWall.beforeJump.x > 1 && jumpWall.beforeJump.x < 1.46 && jumpWall.beforeJump.grounded)
+  assert(jumpWall.airborne.x < 1.46, 'jumping into a wall must remain collision bounded')
+  assert(jumpWall.finalSpeed < .1, 'wall feedback must resume after landing')
   const lifecycle = await page.evaluate(() => {
     const G = AFGame, p = G.player
     qaInfantry.reset(); AFInput.pad.y = 1; AFInput.keys.ShiftLeft = true; qaInfantry.step(90, true)

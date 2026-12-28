@@ -21,7 +21,7 @@ const snap = async name => {
 try {
   await page.goto(url);
   await page.waitForFunction(() => globalThis.AFGame?.ready && globalThis.AFDestruction?.ready, { timeout: 90000 });
-  const build = await page.evaluate(() => fetch('build.json').then(response => response.json()));
+  const build = await page.evaluate(() => fetch('build.json').then(response => response.ok ? response.json() : { missing: true, status: response.status }));
   await page.evaluate(() => {
     AFGame.gameMode = 'sandbox';
     AFEquipment.select(AFGame, { classId: 'engineer' });
@@ -69,9 +69,10 @@ try {
   // Keep the continuous player position. Re-aim only; step over physical rubble
   // with an ordinary jump while moving through the demolished section.
   await page.evaluate(() => {const b=AFBuildings.buildings.find(b=>b.id===__destructionCourse.building);AFGame.player.heading=b.heading;AFGame.player.pitch=0;AFInput.mx=AFInput.my=0;});
-  await page.keyboard.down('KeyW');
-  await page.waitForTimeout(300);await page.keyboard.press('Space');
   const traversalStart = await page.evaluate(() => AFGame.time);
+  await page.keyboard.down('KeyW');
+  await page.waitForFunction(start => globalThis.AFGame?.time >= start + .3, traversalStart, { timeout: 5000 });
+  await page.keyboard.press('Space');
   await page.waitForFunction(start => globalThis.AFGame?.time >= start + 1.8, traversalStart, { timeout: 5000 });
   const traversalEnd = await page.evaluate(() => AFGame.time);
   await page.keyboard.up('KeyW');
