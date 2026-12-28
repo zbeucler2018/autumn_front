@@ -8,6 +8,9 @@
 - Fair remembered contacts, squad defense reserves, shared class equipment and deduplicated reinforcement ticket charges.
 - Four autonomous Kestrels use roster pilots, the approved flight equations and shared missile collision/effects.
 - Positional combat reports, indoor filtering, distinct weapon/ground-engine layers and bounded procedural audio.
+- Idempotent transient-audio cleanup prevents duplicate browser end events from corrupting the36-voice budget, without changing fighter sound envelopes.
+- Interactive sandbox infantry and vehicle courses, including controller menu start/stop.
+- Designated aircraft pilot slots with normal attrition/respawn and no remote recruitment of living infantry.
 - Expanded isolated component/browser/flight/controls/WebKit tests, software-WebGL CI and separate private development launch scripts.
 
 This branch does not replace the approved v0.3.0 tag, main branch, or port8787 service. See the overnight report for evidence and unfinished work.

@@ -4,20 +4,19 @@
 
 A playable, offline combined-arms conquest game built on the actual **Amber Skies WebGL2 renderer**. Infantry, patrol jeeps, light tanks, combat boats and the Kestrel fighter share one continuous autumn battlefield. Capture and hold sectors with Raven Company against the Ember Guard.
 
-## Play on box
+## Play the development build on box
 
-**Private Tailscale URL:** printed by `./launch.sh` (requires your authorized tailnet device).
-**On box:** http://127.0.0.1:8787
-**Screenshots and gameplay:** http://127.0.0.1:8787/field-report.html
+From this development checkout, run:
 
 ```bash
-cd ~/repos/autumn-front
-./launch.sh
-# Stop the game server:
-./stop.sh
+./launch-dev.sh
+# Stop only the development server:
+./stop-dev.sh
 ```
 
-The server binds only loopback and the machine's existing Tailscale address. It does not publish the game or change firewall/Tailscale settings. The private address is this machine's current address; `launch.sh` prints it again. Access requires an authorized device on the existing tailnet. A desktop Chromium browser with WebGL2 is the tested configuration. Press any controller button to activate controller navigation, then select a deployment with A / ✕. Menu / Options opens the field manual. Browser audio restrictions may require one initial click or tap to enable sound.
+The launcher prints the private Tailscale URL. Local development play is at http://127.0.0.1:8788 and the evidence report is at http://127.0.0.1:8788/field-report.html. The approved checkout remains at `~/repos/autumn-front` on port8787; its original `launch.sh` and `stop.sh` are separate. Do not use those approved-service scripts from this development worktree.
+
+The development server binds only loopback and the machine's existing Tailscale address. It does not publish the game or change firewall/Tailscale settings. Access requires an authorized device on the existing tailnet. Press any controller button to activate controller navigation, then select a deployment with A / ✕. Menu / Options opens the field manual. Browser audio restrictions may require one initial click or tap to enable sound. Chromium on box and desktop WebKit mobile emulation are tested; physical iPhone and MCON testing remain outstanding.
 
 ## Combined-arms update
 
@@ -40,6 +39,8 @@ Choose Assault, Engineer, Support or Recon, select a compatible optic, then depl
 Select **Game mode → Solo sandbox** on the deployment screen. You start alone with exactly one friendly jeep, tank, boat and jet. Deploy on foot or directly into a vehicle. There is no match time limit, ticket loss or automatic enemy population. Destroyed vehicles and the player still respawn normally.
 
 Press **D-pad right** while playing to spawn an enemy soldier on nearby navigable land (up to 16 active enemies). Enemies fight back but do not automatically respawn after death. **Menu / Options → Spawn enemy / Clear enemies** provides the same tools through the controller menu. Keyboard fallback: N spawns, Escape pauses. **Change mode / Deployment** returns to setup and resets the session; **Restart match** resets the current mode.
+
+Sandbox training is available from the pause menu: the infantry course uses the farmhouse interior, and **Ground Vehicle Course** resets a selected jeep/tank at a five-checkpoint driving route. Stop the course from the same menu. Starting a new match removes its temporary geometry.
 
 ## Controller controls — BF3 PS3 default
 
@@ -104,4 +105,4 @@ The former Godot project is recoverable at Git tag `pre-webgl2-20261227`. A veri
 
 ## Scope
 
-This is an early playable game, not a finished commercial release. Vehicle movement uses custom handling with Rapier collision sweeps, rather than full suspension or aerodynamic rigid-body simulation. Soldiers use the approved Mint mesh with retargeted skeletal animation; simplified hands and short vehicle boarding transitions still need further polish. The inn and farmhouse have furnished rooms, doors, windows and navigable upper floors; other buildings remain exterior scenery. Structural destruction is not included. No multiplayer, helicopter, carriers, GIS map, campaign, or persistent progression is included. The map data API leaves room for future imported heightfields. See validation for the tested behavior and remaining limitations.
+This is an early playable game, not a finished commercial release. Jeep and tank movement uses native Rapier raycast suspension and dynamic chassis, with four wheels approximating the tank tracks. Ground AI recovery around traffic and extreme terrain still needs refinement. Approved custom aircraft handling remains intact; the four AI fighters use it too. Soldiers use the approved Mint mesh with retargeted skeletal animation; simplified hands and short vehicle boarding transitions still need further polish. The inn and farmhouse have furnished rooms, doors, windows and navigable upper floors; other buildings remain exterior scenery. Selected wall sections, windows, doors and cover are destructible with bounded physical rubble; full structural collapse and falling trees are not included. No multiplayer, helicopter, carriers, GIS map, campaign, or persistent progression is included. The map data API leaves room for future imported heightfields. See validation for the tested behavior and remaining limitations.

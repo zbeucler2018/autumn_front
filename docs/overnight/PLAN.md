@@ -25,3 +25,11 @@ Headed browser input tests require a reserved testing window. Final performance 
 5. Exclusive frame-time measurement, private development deployment, reviewed-source PRs and consolidated report.
 
 Incomplete experiments remain on their branches. Approval is deferred for merging into main, replacing the approved server, paid/nonredistributable assets or any change to the approved visual/flight direction.
+
+## Final integration decisions
+
+- Baseline, independent worktrees and the approved service/tag are preserved.
+- Reviewed dynamics, destruction, infantry, AI/economy, audio, aircraft and training changes are integrated on the development branch.
+- Component, gameplay, integration, controller, WebKit and complete real-time64-slot battle checks pass. Physical device testing remains outstanding.
+- A later traffic-avoidance experiment remains on `overnight/luna-route-audit`: repeated fixed-step outcomes were inconsistent, so no experimental driver change was accepted into the playable build.
+- Final exclusive comparison, private8788 deployment and consolidated measurement report complete the handoff. Main merge and approved-service replacement remain deferred for owner review.

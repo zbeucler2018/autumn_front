@@ -23,9 +23,14 @@ Additional integration and platform checks:
 AF_URL=http://127.0.0.1:8788 npm run test:integration
 AF_URL=http://127.0.0.1:8788 npm run test:webkit
 AF_URL=http://127.0.0.1:8788 node tests/aircraft-browser.mjs
+AF_URL=http://127.0.0.1:8788 node tests/audio-lifecycle-browser.mjs
 AF_URL=http://127.0.0.1:8788 AF_COMBATANTS=64 node tests/conquest-live.mjs
 ```
 
 The aircraft browser test uses an explicitly arranged opposing pair after checking natural startup. The uninterrupted Conquest test does not arrange combat. Capture scripts disclose fixtures and observer camera overrides. `tests/server-media.mjs` verifies range requests and video seeking independently of gameplay.
 
-For hardware timings, close all other game browsers, reserve the GPU, and run `AF_EXCLUSIVE_GPU=1 AF_URL=<approved-or-development> node tests/overnight-performance.mjs` with headed Chromium. With audio enabled, it samples90 seconds of Conquest warmup (10 seconds for flight), then55 seconds in24/32/64-slot spectator battles and player flight. The warmup allows the opposing infantry to reach each other. The same bounded CPU profiler response is supplied to both browser pages through the test harness; no approved files are edited and the old baseline profiler is not double-wrapped. CPU timings are inclusive and must not be summed. Desktop streaming services remain running equally for both builds. Physical mobile performance requires a later device test.
+For hardware timings, close all other game browsers, reserve the GPU, and run `AF_EXCLUSIVE_GPU=1 AF_URL=<approved-or-development> node tests/overnight-performance.mjs` with headed Chromium. With audio enabled, it samples90 seconds of Conquest warmup (10 seconds for flight), then 55 seconds in 24/32/64-slot spectator battles and player flight. The warmup allows the opposing infantry to reach each other. The same bounded CPU profiler response is supplied to both browser pages through the test harness; no approved files are edited and the old baseline profiler is not double-wrapped. CPU timings are inclusive and must not be summed. Desktop streaming services remain running equally for both builds. Physical mobile performance requires a later device test.
+
+Set `AF_GROUND_VIEW=1` for a separate64-slot ground-level sample using the same warmup and measurement period. Only the observer camera is fixed at infantry eye height beside the central objective; actors remain in the normal match. This is a controlled rendering vantage, not physical-device or human playtesting.
+
+The approved reference has a known transient-audio accounting bug under duplicate native `ended` events. Its negative counter samples are invalid voice counts; the final development benchmark rejects counters outside 0–36. Preserve the approved reference when reproducing this comparison rather than patching it in place.
