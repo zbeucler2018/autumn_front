@@ -7,7 +7,7 @@
  B.prepare=function(ground){
   if(B.buildings.length)return;
   for(const b of AFMap.buildings.filter(b=>['inn','farmhouse'].includes(b.id))){
-   b.enterable=true;b.baseY=Math.max(...[-1,1].flatMap(x=>[-1,1].map(z=>{const p=transform({...b,baseY:0},x*b.w/2,0,z*b.d/2);return ground(p[0],p[2])})))+.12;b.parts=[];b.decor=[];b.destructibles=[];B.buildings.push(b);
+   b.enterable=true;b.baseY=Math.max(...[-1,1].flatMap(x=>[-1,1].map(z=>{const p=transform({...b,baseY:0},x*b.w/2,0,z*b.d/2);return ground(p[0],p[2])})))+.12;b.parts=[];b.decor=[];b.destructibles=[];b._meshRevision=0;b._meshCacheKey=-1;b._meshCache=null;B.buildings.push(b);
    AFMap.obstacles=AFMap.obstacles.filter(o=>!(o.kind==='building'&&o.x===b.x&&o.z===b.z));
    const {box,C}=AFScene.helpers,w=b.w,d=b.d,h=6.6,level=3.2,doorW=3;
    const part=(x,y,z,ww,hh,dd,color=C.plaster,solid=true,meta={})=>{const p={x,y,z,w:ww,h:hh,d:dd,color,...meta};(solid?b.parts:b.decor).push(p);if(solid){const q=transform(b,x,y,z);p.obstacle={x:q[0],y:q[1],z:q[2],w:ww,h:hh,d:dd,heading:b.heading,kind:'interior',navGeometry:true,building:b.id,part:p};if(!meta.destructible)AFMap.obstacles.push(p.obstacle);}return p;};
@@ -28,7 +28,7 @@
      for(const xx of [side*(doorW/2+.3),side*(w/2-.3)])part(xx,level+.85,z,.6,1.45,.32);
     }
     part(0,level,z,doorW,2.8,.32);
-    const door={id:'door-'+b.id+'-'+z,b,x:-doorW/2,z,y:0,w:doorW,h:2.5,open:true,angle:Math.PI/2,goal:Math.PI/2};B.doors.push(door);
+    const door={id:'door-'+b.id+'-'+z,b,x:-doorW/2,z,y:0,w:doorW,h:2.5,open:true,angle:Math.PI/2,goal:Math.PI/2,health:70};B.doors.push(door);
     // Entry landing and broad shallow steps meet varying terrain.
     const p=transform(b,0,0,z+Math.sign(z)*3.2),drop=Math.max(.2,b.baseY-ground(p[0],p[2]));
     for(let i=0;i<8;i++)part(0,-drop,z+Math.sign(z)*(3.2-i*.4),3.6,(i+1)*drop/8,.45,C.stoneLight);
@@ -56,8 +56,8 @@
  };
  B.contains=function(b,p,pad=0){const dx=p.x-b.x,dz=p.z-b.z,c=Math.cos(b.heading),s=Math.sin(b.heading);return Math.abs(c*dx-s*dz)<b.w/2+pad&&Math.abs(s*dx+c*dz)<b.d/2+pad;};
  B.appendNav=function(b,a){for(let i=0;i<a.length;i+=9){const p=transform(b,a[i],a[i+1],a[i+2]);B.navIndices.push(B.navPositions.length/3);B.navPositions.push(...p);}};
- B.mesh=function(b){const {box,roof,C}=AFScene.helpers,a=[];for(const p of [...b.parts,...b.decor])if(!p.destroyed)box(a,p.x,p.y,p.z,p.w,p.h,p.d,p.color);roof(a,b.w+.7,b.d+.7,6.6,3,C.roof,C.roofLit);
-  for(const [name,x,y,z,h,scale] of b.furniture){const m=AFFurniture[name],c=Math.cos(h),s=Math.sin(h);for(let i=0;i<m.length;i+=9)a.push(x+(m[i]*c+m[i+2]*s)*scale,y+m[i+1]*scale,z+(-m[i]*s+m[i+2]*c)*scale,m[i+3]*c+m[i+5]*s,m[i+4],-m[i+3]*s+m[i+5]*c,...m.slice(i+6,i+9));}return new Float32Array(a);};
+ B.mesh=function(b){const key=b._meshRevision||0;if(b._meshCache&&b._meshCacheKey===key)return b._meshCache;const {box,roof,C}=AFScene.helpers,a=[];for(const p of [...b.parts,...b.decor])if(!p.destroyed)box(a,p.x,p.y,p.z,p.w,p.h,p.d,p.color);roof(a,b.w+.7,b.d+.7,6.6,3,C.roof,C.roofLit);
+  for(const [name,x,y,z,h,scale] of b.furniture){const m=AFFurniture[name],c=Math.cos(h),s=Math.sin(h);for(let i=0;i<m.length;i+=9)a.push(x+(m[i]*c+m[i+2]*s)*scale,y+m[i+1]*scale,z+(-m[i]*s+m[i+2]*c)*scale,m[i+3]*c+m[i+5]*s,m[i+4],-m[i+3]*s+m[i+5]*c,...m.slice(i+6,i+9));}return b._meshCache=new Float32Array(a),b._meshCacheKey=key,b._meshCache;};
  B.doorPose=function(d){const h=d.b.heading+d.angle,p=transform(d.b,d.x,d.y,d.z);return {p:[p[0]+Math.cos(h)*d.w/2,p[1]+d.h/2,p[2]-Math.sin(h)*d.w/2],h};};
  B.init=function(){const {box,C}=AFScene.helpers;for(const d of B.doors){let a=[];box(a,d.w/2,0,0,d.w,d.h,.14,C.wood);box(a,d.w*.85,1.2,-.11,.11,.1,.18,C.trim);for(const x of [.3,1.65])box(a,x,.3,-.08,1,.85,.025,C.woodLight);d.mesh=new Float32Array(a);const q=B.doorPose(d);AFPhysics.createStaticBox(d.id,q.p,[d.w/2,d.h/2,.07],q.h,{kind:'wood-door',door:d});}AFPhysics.step();};
  B.nearest=function(e,max=3){return B.doors.filter(d=>!d.destroyed&&(()=>{const q=B.doorPose(d);return Math.hypot(e.x-q.p[0],e.y-q.p[1],e.z-q.p[2])<max})()).sort((a,b)=>{const p=B.doorPose(a).p,q=B.doorPose(b).p;return Math.hypot(e.x-p[0],e.z-p[2])-Math.hypot(e.x-q[0],e.z-q[2])})[0];};

@@ -39,7 +39,7 @@ function fireWeapon(e,target){const G=AFGame,w=AFWeapons[e.weapon];if(!e.alive||
  const hit=AFPhysics.raycast(origin,dir,w.range,e.id),dist=hit?.distance||w.range,end=add(origin,dir,dist);G.tracers.push({a:add(origin,dir,1),b:end,t:.055,team:e.team});
  sound.weaponReport(e.player?0:Math.hypot(e.x-G.player.x,e.z-G.player.z),e.weapon,!!G.ads);
  fx.puff(add(origin,dir,.9),[0,.3,0],e.player?.09:.17,.045,0xffe3a0,0,1);
- if(hit){let targetEntity=hit.entity;if(targetEntity?.alive&&targetEntity.team!==e.team){const damage=targetEntity.type==='soldier'?w.damage*(hit.point.y>targetEntity.y+.43?1.6:1):w.damage*.12;damageEntity(targetEntity,damage,e);if(e.player){G.hitMarker=.14;G.hitKill=!targetEntity.alive}}
+ if(hit){if(globalThis.AFDestruction)globalThis.AFDestruction.damage(hit,w.damage,e.player?'rifle':e.weapon);let targetEntity=hit.entity;if(targetEntity?.alive&&targetEntity.team!==e.team){const damage=targetEntity.type==='soldier'?w.damage*(hit.point.y>targetEntity.y+.43?1.6:1):w.damage*.12;damageEntity(targetEntity,damage,e);if(e.player){G.hitMarker=.14;G.hitKill=!targetEntity.alive}}
  const material=shotMaterial(hit);impactArt(hit,material,e.player?dist:Math.hypot(e.x-G.player.x,e.z-G.player.z));
  }
 }
