@@ -40,3 +40,9 @@ Validation:
 - Existing `tests/buildings.mjs` cannot serialize its circular diagnostic part/obstacle references. `tests/navigation-buildings.mjs` runs its assertions unchanged while omitting those fields from JSON. The test fails entry-path and has incomplete farmhouse routes on BOTH baseline626d8ab navigation and prototype, with exactly identical positions, waypoint counts and travel. Inn upper/lower bot routes complete on both. Thus building regression is not green, but these failures are demonstrably pre-existing. `QA_BASELINE_NAV=1` intercepts only navigation.js with baseline source for this comparison.
 
 All browser/server processes started by the completed harnesses are closed. Prototype requires review and complete integrated validation; no balance outcome or release-readiness claim.
+
+## Building fixture correction
+
+The earlier failures were traced to door lifecycle, not terrain or nav geometry. `setupMatch` now resets all doors closed; the older fixture assumed open doors and omitted building updates during bot movement. The corrected original `tests/buildings.mjs` awaits navigation reset, uses real interaction and animation to open/close the inn door, and ticks `AFBuildings.update` while bot capsules traverse routes. Circular metadata is reduced to scalar snapshots at report construction; no global JSON override is used. Browser cleanup runs even on failure.
+
+Corrected tests pass with both baseline626d8ab navigation and this prototype: entry localZ=-1.593, closed-door stop=-6.455; inn ascent/descent10/10 waypoints, farmhouse ascent/descent14/14. Farmhouse movement uses normal automatic bot door opening. All existing collision, stair-height, window and full-route assertions remain. No runtime change was required for this correction.
