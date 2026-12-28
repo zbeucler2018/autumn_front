@@ -40,3 +40,13 @@ const AFCharacters={
   if(!shadow&&distance<170&&e.alive!==false&&!['enter','exit','driving','death'].includes(cache.state)){use(renderer.battleP);const w=cache.socket,wm=[[w[0],w[1],w[2]],[w[4],w[5],w[6]],[w[8],w[9],w[10]]],worldBasis=wm.map(v=>local([0,0,0],basis,v)),position=local(origin,basis,[w[12],w[13],w[14]]);const mesh=e.weapon==='lmg'?renderer.modelBank.lmg:e.weapon==='pistol'?renderer.modelBank.pistol:(this.rifleMesh||(this.rifleMesh=renderer.meshOf(AFViewAssets.rifle))),offset=e.weapon==='pistol'?[0,-.04,.07]:e.weapon==='lmg'?[0,-.09,.14]:[0,-.12,.17];renderer.object(mesh,local(position,worldBasis,offset),worldBasis,[1,1,1]);}
  }
 };
+// The player-loop feel adapter publishes the same locomotion label used by
+// first-person sway. Consume it only for locomotion states; hit, reload, jump,
+// landing, transition and death clips keep their higher-priority reactions.
+const afCharacterState = AFCharacters.state;
+AFCharacters.state = function (e, t) {
+  const base = afCharacterState.call(this, e, t), l = e?._afLocomotion;
+  if (!l || e.alive === false || e.vehicle || e.reload > 0 || e.hitAt != null && t - e.hitAt < .18 || e.grounded === false || e.landedAt && t - e.landedAt < .20) return base;
+  const locomotion = ['idle', 'walk', 'jog', 'sprint', 'crouchIdle', 'crouchWalk'].includes(l.name) && this.manifest?.clips?.[l.name] ? l.name : base[0];
+  return [locomotion, locomotion === base[0] ? base[1] : l.phase];
+};

@@ -1,0 +1,39 @@
+/* Infantry feel adapter. input.js calls frame() once per render tick and the
+ * viewmodel/characters consume the resulting state. */
+'use strict';
+(function (root) {
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const mix = (a, b, t) => a + (b - a) * clamp(t);
+  const exp = (rate, dt) => 1 - Math.exp(-rate * Math.max(0, dt));
+  const H = {
+    version: 'infantry-feel-1',
+    frame(dt, input, game) {
+      const p = game?.player;
+      if (!p) return null;
+      const now = Number(game.time) || 0;
+      const s = p._afFeel || (p._afFeel = { swayX: 0, swayY: 0, swayRoll: 0, recoilKick: 0, recoilYaw: 0, aim: 0, stance: p.crouch ? 'crouch' : 'stand', previousMuzzle: 0, transitionAt: now, shotCount: 0 });
+      const speed = Number(p.speed) || 0;
+      const sprinting = !!(input?.down?.('ShiftLeft') || input?.down?.('PadSprint')) && !p.crouch;
+      const locomotion = !p.alive ? 'death' : p.reload > 0 ? 'reload' : !p.grounded ? 'air' : p.crouch ? (speed > .15 ? 'crouchWalk' : 'crouchIdle') : sprinting ? 'sprint' : speed > 2.8 ? 'jog' : speed > .15 ? 'walk' : 'idle';
+      const stance = p.crouch ? 'crouch' : 'stand';
+      if (stance !== s.stance) { s.stance = stance; s.transitionAt = now; }
+      const transition = clamp((now - s.transitionAt) / .22);
+      const mx = clamp(Number(input?.mx) || 0, -55, 55) / 55, my = clamp(Number(input?.my) || 0, -55, 55) / 55;
+      s.swayX = mix(s.swayX, mx * .018 + Math.sin(now * 1.7) * Math.min(speed / 7, 1) * .0035, exp(12, dt));
+      s.swayY = mix(s.swayY, my * .012 + Math.cos(now * 2.1) * Math.min(speed / 7, 1) * .003, exp(12, dt));
+      s.swayRoll = mix(s.swayRoll, -mx * .012 + Math.sin(now * 1.2) * Math.min(speed / 7, 1) * .002, exp(10, dt));
+      s.aim = mix(s.aim, Number(game.ads) || 0, exp(18, dt));
+      const muzzle = Number(game.muzzle) || 0;
+      if (muzzle > s.previousMuzzle + .005) { const weapon = game.weapon || {}; s.recoilKick = Math.min(1.35, s.recoilKick + (Number(weapon.recoil) || .6) * .28); s.recoilYaw += (s.shotCount++ % 2 ? -1 : 1) * (Number(weapon.recoil) || .6) * .006; }
+      s.previousMuzzle = muzzle; s.recoilKick *= Math.exp(-dt * 15); s.recoilYaw *= Math.exp(-dt * 19);
+      const phase = Number(p.walk) || 0;
+      p._afLocomotion = { name: locomotion, phase, transition, stance, sprinting };
+      game.afInfantry = { sway: [s.swayX * (1 - s.aim * .78), s.swayY * (1 - s.aim * .86), s.swayRoll * (1 - s.aim * .72)], recoilKick: s.recoilKick, recoilYaw: s.recoilYaw, aim: s.aim, transition, locomotion };
+      if (root.AFInfantryCourse) root.AFInfantryCourse.update(game, dt, input);
+      return game.afInfantry;
+    },
+    reset(player) { if (player?._afFeel) delete player._afFeel; if (player) delete player._afLocomotion; }
+  };
+  root.AFInfantryHandling = H;
+  if (typeof module !== 'undefined') module.exports = H;
+})(typeof globalThis !== 'undefined' ? globalThis : self);
