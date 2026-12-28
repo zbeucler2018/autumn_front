@@ -99,3 +99,16 @@ offset. Native Rapier sleep is respected; low linear velocity alone no longer
 freezes airborne fragments. Retired mesh buffers are deleted after revisions or
 cleanup, door state resets on match restart, and debris IDs use a monotonic
 counter. `tests/destruction-transforms.mjs` covers these transform/program rules.
+
+A second browser integration check found that `Renderer` is a classic-script
+lexical class, not `window.Renderer`. The original optional wrapper never ran,
+leaving destroyed walls visibly baked into static geometry. The integration now
+resolves the actual lexical class; the transform contract includes this browser
+binding case. Dynamic rubble may require stepping/jumping over fragments; the
+live course keeps continuous player position after firing, without its previous
+post-explosion teleport reset.
+
+Integrated live test: engineer rocket consumed one round, generated four
+destruction events and16 native dynamic rubble bodies; ordinary W + jump input
+crossed the breached interior wall to localZ4.95. No post-shot teleport and no
+page errors. Tree falling and structural collapse remain deferred.

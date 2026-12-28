@@ -101,17 +101,18 @@
   for(let i=D.active.length-1;i>=0;i--){const r=D.active[i];if(Math.hypot(r.origin[0]-camera[0],r.origin[2]-camera[2])>maxDistance){AFPhysics.remove(r.id);retire(r.mesh);D.active.splice(i,1);removed++;}}
   return removed;
  };
- function drawBuildings(renderer,camera){
-  if(!renderer.battleP)return;for(const b of AFBuildings.buildings||[]){if(Math.hypot(b.x-camera.o[0],b.z-camera.o[2])>1550)continue;const raw=AFBuildings.mesh(b);if(b._drawnMesh&&b._drawnMesh!==raw)retire(b._drawnMesh);b._drawnMesh=raw;renderer.object(raw,[b.x,b.baseY,b.z],axes(b.heading,0,0));}
+ function drawBuildings(renderer,camera,shadow=false){
+  if(!renderer.battleP)return;for(const b of AFBuildings.buildings||[]){if(Math.hypot(b.x-camera.o[0],b.z-camera.o[2])>(shadow?450:1550))continue;const raw=AFBuildings.mesh(b);if(b._drawnMesh&&b._drawnMesh!==raw)retire(b._drawnMesh);b._drawnMesh=raw;renderer.object(raw,[b.x,b.baseY,b.z],axes(b.heading,0,0),undefined,shadow);}
  }
  function drawRubble(renderer,camera){
   if(!renderer.battleP)return;for(const r of D.active)if(Math.hypot(r.origin[0]-camera.o[0],r.origin[2]-camera.o[2])<450)renderer.object(r.mesh,r.origin,r.basis||axes(r.heading,0,0));
  }
- if(root.Renderer?.prototype?.setupBattle){
-  const setup=root.Renderer.prototype.setupBattle;
-  root.Renderer.prototype.setupBattle=function(scene,models){const filtered={...scene,staticObjects:(scene.staticObjects||[]).filter(o=>!o.buildingId)};setup.call(this,filtered,models);};
-  const draw=root.Renderer.prototype.drawBattle;
-  root.Renderer.prototype.drawBattle=function(state,camera,use){draw.call(this,state,camera,use);use(this.battleP);drawBuildings(this,camera);drawRubble(this,camera);releaseRetired(this);};
+ const RendererType=typeof Renderer!=='undefined'?Renderer:root.Renderer;
+ if(RendererType?.prototype?.setupBattle){
+  const setup=RendererType.prototype.setupBattle;
+  RendererType.prototype.setupBattle=function(scene,models){const filtered={...scene,staticObjects:(scene.staticObjects||[]).filter(o=>!o.buildingId)};setup.call(this,filtered,models);};
+  const draw=RendererType.prototype.drawBattle;
+  RendererType.prototype.drawBattle=function(state,camera,use){draw.call(this,state,camera,use);if(this.shadowP){const gl=this.gl;use(this.shadowP);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LESS);drawBuildings(this,camera,true);gl.disable(gl.BLEND);gl.depthFunc(gl.LEQUAL);}use(this.battleP);drawBuildings(this,camera);drawRubble(this,camera);releaseRetired(this);};
  }
  if(root.AFBuildings?.init){const init=root.AFBuildings.init;root.AFBuildings.init=function(){const r=init.apply(this,arguments);D.init();return r;};}
  root.addEventListener?.('af-destruction-damage',e=>D.damage(e.detail?.point,e.detail?.amount,e.detail?.reason));

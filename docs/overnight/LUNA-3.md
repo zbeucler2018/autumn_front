@@ -76,8 +76,12 @@ scope camera focal length is4x the hip-fire focal length. These are controlled
 fixtures, not autonomous combat or physical-device tests. Refreshed captures
 are under `dist/media/overnight-infantry-optic-*`.
 
-The initial three clips and hip/reload screenshots are provisional until root
-recaptures and visually reviews them. They are not accepted combat evidence.
+Root replaced the three clips with virtual MCON-controlled live captures and
+inspected video frames. The controlled encounter starts a normal enemy24m ahead;
+seven player rounds eliminate it and a real reload restores30rounds. Movement
+and crouch/ADS clips use ordinary mapped inputs. These short fixtures demonstrate
+handling, not an unscripted full battlefield play session. Initial standalone
+hip/reload still images are superseded by the clips and new screenshots.
 The normal-input course reached cover and entry but has not completed the
 upper-floor section. Existing Rapier autostep already exists; the initial claim
 that step-height support was absent was incorrect. Geometry/contact diagnosis

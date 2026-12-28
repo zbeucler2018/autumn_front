@@ -60,24 +60,15 @@ try {
       local: { x: part.x, z: part.z }
     };
   });
-  assert.equal(fired.destroyed, true, 'real rifle fire should destroy the authored wall');
+  assert.equal(fired.destroyed, true, 'real rocket fire should destroy the authored wall');
   assert(fired.explosionHits >= 1, `expected explosion attribution, got ${fired.explosionHits}`);
   assert.equal(fired.rocketAmmo, 1, 'real engineer input should consume one rocket');
 
-  // Re-aim at the breach, then use ordinary keyboard movement across it.
-  await page.evaluate(() => {
-    const course = globalThis.__destructionCourse;
-    const b = AFBuildings.buildings.find(item => item.id === course.building);
-    const part = b.destructibles.find(item => item.destructionId === course.part);
-    const q = AFBuildings.point(b, [part.x, 1.0, part.z - 2.2]);
-    const p = AFGame.player;
-    Object.assign(p, { x: q[0], y: q[1], z: q[2], heading: b.heading, pitch: 0, vx: 0, vz: 0, vy: 0 });
-    AFPhysics.setPosition(p.id, q);
-    AFPhysics.step();
-    AFInput.mx = AFInput.my = 0;
-  });
+  // Keep the continuous player position. Re-aim only; step over physical rubble
+  // with an ordinary jump while moving through the demolished section.
+  await page.evaluate(() => {const b=AFBuildings.buildings.find(b=>b.id===__destructionCourse.building);AFGame.player.heading=b.heading;AFGame.player.pitch=0;AFInput.mx=AFInput.my=0;});
   await page.keyboard.down('KeyW');
-  await page.waitForTimeout(1800);
+  await page.waitForTimeout(300);await page.keyboard.press('Space');await page.waitForTimeout(1500);
   await page.keyboard.up('KeyW');
   await snap('entered');
   const entered = await page.evaluate(() => {
@@ -97,6 +88,7 @@ try {
       events: AFDestruction.events.length
     };
   });
+  await writeFile(`${dir}/debug.json`,JSON.stringify({fired,entered,details:await page.evaluate(()=>({parts:AFBuildings.buildings[0].destructibles.map(p=>({id:p.destructionId,destroyed:p.destroyed})),ray:(()=>{const h=AFPhysics.raycast(cam.o,cam.m[2],10,AFGame.player.id);return {kind:h?.kind,id:h?.id,part:h?.entity?.part?.destructionId,point:h?.point}})(),rubble:AFDestruction.active.map(r=>({id:r.id,origin:r.origin,half:r.half}))}))},null,2));
   assert.equal(entered.playerAlive, true, 'player should remain alive during breach entry');
   assert(entered.localZ > 3.5, `player did not cross the opened passage (local z ${entered.localZ})`);
   assert.equal(errors.length, 0, errors.join('\n'));
