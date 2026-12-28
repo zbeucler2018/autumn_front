@@ -1,0 +1,11 @@
+{
+  "base": "private candidate port8789",
+  "method": "Headless Chromium final report and direct scenario link; server Tailscale interface on box, not a second physical peer",
+  "result": {
+    "selected": "red",
+    "scenarios": 20,
+    "menuVisible": true,
+    "ready": true
+  },
+  "errors": []
+}

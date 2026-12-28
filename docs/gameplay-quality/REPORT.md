@@ -47,15 +47,20 @@ Suspension damping, wheel force limits, speed-sensitive steering and
 chassis-relative contact-only lateral damping are tuned. Tank differential
 traction and chassis-up yaw assistance retain physical momentum. Braking uses
 the documented per-wheel impulse semantics. A near-ground vehicle no longer
-reports grounded when every wheel ray misses.
+reports grounded when every wheel ray misses. The final spawn correction
+preserves terrain attitude and removes a second height offset that preloaded
+the suspension and briefly launched the tank.
 
 The repeatable comparison and tradeoffs are in [VEHICLES.md](VEHICLES.md).
-The jeep is more restrained and brakes sooner but accelerates more slowly;
-the tank builds more momentum and takes longer to stop from its higher speed.
-The candidate is not uniformly better by every numeric metric. Brief wheel
-contact losses and diagnostic timestep sensitivity remain tuning limitations.
-Production still runs the original fixed60 Hz simulation. Roads, seat anchors,
-cannon/muzzle transforms and aircraft controller are unchanged.
+Improved wheel contact gives both vehicles more consistent acceleration. The
+jeep and tank retain distinct power and braking responses, with motor torque
+fading near their intended top speeds. Native fixtures show stable contact;
+variable-timestep behavior remains a diagnostic limitation.
+AI shoreline recovery can still drive into water; guard activation is not
+proof of avoidance. Existing flooding remains active. Production still runs
+the original fixed60 Hz simulation. Roads, seat anchors,
+cannon/muzzle transforms and aircraft controller are unchanged. Only the ground
+respawn section of vehicles.js changed; the flight function is byte-identical.
 
 ### AI, sound and destruction
 
@@ -99,11 +104,73 @@ reviving, coordinated transport or expanded class cooperation was completed.
 The existing class systems remain available and are measured in natural
 matches. Helicopters were not begun.
 
-## Final validation
+### Completed validation
 
-Final suite, battle and performance measurements are recorded below after the
-integrated run. All gameplay evidence distinguishes controlled fixtures from
-uninterrupted simulation and from exclusive performance sampling.
+Gameplay runtime: `274fee0895c93696d0de15e1bd7897b7f3af9f29`. 67/67 suite workflows pass, plus distribution/license checks, desktop WebKit touch, native Rapier comparison, aircraft lifecycle and natural dogfight capture. Seven golden flight trajectories pass. Physical MCON/iPhone hardware was not tested.
+
+### Uninterrupted matches
+
+- Run 1: 471.70 simulated seconds, Raven–Ember 177.38–0.00 tickets, 3 ownership changes, Raven/Ember 31/32 NPC slots traveled over 20 m, 279 reinforcements. Restart passed.
+- Run 2: 476.15 simulated seconds, Raven–Ember 0.00–179.81 tickets, 7 ownership changes, Raven/Ember 31/32 NPC slots traveled over 20 m, 291 reinforcements. Restart passed.
+
+Full timelines, squad/vehicle snapshots and equipment use are retained in the JSON evidence. No player intervention, ticket injection or health/damage bonuses were used.
+
+### Seeded starting-side comparison
+
+Four seeds × normal/swapped starts: candidate Raven/Ember wins 3/5; frozen baseline 4/4. This small sample exposes balance concerns rather than establishing a population win rate. Both versions use identical faction rules. Changing physics, AI or effects can change subsequent random consumption. Sparse Support/Engineer cooperation remains unfinished.
+
+### Exclusive RTX performance
+
+| Build / scene | p50 ms | p95 ms | p99 ms | Frames >20/>33/>50 ms | Active NPC range |
+|---|---:|---:|---:|---:|---:|
+| baseline / ground | 16.70 | 16.70 | 16.80 | 0/0/0 | 50–62 |
+| baseline / fighter | 16.70 | 16.70 | 16.80 | 0/0/0 | 22–23 |
+| candidate / ground | 16.70 | 16.80 | 16.80 | 0/0/0 | 51–63 |
+| candidate / fighter | 16.70 | 16.70 | 16.80 | 0/0/0 | 21–23 |
+
+Same headed Chromium, 1280×800 viewport, native RTX 4070 Ti, 544×340 internal resolution and audio enabled. Ground scene uses 90 s warmup plus 55 s sampling; fighter uses 10 s plus 55 s after an initial 1600 m altitude fixture, then unmodified flight. The test requires a live occupied jet throughout sampling. CPU timings are inclusive; draw submission is not GPU execution time. JS heap telemetry is not total graphics memory. Dedicated large destruction-load and physical mobile benchmarks remain unverified.
+
+| Build / scene | Sim p95 ms | AI p95 ms | Rapier step p95 ms | Draw submission p95 ms | JS heap MiB |
+|---|---:|---:|---:|---:|---:|
+| baseline / ground | 2.50 | 1.70 | 0.60 | 1.00 | 155.05–180.05 |
+| baseline / fighter | 1.00 | 0.50 | 0.50 | 0.50 | 157.32–186.55 |
+| candidate / ground | 2.60 | 1.70 | 0.70 | 1.10 | 155.01–181.31 |
+| candidate / fighter | 1.30 | 0.50 | 0.60 | 0.60 | 157.74–187.30 |
+
+## Conquest diagnostic findings
+
+The paired study used seeds101,202,303,404 with both starting-side
+assignments on frozen38f7317 and final gameplay274fee0. Baseline Raven/Ember
+wins were4/4; candidate wins were3/5. West/east starts were4/4 on the baseline
+and5/3 on the candidate. This small sample does not establish a general faction
+win rate. No faction health, weapon damage, ticket or spawn-rule bonus was
+introduced to manufacture parity.
+
+Across the eight candidate cases, 63 of63 NPC slots traveled over20 m in seven
+cases; one Raven slot in seed303 normal traveled only2.17 m and never fired.
+That is a remaining participation failure, not an inactive decorative actor
+counted as successful. Recast reported zero failed path queries, but that does
+not establish useful movement for every actor. There were13 captures versus21
+on the baseline. Both factions captured in three of eight candidate cases,
+versus six of eight baseline cases. The stalled-actor detector accumulated
+441.57 soldier-seconds versus619.45 on the baseline, over different match
+durations. These mixed results do not establish improved Conquest balance or
+eliminate congestion.
+
+Earlier component ablations on seed101 used intermediate gameplay8bcea43,
+before the final suspension correction. With new dynamics and the baseline AI
+file, Ember won both starts; with new cover logic and baseline physics, Ember
+won normal and Raven won swapped. These test-page source substitutions are
+retained as diagnostic evidence only; they do not characterize the final build.
+Changed simulation changes random consumption and subsequent engagements.
+Larger scenario/seed coverage and owner gameplay are needed before accepting
+faction balance. The final close result in seed404 swapped (Ember0.77 tickets)
+also illustrates sensitivity rather than reliable parity.
+
+Assault/Recon equipment use is common; Support/Engineer use is still sparse.
+The failed support-routing experiment was excluded. Existing vehicle crews
+participate in both factions, but route congestion and shoreline escape remain
+unfinished. The map was not redesigned to conceal these results.
 
 ## Evidence and reproducibility
 
@@ -111,7 +178,7 @@ Actual videos and JSON metadata live under
 `dist/evidence/gameplay-quality/recordings/`; original before/after optics are
 under `optics/`. Audio videos use the actual world and HUD canvases plus the
 live game Web Audio mix. GIFs are sampled real video frames and are silent.
-Close combat includes an enemy elimination and the player's subsequent death;
+The close-combat clip includes the player's death against three active enemies;
 it is not invulnerable staged combat. The building clip uses an initial
 fixture and normal door/movement/firing inputs. Vehicle comparison uses the
 same proving-ground start and timed controls on the two separate builds.

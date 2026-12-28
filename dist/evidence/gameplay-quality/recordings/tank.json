@@ -1,31 +1,51 @@
 {
   "scene": "tank",
   "source": {
-    "commit": "e0fd5e9bdf00b54d2b59e06313a53b9e23358ac4",
-    "physicsSHA256": "ad9647b53b7b8907a797718ea4155034b1ae6e5a1c7deca2ff4e0e29e4aa567c",
+    "commit": "274fee0895c93696d0de15e1bd7897b7f3af9f29",
+    "physicsSHA256": "b33b93b86ea4203b52aa84b26ea07aad7813898636fca337e60231c39f761bcd",
     "endpoint": "http://127.0.0.1:8789",
     "servedBuild": {
       "name": "Autumn Front",
       "version": "0.3.1-dev.20261228",
-      "built": "2026-12-28T20:38:28.109Z",
-      "commit": "e0fd5e9bdf00b54d2b59e06313a53b9e23358ac4"
+      "built": "2026-12-28T21:20:19.381Z",
+      "commit": "274fee0895c93696d0de15e1bd7897b7f3af9f29"
     }
   },
   "state": {
     "alive": true,
     "health": 100,
     "position": [
-      -517.2092943161,
-      13.570816021317942,
-      -333.85868141189013
+      -522.4265746691825,
+      13.56355037689209,
+      -352.60073855712386
     ],
     "buildings": [],
-    "destroyedParts": 0
+    "destroyedParts": 0,
+    "elapsed": 12.050000000000178,
+    "tickets": [
+      360,
+      360
+    ],
+    "objectives": [
+      {
+        "id": "orchard",
+        "owner": 0
+      },
+      {
+        "id": "crossroads",
+        "owner": -1
+      },
+      {
+        "id": "harbour",
+        "owner": 1
+      }
+    ],
+    "activeCombatants": 1
   },
   "recording": {
     "frames": 692,
-    "peak": 0.6019493937492371,
-    "rms": 0.3383456969686728,
+    "peak": 0.5864107608795166,
+    "rms": 0.33849283894963983,
     "audioTracks": 1,
     "method": "Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs"
   },

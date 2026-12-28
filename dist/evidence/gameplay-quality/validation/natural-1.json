@@ -1,0 +1,6140 @@
+{
+  "commit": "274fee0895c93696d0de15e1bd7897b7f3af9f29",
+  "method": "Normal RAF simulation, player spectates without contributing. Concurrent functional development; no performance claim. Travel excludes respawn relocation.",
+  "count": 64,
+  "wallSeconds": 483.379,
+  "ended": true,
+  "active": [
+    31,
+    32
+  ],
+  "samples": [
+    {
+      "mode": "deployment",
+      "time": 15.03333333333366,
+      "tickets": [
+        360,
+        360
+      ],
+      "owners": [
+        0,
+        -1,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 62,
+      "respawns": 0,
+      "vehicles": [
+        {
+          "id": "v0",
+          "type": "jeep",
+          "team": 0,
+          "x": -365.4920456131048,
+          "y": 16.720814202693912,
+          "z": -122.4146727307415,
+          "speed": 1.0208736943924226,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -350.918274890416,
+          "y": 16.369603864867365,
+          "z": -110.18172084244556,
+          "speed": 8.41015087450929,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "v4",
+          "type": "jeep",
+          "team": 1,
+          "x": 335.56615754826976,
+          "y": 16.93080904179494,
+          "z": -91.45831373287075,
+          "speed": 14.202874684406403,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 479.99583142907335,
+          "y": 15.749220668385842,
+          "z": -166.6463976330569,
+          "speed": 7.362901208372434,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -355.69374265381407,
+          "y": 246.91698926681272,
+          "z": -2931.916998958485,
+          "speed": 219.39475638910665,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": 213.1360645364108,
+          "y": 335.70745162820225,
+          "z": 2309.98270650723,
+          "speed": 218.662610072706,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -2117.2560741847183,
+          "y": 321.8940768566264,
+          "z": 180.69473607378688,
+          "speed": 217.6915580430686,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 4,
+        "patrol": 2298,
+        "pursuits": 310,
+        "disengages": 4,
+        "terrainAvoidance": 211,
+        "acquisitions": 6,
+        "launches": 1,
+        "hits": 1,
+        "destroyed": 1,
+        "crashes": 0,
+        "respawned": 0,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 30.116666666666237,
+      "tickets": [
+        360,
+        360
+      ],
+      "owners": [
+        0,
+        -1,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 62,
+      "respawns": 0,
+      "vehicles": [
+        {
+          "id": "v0",
+          "type": "jeep",
+          "team": 0,
+          "x": -302.5648617855974,
+          "y": 17.30814729173463,
+          "z": 22.43110268402107,
+          "speed": 12.522160422795023,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -291.2714628987789,
+          "y": 15.158655938471199,
+          "z": -12.707033785628836,
+          "speed": 6.7488452623535995,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "v4",
+          "type": "jeep",
+          "team": 1,
+          "x": 197.76725721861237,
+          "y": 17.64620451049205,
+          "z": -23.20619888869865,
+          "speed": 13.048621000831522,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 384.6299311148381,
+          "y": 15.38453348759594,
+          "z": -121.90223910644919,
+          "speed": 7.279819140241679,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 2538.30132744608,
+          "y": 233.29905685731862,
+          "z": -3591.4918604922095,
+          "speed": 222.45589628869715,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -2568.7605585440506,
+          "y": 608.3871944943476,
+          "z": 2849.295996776371,
+          "speed": 218.97117887279282,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -1988.7981239021804,
+          "y": 887.6794161570779,
+          "z": 3403.973891398235,
+          "speed": 227.4790142131387,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 4,
+        "patrol": 4625,
+        "pursuits": 617,
+        "disengages": 5,
+        "terrainAvoidance": 816,
+        "acquisitions": 7,
+        "launches": 2,
+        "hits": 1,
+        "destroyed": 1,
+        "crashes": 0,
+        "respawned": 0,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 45.11666666666539,
+      "tickets": [
+        359,
+        360
+      ],
+      "owners": [
+        0,
+        -1,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 63,
+      "respawns": 1,
+      "vehicles": [
+        {
+          "id": "v0",
+          "type": "jeep",
+          "team": 0,
+          "x": -167.38818928684438,
+          "y": 14.57777474080251,
+          "z": 73.5998733798399,
+          "speed": 6.996457601009077,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -272.1367806098982,
+          "y": 17.260748435897263,
+          "z": 62.04493426385355,
+          "speed": 6.723998273470456,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "v4",
+          "type": "jeep",
+          "team": 1,
+          "x": 23.07291940338857,
+          "y": 18.911400255061324,
+          "z": 52.39676330260268,
+          "speed": 11.961631409659478,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 362.72893250276434,
+          "y": 14.112985341510337,
+          "z": -107.95435908869715,
+          "speed": -0.039530093361178464,
+          "goal": "crossroads",
+          "stuck": 0.35,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": 435.6293564507973,
+          "y": 381.6645907911188,
+          "z": 369.0014229356399,
+          "speed": 198.5441393976249,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 2929.852780112312,
+          "y": 249.30844748848355,
+          "z": -656.0880190376007,
+          "speed": 222.45014441625594,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -2759.1838346456943,
+          "y": 366.63088356487015,
+          "z": -129.92978629986496,
+          "speed": 225.00688915631312,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 157.2512430803273,
+          "y": 953.2733913815389,
+          "z": 5364.1476482047565,
+          "speed": 226.24052644696985,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 5,
+        "patrol": 7706,
+        "pursuits": 617,
+        "disengages": 5,
+        "terrainAvoidance": 1344,
+        "acquisitions": 7,
+        "launches": 2,
+        "hits": 1,
+        "destroyed": 1,
+        "crashes": 0,
+        "respawned": 1,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 60.116666666664536,
+      "tickets": [
+        356.8441666666686,
+        360
+      ],
+      "owners": [
+        0,
+        1,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 60,
+      "respawns": 1,
+      "vehicles": [
+        {
+          "id": "v0",
+          "type": "jeep",
+          "team": 0,
+          "x": -116.30941850991398,
+          "y": 15.176933806512302,
+          "z": 69.44499948263713,
+          "speed": 5.279221809159589,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -207.0973736047315,
+          "y": 13.954399657412948,
+          "z": 97.46452396026343,
+          "speed": 7.356400433055945,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 362.45786464301773,
+          "y": 12.600396939575667,
+          "z": -110.20143450562578,
+          "speed": -0.1780552011782303,
+          "goal": "harbour",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": 282.5070480928262,
+          "y": 401.9723438038071,
+          "z": 3213.9123114842137,
+          "speed": 221.17465924018015,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 655.6808647442576,
+          "y": 383.63364535598976,
+          "z": 2179.6257090370364,
+          "speed": 275.2972330277001,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": 347.16553677811686,
+          "y": 233.75359260499616,
+          "z": -372.967049317303,
+          "speed": 223.96210323233802,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 1936.1231091389513,
+          "y": 714.514508972686,
+          "z": 3065.6835981238064,
+          "speed": 229.42064495757265,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-1",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-1",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "orchard"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 5,
+        "patrol": 10503,
+        "pursuits": 1339,
+        "disengages": 6,
+        "terrainAvoidance": 1535,
+        "acquisitions": 9,
+        "launches": 2,
+        "hits": 1,
+        "destroyed": 1,
+        "crashes": 0,
+        "respawned": 1,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 75.13333333333036,
+      "tickets": [
+        345.08333333334417,
+        358
+      ],
+      "owners": [
+        0,
+        1,
+        1
+      ],
+      "contested": [
+        false,
+        true,
+        false
+      ],
+      "alive": 58,
+      "respawns": 5,
+      "vehicles": [
+        {
+          "id": "v0",
+          "type": "jeep",
+          "team": 0,
+          "x": -53.634452413855456,
+          "y": 16.469773673454846,
+          "z": 64.07612621443036,
+          "speed": 0.6494424300949418,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -178.0000887714689,
+          "y": 13.71183350747477,
+          "z": 96.58260090173772,
+          "speed": -1.5303855848094972,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 357.3657373975074,
+          "y": 7.364397040816854,
+          "z": -114.28082007849073,
+          "speed": -0.03138257713542683,
+          "goal": "harbour",
+          "stuck": 0.6166666666666669,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -1910.4439632084354,
+          "y": 976.2690527289172,
+          "z": 4090.409712809202,
+          "speed": 224.31875218417636,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-1",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-1",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "orchard"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 5,
+        "patrol": 11876,
+        "pursuits": 2062,
+        "disengages": 7,
+        "terrainAvoidance": 2117,
+        "acquisitions": 11,
+        "launches": 5,
+        "hits": 4,
+        "destroyed": 4,
+        "crashes": 0,
+        "respawned": 1,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 90.1333333333295,
+      "tickets": [
+        326.33333333335304,
+        353
+      ],
+      "owners": [
+        0,
+        1,
+        1
+      ],
+      "contested": [
+        false,
+        true,
+        false
+      ],
+      "alive": 50,
+      "respawns": 19,
+      "vehicles": [
+        {
+          "id": "v0",
+          "type": "jeep",
+          "team": 0,
+          "x": -19.94667526142884,
+          "y": 17.50834986924243,
+          "z": 62.241750214667995,
+          "speed": -0.012947588110712512,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -155.14049449564178,
+          "y": 14.122430039086154,
+          "z": 91.58896741806066,
+          "speed": 6.895145726840249,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 355.0177705227262,
+          "y": 6.064477683139922,
+          "z": -114.00036514944964,
+          "speed": 0.5151115572961829,
+          "goal": "harbour",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -3537.6546118436577,
+          "y": 561.0051082843221,
+          "z": 1553.4160732335026,
+          "speed": 227.52840251988445,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-1",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "orchard"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 5,
+        "patrol": 12776,
+        "pursuits": 2062,
+        "disengages": 7,
+        "terrainAvoidance": 2234,
+        "acquisitions": 11,
+        "launches": 5,
+        "hits": 4,
+        "destroyed": 4,
+        "crashes": 0,
+        "respawned": 1,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 105.13333333332865,
+      "tickets": [
+        303.5833333333619,
+        342
+      ],
+      "owners": [
+        0,
+        1,
+        1
+      ],
+      "contested": [
+        false,
+        true,
+        false
+      ],
+      "alive": 61,
+      "respawns": 43,
+      "vehicles": [
+        {
+          "id": "v0",
+          "type": "jeep",
+          "team": 0,
+          "x": -19.963834686405022,
+          "y": 17.35472701663785,
+          "z": 63.16130183156975,
+          "speed": 0.015193644486918394,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 260
+        },
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -61.80769962905373,
+          "y": 16.814647392592374,
+          "z": 53.184568437522444,
+          "speed": 6.631325515034652,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 800
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.79106441726015,
+          "y": 5.943483511265688,
+          "z": -112.88355126532646,
+          "speed": 0.019923217275726875,
+          "goal": "harbour",
+          "stuck": 2.499999999999996,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -108.4437975658821,
+          "y": 384.08787053777485,
+          "z": 550.3772771455073,
+          "speed": 195.32185291465706,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -849.941370600606,
+          "y": 194.37449247368903,
+          "z": -418.28660833334726,
+          "speed": 258.7496993450129,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -290.47493848139,
+          "y": 237.9254017982737,
+          "z": -105.25418324398669,
+          "speed": 171.23754477948827,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 272.75006090445765,
+          "y": 221.60310745028684,
+          "z": -433.8705649354074,
+          "speed": 172.46413079086634,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-1",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "orchard"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 8,
+        "patrol": 13648,
+        "pursuits": 2501,
+        "disengages": 7,
+        "terrainAvoidance": 2409,
+        "acquisitions": 17,
+        "launches": 6,
+        "hits": 5,
+        "destroyed": 4,
+        "crashes": 0,
+        "respawned": 4,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 120.1333333333278,
+      "tickets": [
+        292.8333333333708,
+        337
+      ],
+      "owners": [
+        0,
+        1,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 61,
+      "respawns": 49,
+      "vehicles": [
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": 1.6262280183532596,
+          "y": 18.518312312128717,
+          "z": 64.9791956869847,
+          "speed": 1.648402505639273,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 540
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.7521996408668,
+          "y": 5.919986605721717,
+          "z": -112.85481774133551,
+          "speed": 0.019835141303546504,
+          "goal": "harbour",
+          "stuck": 2.3999999999999964,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -2317.164644514087,
+          "y": 471.2021244833751,
+          "z": 2309.2422564905582,
+          "speed": 218.74423874083288,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 2224.8220370867493,
+          "y": 397.1981902753917,
+          "z": -1348.0821740738088,
+          "speed": 222.56856327566072,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -304.4825023676483,
+          "y": 324.6013038344827,
+          "z": -3074.4643577732527,
+          "speed": 219.53763600626002,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-1",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-1",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "orchard"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 8,
+        "patrol": 16288,
+        "pursuits": 2611,
+        "disengages": 10,
+        "terrainAvoidance": 2555,
+        "acquisitions": 17,
+        "launches": 7,
+        "hits": 6,
+        "destroyed": 5,
+        "crashes": 0,
+        "respawned": 4,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 135.2333333333331,
+      "tickets": [
+        288.3808333333748,
+        334
+      ],
+      "owners": [
+        0,
+        -1,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 61,
+      "respawns": 52,
+      "vehicles": [
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": -4.439548864473963,
+          "y": 18.192965440006795,
+          "z": 66.62305658580428,
+          "speed": 0.03300086278364983,
+          "goal": "crossroads",
+          "stuck": 0,
+          "health": 540
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.7118760881514,
+          "y": 5.895339763130587,
+          "z": -112.82414197184937,
+          "speed": 0.020077626245598456,
+          "goal": "crossroads",
+          "stuck": 2.3999999999999964,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -3921.974118794065,
+          "y": 378.5750614089776,
+          "z": -202.10379416500004,
+          "speed": 223.3336716777832,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 1313.1215779611257,
+          "y": 437.06745038744145,
+          "z": -4165.889828437298,
+          "speed": 222.77877441940547,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 2647.4476711229663,
+          "y": 302.88683896030744,
+          "z": -3418.5741008500568,
+          "speed": 222.6891134690265,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 8,
+        "patrol": 19006,
+        "pursuits": 2611,
+        "disengages": 10,
+        "terrainAvoidance": 2653,
+        "acquisitions": 17,
+        "launches": 7,
+        "hits": 6,
+        "destroyed": 5,
+        "crashes": 0,
+        "respawned": 4,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 150.23333333334503,
+      "tickets": [
+        287.3808333333748,
+        322.94333333334157
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 61,
+      "respawns": 55,
+      "vehicles": [
+        {
+          "id": "v1",
+          "type": "tank",
+          "team": 0,
+          "x": 10.29817525387086,
+          "y": 19.185484986891744,
+          "z": 57.11500802752862,
+          "speed": 5.842923916192973,
+          "goal": "harbour",
+          "stuck": 0,
+          "health": 540
+        },
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.67137662367935,
+          "y": 5.870054704124698,
+          "z": -112.79246267244672,
+          "speed": 0.019832985328403486,
+          "goal": "crossroads",
+          "stuck": 2.2999999999999967,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -1275.631912548622,
+          "y": 304.16677473603784,
+          "z": -1623.3346084430093,
+          "speed": 223.4952651897747,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -1423.4494799060087,
+          "y": 372.90704199012845,
+          "z": -3001.829517764757,
+          "speed": 224.03894208104356,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -141.68220254907135,
+          "y": 286.9166854056835,
+          "z": 932.9874418370165,
+          "speed": 204.14848290522463,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 2723.697592304518,
+          "y": 269.6141346959295,
+          "z": -447.16245524195415,
+          "speed": 223.0358944110547,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 9,
+        "patrol": 21990,
+        "pursuits": 2748,
+        "disengages": 10,
+        "terrainAvoidance": 2676,
+        "acquisitions": 18,
+        "launches": 7,
+        "hits": 6,
+        "destroyed": 5,
+        "crashes": 0,
+        "respawned": 5,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 165.23333333335697,
+      "tickets": [
+        287.3808333333748,
+        307.19333333335044
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 56,
+      "respawns": 61,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.6315253151141,
+          "y": 5.8445470888462445,
+          "z": -112.76040292031138,
+          "speed": 0.020220658293869605,
+          "goal": "crossroads",
+          "stuck": 2.199999999999997,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": 1016.22350770343,
+          "y": 227.67838789669034,
+          "z": 516.0121377794426,
+          "speed": 222.3929928975209,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -206.69372287589607,
+          "y": 209.3716183333052,
+          "z": 138.7874262451518,
+          "speed": 260.9991563552418,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -2576.453704624252,
+          "y": 452.1993740532284,
+          "z": 2387.5668951502316,
+          "speed": 219.39847083019205,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -499.2321437168459,
+          "y": 219.36155216409887,
+          "z": 13.704184257770116,
+          "speed": 231.49230546321172,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 9,
+        "patrol": 24069,
+        "pursuits": 4109,
+        "disengages": 12,
+        "terrainAvoidance": 3235,
+        "acquisitions": 22,
+        "launches": 9,
+        "hits": 7,
+        "destroyed": 5,
+        "crashes": 0,
+        "respawned": 5,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 180.2333333333689,
+      "tickets": [
+        282.3808333333748,
+        291.4433333333593
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 72,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.5934088068938,
+          "y": 5.819324800061377,
+          "z": -112.7268436649638,
+          "speed": 0.01994304156386896,
+          "goal": "crossroads",
+          "stuck": 2.0999999999999974,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 2696.7784220652056,
+          "y": 332.23738277292045,
+          "z": 2212.3640009712963,
+          "speed": 225.41322176350437,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -3818.2464980691384,
+          "y": 395.850050093601,
+          "z": -304.10799747952785,
+          "speed": 222.66378183394608,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -1694.5841680275744,
+          "y": 236.8423580263395,
+          "z": -2745.1967232449024,
+          "speed": 222.59638010850085,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 9,
+        "patrol": 26689,
+        "pursuits": 4361,
+        "disengages": 13,
+        "terrainAvoidance": 3235,
+        "acquisitions": 22,
+        "launches": 10,
+        "hits": 8,
+        "destroyed": 6,
+        "crashes": 0,
+        "respawned": 5,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 195.23333333338084,
+      "tickets": [
+        276.3808333333748,
+        277.6933333333682
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 82,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.5647941996214,
+          "y": 5.798783624364319,
+          "z": -112.68964904309004,
+          "speed": 0.0219770632981874,
+          "goal": "crossroads",
+          "stuck": 1.9999999999999978,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 4736.13589225603,
+          "y": 317.4204925038608,
+          "z": 35.336469201897394,
+          "speed": 222.87190077807148,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -1010.9706619859647,
+          "y": 409.5788391640116,
+          "z": -1382.58083239679,
+          "speed": 222.20375389559513,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 1117.1262528059626,
+          "y": 265.1993183991886,
+          "z": -3682.8028578791836,
+          "speed": 222.00183564100806,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 9,
+        "patrol": 29389,
+        "pursuits": 4361,
+        "disengages": 13,
+        "terrainAvoidance": 3235,
+        "acquisitions": 22,
+        "launches": 10,
+        "hits": 8,
+        "destroyed": 6,
+        "crashes": 0,
+        "respawned": 5,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 210.25000000005946,
+      "tickets": [
+        271.3808333333748,
+        264.9325000000437
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 90,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 354.5155920880266,
+          "y": 5.7576289443312785,
+          "z": -112.70382032723451,
+          "speed": 0.02249553788244533,
+          "goal": "crossroads",
+          "stuck": 1.9166666666666647,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": 459.94449755763395,
+          "y": 226.12768870090352,
+          "z": 192.8160887815673,
+          "speed": 201.11145323097935,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 2399.500290040228,
+          "y": 301.7382244317263,
+          "z": -1808.6401983272533,
+          "speed": 222.1343776698,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": 1066.8433153038075,
+          "y": 408.78278207162407,
+          "z": 918.9846756480121,
+          "speed": 222.53762831444007,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 1733.9513045491117,
+          "y": 376.071069677607,
+          "z": -877.6977990125396,
+          "speed": 232.1020731618847,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 10,
+        "patrol": 32408,
+        "pursuits": 4395,
+        "disengages": 13,
+        "terrainAvoidance": 3526,
+        "acquisitions": 23,
+        "launches": 10,
+        "hits": 8,
+        "destroyed": 6,
+        "crashes": 0,
+        "respawned": 6,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 225.2500000000714,
+      "tickets": [
+        266.3808333333748,
+        250.18250000005258
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 55,
+      "respawns": 100,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.18195666789404,
+          "y": 5.3453750652378185,
+          "z": -112.51335994446558,
+          "speed": 0.02366112263796598,
+          "goal": "crossroads",
+          "stuck": 0.9333333333333346,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -651.7247183490797,
+          "y": 218.83814502996287,
+          "z": -129.55485677899398,
+          "speed": 234.27945303044143,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -1155.978363650188,
+          "y": 388.25384694957035,
+          "z": 2890.2321884993244,
+          "speed": 222.76065834050195,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 123.27569408243203,
+          "y": 360.96773579347513,
+          "z": 2510.6331646643494,
+          "speed": 239.5711420756866,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 10,
+        "patrol": 34177,
+        "pursuits": 5520,
+        "disengages": 14,
+        "terrainAvoidance": 3790,
+        "acquisitions": 25,
+        "launches": 12,
+        "hits": 10,
+        "destroyed": 7,
+        "crashes": 0,
+        "respawned": 6,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 240.25000000008333,
+      "tickets": [
+        262.3808333333748,
+        231.43250000006145
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 113,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662259380979,
+          "y": 5.63198596084129,
+          "z": -113.16189453793866,
+          "speed": -3.07690557815057e-7,
+          "goal": "crossroads",
+          "stuck": 0.41666666666666663,
+          "health": 800
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -2925.2846499369975,
+          "y": 337.39415550055094,
+          "z": 2164.756826050624,
+          "speed": 222.67575628253962,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -2882.4436340732,
+          "y": 465.7913914030253,
+          "z": 2376.375833555759,
+          "speed": 223.05845694741117,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 10,
+        "patrol": 35515,
+        "pursuits": 6616,
+        "disengages": 16,
+        "terrainAvoidance": 4071,
+        "acquisitions": 26,
+        "launches": 13,
+        "hits": 11,
+        "destroyed": 8,
+        "crashes": 0,
+        "respawned": 6,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 255.33333333342867,
+      "tickets": [
+        259.3808333333748,
+        217.6283333334037
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 60,
+      "respawns": 120,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.46622448551744,
+          "y": 5.631987568002625,
+          "z": -113.16189092653735,
+          "speed": 0.000003611572746368763,
+          "goal": "crossroads",
+          "stuck": 0.39999999999999997,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -47.93662063007677,
+          "y": 248.59706149126606,
+          "z": 203.1119703908997,
+          "speed": 189.9778939672764,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -5308.647836612491,
+          "y": 315.9835078377509,
+          "z": 379.3098297634474,
+          "speed": 222.82311131016104,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -2466.4988739565656,
+          "y": 412.9922606843751,
+          "z": -587.1613310735224,
+          "speed": 222.90661591877642,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 11,
+        "patrol": 37559,
+        "pursuits": 6616,
+        "disengages": 16,
+        "terrainAvoidance": 4151,
+        "acquisitions": 26,
+        "launches": 13,
+        "hits": 11,
+        "destroyed": 8,
+        "crashes": 0,
+        "respawned": 7,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 270.33333333341614,
+      "tickets": [
+        256.3808333333748,
+        203.87833333341257
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 127,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.46622067008474,
+          "y": 5.631993876155883,
+          "z": -113.1618929295427,
+          "speed": 0.000003694790567166663,
+          "goal": "crossroads",
+          "stuck": 0.3,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -1305.3665071157848,
+          "y": 317.321588923418,
+          "z": 2705.0698495501133,
+          "speed": 219.3072035243423,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -3319.960260053655,
+          "y": 300.1197216252582,
+          "z": -1836.0625543832966,
+          "speed": 222.48779644882396,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 493.49632949827094,
+          "y": 376.08177821242936,
+          "z": -21.613740359739104,
+          "speed": 218.62341189776816,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 11,
+        "patrol": 39826,
+        "pursuits": 6968,
+        "disengages": 17,
+        "terrainAvoidance": 4430,
+        "acquisitions": 27,
+        "launches": 14,
+        "hits": 12,
+        "destroyed": 8,
+        "crashes": 0,
+        "respawned": 7,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 285.3333333334025,
+      "tickets": [
+        250.38083333337482,
+        189.12833333342144
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 57,
+      "respawns": 138,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662202602061,
+          "y": 5.631995291480222,
+          "z": -113.16189382586431,
+          "speed": 0.0000035933356745649405,
+          "goal": "crossroads",
+          "stuck": 0.19999999999999998,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -3734.473856335132,
+          "y": 400.9166000549265,
+          "z": 1114.988409495674,
+          "speed": 223.1544642463465,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -143.7433703781138,
+          "y": 342.2570606523409,
+          "z": -938.9225284669959,
+          "speed": 221.69116817776262,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": 687.9039086901544,
+          "y": 391.39171631596855,
+          "z": 2024.4880678797817,
+          "speed": 229.11707771952103,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -54.683804839481695,
+          "y": 410.1415993017763,
+          "z": 2867.426474215683,
+          "speed": 222.2830126697204,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 12,
+        "patrol": 42526,
+        "pursuits": 7679,
+        "disengages": 17,
+        "terrainAvoidance": 4663,
+        "acquisitions": 28,
+        "launches": 14,
+        "hits": 12,
+        "destroyed": 8,
+        "crashes": 0,
+        "respawned": 8,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 300.33333333338885,
+      "tickets": [
+        236.38083333337482,
+        173.3783333334303
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 56,
+      "respawns": 158,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182281907,
+          "y": 5.631998068435813,
+          "z": -113.16190351198215,
+          "speed": 0.0000027378736081874595,
+          "goal": "crossroads",
+          "stuck": 0.09999999999999999,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -1911.5706355665945,
+          "y": 388.34620857946436,
+          "z": -1235.463257692407,
+          "speed": 222.35187713621764,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 1623.2114703361722,
+          "y": 396.54539974800934,
+          "z": 1567.752493751448,
+          "speed": 221.97410819659495,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -2884.500489572235,
+          "y": 461.8437138789427,
+          "z": 2068.117211116093,
+          "speed": 222.6838598065093,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 12,
+        "patrol": 45602,
+        "pursuits": 7933,
+        "disengages": 18,
+        "terrainAvoidance": 5108,
+        "acquisitions": 28,
+        "launches": 14,
+        "hits": 12,
+        "destroyed": 9,
+        "crashes": 1,
+        "respawned": 8,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 315.35000000004186,
+      "tickets": [
+        228.38083333337482,
+        152.61750000010585
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 56,
+      "respawns": 177,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026045679561885832,
+          "goal": "crossroads",
+          "stuck": 0.016666666666666666,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": 542.4377820086229,
+          "y": 413.6286492337818,
+          "z": 558.3615918662272,
+          "speed": 222.257815492532,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -848.4597058565656,
+          "y": 410.49286625786635,
+          "z": 3205.977048026748,
+          "speed": 222.2759634181463,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -1825.1842535377587,
+          "y": 229.3583605993226,
+          "z": -719.1880707428836,
+          "speed": 227.68125804538238,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 12,
+        "patrol": 48145,
+        "pursuits": 8093,
+        "disengages": 18,
+        "terrainAvoidance": 5108,
+        "acquisitions": 29,
+        "launches": 14,
+        "hits": 12,
+        "destroyed": 9,
+        "crashes": 1,
+        "respawned": 8,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 330.3500000000282,
+      "tickets": [
+        222.38083333337482,
+        132.86750000011472
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 60,
+      "respawns": 193,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.000002603467462165868,
+          "goal": "crossroads",
+          "stuck": 2.4333333333333296,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -1314.32052840153,
+          "y": 410.63621106143233,
+          "z": 2872.413536275549,
+          "speed": 222.51625082021832,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -2257.900224041115,
+          "y": 449.74189626465994,
+          "z": 613.4485541861078,
+          "speed": 222.2465389745984,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 862.3824300537619,
+          "y": 284.3226308098006,
+          "z": 522.3206376842702,
+          "speed": 222.1299101894768,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 12,
+        "patrol": 50525,
+        "pursuits": 8332,
+        "disengages": 19,
+        "terrainAvoidance": 5465,
+        "acquisitions": 29,
+        "launches": 15,
+        "hits": 13,
+        "destroyed": 9,
+        "crashes": 1,
+        "respawned": 8,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 345.3500000000146,
+      "tickets": [
+        217.38083333337482,
+        120.11750000011587
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 201,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026036166378423383,
+          "goal": "crossroads",
+          "stuck": 2.33333333333333,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -3436.9619502359656,
+          "y": 428.4446699148532,
+          "z": 821.6125820363197,
+          "speed": 223.1433498539997,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 476.34200272536,
+          "y": 359.85475605780243,
+          "z": -576.0590121756085,
+          "speed": 222.87460368441162,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": 461.57602036791445,
+          "y": 256.81336115474465,
+          "z": 2393.01186047234,
+          "speed": 227.587563526396,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -625.7388076508856,
+          "y": 256.6873164784512,
+          "z": 3093.303035447672,
+          "speed": 222.77304747257324,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 13,
+        "patrol": 52996,
+        "pursuits": 9270,
+        "disengages": 20,
+        "terrainAvoidance": 5582,
+        "acquisitions": 31,
+        "launches": 15,
+        "hits": 13,
+        "destroyed": 9,
+        "crashes": 1,
+        "respawned": 9,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 360.35000000000093,
+      "tickets": [
+        212.38083333337482,
+        106.36750000011195
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 210,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026046030352778756,
+          "goal": "crossroads",
+          "stuck": 2.2333333333333303,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -1196.6460455205038,
+          "y": 350.38692264056846,
+          "z": -1146.9020658421698,
+          "speed": 223.55442860154488,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 1436.5765849251263,
+          "y": 324.00002306386256,
+          "z": 2239.863226574732,
+          "speed": 222.94253075462456,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -2974.5528314457947,
+          "y": 386.66680491500347,
+          "z": 1404.448376552064,
+          "speed": 223.5085180938326,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 13,
+        "patrol": 55929,
+        "pursuits": 9486,
+        "disengages": 21,
+        "terrainAvoidance": 6085,
+        "acquisitions": 31,
+        "launches": 15,
+        "hits": 13,
+        "destroyed": 10,
+        "crashes": 2,
+        "respawned": 9,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 375.4166666666539,
+      "tickets": [
+        209.38083333337482,
+        93.57416666677467
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 58,
+      "respawns": 216,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.000002604842208902089,
+          "goal": "crossroads",
+          "stuck": 2.199999999999997,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": 590.5379932327196,
+          "y": 268.89728752017163,
+          "z": 1258.4828216277992,
+          "speed": 223.28892754703432,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -1461.0948687156529,
+          "y": 302.14500011507477,
+          "z": 2956.0539003737917,
+          "speed": 222.32977876059172,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -1014.7576182543736,
+          "y": 172.52522096288425,
+          "z": -872.7767271590242,
+          "speed": 224.8764059122217,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 13,
+        "patrol": 58246,
+        "pursuits": 9874,
+        "disengages": 21,
+        "terrainAvoidance": 6317,
+        "acquisitions": 32,
+        "launches": 16,
+        "hits": 13,
+        "destroyed": 10,
+        "crashes": 2,
+        "respawned": 9,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 390.4333333333069,
+      "tickets": [
+        204.38083333337482,
+        80.81333333343741
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 60,
+      "respawns": 224,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026052591320723733,
+          "goal": "crossroads",
+          "stuck": 2.116666666666664,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -1904.5999724424096,
+          "y": 432.93870644034746,
+          "z": 2828.2869229502294,
+          "speed": 216.8497273028849,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -1882.0423309263974,
+          "y": 351.4070990791783,
+          "z": 67.26582345229124,
+          "speed": 224.23319557554893,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -341.46616684344644,
+          "y": 232.9871967488488,
+          "z": -111.53738766541119,
+          "speed": 169.20285336259784,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": 1310.5782534196985,
+          "y": 270.15848850526686,
+          "z": 1059.2741319074564,
+          "speed": 221.60222017494044,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 60875,
+        "pursuits": 9949,
+        "disengages": 22,
+        "terrainAvoidance": 6918,
+        "acquisitions": 33,
+        "launches": 16,
+        "hits": 14,
+        "destroyed": 10,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 405.43333333329326,
+      "tickets": [
+        200.38083333337482,
+        67.06333333343349
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 60,
+      "respawns": 232,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026049434337279585,
+          "goal": "crossroads",
+          "stuck": 2.0166666666666644,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -3182.57382115505,
+          "y": 296.7758207647663,
+          "z": 167.91467809182777,
+          "speed": 224.35860474560374,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 1165.719034991309,
+          "y": 232.2908206360444,
+          "z": -301.705611778336,
+          "speed": 223.27945785483095,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": 40.92578668125854,
+          "y": 299.1877786348082,
+          "z": 3176.694641152906,
+          "speed": 238.6105071770398,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 63634,
+        "pursuits": 10607,
+        "disengages": 23,
+        "terrainAvoidance": 7053,
+        "acquisitions": 34,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 420.41666666661297,
+      "tickets": [
+        196.38083333337482,
+        51.32416666676729
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 56,
+      "respawns": 242,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026042533140518347,
+          "goal": "crossroads",
+          "stuck": 1.8999999999999981,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -410.4916973653961,
+          "y": 255.3455277778374,
+          "z": -935.4357259200099,
+          "speed": 222.4775411370331,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 1501.9739757103782,
+          "y": 253.3965166396365,
+          "z": 2644.8465723697827,
+          "speed": 222.1525189068547,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -2379.0475581346986,
+          "y": 951.2570584785096,
+          "z": 4370.997788257128,
+          "speed": 221.87734102392432,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 66320,
+        "pursuits": 10607,
+        "disengages": 24,
+        "terrainAvoidance": 7710,
+        "acquisitions": 34,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 435.4166666665993,
+      "tickets": [
+        189.38083333337482,
+        36.57416666676976
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 59,
+      "respawns": 254,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026053343955020536,
+          "goal": "crossroads",
+          "stuck": 1.7999999999999985,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": 448.00712827566775,
+          "y": 288.476477200372,
+          "z": 1899.5172330602145,
+          "speed": 222.0140540756328,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -1449.856841338285,
+          "y": 358.2426554710867,
+          "z": 2726.0651654313365,
+          "speed": 219.49476799904625,
+          "health": 330
+        },
+        {
+          "id": "aircraft-0-1",
+          "type": "jet",
+          "team": 0,
+          "x": -3448.9293230371295,
+          "y": 550.2484594730817,
+          "z": 1555.1937095764251,
+          "speed": 226.6738590307829,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 69020,
+        "pursuits": 10607,
+        "disengages": 24,
+        "terrainAvoidance": 7824,
+        "acquisitions": 34,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 450.43333333325234,
+      "tickets": [
+        186.38083333337482,
+        19.813333333436546
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 57,
+      "respawns": 264,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.000002603345533870189,
+          "goal": "crossroads",
+          "stuck": 1.7166666666666655,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -2425.021827082007,
+          "y": 454.49711543634197,
+          "z": 2498.1017114164333,
+          "speed": 219.36863623787127,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": -2066.4983541141078,
+          "y": 382.2573181856333,
+          "z": -551.3131462098773,
+          "speed": 228.69075423573855,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -1407.7428955772186,
+          "y": 348.753256956966,
+          "z": -479.6839519965312,
+          "speed": 210.83874557396922,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 15,
+        "patrol": 71140,
+        "pursuits": 11168,
+        "disengages": 27,
+        "terrainAvoidance": 8316,
+        "acquisitions": 37,
+        "launches": 19,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 2,
+        "respawned": 11,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "deployment",
+      "time": 465.4333333332387,
+      "tickets": [
+        180.38083333337482,
+        7.0633333334358985
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 56,
+      "respawns": 273,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026052828115196927,
+          "goal": "crossroads",
+          "stuck": 1.6166666666666658,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -2722.9229735638305,
+          "y": 411.4268201674938,
+          "z": -448.2320612760615,
+          "speed": 222.6463300185789,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 839.2654410792142,
+          "y": 389.4864477805239,
+          "z": -1282.578365391364,
+          "speed": 222.39770150860053,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -3923.126937848548,
+          "y": 441.47277068795773,
+          "z": 1366.6509585529334,
+          "speed": 221.35909862115452,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "engage",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 15,
+        "patrol": 73519,
+        "pursuits": 11408,
+        "disengages": 28,
+        "terrainAvoidance": 8439,
+        "acquisitions": 38,
+        "launches": 20,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 2,
+        "respawned": 11,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    },
+    {
+      "mode": "ended",
+      "time": 471.69999999989966,
+      "tickets": [
+        177.38083333337482,
+        0
+      ],
+      "owners": [
+        0,
+        0,
+        1
+      ],
+      "contested": [
+        false,
+        false,
+        false
+      ],
+      "alive": 58,
+      "respawns": 279,
+      "vehicles": [
+        {
+          "id": "v5",
+          "type": "tank",
+          "team": 1,
+          "x": 353.4662182239447,
+          "y": 5.631998070455336,
+          "z": -113.16190353560312,
+          "speed": 0.0000026045239077369896,
+          "goal": "crossroads",
+          "stuck": 0.3333333333333333,
+          "health": 800
+        },
+        {
+          "id": "aircraft-0-0",
+          "type": "jet",
+          "team": 0,
+          "x": -1522.262751516639,
+          "y": 410.6012859995422,
+          "z": -1102.0550432604657,
+          "speed": 222.49902149899617,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-0",
+          "type": "jet",
+          "team": 1,
+          "x": 1656.2664286009522,
+          "y": 399.9223277654293,
+          "z": -189.01315494145032,
+          "speed": 222.18099899831373,
+          "health": 330
+        },
+        {
+          "id": "aircraft-1-1",
+          "type": "jet",
+          "team": 1,
+          "x": -5208.570315489945,
+          "y": 431.4515146423905,
+          "z": 911.9120748151832,
+          "speed": 222.37747620206454,
+          "health": 330
+        }
+      ],
+      "squads": [
+        {
+          "id": "0-0",
+          "order": "defend",
+          "objective": "crossroads"
+        },
+        {
+          "id": "1-0",
+          "order": "defend",
+          "objective": "harbour"
+        },
+        {
+          "id": "0-1",
+          "order": "defend",
+          "objective": "orchard"
+        },
+        {
+          "id": "1-1",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-2",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-2",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-3",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-3",
+          "order": "engage",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-4",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-4",
+          "order": "reinforce",
+          "objective": "orchard"
+        },
+        {
+          "id": "0-5",
+          "order": "reinforce",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-5",
+          "order": "engage",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-6",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-6",
+          "order": "reinforce",
+          "objective": "crossroads"
+        },
+        {
+          "id": "0-7",
+          "order": "engage",
+          "objective": "harbour"
+        },
+        {
+          "id": "1-7",
+          "order": "reinforce",
+          "objective": "crossroads"
+        }
+      ],
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 15,
+        "patrol": 74647,
+        "pursuits": 11408,
+        "disengages": 28,
+        "terrainAvoidance": 8439,
+        "acquisitions": 38,
+        "launches": 20,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 2,
+        "respawned": 11,
+        "missingMissileHook": 0
+      },
+      "resolution": 340
+    }
+  ],
+  "result": {
+    "supportUses": [
+      {
+        "assault": 28,
+        "recon": 20
+      },
+      {
+        "recon": 34,
+        "assault": 18
+      }
+    ],
+    "medicalHealth": [
+      735,
+      705.3549628593358
+    ],
+    "medicalPlayerPoints": 0,
+    "remoteBoardings": [],
+    "ammoErrors": [],
+    "changes": [
+      {
+        "time": 56.81666666666472,
+        "objective": "crossroads",
+        "from": -1,
+        "to": 1
+      },
+      {
+        "time": 126.99999999999407,
+        "objective": "crossroads",
+        "from": 1,
+        "to": -1
+      },
+      {
+        "time": 136.3166666666673,
+        "objective": "crossroads",
+        "from": -1,
+        "to": 0
+      }
+    ],
+    "travel": {
+      "s1": 540.5881980225528,
+      "s2": 2478.0424331190197,
+      "s3": 1253.4588555874034,
+      "s4": 3342.2328428175542,
+      "s5": 558.8663541172476,
+      "s6": 405.80849443314264,
+      "s7": 365.9933265708816,
+      "s8": 945.571526795937,
+      "s9": 1376.6753410384072,
+      "s10": 849.2788928978832,
+      "s11": 1161.9572197535888,
+      "s12": 921.5106837351007,
+      "s13": 1368.8276690660941,
+      "s14": 998.6679093593804,
+      "s15": 1357.437292175348,
+      "s16": 1515.6551485870104,
+      "s17": 1425.6343085067797,
+      "s18": 1513.491712606701,
+      "s19": 1479.98426276256,
+      "s20": 1479.2636673897548,
+      "s21": 1474.1869380971318,
+      "s22": 1542.0147776125134,
+      "s23": 1473.170386062077,
+      "s24": 1366.8458907602148,
+      "s25": 1361.1877721282394,
+      "s26": 1290.3194580980814,
+      "s27": 1347.480751532508,
+      "s28": 1294.143778218485,
+      "s29": 1373.3004945346158,
+      "s30": 1395.6092003217534,
+      "s31": 1367.911155359055,
+      "s32": 1335.2045639052415,
+      "s33": 1399.7553113117517,
+      "s34": 1310.0931169256655,
+      "s35": 256.54391863667564,
+      "s36": 1379.897093105982,
+      "s37": 1405.6911622802577,
+      "s38": 1292.158848636359,
+      "s39": 1400.1648507496702,
+      "s40": 1333.0932617054245,
+      "s41": 1363.039602272541,
+      "s42": 1326.7387982548191,
+      "s43": 1340.0966850260852,
+      "s44": 1391.017108433026,
+      "s45": 1319.5627112390725,
+      "s46": 1598.1881351345962,
+      "s47": 1360.0403747533692,
+      "s48": 1352.109288001359,
+      "s49": 1474.3024162916458,
+      "s50": 1426.6268470683804,
+      "s51": 1396.1088449044044,
+      "s52": 1381.1156551369352,
+      "s53": 1390.8143897727643,
+      "s54": 1661.6814050307357,
+      "s55": 1388.511823381504,
+      "s56": 1354.4270710593623,
+      "s57": 1350.986721698345,
+      "s58": 1352.1364223681157,
+      "s59": 1289.053106693322,
+      "s60": 1363.1645869378058,
+      "s61": 1647.6535121543527,
+      "s62": 1373.5542069580808,
+      "s63": 1353.688095032157
+    },
+    "shots": {
+      "s50": 1,
+      "s14": 3,
+      "s49": 6,
+      "s39": 37,
+      "s57": 13,
+      "s48": 17,
+      "s41": 34,
+      "s38": 22,
+      "s31": 8,
+      "s8": 8,
+      "s10": 3,
+      "s34": 6,
+      "s33": 10,
+      "s25": 31,
+      "s12": 9,
+      "s58": 28,
+      "s55": 41,
+      "s27": 25,
+      "s43": 12,
+      "s28": 38,
+      "s26": 25,
+      "s52": 56,
+      "s40": 36,
+      "s60": 9,
+      "s37": 30,
+      "s47": 18,
+      "s63": 10,
+      "s51": 14,
+      "s11": 20,
+      "s45": 44,
+      "s59": 27,
+      "s32": 36,
+      "s24": 9,
+      "s42": 42,
+      "s53": 24,
+      "s36": 21,
+      "s44": 10,
+      "s56": 27,
+      "s15": 20,
+      "s30": 14,
+      "s61": 54,
+      "s54": 13,
+      "s23": 22,
+      "s19": 11,
+      "s17": 5,
+      "s21": 40,
+      "s18": 17,
+      "s9": 13,
+      "s22": 28,
+      "s16": 28,
+      "s5": 1,
+      "s62": 11,
+      "s7": 3,
+      "s20": 25,
+      "s13": 6,
+      "s29": 9,
+      "s46": 8
+    },
+    "roster": [
+      {
+        "id": "s0",
+        "team": 0,
+        "player": true,
+        "kills": 0,
+        "deaths": 0
+      },
+      {
+        "id": "s1",
+        "team": 1,
+        "player": false,
+        "kills": 13,
+        "deaths": 0
+      },
+      {
+        "id": "s2",
+        "team": 0,
+        "player": false,
+        "kills": 0,
+        "deaths": 4
+      },
+      {
+        "id": "s3",
+        "team": 1,
+        "player": false,
+        "kills": 9,
+        "deaths": 2
+      },
+      {
+        "id": "s4",
+        "team": 0,
+        "player": false,
+        "kills": 4,
+        "deaths": 6
+      },
+      {
+        "id": "s5",
+        "team": 1,
+        "player": false,
+        "kills": 0,
+        "deaths": 1
+      },
+      {
+        "id": "s6",
+        "team": 0,
+        "player": false,
+        "kills": 0,
+        "deaths": 0
+      },
+      {
+        "id": "s7",
+        "team": 1,
+        "player": false,
+        "kills": 1,
+        "deaths": 2
+      },
+      {
+        "id": "s8",
+        "team": 0,
+        "player": false,
+        "kills": 1,
+        "deaths": 2
+      },
+      {
+        "id": "s9",
+        "team": 1,
+        "player": false,
+        "kills": 3,
+        "deaths": 5
+      },
+      {
+        "id": "s10",
+        "team": 0,
+        "player": false,
+        "kills": 0,
+        "deaths": 1
+      },
+      {
+        "id": "s11",
+        "team": 1,
+        "player": false,
+        "kills": 6,
+        "deaths": 6
+      },
+      {
+        "id": "s12",
+        "team": 0,
+        "player": false,
+        "kills": 2,
+        "deaths": 2
+      },
+      {
+        "id": "s13",
+        "team": 1,
+        "player": false,
+        "kills": 2,
+        "deaths": 5
+      },
+      {
+        "id": "s14",
+        "team": 0,
+        "player": false,
+        "kills": 1,
+        "deaths": 2
+      },
+      {
+        "id": "s15",
+        "team": 1,
+        "player": false,
+        "kills": 4,
+        "deaths": 6
+      },
+      {
+        "id": "s16",
+        "team": 0,
+        "player": false,
+        "kills": 8,
+        "deaths": 4
+      },
+      {
+        "id": "s17",
+        "team": 1,
+        "player": false,
+        "kills": 1,
+        "deaths": 4
+      },
+      {
+        "id": "s18",
+        "team": 0,
+        "player": false,
+        "kills": 4,
+        "deaths": 3
+      },
+      {
+        "id": "s19",
+        "team": 1,
+        "player": false,
+        "kills": 3,
+        "deaths": 3
+      },
+      {
+        "id": "s20",
+        "team": 0,
+        "player": false,
+        "kills": 6,
+        "deaths": 4
+      },
+      {
+        "id": "s21",
+        "team": 1,
+        "player": false,
+        "kills": 8,
+        "deaths": 3
+      },
+      {
+        "id": "s22",
+        "team": 0,
+        "player": false,
+        "kills": 6,
+        "deaths": 2
+      },
+      {
+        "id": "s23",
+        "team": 1,
+        "player": false,
+        "kills": 4,
+        "deaths": 4
+      },
+      {
+        "id": "s24",
+        "team": 0,
+        "player": false,
+        "kills": 1,
+        "deaths": 4
+      },
+      {
+        "id": "s25",
+        "team": 1,
+        "player": false,
+        "kills": 9,
+        "deaths": 6
+      },
+      {
+        "id": "s26",
+        "team": 0,
+        "player": false,
+        "kills": 7,
+        "deaths": 7
+      },
+      {
+        "id": "s27",
+        "team": 1,
+        "player": false,
+        "kills": 5,
+        "deaths": 5
+      },
+      {
+        "id": "s28",
+        "team": 0,
+        "player": false,
+        "kills": 6,
+        "deaths": 7
+      },
+      {
+        "id": "s29",
+        "team": 1,
+        "player": false,
+        "kills": 1,
+        "deaths": 6
+      },
+      {
+        "id": "s30",
+        "team": 0,
+        "player": false,
+        "kills": 4,
+        "deaths": 3
+      },
+      {
+        "id": "s31",
+        "team": 1,
+        "player": false,
+        "kills": 2,
+        "deaths": 6
+      },
+      {
+        "id": "s32",
+        "team": 0,
+        "player": false,
+        "kills": 7,
+        "deaths": 5
+      },
+      {
+        "id": "s33",
+        "team": 1,
+        "player": false,
+        "kills": 4,
+        "deaths": 7
+      },
+      {
+        "id": "s34",
+        "team": 0,
+        "player": false,
+        "kills": 1,
+        "deaths": 8
+      },
+      {
+        "id": "s35",
+        "team": 1,
+        "player": false,
+        "kills": 0,
+        "deaths": 0
+      },
+      {
+        "id": "s36",
+        "team": 0,
+        "player": false,
+        "kills": 3,
+        "deaths": 4
+      },
+      {
+        "id": "s37",
+        "team": 1,
+        "player": false,
+        "kills": 8,
+        "deaths": 6
+      },
+      {
+        "id": "s38",
+        "team": 0,
+        "player": false,
+        "kills": 6,
+        "deaths": 9
+      },
+      {
+        "id": "s39",
+        "team": 1,
+        "player": false,
+        "kills": 6,
+        "deaths": 6
+      },
+      {
+        "id": "s40",
+        "team": 0,
+        "player": false,
+        "kills": 7,
+        "deaths": 6
+      },
+      {
+        "id": "s41",
+        "team": 1,
+        "player": false,
+        "kills": 7,
+        "deaths": 5
+      },
+      {
+        "id": "s42",
+        "team": 0,
+        "player": false,
+        "kills": 11,
+        "deaths": 7
+      },
+      {
+        "id": "s43",
+        "team": 1,
+        "player": false,
+        "kills": 3,
+        "deaths": 6
+      },
+      {
+        "id": "s44",
+        "team": 0,
+        "player": false,
+        "kills": 1,
+        "deaths": 4
+      },
+      {
+        "id": "s45",
+        "team": 1,
+        "player": false,
+        "kills": 8,
+        "deaths": 5
+      },
+      {
+        "id": "s46",
+        "team": 0,
+        "player": false,
+        "kills": 14,
+        "deaths": 4
+      },
+      {
+        "id": "s47",
+        "team": 1,
+        "player": false,
+        "kills": 4,
+        "deaths": 5
+      },
+      {
+        "id": "s48",
+        "team": 0,
+        "player": false,
+        "kills": 4,
+        "deaths": 7
+      },
+      {
+        "id": "s49",
+        "team": 1,
+        "player": false,
+        "kills": 2,
+        "deaths": 2
+      },
+      {
+        "id": "s50",
+        "team": 0,
+        "player": false,
+        "kills": 2,
+        "deaths": 3
+      },
+      {
+        "id": "s51",
+        "team": 1,
+        "player": false,
+        "kills": 3,
+        "deaths": 5
+      },
+      {
+        "id": "s52",
+        "team": 0,
+        "player": false,
+        "kills": 14,
+        "deaths": 4
+      },
+      {
+        "id": "s53",
+        "team": 1,
+        "player": false,
+        "kills": 6,
+        "deaths": 5
+      },
+      {
+        "id": "s54",
+        "team": 0,
+        "player": false,
+        "kills": 7,
+        "deaths": 5
+      },
+      {
+        "id": "s55",
+        "team": 1,
+        "player": false,
+        "kills": 8,
+        "deaths": 6
+      },
+      {
+        "id": "s56",
+        "team": 0,
+        "player": false,
+        "kills": 9,
+        "deaths": 6
+      },
+      {
+        "id": "s57",
+        "team": 1,
+        "player": false,
+        "kills": 2,
+        "deaths": 5
+      },
+      {
+        "id": "s58",
+        "team": 0,
+        "player": false,
+        "kills": 7,
+        "deaths": 6
+      },
+      {
+        "id": "s59",
+        "team": 1,
+        "player": false,
+        "kills": 8,
+        "deaths": 5
+      },
+      {
+        "id": "s60",
+        "team": 0,
+        "player": false,
+        "kills": 2,
+        "deaths": 6
+      },
+      {
+        "id": "s61",
+        "team": 1,
+        "player": false,
+        "kills": 11,
+        "deaths": 7
+      },
+      {
+        "id": "s62",
+        "team": 0,
+        "player": false,
+        "kills": 2,
+        "deaths": 5
+      },
+      {
+        "id": "s63",
+        "team": 1,
+        "player": false,
+        "kills": 2,
+        "deaths": 5
+      }
+    ],
+    "aircraftAI": {
+      "spawned": 4,
+      "assigned": 15,
+      "patrol": 74647,
+      "pursuits": 11408,
+      "disengages": 28,
+      "terrainAvoidance": 8439,
+      "acquisitions": 38,
+      "launches": 20,
+      "hits": 17,
+      "destroyed": 12,
+      "crashes": 2,
+      "respawned": 11,
+      "missingMissileHook": 0
+    },
+    "vehicleAI": {
+      "assigned": 4,
+      "shots": 71,
+      "hits": 58,
+      "routes": 7,
+      "blocked": 161,
+      "shorelineGuards": 0,
+      "blockedKinds": {
+        "vehicle": 2,
+        "obstacle": 3
+      }
+    },
+    "nav": {
+      "ready": true,
+      "buildMs": 802.0999999046326,
+      "vertices": 177660,
+      "triangles": 264842,
+      "paths": 9197,
+      "failed": 0,
+      "destructionRebuilds": 4,
+      "interiors": 2,
+      "obstacleChecks": 362023,
+      "obstacleBuckets": 1324
+    }
+  },
+  "restart": {
+    "mode": "play",
+    "tickets": [
+      360,
+      360
+    ],
+    "elapsed": 0,
+    "count": 64
+  },
+  "errors": [],
+  "pass": true
+}

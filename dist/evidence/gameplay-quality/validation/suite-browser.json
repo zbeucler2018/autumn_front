@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-28T21:23:02.000Z",
+  "suite": "browser",
+  "results": [
+    {
+      "name": "sandbox-memory",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.26
+    },
+    {
+      "name": "gameplay",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 126.07
+    }
+  ]
+}

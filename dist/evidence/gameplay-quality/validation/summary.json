@@ -1,0 +1,855 @@
+{
+  "runtime": "274fee0895c93696d0de15e1bd7897b7f3af9f29",
+  "method": "All gameplay code unchanged since runtime commit; later commits contain tests, evidence and documentation. Functional matches were concurrent and do not establish FPS. Performance runs were exclusive. 64 slots means 63 NPCs plus inactive observer.",
+  "checks": 67,
+  "suites": [
+    {
+      "date": "2026-12-28T21:20:52.600Z",
+      "suite": "unit",
+      "results": [
+        {
+          "name": "vehicle-drive-envelope",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.44
+        },
+        {
+          "name": "vehicle-spawn-settle",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.46
+        },
+        {
+          "name": "viewmodel-attachments",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "road-material",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "vehicle-seat-skin",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.47
+        },
+        {
+          "name": "vehicle-seat-transitions",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "vehicle-seat-pose-transition",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "navigation-thin-obstacles",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.45
+        },
+        {
+          "name": "navigation-probe",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 1.08
+        },
+        {
+          "name": "infantry-polish",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "infantry-quality",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "tactics-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "dynamic-hazards",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.46
+        },
+        {
+          "name": "crew-reservations",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "respawn-authorization",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "equipment-review",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "audio-lifecycle",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "aircraft-patrol-geometry",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.72
+        },
+        {
+          "name": "audio-routing",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "server-media",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.11
+        },
+        {
+          "name": "aircraft-ai",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        },
+        {
+          "name": "dynamics-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.44
+        },
+        {
+          "name": "destruction-transforms",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "infantry-feel",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "effect-anchors",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "flight-regression",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        },
+        {
+          "name": "profile-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "combat-correctness",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "physics-probe",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.49
+        },
+        {
+          "name": "infantry-physics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.45
+        },
+        {
+          "name": "ai-awareness",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.45
+        },
+        {
+          "name": "recognition",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.45
+        },
+        {
+          "name": "vehicle-perception",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        },
+        {
+          "name": "squad-allocation",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "conquest-ai",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "conquest-economy",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "equipment",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.45
+        },
+        {
+          "name": "infantry-assets",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.29
+        },
+        {
+          "name": "viewmodel-assets",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28T21:23:02.000Z",
+      "suite": "browser",
+      "results": [
+        {
+          "name": "sandbox-memory",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.26
+        },
+        {
+          "name": "gameplay",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 126.07
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28T21:24:26.826Z",
+      "suite": "controls",
+      "results": [
+        {
+          "name": "controller-native",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 25.33
+        },
+        {
+          "name": "bf3-mcon",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 22.26
+        },
+        {
+          "name": "deployment-browser",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.35
+        },
+        {
+          "name": "input-layout",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 32.82
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28T21:27:22.297Z",
+      "suite": "integration",
+      "results": [
+        {
+          "name": "dynamics-proving-ground",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.71
+        },
+        {
+          "name": "optic-gpu-contact-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 15.19
+        },
+        {
+          "name": "weapon-transition-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.19
+        },
+        {
+          "name": "battle-audio-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 5.69
+        },
+        {
+          "name": "playtesting-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 10.34
+        },
+        {
+          "name": "road-material-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.01
+        },
+        {
+          "name": "road-physics-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.23
+        },
+        {
+          "name": "interior-canvas-state",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.33
+        },
+        {
+          "name": "vehicle-hold-position",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.58
+        },
+        {
+          "name": "buildings",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.82
+        },
+        {
+          "name": "infantry-movement-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.61
+        },
+        {
+          "name": "infantry-movement-quality-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.38
+        },
+        {
+          "name": "tactics-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.59
+        },
+        {
+          "name": "conquest-cycle-vehicles",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 58.67
+        },
+        {
+          "name": "review14-browser",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.16
+        },
+        {
+          "name": "destruction-navigation",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.06
+        },
+        {
+          "name": "destruction-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 6.16
+        },
+        {
+          "name": "infantry-optics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 12.52
+        },
+        {
+          "name": "infantry-course-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 10.75
+        },
+        {
+          "name": "vehicle-ai-dynamics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.31
+        },
+        {
+          "name": "vehicle-cannon",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.1
+        },
+        {
+          "name": "aerial-impact",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4
+        }
+      ]
+    }
+  ],
+  "natural": [
+    {
+      "run": 1,
+      "pass": true,
+      "simulatedSeconds": 471.69999999989966,
+      "wallSeconds": 483.379,
+      "tickets": [
+        177.38083333337482,
+        0
+      ],
+      "changes": [
+        {
+          "time": 56.81666666666472,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 126.99999999999407,
+          "objective": "crossroads",
+          "from": 1,
+          "to": -1
+        },
+        {
+          "time": 136.3166666666673,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "activeOver20m": [
+        31,
+        32
+      ],
+      "reinforcements": 279,
+      "teams": [
+        {
+          "team": 0,
+          "kills": 147,
+          "deaths": 140,
+          "infantryWhoFired": 28,
+          "equipmentUses": {
+            "assault": 28,
+            "recon": 20
+          },
+          "medicalHealth": 735
+        },
+        {
+          "team": 1,
+          "kills": 153,
+          "deaths": 144,
+          "infantryWhoFired": 29,
+          "equipmentUses": {
+            "recon": 34,
+            "assault": 18
+          },
+          "medicalHealth": 705.3549628593358
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 4,
+        "shots": 71,
+        "hits": 58,
+        "routes": 7,
+        "blocked": 161,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 2,
+          "obstacle": 3
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 15,
+        "patrol": 74647,
+        "pursuits": 11408,
+        "disengages": 28,
+        "terrainAvoidance": 8439,
+        "acquisitions": 38,
+        "launches": 20,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 2,
+        "respawned": 11,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "ready": true,
+        "buildMs": 802.0999999046326,
+        "vertices": 177660,
+        "triangles": 264842,
+        "paths": 9197,
+        "failed": 0,
+        "destructionRebuilds": 4,
+        "interiors": 2,
+        "obstacleChecks": 362023,
+        "obstacleBuckets": 1324
+      },
+      "errors": []
+    },
+    {
+      "run": 2,
+      "pass": true,
+      "simulatedSeconds": 476.1499999998956,
+      "wallSeconds": 483.439,
+      "tickets": [
+        0,
+        179.81416666670776
+      ],
+      "changes": [
+        {
+          "time": 75.86666666666365,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 103.99999999999538,
+          "objective": "crossroads",
+          "from": 0,
+          "to": -1
+        },
+        {
+          "time": 108.33333333332847,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 409.8166666666226,
+          "objective": "crossroads",
+          "from": 1,
+          "to": -1
+        },
+        {
+          "time": 418.08333333328176,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 459.46666666657745,
+          "objective": "crossroads",
+          "from": 0,
+          "to": -1
+        },
+        {
+          "time": 463.79999999990685,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "activeOver20m": [
+        31,
+        32
+      ],
+      "reinforcements": 291,
+      "teams": [
+        {
+          "team": 0,
+          "kills": 138,
+          "deaths": 161,
+          "infantryWhoFired": 27,
+          "equipmentUses": {
+            "assault": 32,
+            "recon": 29
+          },
+          "medicalHealth": 872.1363536839189
+        },
+        {
+          "team": 1,
+          "kills": 175,
+          "deaths": 135,
+          "infantryWhoFired": 28,
+          "equipmentUses": {
+            "assault": 27,
+            "recon": 33,
+            "support": 1
+          },
+          "medicalHealth": 822.2000000000006
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 4,
+        "shots": 14,
+        "hits": 13,
+        "routes": 10,
+        "blocked": 162,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 2,
+          "obstacle": 3
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 15,
+        "patrol": 75448,
+        "pursuits": 11408,
+        "disengages": 28,
+        "terrainAvoidance": 8439,
+        "acquisitions": 38,
+        "launches": 20,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 2,
+        "respawned": 11,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "ready": true,
+        "buildMs": 844,
+        "vertices": 177660,
+        "triangles": 264842,
+        "paths": 9344,
+        "failed": 0,
+        "destructionRebuilds": 4,
+        "interiors": 2,
+        "obstacleChecks": 362023,
+        "obstacleBuckets": 1324
+      },
+      "errors": []
+    }
+  ],
+  "seededWins": [
+    3,
+    5
+  ],
+  "baselineSeededWins": [
+    4,
+    4
+  ],
+  "performance": [
+    {
+      "build": "baseline",
+      "scene": "ground",
+      "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.800000000017462,
+      "over20": 0,
+      "over33": 0,
+      "over50": 0,
+      "meanFPS": 60.002472080037236,
+      "frames": 3301,
+      "activeNPCs": [
+        50,
+        62
+      ],
+      "heapBytes": [
+        162577619,
+        188795952
+      ],
+      "resolution": [
+        544,
+        340
+      ],
+      "simulationP95": 2.5,
+      "aiP95": 1.7000000476837158,
+      "physicsP95": 0.5999999046325684,
+      "drawSubmissionP95": 1
+    },
+    {
+      "build": "baseline",
+      "scene": "fighter",
+      "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "over20": 0,
+      "over33": 0,
+      "over50": 0,
+      "meanFPS": 60.00240009600384,
+      "frames": 3300,
+      "activeNPCs": [
+        22,
+        23
+      ],
+      "heapBytes": [
+        164958708,
+        195614361
+      ],
+      "resolution": [
+        544,
+        340
+      ],
+      "simulationP95": 1,
+      "aiP95": 0.5,
+      "physicsP95": 0.5,
+      "drawSubmissionP95": 0.5
+    },
+    {
+      "build": "candidate",
+      "scene": "ground",
+      "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+      "p50": 16.69999999999709,
+      "p95": 16.79999999998836,
+      "p99": 16.80000000000291,
+      "max": 16.800000000017462,
+      "over20": 0,
+      "over33": 0,
+      "over50": 0,
+      "meanFPS": 60.00240009600385,
+      "frames": 3300,
+      "activeNPCs": [
+        51,
+        63
+      ],
+      "heapBytes": [
+        162538139,
+        190117045
+      ],
+      "resolution": [
+        544,
+        340
+      ],
+      "simulationP95": 2.5999999046325684,
+      "aiP95": 1.7000000476837158,
+      "physicsP95": 0.7000000476837158,
+      "drawSubmissionP95": 1.1000001430511475
+    },
+    {
+      "build": "candidate",
+      "scene": "fighter",
+      "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.80000000000291,
+      "over20": 0,
+      "over33": 0,
+      "over50": 0,
+      "meanFPS": 60.00240009600384,
+      "frames": 3300,
+      "activeNPCs": [
+        21,
+        23
+      ],
+      "heapBytes": [
+        165403080,
+        196400555
+      ],
+      "resolution": [
+        544,
+        340
+      ],
+      "simulationP95": 1.2999999523162842,
+      "aiP95": 0.5,
+      "physicsP95": 0.5999999046325684,
+      "drawSubmissionP95": 0.5999999046325684
+    }
+  ]
+}

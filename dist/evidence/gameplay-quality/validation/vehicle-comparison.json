@@ -1,6 +1,6 @@
 {
   "baseline": "38f7317",
-  "candidate": "8bcea43c210e04497a0de41529a15f76b0c915f3",
+  "candidate": "274fee0895c93696d0de15e1bd7897b7f3af9f29",
   "method": "Exact production physics adapters, actual vehicle specifications and native Rapier. Flat terrain, identical 60 Hz controls. 2 s settle, 3 s throttle, 6 s brake; separate alternating-steer slalom. No rendering or FPS measurement. Tradeoffs are reported, not forced to improve.",
   "results": {
     "baseline": {
@@ -59,20 +59,20 @@
           "contacts": 4
         },
         "acceleration": {
-          "distance": 11.100241785028084,
-          "speed": 6.780411720275879
+          "distance": 22.584238229340997,
+          "speed": 13.707463264465332
         },
         "braking": {
-          "timeToStop": 1.3,
-          "distance": 4.6895391182093125,
-          "finalSpeed": 0.015142139047384262
+          "timeToStop": 2,
+          "distance": 13.35707166934857,
+          "finalSpeed": -1.9887858027090033e-9
         },
         "slalom": {
-          "maxYaw": 0.6474694609642029,
-          "maxRoll": 0.003018351387538734,
-          "minContacts": 0,
-          "noContactFrames": 1,
-          "maxGroundGap": 0.07252896727381297
+          "maxYaw": 0.8403035998344421,
+          "maxRoll": 0.002404082307608304,
+          "minContacts": 4,
+          "noContactFrames": 0,
+          "maxGroundGap": 0.06116509270366255
         }
       },
       "tank": {
@@ -82,20 +82,20 @@
           "contacts": 4
         },
         "acceleration": {
-          "distance": 14.007330473867823,
-          "speed": 8.420608520507812
+          "distance": 16.083613008607085,
+          "speed": 9.762150764465332
         },
         "braking": {
-          "timeToStop": 2.1,
-          "distance": 9.090717107711514,
-          "finalSpeed": 0.01031915470957756
+          "timeToStop": 1.8,
+          "distance": 8.698780652681336,
+          "finalSpeed": 2.802596928649634e-45
         },
         "slalom": {
-          "maxYaw": 0.4223196804523468,
-          "maxRoll": 0.002605694308610671,
-          "minContacts": 0,
-          "noContactFrames": 8,
-          "maxGroundGap": 0.0737728943232403
+          "maxYaw": 0.3341144621372223,
+          "maxRoll": 0.00015521765252396891,
+          "minContacts": 4,
+          "noContactFrames": 0,
+          "maxGroundGap": 0.06354945839727288
         }
       }
     }

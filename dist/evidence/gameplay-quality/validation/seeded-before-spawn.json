@@ -1,0 +1,958 @@
+{
+  "label": "6e0a3f11a8e53c6d842b6bc074e95767e9f9c689",
+  "method": "Seeded whole simulation at fixed 1/60 in bounded batches, including all infantry, vehicles, weapons, physics and objectives. Outside simulation Math.random is unchanged. No ticket/health/damage/AI boosts. Swapped fixture exchanges initial objective ownership, HQ, vehicle park and aircraft positions; faction rules/roster unchanged. NOT real-time/FPS evidence.",
+  "limits": "Fixed 60 Hz accelerated whole-game simulation; no frame-rate claim. These cases are a diagnostic sample, not a population win-rate estimate. 64 slots includes one inactive player observer. Capture totals exclude neutralization. Cover sample total is sampled actors, not distinct successful cover maneuvers. Infantry firing counts exclude vehicle weapons. RNG scoped to setup and full simulation only; changed effects may alter gameplay random sequence between builds.",
+  "cases": [
+    {
+      "seed": 101,
+      "swapped": false,
+      "ended": true,
+      "duration": 506.4666666665347,
+      "tickets": [
+        0,
+        153.73750000005572
+      ],
+      "winner": 1,
+      "westernWinner": false,
+      "captures": [
+        {
+          "time": 68.9833333333307,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 188.01666666670843,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 68.9833333333307,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 163.23333333335538,
+          "objective": "crossroads",
+          "from": 0,
+          "to": -1
+        },
+        {
+          "time": 188.01666666670843,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "firstInfantryArrival": [
+        61.81666666666444,
+        70.81666666666393
+      ],
+      "reinforcements": 298,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 28,
+          "kills": 151,
+          "deaths": 156,
+          "meanInitialRoute": 281.43618088468526,
+          "stalledActorSeconds": 1.4666666666666663,
+          "coverSampleTotal": 6,
+          "equipmentUses": {
+            "assault": 30,
+            "recon": 32,
+            "support": 1
+          },
+          "medicalHealth": 838
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 27,
+          "kills": 169,
+          "deaths": 148,
+          "meanInitialRoute": 316.01025790692717,
+          "stalledActorSeconds": 14.733333333333645,
+          "coverSampleTotal": 5,
+          "equipmentUses": {
+            "recon": 29,
+            "assault": 26,
+            "support": 2
+          },
+          "medicalHealth": 782.1999999999999
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 4,
+        "shots": 69,
+        "hits": 59,
+        "routes": 6,
+        "blocked": 9,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 4
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 16,
+        "patrol": 81925,
+        "pursuits": 11942,
+        "disengages": 29,
+        "terrainAvoidance": 8722,
+        "acquisitions": 40,
+        "launches": 20,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 2,
+        "respawned": 12,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 10056,
+        "failed": 0
+      }
+    },
+    {
+      "seed": 101,
+      "swapped": true,
+      "ended": true,
+      "duration": 529.1499999998474,
+      "tickets": [
+        0,
+        123.69666666672303
+      ],
+      "winner": 1,
+      "westernWinner": true,
+      "captures": [
+        {
+          "time": 64.91666666666427,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 422.76666666661083,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 527.9499999998485,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 64.91666666666427,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 414.48333333328503,
+          "objective": "crossroads",
+          "from": 1,
+          "to": -1
+        },
+        {
+          "time": 422.76666666661083,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 523.2333333331861,
+          "objective": "crossroads",
+          "from": 0,
+          "to": -1
+        },
+        {
+          "time": 527.9499999998485,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "firstInfantryArrival": [
+        72.36666666666385,
+        59.86666666666455
+      ],
+      "reinforcements": 303,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 28,
+          "kills": 185,
+          "deaths": 150,
+          "meanInitialRoute": 313.59531209770296,
+          "stalledActorSeconds": 68.3999999999974,
+          "coverSampleTotal": 3,
+          "equipmentUses": {
+            "recon": 36,
+            "assault": 27,
+            "support": 1
+          },
+          "medicalHealth": 536.4
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 30,
+          "kills": 155,
+          "deaths": 171,
+          "meanInitialRoute": 281.5443497853149,
+          "stalledActorSeconds": 0,
+          "coverSampleTotal": 7,
+          "equipmentUses": {
+            "engineer": 2,
+            "assault": 25,
+            "recon": 40
+          },
+          "medicalHealth": 687.3000000000003
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 5,
+        "shots": 110,
+        "hits": 107,
+        "routes": 9,
+        "blocked": 9,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 3
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 88065,
+        "pursuits": 10289,
+        "disengages": 37,
+        "terrainAvoidance": 10467,
+        "acquisitions": 48,
+        "launches": 32,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 1,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 10210,
+        "failed": 0
+      }
+    },
+    {
+      "seed": 202,
+      "swapped": false,
+      "ended": true,
+      "duration": 416.0833333332836,
+      "tickets": [
+        0,
+        216.89000000001738
+      ],
+      "winner": 1,
+      "westernWinner": false,
+      "captures": [
+        {
+          "time": 68.51666666666407,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 102.24999999999548,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 68.51666666666407,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 97.9166666666624,
+          "objective": "crossroads",
+          "from": 0,
+          "to": -1
+        },
+        {
+          "time": 102.24999999999548,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "firstInfantryArrival": [
+        61.3499999999978,
+        71.03333333333059
+      ],
+      "reinforcements": 280,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 27,
+          "kills": 132,
+          "deaths": 157,
+          "meanInitialRoute": 281.43618088468526,
+          "stalledActorSeconds": 47.149999999998606,
+          "coverSampleTotal": 3,
+          "equipmentUses": {
+            "assault": 33,
+            "recon": 24
+          },
+          "medicalHealth": 873.1325214614994
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 30,
+          "kills": 168,
+          "deaths": 128,
+          "meanInitialRoute": 316.01025790692717,
+          "stalledActorSeconds": 0.5833333333333335,
+          "coverSampleTotal": 7,
+          "equipmentUses": {
+            "recon": 26,
+            "assault": 23,
+            "engineer": 4
+          },
+          "medicalHealth": 774
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 4,
+        "shots": 21,
+        "hits": 14,
+        "routes": 7,
+        "blocked": 1,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 1
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 65540,
+        "pursuits": 10607,
+        "disengages": 24,
+        "terrainAvoidance": 7633,
+        "acquisitions": 34,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 8166,
+        "failed": 0
+      }
+    },
+    {
+      "seed": 202,
+      "swapped": true,
+      "ended": true,
+      "duration": 458.78333333324474,
+      "tickets": [
+        206.25416666669736,
+        0
+      ],
+      "winner": 0,
+      "westernWinner": false,
+      "captures": [
+        {
+          "time": 68.69999999999739,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 124.94999999999419,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 68.69999999999739,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 120.6166666666611,
+          "objective": "crossroads",
+          "from": 1,
+          "to": -1
+        },
+        {
+          "time": 124.94999999999419,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "firstInfantryArrival": [
+        69.54999999999734,
+        61.46666666666446
+      ],
+      "reinforcements": 263,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 28,
+          "kills": 159,
+          "deaths": 121,
+          "meanInitialRoute": 313.59531209770296,
+          "stalledActorSeconds": 41.083333333332284,
+          "coverSampleTotal": 11,
+          "equipmentUses": {
+            "recon": 35,
+            "assault": 18
+          },
+          "medicalHealth": 543.6
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 27,
+          "kills": 123,
+          "deaths": 147,
+          "meanInitialRoute": 281.5443497853149,
+          "stalledActorSeconds": 40.999999999998956,
+          "coverSampleTotal": 3,
+          "equipmentUses": {
+            "recon": 28,
+            "assault": 28
+          },
+          "medicalHealth": 1093.8000000000002
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 4,
+        "shots": 13,
+        "hits": 8,
+        "routes": 7,
+        "blocked": 5,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 1
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 12,
+        "patrol": 81673,
+        "pursuits": 8707,
+        "disengages": 34,
+        "terrainAvoidance": 10125,
+        "acquisitions": 43,
+        "launches": 27,
+        "hits": 12,
+        "destroyed": 8,
+        "crashes": 1,
+        "respawned": 8,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 8991,
+        "failed": 0
+      }
+    },
+    {
+      "seed": 303,
+      "swapped": false,
+      "ended": true,
+      "duration": 434.8666666665998,
+      "tickets": [
+        0,
+        220.59583333335644
+      ],
+      "winner": 1,
+      "westernWinner": false,
+      "captures": [
+        {
+          "time": 66.1166666666642,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 111.79999999999494,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 66.1166666666642,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 105.19999999999531,
+          "objective": "crossroads",
+          "from": 0,
+          "to": -1
+        },
+        {
+          "time": 111.79999999999494,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "firstInfantryArrival": [
+        61.08333333333115,
+        72.16666666666386
+      ],
+      "reinforcements": 264,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 28,
+          "kills": 121,
+          "deaths": 151,
+          "meanInitialRoute": 281.43618088468526,
+          "stalledActorSeconds": 49.6333333333318,
+          "coverSampleTotal": 6,
+          "equipmentUses": {
+            "assault": 29,
+            "engineer": 2,
+            "recon": 26
+          },
+          "medicalHealth": 1043.524863246602
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 30,
+          "kills": 163,
+          "deaths": 118,
+          "meanInitialRoute": 316.01025790692717,
+          "stalledActorSeconds": 4.016666666666658,
+          "coverSampleTotal": 4,
+          "equipmentUses": {
+            "assault": 24,
+            "recon": 24,
+            "support": 1,
+            "engineer": 2
+          },
+          "medicalHealth": 815
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 5,
+        "shots": 126,
+        "hits": 115,
+        "routes": 9,
+        "blocked": 4,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 3
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 68921,
+        "pursuits": 10607,
+        "disengages": 24,
+        "terrainAvoidance": 7795,
+        "acquisitions": 34,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 8586,
+        "failed": 0
+      }
+    },
+    {
+      "seed": 303,
+      "swapped": true,
+      "ended": true,
+      "duration": 503.5166666665374,
+      "tickets": [
+        0,
+        158.2300000000389
+      ],
+      "winner": 1,
+      "westernWinner": true,
+      "captures": [
+        {
+          "time": 67.89999999999743,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 115.03333333332809,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 189.40000000004287,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 67.89999999999743,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 110.699999999995,
+          "objective": "crossroads",
+          "from": 1,
+          "to": -1
+        },
+        {
+          "time": 115.03333333332809,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        },
+        {
+          "time": 180.83333333336938,
+          "objective": "crossroads",
+          "from": 0,
+          "to": -1
+        },
+        {
+          "time": 189.40000000004287,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "firstInfantryArrival": [
+        71.06666666666392,
+        59.883333333331215
+      ],
+      "reinforcements": 287,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 29,
+          "kills": 177,
+          "deaths": 131,
+          "meanInitialRoute": 313.59531209770296,
+          "stalledActorSeconds": 25.483333333333167,
+          "coverSampleTotal": 4,
+          "equipmentUses": {
+            "recon": 31,
+            "assault": 27
+          },
+          "medicalHealth": 786.8
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 29,
+          "kills": 135,
+          "deaths": 163,
+          "meanInitialRoute": 281.5443497853149,
+          "stalledActorSeconds": 98.3999999999957,
+          "coverSampleTotal": 5,
+          "equipmentUses": {
+            "recon": 43,
+            "assault": 30,
+            "support": 1,
+            "engineer": 1
+          },
+          "medicalHealth": 808.1000000000005
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 5,
+        "shots": 22,
+        "hits": 18,
+        "routes": 10,
+        "blocked": 7,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 2
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 12,
+        "patrol": 85594,
+        "pursuits": 9768,
+        "disengages": 35,
+        "terrainAvoidance": 10316,
+        "acquisitions": 46,
+        "launches": 30,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 1,
+        "respawned": 8,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 9866,
+        "failed": 0
+      }
+    },
+    {
+      "seed": 404,
+      "swapped": false,
+      "ended": true,
+      "duration": 424.99999999994213,
+      "tickets": [
+        226,
+        0
+      ],
+      "winner": 0,
+      "westernWinner": true,
+      "captures": [
+        {
+          "time": 69.616666666664,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 69.616666666664,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "firstInfantryArrival": [
+        61.3499999999978,
+        71.38333333333057
+      ],
+      "reinforcements": 263,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 28,
+          "kills": 134,
+          "deaths": 135,
+          "meanInitialRoute": 281.43618088468526,
+          "stalledActorSeconds": 0.26666666666666666,
+          "coverSampleTotal": 6,
+          "equipmentUses": {
+            "assault": 23,
+            "recon": 32
+          },
+          "medicalHealth": 847.4132495348697
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 28,
+          "kills": 147,
+          "deaths": 132,
+          "meanInitialRoute": 316.01025790692717,
+          "stalledActorSeconds": 8.283333333333324,
+          "coverSampleTotal": 2,
+          "equipmentUses": {
+            "assault": 25,
+            "recon": 31
+          },
+          "medicalHealth": 806.2000000000006
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 5,
+        "shots": 26,
+        "hits": 16,
+        "routes": 8,
+        "blocked": 10,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 7
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 67145,
+        "pursuits": 10607,
+        "disengages": 24,
+        "terrainAvoidance": 7710,
+        "acquisitions": 34,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 8229,
+        "failed": 0
+      }
+    },
+    {
+      "seed": 404,
+      "swapped": true,
+      "ended": true,
+      "duration": 471.43333333323324,
+      "tickets": [
+        0,
+        222
+      ],
+      "winner": 1,
+      "westernWinner": true,
+      "captures": [
+        {
+          "time": 69.33333333333069,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 168.6833333333597,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 69.33333333333069,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 103.49999999999541,
+          "objective": "crossroads",
+          "from": 1,
+          "to": -1
+        },
+        {
+          "time": 168.6833333333597,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        }
+      ],
+      "firstInfantryArrival": [
+        70.28333333333063,
+        63.53333333333101
+      ],
+      "reinforcements": 279,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 28,
+          "kills": 155,
+          "deaths": 144,
+          "meanInitialRoute": 313.59531209770296,
+          "stalledActorSeconds": 89.61666666666287,
+          "coverSampleTotal": 0,
+          "equipmentUses": {
+            "recon": 35,
+            "assault": 28
+          },
+          "medicalHealth": 791.8
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 29,
+          "kills": 148,
+          "deaths": 143,
+          "meanInitialRoute": 281.5443497853149,
+          "stalledActorSeconds": 0.09999999999999999,
+          "coverSampleTotal": 2,
+          "equipmentUses": {
+            "assault": 25,
+            "recon": 37,
+            "engineer": 9,
+            "support": 1
+          },
+          "medicalHealth": 903.5978347634858
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 6,
+        "shots": 47,
+        "hits": 19,
+        "routes": 11,
+        "blocked": 14,
+        "shorelineGuards": 0,
+        "blockedKinds": {
+          "vehicle": 3
+        }
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 12,
+        "patrol": 83679,
+        "pursuits": 9595,
+        "disengages": 34,
+        "terrainAvoidance": 10307,
+        "acquisitions": 46,
+        "launches": 30,
+        "hits": 13,
+        "destroyed": 9,
+        "crashes": 1,
+        "respawned": 8,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 9089,
+        "failed": 0
+      }
+    }
+  ],
+  "errors": []
+}

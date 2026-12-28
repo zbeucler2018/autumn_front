@@ -1,0 +1,576 @@
+{
+  "url": "http://127.0.0.1:8789/",
+  "dynamic": true,
+  "controller": true,
+  "settled": {
+    "id": "v0",
+    "type": "jeep",
+    "x": -469.8088000135784,
+    "y": 16.09075795898854,
+    "z": -209.8042371583912,
+    "heading": 0.7773302836252642,
+    "pitch": -0.03171760211944009,
+    "roll": -0.0007894210841568972,
+    "speed": 0.406266313436902,
+    "grounded": true,
+    "wheels": [
+      {
+        "contact": true,
+        "compression": 0.008830498456954938,
+        "length": 0.47116950154304504,
+        "force": 1613.1724853515625,
+        "rotation": 0.9176306128501892,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.008829127550125104,
+        "length": 0.4711708724498749,
+        "force": 1612.903564453125,
+        "rotation": 0.9278756976127625,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.00883073687553404,
+        "length": 0.47116926312446594,
+        "force": 1613.099609375,
+        "rotation": 0.9176251888275146,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.008828948736190778,
+        "length": 0.4711710512638092,
+        "force": 1612.7716064453125,
+        "rotation": 0.9279170632362366,
+        "steering": 0
+      }
+    ],
+    "penetration": 0
+  },
+  "flat": {
+    "id": "v0",
+    "type": "jeep",
+    "x": -464.8385060499088,
+    "y": 15.94456840624013,
+    "z": -204.60276113705035,
+    "heading": 0.7675794634476532,
+    "pitch": 0.001040932007901725,
+    "roll": 0.007996630933645553,
+    "speed": 7.64279174771967,
+    "grounded": true,
+    "wheels": [
+      {
+        "contact": true,
+        "compression": 0.005364965200424177,
+        "length": 0.4746350347995758,
+        "force": 1477.24365234375,
+        "rotation": 21.9776554107666,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.0063418257236480535,
+        "length": 0.47365817427635193,
+        "force": 1333.0723876953125,
+        "rotation": 22.034276962280273,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.014719914197921735,
+        "length": 0.46528008580207825,
+        "force": 2660.41650390625,
+        "rotation": 21.972980499267578,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.013237606287002546,
+        "length": 0.46676239371299744,
+        "force": 2057.61181640625,
+        "rotation": 22.03075408935547,
+        "steering": 0
+      }
+    ],
+    "penetration": 0
+  },
+  "reverse": {
+    "id": "v0",
+    "type": "jeep",
+    "x": -461.412857710677,
+    "y": 15.944137838475937,
+    "z": -201.06768972636866,
+    "heading": 0.745396232479779,
+    "pitch": -0.0017288247986059638,
+    "roll": 0.0058492533463510524,
+    "speed": 0.15706393564363602,
+    "grounded": true,
+    "wheels": [
+      {
+        "contact": true,
+        "compression": 0.012444208860397321,
+        "length": 0.46755579113960266,
+        "force": 2109.057861328125,
+        "rotation": 36.40707015991211,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.012753437757492048,
+        "length": 0.46724656224250793,
+        "force": 2386.2958984375,
+        "rotation": 36.5706787109375,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.0049192416667938055,
+        "length": 0.4750807583332062,
+        "force": 841.2488403320312,
+        "rotation": 36.40188217163086,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.0052303779125213445,
+        "length": 0.47476962208747864,
+        "force": 1118.7569580078125,
+        "rotation": 36.566871643066406,
+        "steering": 0
+      }
+    ],
+    "penetration": 0
+  },
+  "braking": {
+    "id": "v0",
+    "type": "jeep",
+    "x": -461.3809831343501,
+    "y": 15.94390515099139,
+    "z": -201.0909000807713,
+    "heading": 0.7414969773412976,
+    "pitch": 0.000643092024483936,
+    "roll": 0.00606768867673877,
+    "speed": -0.000124566162775043,
+    "grounded": true,
+    "wheels": [
+      {
+        "contact": true,
+        "compression": 0.00882775664329527,
+        "length": 0.4711722433567047,
+        "force": 1613.083251953125,
+        "rotation": 36.40595626831055,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.008830915689468366,
+        "length": 0.4711690843105316,
+        "force": 1613.2503662109375,
+        "rotation": 36.58845901489258,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.008837829828262311,
+        "length": 0.47116217017173767,
+        "force": 1614.4315185546875,
+        "rotation": 36.400733947753906,
+        "steering": 0
+      },
+      {
+        "contact": true,
+        "compression": 0.008839200735092145,
+        "length": 0.47116079926490784,
+        "force": 1614.34521484375,
+        "rotation": 36.584617614746094,
+        "steering": 0
+      }
+    ],
+    "penetration": 0
+  },
+  "cardinal": [
+    {
+      "heading": 0,
+      "forward": 3.37366494892359,
+      "lateral": 0.014531035765458
+    },
+    {
+      "heading": 1.5707963267948966,
+      "forward": 3.686723056248752,
+      "lateral": 0.21682763547818218
+    },
+    {
+      "heading": 3.141592653589793,
+      "forward": 2.6593419523516104,
+      "lateral": 0.015032621400507325
+    },
+    {
+      "heading": 4.71238898038469,
+      "forward": 2.7200848724469893,
+      "lateral": 0.038721636362851586
+    }
+  ],
+  "turnTests": [
+    {
+      "heading": 0,
+      "turn": 1.4954385709173725,
+      "speed": 1.4460179508278863
+    },
+    {
+      "heading": 1.5707963267948966,
+      "turn": 1.4169568576395366,
+      "speed": 3.4235770484029016
+    },
+    {
+      "heading": 3.141592653589793,
+      "turn": 1.4652357363206505,
+      "speed": 2.645175362836881
+    },
+    {
+      "heading": 4.71238898038469,
+      "turn": 1.587264748470278,
+      "speed": 3.4768156523476863
+    }
+  ],
+  "stopping": [
+    {
+      "stepDt": 0.03333333333333333,
+      "elapsed": 5.133333333333325,
+      "distance": 44.98913648535178,
+      "deceleration": 3.8961038961039027
+    },
+    {
+      "stepDt": 0.016666666666666666,
+      "elapsed": 3.4666666666666592,
+      "distance": 33.866109950456114,
+      "deceleration": 5.769230769230782
+    },
+    {
+      "stepDt": 0.008333333333333333,
+      "elapsed": 1.9999999999999953,
+      "distance": 28.58145719153926,
+      "deceleration": 10.000000000000023
+    }
+  ],
+  "airborneSideSpeed": 7.976071882177171,
+  "obstacle": {
+    "start": {
+      "x": -461.3809831343501,
+      "z": -201.0909000807713
+    },
+    "after": {
+      "id": "v0",
+      "type": "jeep",
+      "x": -459.6594746347731,
+      "y": 15.942391001498596,
+      "z": -199.08991290748807,
+      "heading": 0.7423460841625087,
+      "pitch": -0.00032713248937956524,
+      "roll": 0.006623451969779977,
+      "speed": -0.05180062996724227,
+      "grounded": true,
+      "wheels": [
+        {
+          "contact": true,
+          "compression": 0.013260136842727643,
+          "length": 0.46673986315727234,
+          "force": 2344.69384765625,
+          "rotation": 44.692569732666016,
+          "steering": 0
+        },
+        {
+          "contact": true,
+          "compression": 0.014170836210250837,
+          "length": 0.46582916378974915,
+          "force": 2471.37109375,
+          "rotation": 44.99898910522461,
+          "steering": 0
+        },
+        {
+          "contact": true,
+          "compression": 0.01062662482261656,
+          "length": 0.4693733751773834,
+          "force": 1811.86767578125,
+          "rotation": 44.68629837036133,
+          "steering": 0
+        },
+        {
+          "contact": true,
+          "compression": 0.01153541684150694,
+          "length": 0.46846458315849304,
+          "force": 1938.27490234375,
+          "rotation": 44.9941291809082,
+          "steering": 0
+        }
+      ],
+      "penetration": 0
+    },
+    "blocked": true
+  },
+  "rollover": {
+    "before": {
+      "id": "v0",
+      "type": "jeep",
+      "x": -459.69461136672265,
+      "y": 17.7107450624726,
+      "z": -199.12435905215173,
+      "heading": -0.015559308254220826,
+      "pitch": 0.002759078742951274,
+      "roll": 3.134833803827362,
+      "speed": -1.7455895808848064e-7,
+      "grounded": false,
+      "wheels": [
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.697906494140625,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 45.00196838378906,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.69162368774414,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.99709701538086,
+          "steering": 0
+        }
+      ],
+      "penetration": 0
+    },
+    "after": {
+      "id": "v0",
+      "type": "jeep",
+      "x": -459.69461136672265,
+      "y": 17.7107450624726,
+      "z": -199.12435905215173,
+      "heading": -0.015559308254220826,
+      "pitch": 0.002759078742951274,
+      "roll": 3.134833803827362,
+      "speed": -1.7455895808848064e-7,
+      "grounded": false,
+      "wheels": [
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.697906494140625,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 45.00196838378906,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.69162368774414,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.99709701538086,
+          "steering": 0
+        }
+      ],
+      "penetration": 0
+    },
+    "recovered": {
+      "x": -459.69024658203125,
+      "y": 16.09215316772461,
+      "z": -199.12249755859375,
+      "heading": -0.015559312158053873,
+      "pitch": 0,
+      "roll": 0,
+      "bodyY": 16.74215316772461,
+      "rotation": {
+        "x": 0,
+        "y": -0.007779576815664768,
+        "z": 0,
+        "w": 0.9999698400497437
+      },
+      "linvel": {
+        "x": 0,
+        "y": 1.5,
+        "z": 0
+      },
+      "angvel": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "grounded": false,
+      "wheels": [
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.697906494140625,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 45.00196838378906,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.69162368774414,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 1.0728836041806744e-8,
+          "length": 0.47999998927116394,
+          "force": 0,
+          "rotation": 44.99709701538086,
+          "steering": 0
+        }
+      ]
+    }
+  },
+  "checks": {
+    "grounded": true,
+    "moved": true,
+    "reversed": true,
+    "braked": true,
+    "contacts": true,
+    "suspensionFinite": true,
+    "suspensionBounded": true,
+    "cardinalAcceleration": true,
+    "steerAllHeadings": true,
+    "reasonableBraking": true,
+    "noAirborneTireDamping": true,
+    "noPenetration": true,
+    "recovered": true,
+    "brakingStepBounded": true,
+    "tankGroundContact": true
+  },
+  "tank": {
+    "start": {
+      "heading": 0.7799839913715216,
+      "x": -422.07507473913466,
+      "z": -185.9235254669534
+    },
+    "after": {
+      "id": "v1",
+      "type": "tank",
+      "x": -422.9723063296358,
+      "y": 16.562293503996823,
+      "z": -185.07410909634413,
+      "heading": 2.739086969812258,
+      "pitch": 0.0037295465246335348,
+      "roll": -0.032817349306218074,
+      "speed": 0.6208118008188956,
+      "grounded": true,
+      "wheels": [
+        {
+          "contact": true,
+          "compression": 0.016620392799377437,
+          "length": 0.6033796072006226,
+          "force": 7444.1064453125,
+          "rotation": 1.7938714027404785,
+          "steering": 0
+        },
+        {
+          "contact": false,
+          "compression": 0,
+          "length": 0.6200000047683716,
+          "force": 0,
+          "rotation": -8.187857627868652,
+          "steering": 0
+        },
+        {
+          "contact": true,
+          "compression": 0.0009890747070312456,
+          "length": 0.6190109252929688,
+          "force": 527.4778442382812,
+          "rotation": 7.689662456512451,
+          "steering": 0
+        },
+        {
+          "contact": true,
+          "compression": 0.06919073581695556,
+          "length": 0.5508092641830444,
+          "force": 25589.46484375,
+          "rotation": -5.356082916259766,
+          "steering": 0
+        }
+      ],
+      "penetration": 0
+    },
+    "pivotTurn": true,
+    "native": true
+  },
+  "isolatedStopping": [
+    {
+      "stepDt": 0.03333333333333333,
+      "elapsed": 9.999999999999975,
+      "distance": 42.864471435546875,
+      "initialSpeed": 20,
+      "finalSpeed": 0.02992170676589012,
+      "timeToStop": 4.999999999999992,
+      "deceleration": 4.000000000000006,
+      "contacts": 4
+    },
+    {
+      "stepDt": 0.016666666666666666,
+      "elapsed": 10.000000000000076,
+      "distance": 25.833555221557617,
+      "initialSpeed": 20,
+      "finalSpeed": 1.9887858027090033e-9,
+      "timeToStop": 2.749999999999995,
+      "deceleration": 7.272727272727286,
+      "contacts": 4
+    },
+    {
+      "stepDt": 0.008333333333333333,
+      "elapsed": 10.000000000000073,
+      "distance": 25.859085083007812,
+      "initialSpeed": 20,
+      "finalSpeed": 3.452482300048132e-9,
+      "timeToStop": 2.7416666666666596,
+      "deceleration": 7.294832826747739,
+      "contacts": 4
+    }
+  ],
+  "discoverable": true,
+  "errors": [],
+  "pass": true
+}

@@ -1,9 +1,51 @@
 {
   "scene": "close",
+  "source": {
+    "commit": "274fee0895c93696d0de15e1bd7897b7f3af9f29",
+    "physicsSHA256": "b33b93b86ea4203b52aa84b26ea07aad7813898636fca337e60231c39f761bcd",
+    "endpoint": "http://127.0.0.1:8789",
+    "servedBuild": {
+      "name": "Autumn Front",
+      "version": "0.3.1-dev.20261228",
+      "built": "2026-12-28T21:20:19.381Z",
+      "commit": "274fee0895c93696d0de15e1bd7897b7f3af9f29"
+    }
+  },
+  "state": {
+    "alive": false,
+    "health": 0,
+    "position": [
+      -341.3420419507509,
+      18.24387913798273,
+      163.43693311621269
+    ],
+    "buildings": [],
+    "destroyedParts": 0,
+    "elapsed": 8.666666666666677,
+    "tickets": [
+      360,
+      360
+    ],
+    "objectives": [
+      {
+        "id": "orchard",
+        "owner": 0
+      },
+      {
+        "id": "crossroads",
+        "owner": -1
+      },
+      {
+        "id": "harbour",
+        "owner": 1
+      }
+    ],
+    "activeCombatants": 3
+  },
   "recording": {
-    "frames": 482,
-    "peak": 0.37000012397766113,
-    "rms": 0.016704177586265315,
+    "frames": 489,
+    "peak": 0.39954954385757446,
+    "rms": 0.020034006853987898,
     "audioTracks": 1,
     "method": "Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs"
   },

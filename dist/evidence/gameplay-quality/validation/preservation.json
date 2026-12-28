@@ -43,8 +43,9 @@
     },
     {
       "path": "dist/vehicles.js",
-      "unchanged": true,
-      "sha256": "a4ad3acd5a045de823d85207f866d5749bac0dfa164168c86a32cd60665d6ac9"
+      "unchanged": false,
+      "sha256": "7a5b93a77553d77968421dab48ce4514e6284e4d6227f6ca85ab435cb637ddff",
+      "note": "Only ground vehicle respawn now inherits terrain attitude; flight implementation is verified separately below."
     },
     {
       "path": "dist/battle-render.js",
@@ -60,6 +61,14 @@
       "path": "dist/viewmodel-assets.js",
       "unchanged": true,
       "sha256": "cfbf7b7d1ff8cd31b405c093c6f11cdbedcf34c4943bb8899fde311dfeaa59f0"
+    }
+  ],
+  "functions": [
+    {
+      "path": "dist/vehicles.js",
+      "name": "flyVehicle",
+      "unchanged": true,
+      "sha256": "89e746071e5df7c78aa21b2c6b3477526d9b4a8655b15bc6eb325075435006a5"
     }
   ]
 }
