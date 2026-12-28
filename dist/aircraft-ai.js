@@ -54,6 +54,7 @@
     launches: 0,
     hits: 0,
     destroyed: 0,
+    crashes: 0,
     respawned: 0,
     missingMissileHook: 0
   };
@@ -300,6 +301,7 @@
   }
 
   function reattach(v, G) {
+    const fresh = v.aiRespawnPending || !v.alive;
     // A destroyed aircraft's pilot is respawned by the normal soldier roster.
     // Release that live, vehicle-less roster slot before selecting a replacement;
     // otherwise the generic respawn path leaves an aircraft permanently empty.
@@ -309,8 +311,7 @@
         p.availability = 'reserve';
       }
     }
-    if (v.pilot && v.pilot.vehicle !== v) {
-      v.pilot.vehicle = null;
+    if (v.pilot && !v.pilot.vehicle && !v.pilot.vehicleAssignment) {
       v.pilot.aircraft = false;
       v.pilot.availability = 'reserve';
     }
@@ -323,16 +324,23 @@
     v.pilot.vehicle = v;
     v.pilot.availability = 'assigned';
     v.ai = { patrolPhase: (v.ai?.patrolPhase || 0) + .37, target: null, seenAt: 0, lastSeen: 0, nextMissile: G.time + 1.5, ammo: 4 };
+    if (fresh) {
     v.speed = 155; v.throttle = .78; v.pitch = 0; v.roll = 0; v.burn = false;
     v.health = v.maxHealth; v.alive = true; v.y = Math.max(terrainFloor(v.x, v.z, G) + 220, v.y || 0);
     v.slots = [0, 0, 0, 0]; v.ammo = 4;
     stats.respawned++;
+    v.aiRespawnPending = false;
+    v.aiDeathCounted = false;
+    root.AFPhysics?.setPosition?.(v.id, [v.x, v.y, v.z]);
+    }
     return true;
   }
 
   function updateOne(v, dt, G) {
     if (v.type !== 'jet' || v === G.vehicle || !v.aiControlled) return;
     if (!v.alive) {
+      v.aiRespawnPending = true;
+      if(!v.aiDeathCounted){stats.destroyed++;v.aiDeathCounted=true;}
       if (G.time >= (v.respawnAt || Infinity)) reattach(v, G);
       return;
     }
@@ -354,7 +362,7 @@
     }
     if (!a.target) { a.mode = 'patrol'; a.patrolPhase += dt * .055; stats.patrol++; }
     const moved = move(v, dt, G);
-    if (!moved) { stats.destroyed++; return; }
+    if (!moved) { stats.crashes++; if(!v.aiDeathCounted){stats.destroyed++;v.aiDeathCounted=true;} return; }
     const pilot = v.pilot;
     if (pilot?.alive) {
       pilot.x = v.x; pilot.y = v.y + (v.seat || 0); pilot.z = v.z;

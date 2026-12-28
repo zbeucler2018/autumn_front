@@ -75,7 +75,7 @@ and no browser errors. The browser test records both natural Conquest startup
 and an explicitly arranged 360m opposing pair. The arrangement makes the
 missile and respawn assertions reproducible; it does not inject shots or call
 damage directly. The curated capture is
-`dist/media/autonomous-dogfight-respawn.webm`; the JSON and PNG are ignored
+`dist/media/autonomous-dogfight-spectator.webm`; the JSON and PNG are ignored
 runtime artifacts.
 
 The dedicated spectator capture is `dist/media/autonomous-dogfight-spectator.webm`,
@@ -94,3 +94,5 @@ Kestrel roster uses the existing vehicle shape and render path. The controller
 also does not infer targets from
 the global player position; aircraft must pass the range, FOV and physics LOS
 checks. No music or new external assets are included.
+
+Root review: the original stationary infantry recording was removed from the final build because it did not visibly demonstrate aircraft combat. The replacement spectator recording is explicitly labeled, hides the infantry viewmodel and restores the normal camera before player deployment.
