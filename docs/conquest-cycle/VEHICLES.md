@@ -21,7 +21,8 @@ central objective within 60 simulated seconds. The jeep then held near the
 objective as intended; the tank slowed during an approach and recovered. The
 new browser check records actual player jeep/tank travel, symmetric AI vehicle
 occupancy, boat exclusion, 30 seconds of natural ground movement, and recovery
-against a real map rock collider placed on terrain. It writes
+against a real map rock collider placed on terrain. A separate shoreline fixture
+activates the water-height guard before a jeep reaches lake depth. It writes
 `artifacts/conquest-cycle/vehicles.json` and a headed Chromium WebM under the
 same directory. The existing overnight jeep comparison remains the before
 reference; this cycle capture is the after evidence.

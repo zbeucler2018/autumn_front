@@ -4,7 +4,7 @@
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const crew=root.AFCrewReservations;
-let graph=[];const stats={assigned:0,shots:0,hits:0,routes:0,blocked:0,blockedKinds:{}};
+let graph=[];const stats={assigned:0,shots:0,hits:0,routes:0,blocked:0,shorelineGuards:0,blockedKinds:{}};
 function buildGraph(){graph=[];for(const road of AFMap.roads){let last=-1;for(const p of road.points){let i=graph.findIndex(n=>Math.hypot(n.x-p[0],n.z-p[1])<2);if(i<0){i=graph.length;graph.push({x:p[0],z:p[1],edges:[]});}if(last>=0){if(!graph[last].edges.includes(i))graph[last].edges.push(i);if(!graph[i].edges.includes(last))graph[i].edges.push(last);}last=i;}}}
 function route(v,goal){const nearest=p=>graph.reduce((best,n,i)=>distance(n,p)<distance(graph[best],p)?i:best,0);let a=nearest(v),b=nearest(goal),cost=graph.map(()=>Infinity),prev=[],open=new Set(graph.map((_,i)=>i));cost[a]=0;while(open.size){let i=[...open].reduce((a,b)=>cost[a]<cost[b]?a:b);open.delete(i);if(i===b||!Number.isFinite(cost[i]))break;for(const j of graph[i].edges){let d=cost[i]+distance(graph[i],graph[j]);if(d<cost[j]){cost[j]=d;prev[j]=i;}}}let path=[];if(Number.isFinite(cost[b]))for(let i=b;i!==undefined;i=prev[i]){path.unshift({x:graph[i].x,z:graph[i].z});if(i===a)break;}if(!path.length)path=[{x:goal.x,z:goal.z}];if(distance(path.at(-1),goal)>12)path.push({x:goal.x,z:goal.z});stats.routes++;return path;}
 // Ground AI uses the two vehicle types with the shared dynamic chassis. Boats
@@ -52,8 +52,10 @@ if((v.type==='jeep'||v.type==='tank')&&AFPhysics.actors.get(v.id)?.dynamic){
   if(blocked){a.blockedKind=probe.kind;a.blockedId=probe.id;a.lastBlockedKind=probe.kind;if(!a.blockedSeen){stats.blockedKinds[probe.kind]=(stats.blockedKinds[probe.kind]||0)+1;a.blockedSeen=true;}if(!a.blockedSince)a.blockedSince=G.time;}
   else {a.blockedSince=0;a.blockedSeen=false;a.blockedKind=null;a.blockedId=null;}
  }
+ const shoreline=ahead<-.7;
+ if(shoreline&&!a.shorelineGuard){stats.shorelineGuards++;a.shorelineGuard=true;}else if(!shoreline)a.shorelineGuard=false;
  const persistent=blocked&&G.time-a.blockedSince>.7;
- if(!reverse&&(a.stuck>2.5||ahead<-.7||persistent)){a.reverse=G.time+1.4;a.stuck=0;a.escapeSide=(a.escapeSide||1)*-1;a.recoveryCount=(a.recoveryCount||0)+1;stats.blocked++;}
+ if(!reverse&&((a.stuck>2.5)||shoreline||persistent)){a.reverse=G.time+1.4;a.stuck=0;a.escapeSide=(a.escapeSide||1)*-1;a.recoveryCount=(a.recoveryCount||0)+1;stats.blocked++;}
  const escaping=a.reverse>G.time;if(escaping)desired=-4;
  const speed=Number(v.speed)||0,steering=escaping?(a.escapeSide||1)*.8:Math.max(-1,Math.min(1,error*1.35));
  const throttle=Math.abs(desired)<.5?0:Math.max(-1,Math.min(1,(desired-speed)*.35+Math.sign(desired)*.16));
@@ -67,5 +69,5 @@ const pose=v.type==='tank'||v.type==='jeep'?groundVehiclePose(v.type,nx,nz,v.hea
 if(result){const travel=Math.hypot(result.x-v.x,result.z-v.z);v.x=result.x;v.y=result.y-v.half[1];v.z=result.z;if(result.hit){v.speed*=.4;stats.blocked++;}a.stuck=travel<.002&&desired>1?a.stuck+dt:0;if(a.stuck>1.5){a.reverse=G.time+1.3;a.repath=G.time+1.5;a.path=[];a.stuck=0;v.heading+=.35;}}
 if(v.type==='tank'||v.type==='jeep'){const pose=groundVehiclePose(v.type,v.x,v.z,v.heading);v.pitch+=(pose.pitch-v.pitch)*(1-Math.exp(-dt*10));v.roll+=(pose.roll-v.roll)*(1-Math.exp(-dt*10));}else if(v.type!=='boat'){let f=ground(v.x+Math.sin(v.heading)*2,v.z+Math.cos(v.heading)*2),b=ground(v.x-Math.sin(v.heading)*2,v.z-Math.cos(v.heading)*2);v.pitch+=(Math.max(-.35,Math.min(.35,Math.atan2(f-b,4)))-v.pitch)*dt*6;}
 }
-root.AFVehicleAI={stats,init(G){buildGraph();for(const k of ['assigned','shots','hits','routes','blocked'])stats[k]=0;stats.blockedKinds={};for(const v of G.vehicles)assign(v,G);},update(dt,G){for(const v of G.vehicles){if(!eligible(v))continue;if(!v.alive){releaseCrew(v);continue;}if(v===G.vehicle){releaseCrew(v);continue;}if(!v.occupant){assign(v,G);continue;}if(v.occupant.player||!v.occupant.alive)continue;const a=v.ai;if(!a)continue;if(G.time>=a.think){a.think=G.time+.55;a.target=acquire(v,G);}move(v,dt,G);shoot(v,G);sync(v);}}};
+root.AFVehicleAI={stats,init(G){buildGraph();for(const k of ['assigned','shots','hits','routes','blocked','shorelineGuards'])stats[k]=0;stats.blockedKinds={};for(const v of G.vehicles)assign(v,G);},update(dt,G){for(const v of G.vehicles){if(!eligible(v))continue;if(!v.alive){releaseCrew(v);continue;}if(v===G.vehicle){releaseCrew(v);continue;}if(!v.occupant){assign(v,G);continue;}if(v.occupant.player||!v.occupant.alive)continue;const a=v.ai;if(!a)continue;if(G.time>=a.think){a.think=G.time+.55;a.target=acquire(v,G);}move(v,dt,G);shoot(v,G);sync(v);}}};
 })(globalThis);
