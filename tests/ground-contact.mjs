@@ -5,7 +5,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const URL = process.env.AF_URL || 'http://127.0.0.1:8787';
+const URL = process.env.AF_URL || (process.env.AF_URL||'http://127.0.0.1:8787');
 const browser = await chromium.launch({
   headless: true,
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist']

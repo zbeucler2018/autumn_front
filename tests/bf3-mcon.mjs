@@ -8,7 +8,7 @@ const button=async(i,value)=>page.evaluate(({i,value})=>Object.assign(testPad.bu
 const press=async(i,ms=180)=>{await button(i,1);await page.waitForTimeout(ms);await button(i,0);await page.waitForTimeout(160)};
 const check=async(name,fn)=>{const pass=await page.evaluate(fn);checks.push({name,pass});if(!pass)throw Error(name)};
 try{
- await page.goto('http://127.0.0.1:8787');await page.waitForFunction(()=>AFGame?.ready,{timeout:90000});await press(8);for(let i=0;i<20&&await page.evaluate(()=>AFInput.menuFocus?.id!=='gameMode');i++)await press(12);await press(15);await press(9);
+ await page.goto((process.env.AF_URL||'http://127.0.0.1:8787'));await page.waitForFunction(()=>AFGame?.ready,{timeout:90000});await press(8);for(let i=0;i<20&&await page.evaluate(()=>AFInput.menuFocus?.id!=='gameMode');i++)await press(12);await press(15);await press(9);
  await check('MCON sandbox deployment and dual button labels',()=>AFGame.mode==='play'&&AFGame.gameMode==='sandbox'&&AFInput.label('rb')==='RB/R1');
  await press(7);await check('R2 does not fire infantry weapon',()=>AFGame.player.ammo===30);
  await press(5,320);await check('R1 fires infantry weapon',()=>AFGame.player.ammo<30);

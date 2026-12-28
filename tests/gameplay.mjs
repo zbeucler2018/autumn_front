@@ -2,12 +2,12 @@
 import {chromium} from 'playwright';
 import {writeFile,mkdir} from 'node:fs/promises';
 await mkdir('artifacts/webgl',{recursive:true});
-const browser=await chromium.launch({headless:process.env.QA_HEADLESS==='1',args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+const browser=await chromium.launch({headless:process.env.QA_HEADLESS==='1',args:['--no-sandbox','--use-gl=angle',...(process.env.QA_SOFTWARE_RENDERING==='1'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:['--use-angle=gl']),'--ignore-gpu-blocklist','--disable-dev-shm-usage']});
 const page=await browser.newPage({viewport:{width:1280,height:800}}),results=[],errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});
 const record=(name,pass,data)=>{results.push({name,pass,...data});console.log(JSON.stringify(results.at(-1)));};
 const key=async(k,ms)=>{await page.keyboard.down(k);await page.waitForTimeout(ms);await page.keyboard.up(k);};
 try{
-await page.goto('http://127.0.0.1:8787/');await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});await page.bringToFront();await page.click('#deployInfantry');await page.waitForTimeout(1200);
+await page.goto((process.env.AF_URL||'http://127.0.0.1:8787/'));await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});await page.bringToFront();await page.click('#deployInfantry');await page.waitForTimeout(1200);
 record('startup',true,{graphics:await page.evaluate(()=>{let g=document.querySelector('#world').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e.UNMASKED_RENDERER_WEBGL);})});
 await page.evaluate(()=>{AFDebug.teleport(-450,25);AFGame.player.heading=0;});
 let start=await page.evaluate(()=>({x:AFGame.player.x,y:AFGame.player.y,z:AFGame.player.z}));await key('w',1400);let motion=await page.evaluate(s=>({distance:Math.hypot(AFGame.player.x-s.x,AFGame.player.z-s.z),grounded:AFGame.player.grounded,clearance:AFGame.player.y-AFDebug.ground(AFGame.player.x,AFGame.player.z)}),start);record('normal keyboard infantry movement/grounding',motion.distance>3&&motion.grounded,motion);

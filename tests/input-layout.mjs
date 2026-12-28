@@ -3,7 +3,7 @@
 import { chromium } from 'playwright'
 import { mkdir, writeFile } from 'node:fs/promises'
 
-const URL = 'http://127.0.0.1:8787/'
+const URL = (process.env.AF_URL||'http://127.0.0.1:8787/')
 const browser = await chromium.launch({ headless: false, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] })
 await mkdir('artifacts/webgl', { recursive: true })
 const results = [], errors = []

@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});
 const p=await browser.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
-await p.goto('http://127.0.0.1:8787');await p.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
+await p.goto((process.env.AF_URL||'http://127.0.0.1:8787'));await p.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
 const cases=[];
 for(const blocked of [false,true])cases.push(await p.evaluate(blocked=>{
  AFGame.gameMode='conquest';setupMatch(16);deploy();AFGame.mode='pause';AFInput.clear();
