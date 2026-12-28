@@ -15,6 +15,7 @@ Renderer.prototype.setupFX=function(program,buffer){
  this.pool=new Float32Array(9*6*5200)
  this.fxVA=buffer(this.pool,[3,2,4]);this.stream=gl.getParameter(gl.ARRAY_BUFFER_BINDING)
 }
+globalThis.AFWeaponProjectiles={launchMissile(request){return globalThis.AFEffects?.launchMissile(request)??false}}
 Renderer.prototype.renderFX=function(s,cam,fx,use){
  let gl=this.gl,V=this.pool,k=0
  gl.bindVertexArray(this.fxVA.id);gl.bindBuffer(gl.ARRAY_BUFFER,this.stream)
@@ -121,6 +122,7 @@ Renderer.prototype.renderFX=function(s,cam,fx,use){
 class Effects{
  constructor(){
  this.shots=[];this.dust=[];this.trails=[[],[]];this.blast=[];this.targets=[];this.last=-10
+ globalThis.AFEffects=this
  }
  puff(p,vel,r,life,c,grow=1,alpha=1,gravity=0,stretch=1){
  if(this.dust.length<(c===0xffe8d1?620:1120))this.dust.push({p,vel,r,t:0,life,c,grow,alpha,gravity,stretch})
@@ -160,6 +162,11 @@ class Effects{
  let p=local(s.o,s.m,aircraft.mounts[i]),d=s.m[2].slice(),target=lockOn()
  this.shots.push({p,dir:d,t:0,target,slot:i,bank:s.roll,initial:s.speed,source:globalThis.AFGame?combatSource(AFGame.vehicle||AFGame.player):null});sound.effect('launch')
  }
+ launchMissile(request){
+  if(!request?.target?.alive||!Array.isArray(request.origin)||!Array.isArray(request.direction))return false
+  this.shots.push({p:request.origin.slice(),dir:unit(request.direction),t:0,target:request.target,slot:-1,bank:0,initial:request.speed||520,source:request.source||null,damage:request.damage||0,blastRadius:request.blastRadius||0,ttl:request.ttl||14,team:request.team,aircraft:true})
+  sound.effect('launch');return true
+ }
  update(dt){
  let t=s.time
  for(let i=0;i<4;i++)if(s.slots[i]>0&&(s.slots[i]-=dt)<=0){s.ammo++;sound.effect('reload')}
@@ -181,7 +188,7 @@ class Effects{
  for(let i=this.shots.length-1;i>=0;i--){
  let m=this.shots[i];m.t+=dt
  if(m.t<.14){m.dir[1]-=.4*dt;m.dir=unit(m.dir)}
- else if(m.target){m.dir=unit(vMix(m.dir,unit(add(m.target.o,m.p,-1)),1-Math.exp(-6*dt)))}
+ else if(m.target){let q=m.target.o||[m.target.x,m.target.y,m.target.z];m.dir=unit(vMix(m.dir,unit(add(q,m.p,-1)),1-Math.exp(-6*dt)))}
  else {m.dir[1]-=(.28+Math.max(0,m.dir[1]))*dt;m.dir=unit(m.dir)}
  let v=Math.min(590,m.initial+6+600*Math.max(0,m.t-.1)),old=m.p
  m.p=add(m.p,m.dir,v*dt)
@@ -192,9 +199,12 @@ class Effects{
  let [x,y,z]=m.p
  let query=globalThis.AFGame&&AFPhysics.ready?AFPhysics.sweepSphere(old,add(m.p,old,-1),.22,[m.source?.id,m.source?.creditActor?.id]):null;
  if(query){x=query.point.x;y=query.point.y;z=query.point.z;m.p=[x,y,z];}
- if(query||y<=Math.max(0,ground(x,z))+1||m.target&&Math.hypot(...add(m.p,m.target.o,-1))<12){
+ let targetPoint=m.target?.o||[m.target?.x,m.target?.y,m.target?.z],targetHit=!!(m.damage&&m.target?.alive&&targetPoint&&Math.hypot(...add(m.p,targetPoint,-1))<12)
+ if(query?.entity===m.target)targetHit=true
+ if(query||y<=Math.max(0,ground(x,z))+1||targetHit){
+ if(targetHit&&typeof damageEntity==='function')damageEntity(m.target,m.damage,m.source)
  this.impact(x,z,m.source,y);this.shots.splice(i,1)
- }else if(m.t>14)this.shots.splice(i,1)
+ }else if(m.t>(m.ttl||14))this.shots.splice(i,1)
  }
  }
 }

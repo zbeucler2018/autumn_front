@@ -1,9 +1,10 @@
 /*
  * Autonomous aircraft course.
  *
- * This module never reads AFInput and never changes flyVehicle.  The player
- * aircraft therefore remains on the approved flight path.  Root integration
- * should call AFAircraftAI.init(G) after createVehicles and
+ * This module never reads AFInput. It supplies explicit controls to the
+ * established flyVehicle implementation, leaving the player input path and
+ * equations unchanged. Root integration should call AFAircraftAI.init(G)
+ * after AFVehicleAI.init and
  * AFAircraftAI.update(dt, G) after updateVehicles.
  */
 (function (root) {
@@ -204,68 +205,46 @@
     return desiredPitch;
   }
 
-  function steer(v, dt, G) {
+  function controlsFor(v, dt, G) {
     const p = aimPoint(v, G);
     const dx = p.x - v.x, dz = p.z - v.z, flatRange = Math.hypot(dx, dz) || 1;
     const desiredHeading = Math.atan2(dx, dz);
     const headingError = angle(desiredHeading - v.heading);
     const desiredBank = clamp(headingError * 1.35, -.72, .72);
-    v.roll = mix(v.roll || 0, desiredBank, 1 - Math.exp(-dt * 3.6));
-    v.heading += Math.sin(v.roll) * 9.81 / Math.max(75, v.speed || 0) * 3.8 * dt;
     let desiredPitch = clamp(Math.atan2(p.y - v.y, flatRange) * 1.4, -.42, .52);
     desiredPitch = avoidTerrain(v, desiredPitch, dt, G);
-    desiredPitch = clamp(desiredPitch, -.62, .68);
-    v.pitch = mix(v.pitch || 0, desiredPitch, 1 - Math.exp(-dt * 2.8));
-
     const boost = !!(v.ai.target && flat(v, v.ai.target) > 650 && Math.abs(headingError) < .4);
     const targetThrottle = boost ? .92 : .75;
-    v.throttle = mix(v.throttle || .75, targetThrottle, 1 - Math.exp(-dt * 1.8));
-    v.burn = boost;
-    const airspeed = Math.max(0, v.speed || 0);
-    const force = (v.burn ? 38 : 5 + v.throttle * 25) - airspeed * airspeed * .00048 - 9.81 * Math.sin(v.pitch);
-    v.speed = clamp(airspeed + force * dt, 0, 360);
-    const f = forward(v);
-    const next = { x: v.x + f[0] * v.speed * dt, y: v.y + f[1] * v.speed * dt, z: v.z + f[2] * v.speed * dt };
-    next.y = clamp(next.y, terrainFloor(next.x, next.z, G) + 2.5, 4000);
-    return next;
+    const lift = clamp(((v.speed || 0) - 45) / 65, 0, 1);
+    const pitchInput = clamp((desiredPitch - (v.pitch || 0)) / Math.max(dt * .65 * Math.max(.2, lift), .01), -1, 1);
+    return {
+      pad: { x: clamp(desiredBank / 1.15, -1, 1), y: pitchInput, lookX: 0, lookY: clamp((targetThrottle - (v.throttle || 0)) / Math.max(dt * .4, .01), -1, 1) },
+      touch: { x: 0, y: 0 }, mx: 0, my: 0,
+      down: key => key === 'ShiftLeft' ? boost : false
+    };
   }
 
   function move(v, dt, G) {
-    const next = steer(v, dt, G);
-    const delta = [next.x - v.x, next.y - v.y, next.z - v.z];
-    const collision = root.AFPhysics?.sweepSphere?.([v.x, v.y, v.z], delta, 1.5, v.id);
-    if (collision && collision.kind !== 'terrain') {
-      if (typeof root.damageEntity === 'function') root.damageEntity(v, 10000, null);
-      return false;
-    }
-    const floor = terrainFloor(next.x, next.z, G);
-    if (next.y < floor + 1.5) {
-      if (typeof root.damageEntity === 'function') root.damageEntity(v, 10000, null);
-      return false;
-    }
-    Object.assign(v, next);
-    if (typeof root.AFPhysics?.setPosition === 'function') root.AFPhysics.setPosition(v.id, [v.x, v.y, v.z]);
-    v.o = [v.x, v.y, v.z];
-    return true;
+    const flight = typeof root.flyVehicle === 'function' ? root.flyVehicle : (typeof flyVehicle === 'function' ? flyVehicle : null);
+    if (!flight) return false;
+    const aliveBefore = v.alive;
+    flight(v, dt, controlsFor(v, dt, G));
+    return aliveBefore && v.alive;
   }
 
   function createPilot(v, G) {
-    const pilot = {
-      id: `${v.id}-pilot`,
-      type: 'soldier',
-      team: v.team,
-      player: false,
-      alive: true,
-      vehicle: v,
-      aircraft: true,
-      roster: true,
-      kills: 0,
-      availability: 'assigned'
-    };
+    const pilot = (G.entities || []).find(e => e.type === 'soldier' && e.alive && !e.player && !e.vehicle && !e.vehicleAssignment && !e.aircraft && e.team === v.team);
+    if (!pilot) return null;
     v.occupant = pilot;
     v.pilot = pilot;
+    pilot.vehicle = v;
+    pilot.aircraft = true;
+    pilot.roster = true;
+    pilot.availability = 'assigned';
+    root.AFPhysics?.setEnabled?.(pilot.id, false);
     (G.aircraftPilots || (G.aircraftPilots = [])).push(pilot);
     stats.assigned++;
+    return pilot;
   }
 
   function aircraftSpawn(G, q, index) {
@@ -279,7 +258,11 @@
     v.y = Math.max(terrainFloor(v.x, v.z, G) + 220, q.y || 0);
     if (typeof root.AFPhysics?.createVehicle === 'function') root.AFPhysics.createVehicle(v.id, [v.x, v.y + spec.half[1], v.z], spec.half, v);
     G.vehicles.push(v);
-    createPilot(v, G);
+    if (!createPilot(v, G)) {
+      G.vehicles.pop();
+      root.AFPhysics?.remove?.(v.id);
+      return null;
+    }
     stats.spawned++;
     return v;
   }
@@ -305,16 +288,25 @@
   }
 
   function reattach(v, G) {
-    if (!v.pilot) createPilot(v, G);
+    if (v.pilot && v.pilot.vehicle !== v) {
+      v.pilot.vehicle = null;
+      v.pilot.aircraft = false;
+      v.pilot.availability = 'reserve';
+    }
+    if (!v.pilot?.alive || v.pilot.vehicle !== v) {
+      v.pilot = null;
+      v.occupant = null;
+      if (!createPilot(v, G)) return false;
+    }
     v.occupant = v.pilot;
     v.pilot.vehicle = v;
-    v.pilot.alive = true;
     v.pilot.availability = 'assigned';
     v.ai = { patrolPhase: (v.ai?.patrolPhase || 0) + .37, target: null, seenAt: 0, lastSeen: 0, nextMissile: G.time + 1.5, ammo: 4 };
     v.speed = 155; v.throttle = .78; v.pitch = 0; v.roll = 0; v.burn = false;
     v.health = v.maxHealth; v.alive = true; v.y = Math.max(terrainFloor(v.x, v.z, G) + 220, v.y || 0);
     v.slots = [0, 0, 0, 0]; v.ammo = 4;
     stats.respawned++;
+    return true;
   }
 
   function updateOne(v, dt, G) {
@@ -323,10 +315,11 @@
       if (G.time >= (v.respawnAt || Infinity)) reattach(v, G);
       return;
     }
-    if (!v.occupant || !v.pilot?.alive) reattach(v, G);
+    if (!v.occupant || !v.pilot?.alive) if (!reattach(v, G)) return;
     const a = v.ai;
     for (let i = 0; i < v.slots.length; i++) if (v.slots[i] > 0) v.slots[i] = Math.max(0, v.slots[i] - dt);
     const seen = targetFor(v, G);
+    a.currentVisible = !!seen;
     if (seen) {
       if (a.target !== seen) { a.target = seen; a.seenAt = G.time; stats.acquisitions++; }
       a.lastSeen = G.time;
@@ -338,7 +331,7 @@
     if (!a.target) { a.mode = 'patrol'; a.patrolPhase += dt * .055; stats.patrol++; }
     const moved = move(v, dt, G);
     if (!moved) { stats.destroyed++; return; }
-    if (a.target && G.time - a.seenAt >= CFG.lockTime && flat(v, a.target) <= CFG.lockRange && launchMissile(v, a.target, G)) {
+    if (a.currentVisible && a.target && G.time - a.seenAt >= CFG.lockTime && flat(v, a.target) <= CFG.lockRange && launchMissile(v, a.target, G)) {
       a.seenAt = G.time + .35;
     }
   }
