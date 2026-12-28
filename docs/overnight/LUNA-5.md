@@ -95,6 +95,16 @@ These are browser and controlled event captures. They demonstrate the actual
 runtime graph and routing behavior; they are not a claim of physical-speaker
 or mobile-device validation.
 
+For synchronized audiovisual review, `tests/combat-audio-capture.mjs` records
+10 seconds of the live `world` and `glass` canvases composited into a 1280×720
+canvas, with the actual `sound.master` stream attached as the WebM audio
+track. Against `http://127.0.0.1:8788`, the latest capture is
+[`combat-audio-capture.webm`](../../dist/media/combat-audio-capture.webm),
+2,099,018 bytes with one audio track. Its four on-screen labels mark normal
+close rifle fire, a distant weapon report, inside-building fire, and nearby
+vehicle destruction in sequence. This is a controlled integration capture,
+not unscripted match footage.
+
 ## Coordination notes
 
 The aircraft sound source (`dist/audio.js`), visual effects implementation
