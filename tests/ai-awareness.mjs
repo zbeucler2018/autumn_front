@@ -29,7 +29,7 @@ G.time=7;assert.equal(AFAwareness.stepBot(bot,G),null);G.time=7.5;assert.equal(A
 G.time=7.8;assert.equal(AFAwareness.stepBot(bot,G),front);assert.equal(AFAwareness.canFire(bot,front,G),true);
 const lastZ=front.z;
 // A moved target leaves an old last-known snapshot, never an omniscient live position.
-front.x=0;front.z=-40;G.time=8;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus.entity,front);assert.equal(bot.awareness.focus.z,lastZ,'lost contact keeps the last sensed position');G.time=12;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus,null,'visual memory expires');
+front.x=0;front.z=-40;G.time=8;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus.targetId,front.id);assert.equal(bot.awareness.focus.entity,undefined);assert.equal(bot.awareness.focus.z,lastZ,'lost contact keeps the last sensed position');G.time=12;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus,null,'visual memory expires');
 // FOV and range boundaries.
 front.x=0;front.z=-40;G.time=7;assert.equal(AFAwareness.stepBot(bot,G),null,'behind target is outside FOV');front.x=40;front.z=0;G.time=8;assert.equal(AFAwareness.stepBot(bot,G),null,'side target is outside FOV');front.x=0;front.z=120;G.time=9;assert.equal(AFAwareness.stepBot(bot,G),null,'target beyond fair visual range is not acquired');
 // Occlusion must not create visual memory, and sound is a bounded approximate location.
