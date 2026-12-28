@@ -3,7 +3,7 @@
  */
 (function(root){
 'use strict';
-let R,world,groundFn,controller,botController; const actors=new Map(), tags=new Map(), vehicleControllers=new Map();
+let R,world,groundFn,controller,botController,waterLevel=0; const actors=new Map(), tags=new Map(), vehicleControllers=new Map();
 const vec=v=>Array.isArray(v)||ArrayBuffer.isView(v)?{x:v[0],y:v[1],z:v[2]}:{x:v.x,y:v.y,z:v.z};
 const plus=(a,b)=>({x:a.x+b.x,y:a.y+b.y,z:a.z+b.z});
 const identity={x:0,y:0,z:0,w:1};
@@ -16,35 +16,38 @@ function syncVehicle(a){const p=vehiclePose(a);a.lastHeading=p.heading;if(a.enti
 function dynamicHazards(a,dt){
  const e=a.entity;if(!e||!a.body||!a.dynamic)return;
  a.hazardClock=(a.hazardClock||0)+dt;
- const p=a.body.translation(),water=typeof groundFn==='function'&&groundFn(p.x,p.z)<-.7;
- if(!water){a.lastSafe={x:p.x,y:p.y,z:p.z,rotation:a.body.rotation()};e.waterDisabled=false;}
- else if(a.lastSafe){
-  a.body.setTranslation(a.lastSafe,true);a.body.setRotation(a.lastSafe.rotation,true);
-  a.body.setLinvel({x:0,y:0,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);
+ const p=a.body.translation(),terrain=groundFn(p.x,p.z),rootY=p.y-a.halfExtents.y;
+ // Terrain depth alone is not immersion: a chassis can cross a lake over a
+ // bridge or fly above it. Require the body to cross the water surface too.
+ const immersed=terrain<-.7&&rootY<waterLevel+.25;
+ if(!immersed&&terrain>=-.7){e.waterDisabled=false;a.flooding=0;}
+ if(immersed){
   Object.assign(a.controls,{throttle:0,steer:0,brake:1});e.waterDisabled=true;
- }
- // A contact is an impact only when a moving chassis first touches a solid
- // collider. Terrain and continuous suspension contact are deliberately out.
- const speed=Math.hypot(a.preStepVelocity?.x||0,a.preStepVelocity?.z||0);
- const threshold=e.type==='tank'?8:10,seen=new Set();
- if(speed>threshold&&typeof world.contactPairsWith==='function') world.contactPairsWith(a.collider,other=>{
-  const info=tags.get(other.handle);if(!info||info.kind==='terrain'||info.kind==='character')return;
-  seen.add(other.handle);const key=`${a.id}:${other.handle}`;
-  if(a.impactContacts?.has(key))return;
-  a.impactContacts??=new Set();a.impactContacts.add(key);
+  a.flooding=(a.flooding||0)+dt;
   const damage=typeof root.damageEntity==='function'?root.damageEntity:root.AFDebug?.damageEntity;
-  if(typeof damage==='function'&&e.alive&&(a.hazardClock-(a.lastImpactAt??-Infinity))>=.35){
-   const amount=Math.min(e.maxHealth*.35,(speed-threshold)*(e.type==='tank'?12:7));
-   if(amount>0){damage(e,amount,e);a.lastImpactAt=a.hazardClock;}
-  }
+  if(typeof damage==='function'&&e.alive){const rate=e.maxHealth*.06*dt; if(rate>0)damage(e,rate,e);}
+ }
+ // A contact is an impact only when the relative velocity closes along the
+ // contact normal. Terrain and continuous suspension contact are excluded;
+ // every solid contact is still tracked so sustained contact is debounced.
+ const threshold=e.type==='tank'?8:10,seen=new Set();
+ if(typeof world.contactPairsWith==='function')world.contactPairsWith(a.collider,other=>{
+  const info=tags.get(other.handle);if(!info||info.kind==='terrain'||info.kind==='character')return;
+  const key=`${a.id}:${other.handle}`;seen.add(other.handle);a.impactContacts??=new Set();
+  if(a.impactContacts.has(key))return;a.impactContacts.add(key);
+  const op=other.translation(),ap=a.body.translation(),dx=op.x-ap.x,dy=op.y-ap.y,dz=op.z-ap.z,len=Math.hypot(dx,dy,dz)||1;
+  const normal={x:dx/len,y:dy/len,z:dz/len};
+  const b=actors.get(info.id),av=a.preStepVelocity||a.body.linvel(),bv=b?.body?.linvel?.()||{x:0,y:0,z:0};
+  const rel={x:av.x-bv.x,y:av.y-bv.y,z:av.z-bv.z},closing=Math.abs(rel.x*normal.x+rel.y*normal.y+rel.z*normal.z);
+  const damage=typeof root.damageEntity==='function'?root.damageEntity:root.AFDebug?.damageEntity;
+  if(typeof damage==='function'&&e.alive&&closing>threshold&&(a.hazardClock-(a.lastImpactAt??-Infinity))>=.35){const amount=Math.min(e.maxHealth*.35,(closing-threshold)*(e.type==='tank'?12:7));if(amount>0){damage(e,amount,e);a.lastImpactAt=a.hazardClock;}}
  });
  if(a.impactContacts)for(const key of a.impactContacts)if(![...seen].some(h=>key.endsWith(`:${h}`)))a.impactContacts.delete(key);
- if(water)syncVehicle(a);
 }
 const api={
  async init(options={}){
   if(world)world.free(); actors.clear();tags.clear();vehicleControllers.clear();
-  R=options.RAPIER||(await import(options.moduleURL||'/vendor/rapier.mjs')).default;await R.init();
+  R=options.RAPIER||(await import(options.moduleURL||'/vendor/rapier.mjs')).default;await R.init();waterLevel=options.waterLevel??0;
   world=new R.World({x:0,y:-9.81,z:0});groundFn=options.ground||(()=>0);
   if(options.heights){
    const n=options.size||1024,spacing=options.spacing||16,source=options.heights;
@@ -101,7 +104,7 @@ const api={
   }else for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,engine*(i<2?.42:.58));vc.setWheelBrake(i,brake);vc.setWheelSteering(i,i<2?steer*.58:0);}
  },
  driveVehicle(id,controls={},dt=1/60){
-  const a=actors.get(id);if(!a?.dynamic||!a.vehicle)return null;Object.assign(a.controls,controls);api.applyVehicleControls(a);a.lastDriveDt=dt;a.body.wakeUp();return vehiclePose(a);
+  const a=actors.get(id);if(!a?.dynamic||!a.vehicle)return null;if(a.entity?.waterDisabled)controls={...controls,throttle:0,steer:0,brake:1};Object.assign(a.controls,controls);api.applyVehicleControls(a);a.lastDriveDt=dt;a.body.wakeUp();return vehiclePose(a);
  },
  moveCharacter(id,delta,dt){
   const a=actors.get(id);if(!a)return null;const bot=a.entity?.player===false,control=bot?botController:controller,d=vec(delta);
@@ -164,6 +167,6 @@ const api={
  body(id){return actors.get(id)?.body||null;},
  sleep(id){actors.get(id)?.body?.sleep();},
  dynamicSnapshot(id){const a=actors.get(id);if(!a?.body)return null;if(a.dynamicBody){const p=a.body.translation(),q=a.body.rotation();return {id:a.id,x:p.x,y:p.y,z:p.z,bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),sleeping:a.body.isSleeping?.()??false,kind:a.kind};}return vehiclePose(a);},
- recoverVehicle(id){const a=actors.get(id);if(!a?.body)return null;const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q);if(b.up.y>.35)return vehiclePose(a);const yaw=Math.atan2(b.forward.x,b.forward.z),h=groundFn(p.x,p.z)+a.halfExtents.y+.18;a.body.setTranslation({x:p.x,y:h,z:p.z},true);a.body.setRotation({x:0,y:Math.sin(yaw/2),z:0,w:Math.cos(yaw/2)},true);a.body.setLinvel({x:0,y:1.5,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);a.body.wakeUp();a.lastSafe={x:p.x,y:h,z:p.z,rotation:a.body.rotation()};if(a.entity)a.entity.waterDisabled=false;return vehiclePose(a);}
+ recoverVehicle(id){const a=actors.get(id);if(!a?.body)return null;const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q);if(groundFn(p.x,p.z)<-.7)return null;if(b.up.y>.35)return vehiclePose(a);const yaw=Math.atan2(b.forward.x,b.forward.z),h=groundFn(p.x,p.z)+a.halfExtents.y+.18;a.body.setTranslation({x:p.x,y:h,z:p.z},true);a.body.setRotation({x:0,y:Math.sin(yaw/2),z:0,w:Math.cos(yaw/2)},true);a.body.setLinvel({x:0,y:1.5,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);a.body.wakeUp();if(a.entity)a.entity.waterDisabled=false;return vehiclePose(a);}
 };root.AFPhysics=api;
 })(globalThis);
