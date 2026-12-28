@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const suite=process.argv[2]||'unit';
 const suites={
- unit:['respawn-authorization','equipment-review','audio-lifecycle','aircraft-patrol-geometry','audio-routing','server-media','aircraft-ai','dynamics-contract','destruction-transforms','infantry-feel','effect-anchors','flight-regression','profile-contract','combat-correctness','physics-probe','infantry-physics','ai-awareness','recognition','vehicle-perception','squad-allocation','conquest-ai','conquest-economy','equipment','infantry-assets','viewmodel-assets'],
+ unit:['dynamic-hazards','crew-reservations','respawn-authorization','equipment-review','audio-lifecycle','aircraft-patrol-geometry','audio-routing','server-media','aircraft-ai','dynamics-contract','destruction-transforms','infantry-feel','effect-anchors','flight-regression','profile-contract','combat-correctness','physics-probe','infantry-physics','ai-awareness','recognition','vehicle-perception','squad-allocation','conquest-ai','conquest-economy','equipment','infantry-assets','viewmodel-assets'],
  browser:['sandbox-memory','gameplay'],
  integration:['review14-browser','destruction-navigation','destruction-live','infantry-optics','infantry-course-live','vehicle-ai-dynamics','vehicle-cannon','aerial-impact'],
  controls:['controller-native','bf3-mcon','deployment-browser','input-layout'],
