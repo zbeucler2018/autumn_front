@@ -64,7 +64,7 @@ const api={
  },
  applyVehicleControls(a){
   const c=a.controls,vc=a.vehicle,throttle=Math.max(-1,Math.min(1,c.throttle||0)),steer=Math.max(-1,Math.min(1,c.steer||0));
-  const engine=throttle*a.mass*(a.entity?.type==='tank'?1.1:1.45),brake=c.brake?a.mass*6*(world?.timestep||1/60)/4:0;
+  const engine=throttle*a.mass*(a.entity?.type==='tank'?2.1:3.0),brake=c.brake?a.mass*6*(world?.timestep||1/60)/4:0;
   if(a.entity?.type==='tank'){
    // Tracked vehicles turn by differential traction. Keeping all four rays
    // driven makes a pivot turn possible without inventing a heading teleport.
