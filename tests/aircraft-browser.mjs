@@ -47,6 +47,8 @@ for (let i = 0; i < 180; i++) {
     stats: { ...AFAircraftAI.stats },
     aircraft: AFGame.vehicles.filter(v => v.id.startsWith('aircraft-')).map(v => ({
       id: v.id, alive: v.alive, health: v.health, pilot: v.pilot?.id,
+      aircraftPilotId: v.aircraftPilotId, ammo: v.ammo, aiAmmo: v.ai?.ammo,
+      slots: [...(v.slots || [])],
       x: v.x, y: v.y, z: v.z, respawnAt: v.respawnAt || 0,
       pilotX: v.pilot?.x, pilotY: v.pilot?.y, pilotZ: v.pilot?.z
     }))
@@ -63,6 +65,8 @@ assert.ok(joinedBefore.stats.launches > 0, 'autonomous aircraft must launch thro
 assert.ok(joinedBefore.stats.hits > 0, 'at least one shared missile must damage an aircraft');
 assert.ok(joinedBefore.stats.respawned > 0, 'destroyed aircraft must respawn with a roster pilot');
 assert.equal(joinedBefore.pilots.filter(p => p.availability === 'assigned').length, 4);
+assert.ok(samples.every(s => s.aircraft.every(v => v.ammo <= 4 && v.aiAmmo <= 4)), 'aircraft ammo must never exceed four ready slots');
+assert.ok(samples.every(s => s.aircraft.every(v => !v.pilot || v.aircraftPilotId === v.pilot)), 'airframes must retain designated pilot slots');
 assert.ok(samples.some(s => s.aircraft.some(v => v.alive && v.pilot &&
   Math.hypot(v.pilotX - v.x, v.pilotZ - v.z) < .01 && Math.abs(v.pilotY - v.y) < 3)),
   'aircraft pilots must follow their assigned aircraft coordinates');
@@ -82,21 +86,42 @@ assert.equal(joined.aiPilots.filter(p => p.alive && p.vehicle).length, 4, 'AI pi
 // ground vehicle assignment.
 const takeover = await page.evaluate(() => {
   const ai = AFGame.vehicles.find(v => v.id.startsWith('aircraft-') && v.alive);
+  const designated = ai.pilot?.id;
   exitVehicle();
   AFGame.player.x = ai.x; AFGame.player.y = ai.y; AFGame.player.z = ai.z;
   AFPhysics.setPosition(AFGame.player.id, [ai.x, ai.y, ai.z]);
   const entered = enterVehicle(ai);
   exitVehicle();
-  return { entered, ai: ai.id, occupantAfterExit: ai.occupant?.id || null };
+  return { entered, ai: ai.id, designated, occupantAfterExit: ai.occupant?.id || null, altitude: ai.y - ground(ai.x, ai.z) };
 });
 assert.equal(takeover.entered, true, 'player takeover should enter an AI aircraft');
 await page.waitForTimeout(1000);
 const restored = await page.evaluate(id => {
   const ai = AFGame.vehicles.find(v => v.id === id);
-  return { occupant: ai?.occupant?.id || null, pilot: ai?.pilot?.id || null, player: ai?.occupant?.player || false };
+  return { occupant: ai?.occupant?.id || null, pilot: ai?.pilot?.id || null, designated: ai?.aircraftPilotId || null, player: ai?.occupant?.player || false };
 }, takeover.ai);
-assert.ok(restored.occupant && restored.pilot, 'AI aircraft must regain a roster pilot after player exit');
+assert.equal(restored.occupant, null, 'an airborne handoff must not recruit a remote infantry soldier');
+assert.equal(restored.pilot, null, 'an airborne handoff must wait for grounded boarding');
 assert.equal(restored.player, false, 'AI reattach must not steal the player vehicle');
+
+// Once the same designated pilot is physically beside a grounded airframe,
+// normal boarding-radius handoff is allowed.
+const grounded = await page.evaluate(id => {
+  const ai = AFGame.vehicles.find(v => v.id === id);
+  const pilot = AFGame.aircraftPilots.find(p => p.id === ai.aircraftPilotId);
+  ai.y = ground(ai.x, ai.z) + 2.2;
+  pilot.x = ai.x + 4; pilot.y = ai.y; pilot.z = ai.z;
+  AFPhysics.setPosition(ai.id, [ai.x, ai.y, ai.z]);
+  AFPhysics.setPosition(pilot.id, [pilot.x, pilot.y, pilot.z]);
+  return { id: ai.id, pilot: pilot.id };
+}, takeover.ai);
+await page.waitForTimeout(1000);
+const groundedRestored = await page.evaluate(id => {
+  const ai = AFGame.vehicles.find(v => v.id === id);
+  return { occupant: ai?.occupant?.id || null, pilot: ai?.pilot?.id || null, designated: ai?.aircraftPilotId || null };
+}, grounded.id);
+assert.equal(groundedRestored.pilot, grounded.pilot, 'grounded handoff must reuse the designated roster pilot');
+assert.equal(groundedRestored.designated, grounded.pilot);
 assert.deepEqual(errors, []);
 
 mkdirSync('artifacts/overnight', { recursive: true });

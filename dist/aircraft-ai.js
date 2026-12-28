@@ -61,6 +61,14 @@
 
   const resetStats = () => Object.keys(stats).forEach(k => { stats[k] = 0; });
 
+  function syncReadyAmmo(v) {
+    v.slots = Array.isArray(v.slots) && v.slots.length === 4 ? v.slots : [0, 0, 0, 0];
+    const ready = v.slots.filter(n => n <= 0).length;
+    v.ammo = ready;
+    if (v.ai) v.ai.ammo = ready;
+    return ready;
+  }
+
   function forward(v) {
     const cp = Math.cos(v.pitch || 0);
     return [Math.sin(v.heading || 0) * cp, Math.sin(v.pitch || 0), Math.cos(v.heading || 0) * cp];
@@ -142,7 +150,8 @@
    * false combat result.
    */
   function launchMissile(v, target, G) {
-    if (!target?.alive || v.slots?.every(n => n > 0) || G.time < (v.ai.nextMissile || 0)) return false;
+    syncReadyAmmo(v);
+    if (!target?.alive || v.slots.every(n => n > 0) || G.time < (v.ai.nextMissile || 0)) return false;
     // AFWeapons is a classic-script lexical binding in the current build, so
     // check it directly as well as the public property used by test harnesses.
     let sharedWeapons = root.AFWeapons;
@@ -173,9 +182,8 @@
     const result = launcher(request, G);
     if (result === false) return false;
     v.ai.nextMissile = G.time + CFG.missileInterval;
-    v.ai.ammo = Math.max(0, (v.ai.ammo ?? 4) - 1);
-    v.slots = v.slots || [0, 0, 0, 0];
     v.slots[slot] = 5.5;
+    syncReadyAmmo(v);
     stats.launches++;
     return true;
   }
@@ -244,8 +252,28 @@
     return aliveBefore && v.alive;
   }
 
+  function canBoard(v, e, G) {
+    const floor = terrainFloor(v.x, v.z, G);
+    const grounded = v.grounded || v.y <= floor + 6;
+    return grounded && Math.hypot(e.x - v.x, e.z - v.z) <= 18 && Math.abs((e.y || 0) - (v.y || 0)) <= 8;
+  }
+
+  function pilotEligible(v, e, G) {
+    if (!e || e.type !== 'soldier' || !e.alive || e.player || e.vehicle || e.vehicleAssignment || e.team !== v.team) return false;
+    if (e.aircraftSlotId !== v.id) return false;
+    return e.spawnedAt === G.time || canBoard(v, e, G);
+  }
+
   function createPilot(v, G) {
-    const pilot = (G.entities || []).find(e => e.type === 'soldier' && e.alive && !e.player && !e.vehicle && !e.vehicleAssignment && !e.aircraft && e.team === v.team);
+    const designated = v.aircraftPilotId && (G.entities || []).find(e => e.id === v.aircraftPilotId);
+    let pilot = pilotEligible(v, designated, G) ? designated : null;
+    // Match setup is the only point where a new aircraft slot may recruit an
+    // existing infantry roster member. Every later handoff uses the recorded
+    // slot owner, so an active ground soldier cannot be teleported into flight.
+    if (!pilot && !v.aircraftPilotId && G.time === 0) {
+      pilot = (G.entities || []).find(e => e.type === 'soldier' && e.alive && !e.player && !e.vehicle && !e.vehicleAssignment && !e.aircraft && e.team === v.team);
+      if (pilot) { v.aircraftPilotId = pilot.id; pilot.aircraftSlotId = v.id; }
+    }
     if (!pilot) return null;
     v.occupant = pilot;
     v.pilot = pilot;
@@ -253,6 +281,7 @@
     pilot.aircraft = true;
     pilot.roster = true;
     pilot.availability = 'assigned';
+    pilot.aircraftSlotId = v.id;
     root.AFPhysics?.setEnabled?.(pilot.id, false);
     const pilots = G.aircraftPilots || (G.aircraftPilots = []);
     if (!pilots.includes(pilot)) pilots.push(pilot);
@@ -267,6 +296,7 @@
     const v = { ...q, ...spec, id, type: 'jet', health: spec.maxHealth, alive: true,
       pitch: 0, roll: 0, speed: 155, throttle: .78, burn: false,
       slots: [0, 0, 0, 0], ammo: 4, fireAt: 0, occupant: null,
+      aircraftPilotId: null,
       spawn: { ...q }, ai: { patrolPhase: (index + q.team * 2) * 1.7, target: null, seenAt: 0, lastSeen: 0, nextMissile: 0, ammo: 4 } };
     v.y = Math.max(terrainFloor(v.x, v.z, G) + 220, q.y || 0);
     if (typeof root.AFPhysics?.createVehicle === 'function') root.AFPhysics.createVehicle(v.id, [v.x, v.y + spec.half[1], v.z], spec.half, v);
@@ -327,7 +357,7 @@
     if (fresh) {
     v.speed = 155; v.throttle = .78; v.pitch = 0; v.roll = 0; v.burn = false;
     v.health = v.maxHealth; v.alive = true; v.y = Math.max(terrainFloor(v.x, v.z, G) + 220, v.y || 0);
-    v.slots = [0, 0, 0, 0]; v.ammo = 4;
+    v.slots = [0, 0, 0, 0]; syncReadyAmmo(v);
     stats.respawned++;
     v.aiRespawnPending = false;
     v.aiDeathCounted = false;
@@ -347,6 +377,7 @@
     if (!v.occupant || !v.pilot?.alive) if (!reattach(v, G)) return;
     const a = v.ai;
     for (let i = 0; i < v.slots.length; i++) if (v.slots[i] > 0) v.slots[i] = Math.max(0, v.slots[i] - dt);
+    syncReadyAmmo(v);
     const seen = targetFor(v, G);
     a.currentVisible = !!seen;
     if (seen) {
@@ -379,6 +410,16 @@
     stats,
     resetStats,
     launchMissile,
+    canRespawnPilot(e, G) {
+      if (!e?.aircraftSlotId || !G) return true;
+      const frame = (G.vehicles || []).find(v => v.id === e.aircraftSlotId);
+      if (!frame || frame.occupant?.player) return true;
+      // A dead reserved pilot waits only while the designated airframe is in
+      // its destruction respawn window. A live abandoned frame is available
+      // for normal infantry redeployment and must not strand the pilot.
+      if (!frame.aiRespawnPending && frame.alive) return true;
+      return G.time - (e.deadAt ?? -Infinity) >= 6 && G.time >= (frame.respawnAt || Infinity);
+    },
     ensureRoster,
     init(G, options = {}) {
       resetStats();

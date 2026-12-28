@@ -41,6 +41,7 @@ function makeGame(c, vehicles) {
   assert.deepEqual([...roster.map(v => v.type)], ['jet', 'jet', 'jet', 'jet']);
   assert.deepEqual([...roster.map(v => v.team).sort()], [0, 0, 1, 1]);
   assert.ok(roster.every(v => v.occupant?.aircraft && v.occupant.availability === 'assigned'));
+  assert.ok(roster.every(v => v.aircraftPilotId === v.pilot.id && v.pilot.aircraftSlotId === v.id));
 }
 
 // A high ridge directly in the flight corridor must create a climb command.
@@ -88,6 +89,54 @@ function makeGame(c, vehicles) {
   assert.equal(requestSeen.source.combatSnapshot, true);
   assert.equal(requestSeen.source.creditActor, a.occupant);
   assert.ok(target.health < 330, 'the hooked projectile must apply damage');
+  assert.equal(a.ammo, 3, 'AI ammo must mirror the three remaining ready hardpoints');
+  assert.equal(a.ai.ammo, a.ammo, 'AI ammo mirror must stay in sync with ready slots');
+  assert.ok(a.ammo <= 4, 'ready missile ammo cannot exceed four hardpoints');
+}
+
+// A live designated pilot far from the grounded airframe cannot be used as a
+// remote handoff, and another active infantry soldier cannot fill that slot.
+{
+  const c = harness();
+  const G = makeGame(c, []);
+  const [v] = c.AFAircraftAI.init(G, { count: 1 });
+  const designated = v.pilot;
+  designated.vehicle = null;
+  designated.aircraft = false;
+  designated.x = v.x + 300;
+  designated.y = v.y + 80;
+  v.occupant = null;
+  G.time = 1;
+  c.AFAircraftAI.update(1 / 60, G);
+  assert.equal(v.occupant, null, 'remote designated pilot must not be teleported');
+  assert.ok(G.entities.every(e => !e.vehicle), 'active infantry must remain out of the airframe');
+}
+
+// A reserved pilot follows normal infantry delay plus the aircraft's 35s
+// availability window, then may reattach on the same simulation tick it is
+// redeployed. No arbitrary replacement is accepted.
+{
+  const c = harness();
+  const G = makeGame(c, []);
+  const [v] = c.AFAircraftAI.init(G, { count: 1 });
+  const pilot = v.pilot;
+  pilot.alive = false;
+  pilot.vehicle = null;
+  pilot.deadAt = 0;
+  v.occupant = null;
+  v.alive = false;
+  v.aiRespawnPending = true;
+  v.respawnAt = 35;
+  G.time = 6;
+  assert.equal(c.AFAircraftAI.canRespawnPilot(pilot, G), false);
+  G.time = 35;
+  pilot.alive = true;
+  pilot.spawnedAt = 35;
+  pilot.x = v.x; pilot.y = v.y; pilot.z = v.z;
+  c.AFAircraftAI.update(1 / 60, G);
+  assert.equal(v.alive, true);
+  assert.equal(v.pilot, pilot);
+  assert.equal(pilot.aircraftSlotId, v.id);
 }
 
 // A target remembered from a prior frame cannot be fired at after its LOS is

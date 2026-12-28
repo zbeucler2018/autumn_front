@@ -9,7 +9,9 @@ airframes. It assigns pilots from the existing `AFGame.entities` soldier
 roster, patrols at a safe altitude,
 acquires enemy fighters only after a field-of-view and `AFPhysics.raycast`
 check, holds a short lock before firing, pursues and disengages targets, and
-reassigns a pilot after the existing vehicle respawn delay. Terrain samples
+records a permanent pilot slot per airframe. It only reattaches that pilot
+after the normal infantry and vehicle respawn timing, or when that same pilot
+is physically beside a grounded airframe. Terrain samples
 raise the flight path before a ridge rather than granting aircraft a terrain
 exception. The controller never reads `AFInput`, changes `flyVehicle`, or
 touches the approved player flight equations.
@@ -32,6 +34,20 @@ team, consuming four existing non-player soldier pilots when available. The
 existing player jet remains the player vehicle. Sandbox can opt into the
 same course explicitly with `{ enabled: true, count: 2 }`; it is disabled by
 default so the approved solo vehicle tests stay unchanged.
+
+Each assigned airframe exposes `v.aircraftPilotId`, and its reserved soldier
+exposes `pilot.aircraftSlotId`. Root's infantry respawn loop should call
+`AFAircraftAI.canRespawnPilot(e, AFGame)` before redeploying a dead reserved
+pilot. It returns false while that pilot's destroyed airframe is inside its
+35-second availability window and the normal six-second infantry delay has
+elapsed; it returns true for an occupied/player-controlled or otherwise live
+frame so a pilot is never stranded. The controller refuses remote live
+infantry handoffs. A fresh pilot may reattach on the same simulation step as
+`spawnedAt`, or within the real boarding radius of a grounded airframe.
+
+`v.slots` is the canonical ready-missile state for AI and player handoff.
+`v.ammo` and `v.ai.ammo` mirror the number of non-cooling slots and remain
+capped at four, preserving the existing per-hardpoint regeneration.
 
 The controller expects one shared projectile entry point:
 
