@@ -21,7 +21,7 @@ function assign(v,G){
  if(!crewman){if(!pending){const request=nearby[0];if(request&&crew.reserveGround(request,v))v.boardingRequest=request;}return;}
  if(!crew.boardGround(crewman,v))return;
  if(pending&&pending!==crewman)crew.releaseGround(pending,v);
- v.occupant=crewman;v.boardingRequest=null;AFPhysics.setEnabled(crewman.id,false);
+ globalThis.AFSeats?.beginEntry(v,crewman,G);v.occupant=crewman;v.boardingRequest=null;AFPhysics.setEnabled(crewman.id,false);
  v.ai={think:G.time+.1*(stats.assigned%5),repath:0,fire:G.time+1,path:[],waypoint:0,target:null,stuck:0,reverse:0,probeAt:0,blockedSince:0,blockedSeen:false,patrol:Math.atan2((v.z-160)/70,(v.x-470)/125),seen:{}};v.aiControlled=true;stats.assigned++;sync(v);
 }
 function releaseCrew(v){if(v.boardingRequest){crew.releaseGround(v.boardingRequest,v);v.boardingRequest=null;}if(v.occupant&&!v.occupant.alive){crew.releaseGround(v.occupant,v);v.occupant.vehicle=null;v.occupant=null;}}

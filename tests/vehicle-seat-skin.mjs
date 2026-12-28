@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url)
 const manifest = JSON.parse(await readFile(new URL('dist/infantry/soldier.json', root), 'utf8'))
 const f32 = async path => { const b = await readBinary(new URL(path, root)); return new Float32Array(b.buffer, b.byteOffset, b.byteLength / 4) }
 const frames = await f32('dist/infantry/animations.bin'), sockets = await f32('dist/infantry/sockets.bin')
-const inverse = manifest.inverseBind.map((_, i) => new Float32Array(manifest.inverseBind.slice(i * 16, i * 16 + 16)))
+const inverse = manifest.bones.map((_, i) => new Float32Array(manifest.inverseBind.slice(i * 16, i * 16 + 16)))
 const context = { console }; context.globalThis = context
 vm.runInNewContext(await readFile(new URL('dist/vendor/gl-matrix-min.js', root), 'utf8'), context)
 vm.runInNewContext(await readFile(new URL('dist/render.js', root), 'utf8'), context)
@@ -19,7 +19,7 @@ vm.runInNewContext(`${source}\n globalThis.__AFCharacters=AFCharacters`, context
 const C = context.__AFCharacters
 C.stats={poses:0}; C.manifest = manifest; C.count = manifest.bones.length; C.frames = frames; C.sockets = sockets; C.inverse = inverse
 const seat = context.AFSeats.anchor({ type: 'jeep', x: 0, y: 0, z: 0, heading: 0, pitch: 0, roll: 0 }, 'driver')
-const actor = { alive: true, vehicle: {}, team: 0, weapon: 'rifle', x: 0, y: 0, z: 0, heading: 0, seatWorld: seat.position, characterBasis: seat.basis }
+const actor = { alive: true, vehicle: {}, team: 0, weapon: 'rifle', x: 0, y: 0, z: 0, heading: 0, seatWorld: seat.position, seatBasis: seat.basis, seatPose:'jeepDriver',seatBlend:1 }
 
 function skin(cache, vertices, origin, basis) {
   const { mat4, vec4 } = context.glMatrix, out=[]
@@ -30,11 +30,19 @@ function skin(cache, vertices, origin, basis) {
   }
   return out
 }
-const raw = await f32('dist/infantry/near.vertices.bin'), cache = C.pose(actor, 0, 10)
-const pelvis=[cache.pose[0],cache.pose[1],cache.pose[2]], origin=context.AFSeats.characterOrigin(seat,pelvis), points=skin(cache,raw,origin,seat.basis)
-const minY=Math.min(...points.map(p=>p[1])), butt=points.filter(p=>p[1]>.85&&p[1]<1.1), buttY=butt.length?Math.min(...butt.map(p=>p[1])):NaN
-assert(minY >= .742, `skinned boot/leg penetrates Jeep floor: ${minY}`)
-assert(Number.isFinite(buttY) && Math.abs(buttY-.9784)<.08, `skinned butt misses cushion: ${buttY}`)
-const hands=['hand_l','hand_r'].map(n=>manifest.bones.indexOf(n)), handPoints=hands.map(i=>[origin[0]+seat.basis[0][0]*cache.pose[i*7]+seat.basis[1][0]*cache.pose[i*7+1]+seat.basis[2][0]*cache.pose[i*7+2],origin[1]+seat.basis[0][1]*cache.pose[i*7]+seat.basis[1][1]*cache.pose[i*7+1]+seat.basis[2][1]*cache.pose[i*7+2],origin[2]+seat.basis[0][2]*cache.pose[i*7]+seat.basis[1][2]*cache.pose[i*7+1]+seat.basis[2][2]*cache.pose[i*7+2]])
-const wheel=[-.435,1.38,.39]; assert(Math.min(...handPoints.map(p=>Math.hypot(p[0]-wheel[0],p[1]-wheel[1],p[2]-wheel[2])))<.3, 'driving hands miss steering wheel')
-console.log(JSON.stringify({pass:true,minY,buttY,handPoints}))
+const raw=await f32('dist/infantry/near.vertices.bin');
+const base=C.pose({...actor,seatPose:null,_character:null},0,10),basePoints=skin(base,raw,[0,0,0],[[1,0,0],[0,1,0],[0,0,1]]);
+const buttIndices=basePoints.flatMap((p,i)=>{let weight=0;for(let k=0;k<4;k++)if(/pelvis|thigh/.test(manifest.bones[raw[i*16+8+k]]))weight+=raw[i*16+12+k];return weight>.7&&p[1]<.50?[i]:[];});
+assert(buttIndices.length>100,'contact vertices identified from unmodified asset, not output heights');
+let minimum=Infinity,contactMin=Infinity,contactMax=-Infinity,maxHandDistance=0;
+for(let f=0;f<manifest.clips.driving.frames;f++){
+ const cache=C.pose({...actor,_character:null},f/manifest.fps,10),pelvis=Array.from(cache.pose.slice(0,3)),origin=context.AFSeats.characterOrigin(seat,pelvis),points=skin(cache,raw,origin,seat.basis);
+ const minY=Math.min(...points.map(p=>p[1])),buttY=Math.min(...buttIndices.map(i=>points[i][1]));
+ assert(minY>=.7885,`frame${f} skinned sole below raised footwell: ${minY}`);
+ assert(Math.abs(buttY-.9784)<.045,`frame${f} actual butt-contact vertices miss cushion: ${buttY}`);
+ minimum=Math.min(minimum,minY);contactMin=Math.min(contactMin,buttY);contactMax=Math.max(contactMax,buttY);
+ for(const n of ['hand_l','hand_r']){let i=manifest.bones.indexOf(n)*7,p=Array.from(cache.pose.slice(i,i+3)).map((v,j)=>v+origin[j]);let dist=Math.hypot(p[0]+.435,p[1]-1.38,p[2]-.39);assert(dist<.3,`${n} wrist misses wheel envelope`);assert(p[2]>.23&&p[2]<.56,'wrist reaches wheel depth '+JSON.stringify(p));maxHandDistance=Math.max(maxHandDistance,dist);}
+ const original=new Float32Array(C.count*7);C.sample('driving',f/manifest.fps,original);
+ for(const [a,b]of[['thigh_l','calf_l'],['calf_l','foot_l'],['thigh_r','calf_r'],['calf_r','foot_r'],['upperarm_l','lowerarm_l'],['lowerarm_l','hand_l'],['upperarm_r','lowerarm_r'],['lowerarm_r','hand_r']]){let x=manifest.bones.indexOf(a)*7,y=manifest.bones.indexOf(b)*7,length=q=>Math.hypot(...[0,1,2].map(j=>q[x+j]-q[y+j]));assert(Math.abs(length(original)-length(cache.pose))<1e-5,'IK must preserve 3D segment length');}
+}
+console.log(JSON.stringify({pass:true,frames:manifest.clips.driving.frames,minimum,contactMin,contactMax,maxHandDistance,contactVertices:buttIndices.length}));

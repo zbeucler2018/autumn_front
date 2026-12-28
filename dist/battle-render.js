@@ -22,7 +22,7 @@ Renderer.prototype.object=function(mesh,o,m,color=[1,1,1],shadow=false){
 Renderer.prototype.drawBattle=function(state,camera,use){
  if(!this.battleP||!globalThis.AFGame)return;const G=AFGame,gl=this.gl;this.renderStats.drawCalls=0;this.renderStats.triangles=0;AFCharacters.stats={draws:0,triangles:0,poses:0,lods:[0,0,0]};
  const visible=this.cells.filter(c=>Math.hypot(c.x-camera.o[0],c.z-camera.o[2])<1550);
- const ents=G.entities.filter(e=>e.alive&&Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<1100&&(e!==G.player||G.vehicle)&&!e.vehicle);
+ const ents=G.entities.filter(e=>e.alive&&Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<1100&&(e!==G.player||G.vehicle)&&!e.vehicle&&!(G.characterTransitions||[]).some(t=>t.actor===e));
  const vehicles=G.vehicles.filter(e=>Math.hypot(e.x-camera.o[0],e.z-camera.o[2])<5000);
  use(this.shadowP);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LESS);
  for(const c of visible)if(Math.hypot(c.x-camera.o[0],c.z-camera.o[2])<450)this.object(c.mesh,[0,0,0],axes(0,0,0),undefined,true);
@@ -32,8 +32,9 @@ Renderer.prototype.drawBattle=function(state,camera,use){
  for(const c of visible)this.object(c.mesh,[0,0,0],axes(0,0,0));
  for(const e of vehicles){if(e===G.vehicle&&G.cameraMode===1)continue;const basis=axes(e.heading,e.pitch||0,e.roll||0),color=e.alive?[1,1,1]:[.28,.25,.34];if(e.type==='jet'){this.object(this.meshes[0],[e.x,e.y,e.z],basis,color);if(e.alive)for(let i=0;i<4;i++)if(e.slots[i]<=0)this.object(this.meshes[i+1],[e.x,e.y,e.z],basis,color)}else if(e.type==='tank'&&this.modelBank.tankHull){const aim=e===G.vehicle?playerVehicleAim(e).dir:null,t=globalThis.AFVehicleView?.transforms(e,aim);if(t){this.object(this.modelBank.tankHull,[e.x,e.y,e.z],t.basis,color);this.object(this.modelBank.tankTurret,t.turretOrigin,t.turretBasis,color);this.object(this.modelBank.tankBarrel,t.barrelOrigin,t.barrelBasis,color);}}else this.object(this.modelBank[e.type],[e.x,e.y,e.z],basis,color);}
  for(const e of ents){AFCharacters.draw(this,e,state.time,camera,use)}
- for(const v of vehicles)if(v.type==='jeep'&&v.alive&&v.occupant&&!(v===G.vehicle&&G.cameraMode===1)&&!(G.characterTransitions||[]).some(e=>e.anchor===v)){const seat=AFSeats.anchor(v,v.occupantSeat||'driver'),crew=v.occupant;const seated={...crew,x:seat.position[0],y:seat.position[1],z:seat.position[2],heading:seat.heading,crouch:false,transition:null,seatWorld:seat.position,characterBasis:seat.basis,_character:crew._seatedCharacter};AFCharacters.draw(this,seated,state.time,camera,use);crew._seatedCharacter=seated._character;}
- for(const e of G.characterTransitions||[]){const v=e.anchor,u=clamp((G.time-e.transitionAt)/1.2),seat=AFSeats.anchor(v,e.occupantSeat||'driver');const movedX=mix(e.x,seat.position[0],u),movedY=mix(e.y,seat.position[1]-.9,seat.position[1]-.9,u),movedZ=mix(e.z,seat.position[2],u),moved={...e,x:movedX,y:movedY,z:movedZ,heading:seat.heading,seatWorld:[movedX,movedY+.9,movedZ],characterBasis:seat.basis};AFCharacters.draw(this,moved,state.time,camera,use);e._character=moved._character;}
+ for(const v of vehicles)if(v.alive&&v.occupant&&!(v===G.vehicle&&G.cameraMode===1)&&!(G.characterTransitions||[]).some(e=>e.actor===v.occupant)){
+  const seated=AFSeats.renderEntity(v,v.occupant);if(seated){AFCharacters.draw(this,seated,state.time,camera,use);v.occupant._seatedCharacter=seated._character;}}
+ for(const e of G.characterTransitions||[]){const moved=AFSeats.transitionEntity(e,G.time);if(moved){AFCharacters.draw(this,moved,state.time,camera,use);e._character=moved._character;}}
  for(const e of G.corpses)AFCharacters.draw(this,e,state.time,camera,use);use(this.battleP);
  // Objective masts are small authored geometry; flag state is drawn by UI markers.
 };

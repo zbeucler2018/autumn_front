@@ -18,3 +18,9 @@ Seat root cause: vehicle occupant proxy uses a hardcoded heading-only point; cha
 - Integration owner: reproduction captures, integration, full validation, evidence/report, deployment and PR14.
 
 Each implementation is reviewed before development integration. Final checks include real Rapier traversal (jeep/tank/infantry), actual skinned seat contact, player/NPC transition occupancy/collision, all seven flight trajectories, existing suites, desktop WebKit and performance. Media fixtures are disclosed and are not substitutes for executable assertions. Physical MCON/iPhone testing is unavailable.
+
+## Existing components evaluated
+
+[Three.js DecalGeometry](https://threejs.org/docs/pages/DecalGeometry.html) creates a mesh projected against a recipient mesh. It is an established option, but adopting Three's mesh representation solely for roads would duplicate the working camera-centered terrain renderer, and a static decal would need regeneration for changing LOD geometry. A road material mask on the existing terrain avoids that geometry mismatch without a new engine dependency. Polygon depth bias only resolves coincident surfaces; it cannot repair road elevations that differ by metres.
+
+For limb orientation and matrix composition, retain the already licensed gl-matrix dependency: [quaternion rotation/composition](https://glmatrix.net/docs/module-quat.html) and [matrix transforms](https://glmatrix.net/docs/module-mat4.html). Reuse actual baked soldier poses/skin weights and existing Rapier collision rather than importing a second animation or physics framework for these two corrections.
