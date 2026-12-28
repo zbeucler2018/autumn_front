@@ -8,8 +8,11 @@ const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[],r
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
 try{
  await page.goto(process.env.AF_URL||'http://127.0.0.1:8788');await page.waitForFunction(()=>globalThis.AFGame?.ready,null,{timeout:90000});await page.bringToFront();
- // Inject identical bounded CPU instrumentation into the approved baseline only in this test page.
+ // Older builds expose some adapters as lexical globals. Alias the same objects
+ // for identical test-page instrumentation; no simulation behavior is replaced.
+ await page.evaluate(()=>{if(typeof AFPhysics!=='undefined')globalThis.AFPhysics??=AFPhysics;if(typeof AFNavigation!=='undefined')globalThis.AFNavigation??=AFNavigation;if(typeof AFEquipment!=='undefined')globalThis.AFEquipment??=AFEquipment;});
  if(!await page.evaluate(()=>!!globalThis.AFProfile))await page.addScriptTag({path:'dist/profile.js'});
+ await page.evaluate(()=>AFProfile.install());
  const gpu=await page.evaluate(()=>{const gl=renderer.gl,e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)});
  for(const scenario of [{name:'conquest-24',count:24},{name:'conquest-64',count:64},{name:'fighter',count:24,jet:true}]){
   await page.evaluate(scenario=>{AFGame.gameMode='conquest';setupMatch(scenario.count);deploy(scenario.jet?'jet':undefined);AFInput.controller=true;document.exitPointerLock?.();AFGame.mode='play';AFInput.clear();if(!scenario.jet)openDeployment(true);},scenario);
