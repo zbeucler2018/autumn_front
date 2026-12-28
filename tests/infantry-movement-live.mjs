@@ -89,15 +89,17 @@ try {
     qaInfantry.reset()
     AFPhysics.createStaticBox('qa-jump-wall', [2, ground(2, 0) + 1.5, 0], [.2, 1.5, 2], 0, { type: 'wall' })
     AFInput.pad.x = 1; qaInfantry.step(18)
-    const beforeJump = { x: AFGame.player.x, grounded: AFGame.player.grounded }
-    AFInput.pad.x = 1; AFInput.keys.Space = true; qaInfantry.step(1); AFInput.keys.Space = false
+    const beforeJump = { x: AFGame.player.x, y: AFGame.player.y, grounded: AFGame.player.grounded }
+    AFInput.pad.x = 1; AFInput.pressed.add('Space'); qaInfantry.step(1)
     qaInfantry.step(30)
-    const airborne = { x: AFGame.player.x, grounded: AFGame.player.grounded, speed: Math.hypot(AFGame.player.vx, AFGame.player.vz) }
+    const airborne = { x: AFGame.player.x, y: AFGame.player.y, grounded: AFGame.player.grounded, speed: Math.hypot(AFGame.player.vx, AFGame.player.vz) }
     AFInput.pad.x = 0; qaInfantry.step(30)
-    const result = { beforeJump, airborne, finalX: AFGame.player.x, finalSpeed: Math.hypot(AFGame.player.vx, AFGame.player.vz) }
+    const result = { beforeJump, airborne, finalX: AFGame.player.x, finalGrounded: AFGame.player.grounded, finalSpeed: Math.hypot(AFGame.player.vx, AFGame.player.vz) }
     AFPhysics.remove('qa-jump-wall'); return result
   })
   assert(jumpWall.beforeJump.x > 1 && jumpWall.beforeJump.x < 1.46 && jumpWall.beforeJump.grounded)
+  assert(!jumpWall.airborne.grounded && jumpWall.airborne.y > jumpWall.beforeJump.y + .4, 'jump input must actually produce airborne wall contact')
+  assert(jumpWall.finalGrounded, 'post-landing velocity check must run after contact')
   assert(jumpWall.airborne.x < 1.46, 'jumping into a wall must remain collision bounded')
   assert(jumpWall.finalSpeed < .1, 'wall feedback must resume after landing')
   const lifecycle = await page.evaluate(() => {
@@ -143,5 +145,5 @@ try {
   assert(lifecycle.exit.onFoot && lifecycle.exit.alive && lifecycle.exit.vx === 0 && lifecycle.exit.vz === 0)
   assert(lifecycle.idleExitTravel < .25 && lifecycle.resumedTravel > 1, 'exit must clear momentum and restore on-foot movement')
   assert.deepEqual(errors, [])
-  console.log(JSON.stringify({ pass: true, method: 'Production 60Hz updatePlayer/Rapier with explicit positioned input-state fixtures; real damage/spawnSoldier/enterVehicle/exitVehicle and rendered viewmodel states. Not hardware input, visual acceptance, or FPS evidence.', presentationRates, speeds, otherInputs, wall, lifecycle, errors }))
+  console.log(JSON.stringify({ pass: true, method: 'Production 60Hz updatePlayer/Rapier with explicit positioned input-state fixtures; real damage/spawnSoldier/enterVehicle/exitVehicle and rendered viewmodel states. Not hardware input, visual acceptance, or FPS evidence.', presentationRates, speeds, otherInputs, wall, jumpWall, lifecycle, errors }))
 } finally { await browser.close() }
