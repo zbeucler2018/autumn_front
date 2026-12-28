@@ -1,0 +1,32 @@
+// Uninterrupted real-time spectator match. No direct simulation stepping,
+// ticket overrides, invulnerability or forced objectives. Not a GPU benchmark.
+import {chromium} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+const count=Number(process.env.AF_COMBATANTS||24),out=process.env.QA_REPORT||`artifacts/overnight/live-${count}.json`;
+await mkdir('artifacts/overnight',{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});
+const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+const testedCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const started=Date.now(),samples=[];
+try{
+ await page.goto(process.env.AF_URL||'http://127.0.0.1:8788');await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
+ await page.evaluate(n=>{
+  AFGame.gameMode='conquest';setupMatch(n);deploy();openDeployment(true);
+  globalThis.liveQA={travel:{},shots:{},previous:{},lastSample:0};
+  const step=simStep;simStep=function(dt){step(dt);const q=liveQA;for(const e of AFGame.entities){const p=q.previous[e.id];if(p&&p.alive&&e.alive){const d=Math.hypot(e.x-p.x,e.z-p.z);if(d<3)q.travel[e.id]=(q.travel[e.id]||0)+d;if((e.lastShot??-1)>(p.shot??-1))q.shots[e.id]=(q.shots[e.id]||0)+1;}q.previous[e.id]={x:e.x,z:e.z,alive:e.alive,shot:e.lastShot};}};
+ },count);
+ let ended=false;
+ while(Date.now()-started<1000*1000){
+  await page.waitForTimeout(15000);
+  const sample=await page.evaluate(()=>({mode:AFGame.mode,time:AFGame.elapsed,tickets:AFGame.tickets.slice(),owners:AFGame.objectives.map(o=>o.owner),contested:AFGame.objectives.map(o=>o.contested),alive:AFGame.entities.filter(e=>e.alive).length,respawns:AFGame.respawns,vehicles:AFGame.vehicles.filter(v=>v.alive&&v.occupant).map(v=>({type:v.type,team:v.team})),squads:Object.values(AFGame.squadPlans).map(s=>({id:s.id,order:s.order,objective:s.objective?.id})),resolution:world.height}));samples.push(sample);
+  console.log(JSON.stringify({time:Math.round(sample.time),tickets:sample.tickets,owners:sample.owners,alive:sample.alive}));
+  if(samples.length===1||samples.length%8===0||sample.mode==='ended')await page.screenshot({path:`artifacts/overnight/live-${count}-${samples.length}.png`});
+  if(sample.mode==='ended'){ended=true;break;}
+ }
+ const result=await page.evaluate(()=>({changes:AFGame.matchLog,travel:liveQA.travel,shots:liveQA.shots,roster:AFGame.entities.map(e=>({id:e.id,team:e.team,player:e.player,kills:e.kills||0,deaths:e.deaths||0})),vehicleAI:AFVehicleAI.stats,nav:AFNavigation.stats}));
+ const restart=await page.evaluate(n=>{setupMatch(n);deploy();return {mode:AFGame.mode,tickets:AFGame.tickets.slice(),elapsed:AFGame.elapsed,count:AFGame.entities.length}},count);
+ const active=[0,1].map(team=>result.roster.filter(e=>!e.player&&e.team===team&&(result.travel[e.id]||0)>20).length);
+ const pass=ended&&!errors.length&&active.every(n=>n>=Math.floor(count/2)*.7)&&result.changes.some(e=>e.to===0)&&result.changes.some(e=>e.to===1)&&restart.tickets.every(t=>t===360);
+ const report={commit:testedCommit,method:'Normal RAF simulation, player spectates without contributing. Concurrent functional development; no performance claim. Travel excludes respawn relocation.',count,wallSeconds:(Date.now()-started)/1000,ended,active,samples,result,restart,errors,pass};await writeFile(out,JSON.stringify(report,null,2));console.log(JSON.stringify({pass,ended,active,changes:result.changes.length,wallSeconds:report.wallSeconds}));if(!pass)process.exitCode=1;
+}finally{await browser.close()}
