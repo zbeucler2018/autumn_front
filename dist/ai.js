@@ -7,31 +7,38 @@ function lineOfSight(e,t){
 function botGoal(e){const G=AFGame;const assigned=e.vehicleAssignment;if(assigned?.alive&&!assigned.occupant)return {x:assigned.x,y:assigned.y,z:assigned.z,owner:e.team,vehicleGoal:true};if(G.gameMode==='sandbox'){const c=e.awareness?.focus;return c?{x:c.x,y:c.y,z:c.z,owner:-1}:{x:e.x,y:e.y,z:e.z,owner:e.team};}if(e.reserve<5){const supply=G.objectives.filter(o=>o.owner===e.team).sort((a,b)=>Math.hypot(e.x-a.x,e.z-a.z)-Math.hypot(e.x-b.x,e.z-b.z));if(supply.length)return supply[0];}if(e.squadPoint)return G.objectives.find(o=>Math.hypot(o.x-e.squadPoint.x,o.z-e.squadPoint.z)<1)||{x:e.squadPoint.x,y:e.squadPoint.y,z:e.squadPoint.z,owner:-1};let scored=G.objectives.map((o,i)=>{let d=Math.hypot(e.x-o.x,e.z-o.z),friendly=G.entities.filter(a=>a.alive&&a.team===e.team&&a.goal?.id===o.id).length;return {o,c:d+(o.owner===e.team?135:0)+friendly*19,i}}).sort((a,b)=>a.c-b.c||a.i-b.i);return scored[0]?.o||G.objectives[0]}
 // Navigation vertices and explicit squad orders use floor coordinates; bodies use capsule centres.
 function botPath(e,x,z,y){const end={x,y:y??ground(x,z),z};let path=AFNavigation.findPath({x:e.x,y:e.y-(e.crouch?.54:.935),z:e.z},end);e.path=path;e.waypoint=1;const inside=globalThis.AFBuildings?.buildings?.some(b=>globalThis.AFBuildings.contains(b,end,.5));e.pathAt=AFGame.time+(inside?16:2+Math.random()*2);e.pathTarget={x,z};}
+// Candidate discovery is cheap; physical visibility and path queries have a
+// strict per-search budget. Existing Recast/Rapier remain the authorities.
 function coverPoint(e,target,G){
  if(!target||!globalThis.AFMap?.obstacles)return null;
- if(G.time<(e.coverSearchAt||0))return e.coverUntil>G.time?e.cover:null;
- e.coverSearchAt=G.time+.65;
- const candidates=[];
- for(const o of AFMap.obstacles){
-  if((o.h||0)<1.5)continue;
-  const od=Math.hypot(o.x-e.x,o.z-e.z);if(od>42)continue;
+ if(G.time<(e.coverSearchAt??-Infinity))return e.coverUntil>G.time?e.cover:null;
+ e.coverSearchAt=G.time+1.8+((e.index||0)%5)*.11;
+ const nearby=AFMap.obstacles.filter(o=>(o.h||0)>=1.1&&Math.hypot(o.x-e.x,o.z-e.z)<36)
+  .sort((a,b)=>Math.hypot(a.x-e.x,a.z-e.z)-Math.hypot(b.x-e.x,b.z-e.z)).slice(0,6);
+ const candidates=[];let pathQueries=0;
+ for(const o of nearby){
   const dx=o.x-target.x,dz=o.z-target.z,len=Math.hypot(dx,dz)||1;
-  const reach=Math.max(o.w||0,o.d||0)*.5+2.4;
+  const reach=Math.hypot(o.w||0,o.d||0)*.5+1.1;
   const p={x:o.x+dx/len*reach,z:o.z+dz/len*reach};
-  p.y=ground(p.x,p.z)+.935;
-  if(globalThis.AFBuildings?.buildings?.some(b=>globalThis.AFBuildings.contains(b,p,.45)))continue;
-  const eye=[p.x,p.y-.35,p.z],targetEye=[target.x,target.y+.35,target.z],rayDelta=add(targetEye,eye,-1);
-  const ray=globalThis.AFPhysics?.raycast?.(eye,unit(rayDelta),Math.hypot(...rayDelta)+.5,e.id);
-  // A nearby actor is not cover. Static Rapier geometry (including a wall or
-  // terrain) has no live entity and is the only accepted occluder.
-  if(!ray||ray.entity?.alive||ray.entity===target)continue;
-  const floor={x:p.x,y:p.y-.935,z:p.z};
-  const route=globalThis.AFNavigation?.findPath?.({x:e.x,y:e.y-(e.crouch?.54:.935),z:e.z},floor);
-  if(!route?.length)continue;
-  candidates.push({p,cost:route.length+od*.012});
+  const floorY=ground(p.x,p.z),bodyHeight=e.crouch?.54:.935;
+  p.y=floorY+.935;
+  if(floorY<1.5||!AFPhysics.canPlaceCharacter(e.id,[p.x,floorY+bodyHeight+.04,p.z]))continue;
+  if(globalThis.AFBuildings?.buildings?.some(b=>AFBuildings.contains(b,p,.45)))continue;
+  // A crouched eye must be screened by persistent world geometry. Soldiers,
+  // moving vehicles and debris cannot stand in for a useful cover surface.
+  const eye=[p.x,floorY+.85,p.z],targetEye=[target.x,target.y+(target.crouch?.32:.55),target.z],delta=add(targetEye,eye,-1);
+  const ray=AFPhysics.raycast(eye,delta,Math.hypot(...delta),e.id);
+  if(!ray||!['obstacle','terrain'].includes(ray.kind)||ray.entity?.alive)continue;
+  if(pathQueries++>=3)break;
+  const floor={x:p.x,y:floorY,z:p.z};
+  const route=AFNavigation.findPath({x:e.x,y:e.y-bodyHeight,z:e.z},floor);
+  const end=route?.at(-1);
+  if(!end||Math.hypot(end.x-p.x,end.z-p.z)>1.8||Math.abs(end.y-floorY)>1.2)continue;
+  const cost=route.reduce((sum,q,i)=>sum+(i?Math.hypot(q.x-route[i-1].x,q.z-route[i-1].z):0),0);
+  candidates.push({p,cost});
  }
  candidates.sort((a,b)=>a.cost-b.cost);
- return candidates.slice(0,3)[0]?.p||null;
+ return candidates[0]?.p||null;
 }
 function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThis.AFSquads?.init?.(G);globalThis.AFSquads?.update?.(G,dt);
  for(let i=1;i<G.entities.length;i++){
@@ -51,11 +58,12 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
    e.contact=globalThis.AFSquads?.contactFor?.(e,G)||e.awareness?.focus||null;
    if(e.target!==previousTarget){e.aimReadyAt=G.time+.18+(i%4)*.035;e.combatMode='aim';e.tacticAt=G.time+1.3+(i%5)*.23;}
    globalThis.AFEquipment?.botUse?.(e,G);
-   const underFire=e.target&&(G.time-(e.lastHit??-Infinity)<1.35||e.health<70);
+   const recentlyHit=G.time-(e.lastHit??-Infinity)<1.35;
+   const underFire=e.target&&(recentlyHit||e.health<70);
    if(underFire){
     const cover=coverPoint(e,e.target,G);
-    if(cover){e.cover=cover;e.coverUntil=G.time+3.2;e.suppressedUntil=G.time+1.25;}
-    else if(G.time>=(e.repositionUntil||0)){const side=i%2?1:-1;e.repositionPoint={x:e.x+Math.cos(e.heading||0)*side*7,y:e.y,z:e.z-Math.sin(e.heading||0)*side*7};e.repositionUntil=G.time+2.5;e.suppressedUntil=G.time+.8;}
+    if(cover){e.cover=cover;e.coverUntil=G.time+3.2;if(recentlyHit)e.suppressedUntil=e.lastHit+1.35;}
+    else if(G.time>=(e.repositionUntil||0)){const side=i%2?1:-1;e.repositionPoint={x:e.x+Math.cos(e.heading||0)*side*7,y:e.y,z:e.z-Math.sin(e.heading||0)*side*7};e.repositionUntil=G.time+2.5;if(recentlyHit)e.suppressedUntil=e.lastHit+1.35;}
    }
   }
   const buildings=globalThis.AFBuildings;
