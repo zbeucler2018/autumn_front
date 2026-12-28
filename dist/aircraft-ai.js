@@ -148,6 +148,8 @@
     }
     const origin = [v.x, v.y, v.z];
     const direction = unit([target.x - v.x, target.y - v.y, target.z - v.z]);
+    const slot = v.slots.findIndex(n => n <= 0);
+    if (slot < 0) return false;
     const request = {
       shooter: v,
       source: combatSnapshot(v),
@@ -159,15 +161,15 @@
       blastRadius: CFG.missileBlast,
       ttl: 4.2,
       team: v.team,
-      kind: 'aircraft-missile'
+      kind: 'aircraft-missile',
+      slot
     };
     const result = launcher(request, G);
     if (result === false) return false;
     v.ai.nextMissile = G.time + CFG.missileInterval;
     v.ai.ammo = Math.max(0, (v.ai.ammo ?? 4) - 1);
     v.slots = v.slots || [0, 0, 0, 0];
-    const slot = v.slots.findIndex(n => n <= 0);
-    if (slot >= 0) v.slots[slot] = 5.5;
+    v.slots[slot] = 5.5;
     stats.launches++;
     return true;
   }
@@ -183,12 +185,15 @@
 
   function aimPoint(v, G) {
     const a = v.ai;
-    if (a.target?.alive) {
-      const lead = clamp(dist3(v, a.target) / CFG.missileSpeed, .15, 2.5);
+    // Pursuit memory is a value snapshot. Never read the live entity after
+    // line of sight is gone: a hidden target may have moved or died.
+    const o = a.observation;
+    if (o && G.time - o.at <= CFG.memory) {
+      const lead = clamp(Math.hypot(o.x - v.x, o.y - v.y, o.z - v.z) / CFG.missileSpeed, .15, 2.5);
       return {
-        x: a.target.x + (a.target.speed || 0) * Math.sin(a.target.heading || 0) * lead,
-        y: a.target.y + (a.target.speed || 0) * Math.sin(a.target.pitch || 0) * lead,
-        z: a.target.z + (a.target.speed || 0) * Math.cos(a.target.heading || 0) * lead
+        x: o.x + o.vx * lead,
+        y: o.y + o.vy * lead,
+        z: o.z + o.vz * lead
       };
     }
     return patrolPoint(v, G);
@@ -242,7 +247,8 @@
     pilot.roster = true;
     pilot.availability = 'assigned';
     root.AFPhysics?.setEnabled?.(pilot.id, false);
-    (G.aircraftPilots || (G.aircraftPilots = [])).push(pilot);
+    const pilots = G.aircraftPilots || (G.aircraftPilots = []);
+    if (!pilots.includes(pilot)) pilots.push(pilot);
     stats.assigned++;
     return pilot;
   }
@@ -288,6 +294,15 @@
   }
 
   function reattach(v, G) {
+    // A destroyed aircraft's pilot is respawned by the normal soldier roster.
+    // Release that live, vehicle-less roster slot before selecting a replacement;
+    // otherwise the generic respawn path leaves an aircraft permanently empty.
+    for (const p of G.aircraftPilots || []) {
+      if (p.alive && !p.vehicle) {
+        p.aircraft = false;
+        p.availability = 'reserve';
+      }
+    }
     if (v.pilot && v.pilot.vehicle !== v) {
       v.pilot.vehicle = null;
       v.pilot.aircraft = false;
@@ -322,11 +337,14 @@
     a.currentVisible = !!seen;
     if (seen) {
       if (a.target !== seen) { a.target = seen; a.seenAt = G.time; stats.acquisitions++; }
+      const heading = Number(seen.heading) || 0, pitch = Number(seen.pitch) || 0, speed = Number(seen.speed) || 0;
+      a.observation = { x: Number(seen.x) || 0, y: Number(seen.y) || 0, z: Number(seen.z) || 0,
+        vx: speed * Math.sin(heading), vy: speed * Math.sin(pitch), vz: speed * Math.cos(heading), at: G.time };
       a.lastSeen = G.time;
       a.mode = 'pursuit';
       stats.pursuits++;
     } else if (a.target && G.time - a.lastSeen > CFG.memory) {
-      a.target = null; a.mode = 'patrol'; a.patrolPhase += .23; stats.disengages++;
+      a.target = null; a.observation = null; a.mode = 'patrol'; a.patrolPhase += .23; stats.disengages++;
     }
     if (!a.target) { a.mode = 'patrol'; a.patrolPhase += dt * .055; stats.patrol++; }
     const moved = move(v, dt, G);
