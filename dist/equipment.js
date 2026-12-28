@@ -21,8 +21,8 @@ function launchRocket(p,G,d){api.rockets.push({p:origin(p),vel:d.map(x=>x*85),li
 function persist(){try{localStorage.setItem('autumn-field-kit-v1',JSON.stringify(state))}catch{}}
 const api={classes:CLASSES,optics:OPTICS,get selection(){return {...state}},stations:[],rockets:[],
  loadoutFor(e,G){
-  const classId=e?.player?(G?.classId||state.classId):(CLASSES[e?.classId]?e.classId:BOT_CLASSES[Math.floor((e?.index||0)/2)%BOT_CLASSES.length]);
-  return {classId,primary:CLASSES[classId].primary};
+  const classId=e?.player?(CLASSES[G?.classId]?G.classId:state.classId):(CLASSES[e?.classId]?e.classId:BOT_CLASSES[Math.floor((e?.index||0)/2)%BOT_CLASSES.length]);
+  return {classId,primary:e?.player&&G?.loadout?G.loadout:CLASSES[classId].primary};
  },
  init(G){if(!initialized){initialized=true;try{const s=JSON.parse(localStorage.getItem('autumn-field-kit-v1'));if(CLASSES[s?.classId])state.classId=s.classId;if(OPTICS[s?.optic])state.optic=s.optic;}catch{}}G.classId=state.classId;G.optic=state.optic;G.loadout=CLASSES[state.classId].primary;if(typeof document!=='undefined'&&!document.getElementById('touchEquipment')){const host=document.getElementById('touchControls');if(host)for(const [id,label,slot] of [['touchEquipment','KIT','primary'],['touchRocket','AT','secondary']]){const b=document.createElement('button');b.id=id;b.textContent=label;b.className='touchKit';b.setAttribute('aria-label',slot==='primary'?'Use class equipment':'Fire anti-armor rocket');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();api.use(G,slot)});host.append(b);}}},
  select(G,patch){if(CLASSES[patch.classId])state.classId=patch.classId;if(OPTICS[patch.optic])state.optic=patch.optic;G.classId=state.classId;G.optic=state.optic;G.loadout=CLASSES[state.classId].primary;persist();},

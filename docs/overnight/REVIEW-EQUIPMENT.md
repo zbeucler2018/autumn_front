@@ -7,6 +7,7 @@ The review reproduced three equipment regressions in the native harness:
 - `botUse` accepted missing or non-play modes, so menu, pause, and ended state could run bot equipment. Observer deployment is an active simulation state and remains supported.
 - Medical pulses added player score for any healed non-owner, including NPC-owned stations healing NPCs. Score now credits only ally healing from a player-owned station, once per eligible pulse; self healing and opposing teams remain excluded.
 - Bot spawn equipment was selected by a two-weapon rotation in game integration, while authored classes define assault/engineer/recon as rifle and support as LMG. `AFEquipment.loadoutFor(entity, G)` is now the authoritative class/primary resolver for both teams and respawns; the player path still follows the selected loadout.
+- The review also covers mode switching during a live station, equivalent play/deployment pulses, hostile NPC stations, self-only healing, and repeated sub-second updates. A pulse is one-second gated, so repeated updates cannot duplicate its score credit.
 
 Validation:
 

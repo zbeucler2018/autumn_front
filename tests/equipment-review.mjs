@@ -30,9 +30,16 @@ E.stations=[]; E.select(G,{classId:'assault'}); E.onSpawn(player,G); player.heal
 check('Player medical station deploys',E.use(G)); E.update(1,G);
 check('Player station heals self and ally',player.health===52&&ally.health===52,{player:player.health,ally:ally.health});
 check('Player station credits ally healing once',G.score===2,{score:G.score});
+E.stations=[]; player.health=40; player.equipmentReady=0; ally.health=100; enemy.health=40; G.score=0; G.time=11;
+check('Player station redeploys for self-only fixture',E.use(G)); E.update(.2,G); E.update(.2,G); E.update(.2,G); E.update(.2,G);
+check('Self-only player healing has no score',player.health===52&&G.score===0,{player:player.health,score:G.score});
 E.stations=[]; const npcOwner=make('npc-owner',0,{classId:'assault',index:2,x:3}); const npcAlly=make('npc-ally',0,{x:4,health:40}); const otherTeam=make('other-team',1,{x:4,health:40});
 const botG={...G,mode:'play',time:20,score:0,entities:[npcOwner,npcAlly,otherTeam]}; E.onSpawn(npcOwner,botG); E.stations.push({x:npcOwner.x,y:npcOwner.y-.9,z:npcOwner.z,type:'medical',team:0,owner:npcOwner,expires:50,pulse:0}); E.update(1,botG);
 check('NPC station heals same-team NPC without player score',npcAlly.health===52&&otherTeam.health===40&&botG.score===0,{ally:npcAlly.health,enemy:otherTeam.health,score:botG.score});
+const hostileOwner=make('hostile-owner',1,{classId:'assault',x:4}); const hostileAlly=make('hostile-ally',1,{x:5,health:40}); botG.entities.push(hostileOwner,hostileAlly); E.stations=[]; E.stations.push({x:hostileOwner.x,y:hostileOwner.y-.9,z:hostileOwner.z,type:'medical',team:1,owner:hostileOwner,expires:50,pulse:0}); E.update(1,botG);
+check('Hostile NPC station cannot heal friendly team',npcAlly.health===52&&hostileAlly.health===52,{friendly:npcAlly.health,hostile:hostileAlly.health});
+const switching=make('switching',0,{health:40}); const switchG={...G,mode:'play',time:30,score:0,entities:[switching]}; E.stations=[{x:0,y:0,z:0,type:'medical',team:0,owner:player,expires:60,pulse:0}]; E.update(.5,switchG); const playHealth=switching.health; switching.health=40; E.stations[0].pulse=0; switchG.mode='deployment'; E.update(.5,switchG);
+check('Station pulse behaves equivalently after play to deployment switch',switching.health===playHealth,{playHealth,deploymentHealth:switching.health});
 
 // P2: one authoritative class-to-primary mapping for both teams and respawns.
 for(const team of [0,1])for(const [i,classId] of ['assault','engineer','support','recon'].entries()){
@@ -42,5 +49,7 @@ for(const team of [0,1])for(const [i,classId] of ['assault','engineer','support'
  E.onSpawn(e,{...G,entities:[e]});
  check(`${classId} respawn preserves resolved class for team ${team}`,e.classId===classId,{classId:e.classId});
 }
+G.classId='invalid'; G.loadout='lmg'; const fallback=E.loadoutFor(player,G);
+check('Invalid player class falls back without losing selected primary',fallback.classId==='assault'&&fallback.primary==='lmg',fallback);
 
 console.log(JSON.stringify({pass:true,checks:results.length,results}));
