@@ -17,13 +17,16 @@ function objectiveFor(plan,G){
  // Keep one squad home, send one toward the neutral centre, and let the next
  // squad pressure enemy ground. Extra squads reinforce whichever route is least loaded.
  let pool=plan.slot%3===0?owned:plan.slot%3===1?neutral:enemy;
- if(!pool.length)pool=[...neutral,...enemy,...owned];
+ // A non-defender must keep pressure on neutral or enemy territory when the
+ // preferred pool is empty. Falling back to every pool by distance could send
+ // most squads back to their own nearest objective and freeze the front.
+ if(!pool.length)pool=neutral.length?neutral:enemy.length?enemy:owned;
  const ranked=pool.map((o,i)=>({o,i,c:dist(leader,o)+(load.get(o.id)||0)*115+(o.contested? -55:0)})).sort((a,b)=>a.c-b.c||a.i-b.i);
  return ranked[0]?.o||G.objectives[0];
 }
 function decide(plan,G){const members=plan.members.filter(e=>e.alive&&e.type==='soldier');const contact=members.map(e=>e.awareness?.focus).filter(c=>c&&G.time-(c.time||-Infinity)<3.8).sort((a,b)=>(b.time||0)-(a.time||0))[0];if(contact)plan.contact=contact;else if(plan.contact&&G.time-(plan.contact.time||-Infinity)>4.5)plan.contact=null;
- if(G.time>=plan.nextDecision){if(!plan.manualUntil||G.time>=plan.manualUntil){if(plan.manualUntil!==-Infinity){plan.manualUntil=-Infinity;plan.point=null;}if(!plan.contact)plan.objective=objectiveFor(plan,G);else plan.objective=null;if(plan.contact)plan.order='engage';else if(plan.objective?.owner===plan.team)plan.order=plan.slot%3===0?'defend':'reinforce';else plan.order=plan.slot%3===0?'advance':'reinforce';}plan.nextDecision=G.time+1.05+(hash(plan.id)%4)*.2;plan.updated=G.time;}
- const point=plan.point||plan.contact||plan.objective&&{x:plan.objective.x,y:plan.objective.y,z:plan.objective.z};for(const e of plan.members){e.squadOrder=plan.order;e.squadPoint=point;}}
+ if(G.time>=plan.nextDecision){if(!plan.manualUntil||G.time>=plan.manualUntil){if(plan.manualUntil!==-Infinity){plan.manualUntil=-Infinity;plan.point=null;}if(!plan.objective||plan.objective.owner===plan.team)plan.objective=objectiveFor(plan,G);if(plan.contact)plan.order='engage';else if(plan.objective?.owner===plan.team)plan.order=plan.slot%3===0?'defend':'reinforce';else plan.order=plan.slot%3===0?'advance':'reinforce';}plan.nextDecision=G.time+1.05+(hash(plan.id)%4)*.2;plan.updated=G.time;}
+ const point=plan.point||plan.objective&&{x:plan.objective.x,y:plan.objective.y,z:plan.objective.z};for(const e of plan.members){e.squadOrder=plan.order;e.squadPoint=point;e.squadObjective=plan.objective;e.squadContact=plan.contact;}}
 function update(G=AFGame,dt=1/60){ensure(G);for(const plan of Object.values(G.squadPlans||{}))if(G.time>=plan.nextDecision)decide(plan,G);G.squadAt=(G.squadAt||0)+dt;}
 function shareContact(e,G,contact){if(!contact||!e.squadId)return;ensure(G);const p=G.squadPlans[e.squadId];if(p&&(!p.contact||contact.time>=p.contact.time))p.contact={x:contact.x,y:contact.y,z:contact.z,time:contact.time,entity:contact.entity,visible:contact.visible};}
 function order(G,team,kind,point=null){ensure(G);const player=G.player?.team===team?G.player:null;const p=G.squadPlans[player?.squadId]||Object.values(G.squadPlans).find(x=>x.team===team);if(!p)return null;p.order=kind==='attack'?'advance':kind;p.point=point&&{x:point.x,y:point.y,z:point.z};p.manualUntil=Infinity;p.updated=G.time;for(const e of p.members){e.squadOrder=p.order;e.squadPoint=p.point;e.goal=null;e.goalAt=-Infinity;e.thinkAt=-Infinity;e.pathAt=-Infinity;}return p;}

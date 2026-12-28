@@ -30,6 +30,7 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
   const goalInside=!!e.goal&&!!buildings?.buildings?.some(b=>buildings.contains(b,e,0)||buildings.contains(b,e.goal,0.5));
   const upperFloor=!!e.goal&&e.goal.y!=null&&Math.abs(e.goal.y-(ground(e.goal.x,e.goal.z)+1))>.55;
   const holding=e.squadOrder==='defend'||e.squadOrder==='reinforce';
+  const assaultMove=e.squadOrder==='engage'&&e.squadObjective&&e.squadObjective.owner!==e.team&&e.squadRole!=='support';
   const formationOffset=e.goal?.vehicleGoal||goalInside||upperFloor||holding?0:4;
   let tx=(e.goal?.x??0)+Math.sin(i*2.4)*formationOffset,tz=(e.goal?.z??0)+Math.cos(i*2.4)*formationOffset,velocity=3.6,wantsCrouch=false;
   if(goalInside)velocity=2.1;
@@ -40,16 +41,27 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
    e.heading=Math.atan2(e.target.x-e.x,e.target.z-e.z);e.pitch=Math.atan2(e.target.y-e.y,range||1);
    if(range<110){
     if(!e.combatMode||G.time>=(e.tacticAt||0)){e.combatMode=e.combatMode==='aim'?'move':'aim';e.tacticAt=G.time+(e.combatMode==='aim'?1.25+(i%5)*.22:.55+(i%3)*.12);if(e.combatMode==='aim')e.aimReadyAt=G.time+.15;}
-    if(e.combatMode==='aim'){tx=e.x;tz=e.z;velocity=0;wantsCrouch=range<95;}
+    if(e.combatMode==='aim'){
+     // Assault/scout elements keep a measured forward crawl while aiming so
+     // a prolonged contact cannot pin the whole objective push in place.
+     if(assaultMove){tx=e.squadObjective.x;tz=e.squadObjective.z;velocity=.72;}
+     else{tx=e.x;tz=e.z;velocity=0;}
+     wantsCrouch=range<95;
+    }
+    else if(assaultMove){tx=e.squadObjective.x;tz=e.squadObjective.z;velocity=e.squadRole==='scout'?2.25:1.9;}
     else{const side=(e.squadRole==='support'||i%2)?1:-1;tx=e.x+cos(e.heading)*side*4;tz=e.z-sin(e.heading)*side*4;velocity=1.55;}
    }else{tx=e.target.x;tz=e.target.z;velocity=3;}
    const fireReady=globalThis.AFAwareness?.canFire?AFAwareness.canFire(e,e.target,G):lineOfSight(e,e.target);if(e.combatMode==='aim'&&fireReady&&G.time>=(e.aimReadyAt||0)&&G.time>=e.fireAt)G.pendingShots.push([e,e.target]);
   }else if(e.contact&&G.time-(e.contact.time||G.time)<4.6){
-   // Hunt the last known point or heard contact. It cannot become a firing target until LOS returns.
-   tx=e.contact.x;tz=e.contact.z;velocity=2.8;e.combatMode=null;
+   // Assault squads keep advancing their strategic objective while contact is
+   // stale; support can investigate the last known point without hijacking
+   // the whole squad's route. A contact never grants firing authority by itself.
+   if(assaultMove){tx=e.squadObjective.x;tz=e.squadObjective.z;velocity=2.8;}
+   else{tx=e.contact.x;tz=e.contact.z;velocity=2.8;}
+   e.combatMode=null;
   }else{e.combatMode=null;e.pitch=0;}
   if(e.goal&&e.goal.owner===e.team&&Math.hypot(e.x-tx,e.z-tz)<18&&!e.target&&!e.contact){velocity=.3;tx+=sin(i*2.4)*15;tz+=cos(i*2.4)*15;}
-  if(!e.target||seekingCover){if(G.time>e.pathAt){const py=e.contact?e.contact.y-.935:seekingCover?e.cover.y-.935:e.goal?.y;botPath(e,tx,tz,py);}if(e.path?.length){let p=e.path[Math.min(e.waypoint,e.path.length-1)];const waypointTolerance=goalInside?.4:2;if(Math.hypot(e.x-p.x,e.z-p.z)<waypointTolerance&&e.waypoint<e.path.length-1)p=e.path[++e.waypoint];tx=p.x;tz=p.z;}}
+  if(!e.target||seekingCover||assaultMove){if(G.time>e.pathAt){const py=assaultMove?e.squadObjective?.y:seekingCover?e.cover.y-.935:e.contact?e.contact.y-.935:e.goal?.y;botPath(e,tx,tz,py);}if(e.path?.length){let p=e.path[Math.min(e.waypoint,e.path.length-1)];const waypointTolerance=goalInside?.4:2;if(Math.hypot(e.x-p.x,e.z-p.z)<waypointTolerance&&e.waypoint<e.path.length-1)p=e.path[++e.waypoint];tx=p.x;tz=p.z;}}
   const stance=AFPhysics.setCrouch(e.id,wantsCrouch);if(stance){e.y=stance.y;e.crouch=stance.crouched;}
   if(e.crouch)velocity=Math.min(velocity,1.55);
   const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz);if(d<.35)velocity=0;else if(!e.target)e.heading=Math.atan2(dx,dz);
