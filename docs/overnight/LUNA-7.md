@@ -2,7 +2,7 @@
 
 This bounded change adds an opt-in proving loop for the existing Rapier jeep and tank. It is mounted only while `AFGame.gameMode === 'sandbox'`; Conquest never receives course geometry, checkpoint state, or rendering hooks while the course is inactive.
 
-The route is a short local loop beside the west vehicle park. A visible `GROUND VEHICLE COURSE` action opens the panel, and `VISIBLE START` performs the one explicit initial reset at the start marker. From there, normal W/A/D/S driving advances five ordered checkpoints:
+The route is a short local loop beside the west vehicle park. From the sandbox pause menu, `GROUND VEHICLE COURSE` mounts the course, performs the one explicit reset at the start marker, and resumes play. The passive HUD reports the current checkpoint, direction, distance, speed, and elapsed time. `STOP VEHICLE COURSE` removes the course while leaving the pause menu open. From there, normal W/A/D/S driving advances five ordered checkpoints:
 
 1. Gate between two physical posts.
 2. Low stepped bump run.
@@ -10,9 +10,9 @@ The route is a short local loop beside the west vehicle park. A visible `GROUND 
 4. Return gate.
 5. Finish marker.
 
-Every physical course piece is described once in `dist/vehicle-course.js`. The same dimensions and terrain bases feed `AFPhysics.createStaticBox` and the WebGL route mesh, so the gate posts and bumps share their collision definition. Checkpoint beacons use the same ground samples as visual markers and do not obstruct the route. Course colliders use the `vehicle-course-` prefix and are removed on mode change, vehicle loss, or reset detection. The panel reports speed, contact, pitch, roll, elapsed time, and ordered progress.
+Every physical course piece is described once in `dist/vehicle-course.js`. The same dimensions and terrain bases feed `AFPhysics.createStaticBox` and the WebGL route mesh, so the gate posts and bumps share their collision definition. Checkpoint beacons use the same ground samples as visual markers and do not obstruct the route. Course colliders use the `vehicle-course-` prefix and are removed by the root game lifecycle hooks or the stop action. The timer freezes at the finish checkpoint, and the active checkpoint beacon is highlighted in amber.
 
-The live route was driven in Chromium WebGL with a jeep using ordinary keyboard input after the visible start. The recorded run advanced all five checkpoints and finished in about 34.9 seconds; the vehicle travelled through the gate and bump run before the steering legs. No checkpoint transition teleports the vehicle. `tests/vehicle-course-live.mjs` captures `start.png`, `finish.png`, a WebM run, JSON telemetry, and validates movement distance, bounded sample displacement, ordered completion, and collider cleanup.
+The live route is driven in Chromium WebGL with a jeep using the pause-menu start action followed by ordinary keyboard input. The recorded run advances all five checkpoints and finishes in about 35 seconds; the vehicle travels through the gate and bump run before the steering legs. No checkpoint transition teleports the vehicle. `tests/vehicle-course-live.mjs` captures `start.png`, `finish.png`, a WebM run, JSON telemetry, and validates pause-menu start, movement distance, bounded sample displacement, ordered completion, and stop cleanup.
 
 Run the live check with the local web server:
 
