@@ -15,7 +15,7 @@ try{
  await page.evaluate(()=>AFProfile.install());
  await page.click('#deployInfantry');await page.evaluate(async()=>{await sound.enable(true);await sound.ctx.resume();});
  const gpu=await page.evaluate(()=>{const gl=renderer.gl,e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)});
- for(const scenario of [{name:'conquest-24',count:24},{name:'conquest-64',count:64},{name:'fighter',count:24,jet:true}]){
+ for(const scenario of [{name:'conquest-24',count:24},{name:'conquest-32',count:32},{name:'conquest-64',count:64},{name:'fighter',count:24,jet:true}]){
   await page.evaluate(scenario=>{AFGame.gameMode='conquest';setupMatch(scenario.count);deploy(scenario.jet?'jet':undefined);AFInput.controller=true;document.exitPointerLock?.();AFGame.mode='play';AFInput.clear();if(!scenario.jet)openDeployment(true);},scenario);
   // Conquest samples begin after the initial advance, during live fighting.
   await page.waitForTimeout(scenario.jet?10000:90000);
