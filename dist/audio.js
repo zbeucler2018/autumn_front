@@ -180,7 +180,10 @@ window.JetSound = class JetSound {
     g.gain.exponentialRampToValueAtTime(amp * .002, end);
     g.gain.linearRampToValueAtTime(0, end + .01);
     this.voices++;
+    let released = false;
     src.onended = () => {
+      if (released) return;
+      released = true;
       src.disconnect();
       if (f) f.disconnect();
       g.disconnect();
