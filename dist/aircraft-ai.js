@@ -35,7 +35,12 @@
     missileDamage: 115,
     missileBlast: 15,
     respawnDelay: 28,
-    patrolRadius: 430
+    // A Kestrel at its normal cruise speed needs a broad loiter: the old
+    // 430m ring was tighter than its established maximum-bank turn radius,
+    // so patrol points were crossed before the opposing flight entered the
+    // forward sensor cone. Keep the phase rate and flight equations shared;
+    // this is only a bounded patrol-space adjustment.
+    patrolRadius: 850
   };
 
   const stats = {
