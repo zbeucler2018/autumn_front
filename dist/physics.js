@@ -52,7 +52,7 @@ const api={
   // Spawn with the same small clearance used by the wheel mounts. This keeps
   // the first suspension frame from launching a heavy tank out of the ground.
   desc.setTranslation(p.x,p.y+(entity?.type==='tank' ? -.2 : .22),p.z);
-  const body=world.createRigidBody(desc),collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setFriction(.95).setRestitution(.05),body);
+  const body=world.createRigidBody(desc),hull=R.ColliderDesc.cuboid(e.x*.96,e.y,e.z*.88).setFriction(.95).setRestitution(.05).setTranslation(0,entity?.type==='tank' ? .28 : .22,0),collider=world.createCollider(hull,body);
   const a={id,collider,body,entity,halfExtents:e,kind:'vehicle',dynamic:true,controls:{throttle:0,steer:0,brake:0},mass,rest,radius,lastHeading:heading};
   const vc=world.createVehicleController(body);vc.indexUpAxis=1;vc.setIndexForwardAxis=2;
   // The ray origin is the upper suspension mount. Keep a small chassis
