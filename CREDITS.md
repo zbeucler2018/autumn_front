@@ -12,9 +12,11 @@ This file records the sources and licenses for the current WebGL build. Detailed
 
 The browser renders the Mint derivative with GPU skinning and three indexed LODs. Runtime quaternion blending uses the bundled `gl-matrix` 3.4.4 MIT library. Blender, Rigify, and the Retarget extension are build-time research or authoring references only; they are not runtime dependencies.
 
+The retained Quaternius **Ultimate Gun Pack** rifle/pistol OBJ sources are also CC0; [source notes and license](assets/third_party/quaternius_ultimate_guns/README.md) cover the static weapon bank. The LMG geometry is original project work. These buffers are distinct from the approved first-person rifle source above.
+
 ## Original project work
 
-The environment, aircraft, flight mechanics, sky, water, atmosphere, procedural tree atlas, and vehicle presentation are preserved and adapted from the project owner's Amber Skies source. Original site and flight systems remain unchanged by the infantry overhaul.
+The environment, aircraft, flight mechanics, sky, water, atmosphere, procedural tree atlas, and aircraft presentation are preserved and adapted from the project owner's Amber Skies source. Original site and flight systems remain unchanged by the infantry overhaul.
 
 ## Sound
 

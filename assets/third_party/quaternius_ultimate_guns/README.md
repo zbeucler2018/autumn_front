@@ -1,5 +1,7 @@
 # Quaternius Ultimate Guns
 
+Current public inputs are the retained `source/AssaultRifle_1.obj`, `source/Pistol_1.obj` and their MTL files. The WebGL converter bakes these into the static model bank. The approved first-person rifle uses the separately credited Quaternius GLB described in `docs/webgl/INFANTRY-SOURCES.md` from the repository root.
+
 Selected and converted from Quaternius's **Ultimate Gun Pack by Quaternius**.
 
 - Source pack page: https://quaternius.com/packs/ultimategun.html
@@ -8,7 +10,7 @@ Selected and converted from Quaternius's **Ultimate Gun Pack by Quaternius**.
 - Source archive: `assets/third_party/.tmp/ultimate_guns.zip` (kept out of the
   shipped asset set); downloaded 2026-12-26.
 
-The imported GLBs use Godot's weapon convention: muzzle toward Godot `-Z`,
+The following notes describe historical Godot conversions, not the current WebGL coordinate system or a list of currently distributed GLBs. Those imported GLBs used Godot's weapon convention: muzzle toward Godot `-Z`,
 Godot `+Y` up, with a `WeaponRoot` node and markers named `GripOrigin`,
 `SightAim`, and `ScopeEye`. Dimensions are normalized to practical firearm
 lengths while preserving the pack's low-poly geometry and flat material colors.

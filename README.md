@@ -19,9 +19,9 @@ The server binds only loopback and the machine's existing Tailscale address. It 
 
 ## Combined-arms update
 
-An authored Quaternius tank replaces the rejected model, with one shared turret/barrel/muzzle transform, four-point ground fitting and a magnified gunner view. Rifle attachments provide real ADS magnification. Four classes bring healing, repair/rockets, ammunition and observation; choices persist between sessions. Four-person squads receive advance/hold orders. NPC awareness combines field of view, visibility, recognition delay, remembered contacts and approximate sounds. Two furnished buildings connect directly to the battlefield.
+An authored Quaternius tank replaces the rejected model, with one shared turret/barrel/muzzle transform, shared tank/jeep four-point ground fitting and a magnified gunner view. Rifle attachments provide real ADS magnification. Four classes bring healing, repair/rockets, ammunition and observation; choices persist between sessions. Four-person squads receive advance/hold orders. NPC awareness combines field of view, visibility, recognition delay, remembered contacts and approximate sounds. Two furnished buildings connect directly to the battlefield.
 
-Choose **Observe battle** to watch the live match, then deploy when ready. New release evidence and limitations are in the field report.
+Choose **Observe battle** to watch the live match, then deploy when ready. New release evidence and limitations are in the field report and [combined-arms validation](docs/release/COMBINED-ARMS-VALIDATION.md).
 
 ## Infantry overhaul
 

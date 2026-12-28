@@ -24,18 +24,17 @@ Actor positions are **collider centres**, not feet or eyes. `createCharacter(id,
 
 `raycast(origin,direction,maxDistance,excludeId)` normalizes direction and returns `{distance,point,normal,id,entity,kind,collider}` or null. `sweepSphere` adds `fraction` in 0..1. An array of IDs can be excluded. `step(dt)` updates Rapier's spatial broad phase and should run after actor movement and before gameplay queries. `setEnabled` hides colliders while passengers occupy vehicles; `remove` destroys a collider; `setPosition` teleports it. Use unique IDs for every actor.
 
-Verification: `node tests/physics-probe.mjs` tests wall sliding, capsule grounding, weapon ray attribution/exclusion, sphere sweeps, ground-vehicle slope travel and building/actor blocking, aircraft terrain crossing, collider disable and asymmetric terrain indexing. `preservation/research/probe.mjs` additionally exercises Recast, gl-matrix and GLB parsing. Scratch dependencies are isolated in `preservation/research` and are not a shipping dependency manifest.
+Verification: `node tests/physics-probe.mjs` tests wall sliding, capsule grounding, weapon ray attribution/exclusion, sphere sweeps, ground-vehicle slope travel and building/actor blocking, aircraft terrain crossing, collider disable and asymmetric terrain indexing. A historical local scratch probe additionally exercised Recast, gl-matrix and GLB parsing; it is not distributed. Public repeatable probes are in `tests/`; scratch dependencies are not a shipping dependency manifest.
 
 ## Existing asset audit
 
-Preserved project assets are available without further downloading:
+Current public source and baked runtime assets are available without further downloading:
 
-- `assets/models/weapons/quaternius_rifle.glb`, `quaternius_pistol.glb`, `quaternius_sniper.glb`: Quaternius Ultimate Guns, CC0. Source license under `assets/third_party/quaternius_ultimate_guns`.
-- `assets/third_party/zsky/converted/{jeep,tank,helicopter}.glb`: Zsky, CC BY 4.0. Original `MilitaryBoat.obj` is in the source pack; attribution and source license retained alongside it.
-- `assets/third_party/shuriken/armoured_personnel_carrier.glb`: Shuriken Studio Free Model License. Project distribution allowed, standalone asset redistribution forbidden. Full attribution under its source directory; not CC0.
-- `assets/models/characters/infantry_soldier.glb`: current Mint CC0 derivative with a fitted rig and retargeted Quaternius UAL CC0 animation. See INFANTRY-SOURCES.md for authoritative current hashes. Historical `models/people/AutumnSoldier.glb` contains CC BY and CC BY-SA sources and is not used by the current WebGL renderer.
-- `assets/models/environment`, `assets/models/staging`, original weapon and vehicle batches: authored project geometry with retained Blender/Python sources; see preserved `docs/ASSET_ORIGINS.md`.
-- `assets/audio/*.wav`: existing user-provided sound effects generated in the previous project, no music or voices. Provenance says provider terms apply and does not claim CC0. These files are not used by the current procedural Web Audio runtime; do not describe them as public-domain recordings or assume independent redistribution rights.
+- Quaternius Ultimate Guns OBJ sources for the rifle/pistol, CC0, with their original license under `assets/third_party/quaternius_ultimate_guns`.
+- Zsky Jeep and MilitaryBoat OBJ/MTL sources, CC BY 4.0, under `assets/third_party/zsky`; attribution retained. The historical Light Tank source remains for comparison; the current tank uses Quaternius Animated Tank 3 below.
+- `assets/models/characters/infantry_soldier.glb`: current Mint CC0 derivative with a fitted rig and retargeted Quaternius UAL CC0 animation. See INFANTRY-SOURCES.md for authoritative hashes, WRAD arms and the approved rifle.
+- The authored LMG source, baked models, original geometry/conversion tools and Kenney furniture sources are retained. See CREDITS.md and BUILDINGS.md.
+- The unused Shuriken APC, mixed-license prototype soldier, obsolete converted vehicle files and unused generated audio were excluded from the public history. They are not dependencies of this build. Sound effects are procedural Web Audio; no music or external recordings are shipped.
 
 ## Navigation integration
 
@@ -47,7 +46,7 @@ Rapier 0.21 compatibility note: a horizontal sphere sweep across a sloped height
 
 Characters now have `setCrouch(id,on)`: it resizes the capsule while preserving foot height and returns `{x,y,z,crouched,height,blocked?}`. Standing up first queries the taller capsule and remains crouched if obstructed. Gameplay must adopt the returned Y and crouch state. Both player and bot controllers now enable 40 cm autostep so physical building stairs are traversable. Earlier profiling used bot autostep disabled; those historical timings do not establish the current combined-arms build performance.
 
-Integrated profiling found severe initial overlapping-bot spawn collisions (all teammates were placed at exactly their objective centre). With distributed spawn positions and the bot controller, sampled actual-map bot movement fell from roughly 2–3.8ms/call to 0.01–0.04ms/call. Avoid spawning multiple actors at the same point; low-level flat-terrain microbenchmarks do not reveal this failure.
+Integrated profiling found severe initial overlapping-bot spawn collisions (all teammates were placed at exactly their objective centre). With distributed spawn positions and the bot controller, sampled actual-map bot movement fell from roughly 2–3.8ms/call to 0.01–0.04ms/call in that historical profiling run. These are not final release measurements. Avoid spawning multiple actors at the same point; low-level flat-terrain microbenchmarks do not reveal this failure.
 
 The shipped model converter is a deliberately limited offline decoder for the retained, known GLB and OBJ sources, not a general-purpose runtime asset loader. loaders.gl successfully parsed representative sources during evaluation; runtime glTF loading was unnecessary after baking static meshes.
 

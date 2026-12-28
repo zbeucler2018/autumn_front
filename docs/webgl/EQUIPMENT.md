@@ -13,7 +13,7 @@ Metadata: mechanical sights preserve the existing 1.6× ADS projection, R-1 refl
 - Assault: medical station, 12 m radius, heals 12 health each second for 24 seconds, 24-second deployment cooldown. Friendly infantry and player only; collision ray blocks healing through solid obstacles.
 - Engineer: within 9 m and line of sight, repair up to 180 friendly vehicle health; five-second cooldown. Secondary action fires a physical sphere-swept rocket, two rounds carried, 85 m/s and 2.8-second cycle, 260 direct armor damage. Seven-metre splash uses obstruction queries. No change to aircraft or vehicle handling.
 - Support: supply cache grants a weapon magazine's worth of reserve ammunition each second within 12 m, capped at normal reserve; replenishes rockets up to two. Station lasts 24 seconds, deployment cooldown 30 seconds. Obstacle queries block through-wall supply.
-- Recon: marks visible enemies within a forward cone and 260 m for 12 seconds; observation is blocked by collision geometry. Fields `spottedUntil` and `spottedBy` expose the result to squad/HUD systems.
+- Recon: marks visible enemies within a forward cone and 260 m for 12 seconds; observation is blocked by collision geometry. Fields `spottedUntil`, `spottedBy` and timestamped `spottedPosition` expose the result to squad/HUD systems. The marker is a last-observed position, not a live through-wall tracker.
 
 Engineer bots can recognize occupied hostile vehicles through the same delayed awareness and LOS system, then launch their two normal rockets. They use the shared 85 m/s projectile, swept collision, damage and 2.8-second cycle, with modest aim error. Solid occlusion cancels subsequent launches; no hidden-target tracking is granted. Other bot class gadgets remain manual/player features.
 

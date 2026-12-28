@@ -1,11 +1,11 @@
 {
-  "started": "2026-12-28T02:35:02.923Z",
-  "method": "Headed Chromium WebGL2 with live Rapier raycasts; controlled target placements and a real wall collider; simulation paused only between observations.",
+  "started": "2026-12-28T03:41:27.255Z",
+  "method": "Chromium WebGL2 headless with live Rapier raycasts; controlled target placements and a real wall collider; simulation paused only between observations.",
   "cases": [
     {
       "first": {
         "direct": null,
-        "confidence": 0.62
+        "confidence": 0
       },
       "direct": "s1",
       "focus": {
@@ -14,8 +14,8 @@
         "z": 132,
         "visible": true
       },
-      "confidence": 0.9176,
-      "pixels": 12.81375,
+      "confidence": 0.6547619047619045,
+      "pixels": 12.56156787350143,
       "expected": "reaction-delayed-direct-recognition",
       "pass": true,
       "screenshot": "dist/media/combined-perception-near.png"
@@ -23,13 +23,13 @@
     {
       "first": {
         "direct": null,
-        "confidence": 0.62,
-        "pixels": 5.857714285714286
+        "confidence": 0,
+        "pixels": 5.740405049790443
       },
       "second": {
         "direct": "s1",
-        "confidence": 0.9176,
-        "pixels": 5.857714285714286
+        "confidence": 0.6372098883212067,
+        "pixels": 5.740405049790443
       },
       "expected": "delayed-recognition",
       "pass": true,
@@ -42,7 +42,7 @@
       "pixels": null,
       "memory": false,
       "heard": null,
-      "time": 1.3,
+      "time": 2.8,
       "expected": "outside-108m-vision-range",
       "pass": true,
       "screenshot": "dist/media/combined-perception-invisible.png"
@@ -54,7 +54,7 @@
       "pixels": null,
       "memory": false,
       "heard": null,
-      "time": 1.4000000000000001,
+      "time": 2.9,
       "expected": "rapier-wall-occlusion",
       "pass": true,
       "screenshot": "dist/media/combined-perception-wall.png"
@@ -103,5 +103,5 @@
     "soundErrorBound": 12
   },
   "pass": true,
-  "finished": "2026-12-28T02:35:05.905Z"
+  "finished": "2026-12-28T03:41:30.101Z"
 }

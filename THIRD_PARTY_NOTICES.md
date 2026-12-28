@@ -4,7 +4,7 @@ The browser build uses the dependencies and assets listed in [docs/webgl/DEPENDE
 
 # Third-party notices
 
-This game includes the third-party software and assets below. WASD Engine keeps the marked sections up to date when it installs or removes an add-on; text outside them is yours to edit.
+The sections below preserve historical notices from the former Godot implementation. They are not an active dependency list for the current WebGL game; see the current release links above. The original WASD-maintained section markers are retained as historical documentation.
 
 <!-- wasd-addon:wasd-look -->
 ## WASD Look 1.5.1

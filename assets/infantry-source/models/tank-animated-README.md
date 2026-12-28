@@ -9,15 +9,15 @@ source is 0.42x after converting Blender `(x length, y width, z up)` to game
 The combined model is ground centered at x=0,z=0 and y=0 at the track contact.
 
 The shared local cannon pivot is `[0, 1.62, 1.19]` m and the muzzle endpoint is
-`[0, 1.65, 4.33]` m. `AFVehicleView.transforms(v, aimDirection)` returns
+`[0, 1.65, 4.33]` m.
 
 The source is named “Animated Tank”, but this release intentionally bakes its
 rest geometry as static raw WebGL buffers. Track tread animation is not claimed
 or implemented; movement is conveyed by the physics, steering, recoil, and
 terrain-following pose while preserving the authored track and road-wheel
 detail.
-`basis`, `turretBasis`, `barrelBasis`, `turretOrigin`, `barrelOrigin`, and
-`muzzle`; `playerVehicleAim` and battle rendering use the same result, so a
+`AFVehicleView.transforms(v, aimDirection)` returns `basis`, `turretBasis`,
+`barrelBasis`, `turretOrigin`, `barrelOrigin`, and `muzzle`; `playerVehicleAim` and battle rendering use the same result, so a
 shell starts at the visible muzzle. Recoil translates the barrel along its
 local +Z axis by up to 0.28 m and decays without changing jet control.
 
