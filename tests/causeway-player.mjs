@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 
-const URL=process.env.AF_URL||'http://127.0.0.1:8787',MEDIA='dist/media';
+const URL=process.env.AF_URL||(process.env.AF_URL||'http://127.0.0.1:8787'),MEDIA='dist/media';
 await mkdir(MEDIA,{recursive:true});
 const browser=await chromium.launch({headless:process.env.QA_HEADLESS!=='0',args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
 const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1}),errors=[];

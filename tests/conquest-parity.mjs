@@ -8,7 +8,7 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
 const errors = []
 page.on('pageerror', e => errors.push(e.message))
-await page.goto(process.env.AUTUMN_FRONT_URL || 'http://127.0.0.1:8787')
+await page.goto(process.env.AUTUMN_FRONT_URL || (process.env.AF_URL||'http://127.0.0.1:8787'))
 await page.waitForFunction(() => globalThis.AFGame?.ready, { timeout: 90000 })
 
 const report = await page.evaluate(() => {

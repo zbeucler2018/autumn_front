@@ -5,7 +5,7 @@
 import { chromium } from 'playwright';
 import { mkdir, copyFile, writeFile, access } from 'node:fs/promises';
 
-const URL = process.env.AF_URL || 'http://127.0.0.1:8787';
+const URL = process.env.AF_URL || (process.env.AF_URL||'http://127.0.0.1:8787');
 const MEDIA = 'dist/media';
 await mkdir(MEDIA, { recursive: true });
 // This frame was captured from the pre-milestone Zsky renderer and is kept as

@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 import { mkdir, writeFile } from 'node:fs/promises'
 
-const base = process.env.AF_URL || 'http://127.0.0.1:8787'
+const base = process.env.AF_URL || (process.env.AF_URL||'http://127.0.0.1:8787')
 const out = 'artifacts/webgl/forest-review.json'
 const browser = await chromium.launch({
   headless: process.env.HEADFUL !== '1',

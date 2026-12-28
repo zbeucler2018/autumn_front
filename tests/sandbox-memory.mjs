@@ -2,7 +2,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
-const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle',...(process.env.QA_SOFTWARE_RENDERING==='1'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:['--use-angle=gl']),'--ignore-gpu-blocklist']});
 const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
  await page.goto(process.env.AF_URL||'http://127.0.0.1:8788');await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});

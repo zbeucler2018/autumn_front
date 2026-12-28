@@ -1,3 +1,6 @@
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+vm.runInThisContext(readFileSync('dist/weapons.js','utf8'));
 import assert from 'node:assert/strict';
 import R from '@dimforge/rapier3d-compat';
 import {writeFile,mkdir} from 'node:fs/promises';

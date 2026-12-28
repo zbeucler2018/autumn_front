@@ -5,7 +5,12 @@
   "description": "Amber Skies renderer combined-arms battlefield",
   "scripts": {
     "build": "node tools/build-web.mjs",
-    "test": "node tests/smoke.mjs"
+    "test": "npm run test:unit",
+    "test:unit": "node tools/test-suite.mjs unit",
+    "test:browser": "node tools/test-suite.mjs browser",
+    "test:controls": "node tools/test-suite.mjs controls",
+    "test:licenses": "node tools/check-distribution.mjs",
+    "test:all": "npm run test:licenses && npm run test:unit && npm run test:browser && npm run test:controls"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

@@ -9,7 +9,7 @@ const page=await browser.newPage({viewport:{width:1280,height:800}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
 const report={started:new Date().toISOString(),method:'Chromium WebGL2 (headless by default; QA_HEADLESS=0 for headed) with live Rapier raycasts; controlled target placements and a real wall collider; simulation paused only between observations.',cases:[],screenshots:[],errors};
 try{
- await page.goto(process.env.AUTUMN_FRONT_URL||'http://127.0.0.1:8787');
+ await page.goto(process.env.AUTUMN_FRONT_URL||(process.env.AF_URL||'http://127.0.0.1:8787'));
  await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
  await page.click('#deployInfantry');
  await page.evaluate(()=>{

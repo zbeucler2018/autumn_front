@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 const dir='artifacts/combined-arms';await mkdir(dir,{recursive:true});await mkdir('preservation/research/buildings/door-frames',{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});
 const context=await browser.newContext({viewport:{width:1200,height:760},recordVideo:{dir:'preservation/research/buildings/video',size:{width:960,height:608}}});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-await page.goto('http://127.0.0.1:8787');await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
+await page.goto((process.env.AF_URL||'http://127.0.0.1:8787'));await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
 await page.evaluate(()=>{AFGame.gameMode='sandbox';setupMatch(1);deploy();let l=document.createElement('div');l.id='qa-label';l.style='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#171e30dd;color:#fff0bc;padding:8px 16px;font:13px monospace;pointer-events:none';document.body.append(l)});
 const label=t=>page.evaluate(t=>document.querySelector('#qa-label').textContent=t,t);
 async function fixture(x,y,z,heading=0,pitch=0){await page.evaluate(({x,y,z,heading,pitch})=>{const b=AFBuildings.buildings[0],p=AFGame.player,q=AFBuildings.point(b,[x,y,z]);Object.assign(p,{x:q[0],y:q[1],z:q[2],heading:b.heading+heading,pitch,vx:0,vy:0,vz:0});AFPhysics.setPosition(p.id,q);AFPhysics.step();AFInput.mx=AFInput.my=0;}, {x,y,z,heading,pitch});await page.waitForTimeout(300)}
