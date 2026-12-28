@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import R from '@dimforge/rapier3d-compat';
+import {writeFile,mkdir} from 'node:fs/promises';
+await import('../dist/physics.js');await import('../dist/equipment.js');
+const E=AFEquipment,P=AFPhysics;await P.init({RAPIER:R,ground:()=>0,map:{obstacles:[]}});
+const storage=new Map;globalThis.localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};globalThis.AFWeapons={rifle:{mag:30,reserve:180},lmg:{mag:70,reserve:210}};globalThis.damageEntity=(e,d)=>{if(e?.alive){e.health=Math.max(0,e.health-d);if(!e.health)e.alive=false}};
+const p={id:'p',index:0,player:true,type:'soldier',team:0,alive:true,x:0,y:.94,z:0,health:45,weapon:'rifle',reserve:0,heading:0,pitch:0},ally={...p,id:'a',player:false,x:2,health:50},enemy={...p,id:'e',player:false,team:1,z:20,health:100},v={id:'v',type:'tank',team:0,alive:true,x:0,y:1,z:5,health:400,maxHealth:800};
+for(const e of [p,ally,enemy])P.createCharacter(e.id,[e.x,e.y,e.z],e);P.createVehicle(v.id,[v.x,v.y,v.z],{x:1,y:1,z:1},v);P.step();const G={mode:'play',time:0,player:p,entities:[p,ally,enemy],vehicles:[v],tracers:[],score:0,ads:0};E.init(G);E.onSpawn(p,G);const results=[];const check=(name,ok,data={})=>{assert.ok(ok,name);results.push({name,pass:true,...data})};
+E.select(G,{classId:'assault'});E.onSpawn(p,G);check('Deploy medical station',E.use(G));E.update(1,G);check('Medical heals player and ally',p.health===57&&ally.health===62,{player:p.health,ally:ally.health});check('Equipment cooldown enforced',!E.use(G));
+E.select(G,{classId:'support'});E.onSpawn(p,G);check('Deploy supply cache',E.use(G));G.time=2;E.update(1,G);check('Supply grants weapon reserves',p.reserve===30&&ally.reserve===30);
+E.select(G,{classId:'engineer'});E.onSpawn(p,G);check('Engineer repairs damaged friendly hull',E.use(G)&&v.health===580,{health:v.health});
+v.team=1;G.time=10;p.pitch=-.10;check('Engineer launches physics rocket',E.use(G,'secondary'));for(let i=0;i<20;i++){G.time+=1/60;E.update(1/60,G);P.step()}check('Rocket collision damages armor',v.health===320,{health:v.health});
+P.setEnabled(v.id,false);P.step();E.select(G,{classId:'recon'});E.onSpawn(p,G);p.pitch=0;check('Recon spots visible hostile',E.use(G)&&enemy.spottedUntil>G.time&&enemy.spottedBy===0);
+E.select(G,{optic:'scope'});G.ads=0;check('Scope preserves hip projection',E.focal(G)===.67);G.ads=1;check('Scope gives actual 4x projection',E.focal(G)===2.68);G.ads=.5;check('ADS zoom continuous',Math.abs(E.focal(G)-1.675)<1e-9);check('Loadout persisted',JSON.parse(storage.get('autumn-field-kit-v1')).optic==='scope');
+await mkdir('artifacts/equipment',{recursive:true});await writeFile('artifacts/equipment/unit.json',JSON.stringify({pass:true,results},null,2));console.log(JSON.stringify({pass:true,checks:results.length}));

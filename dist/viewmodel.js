@@ -66,6 +66,44 @@
     return mesh(a);
   }
   const handL=shrinkHands(makeHand(-1)),handR=shrinkHands(makeHand(1)),sleeveL=shrinkHands(makeSleeve(-1)),sleeveR=shrinkHands(makeSleeve(1));
+  // Original attachment geometry: hollow apertures, clamping feet, protective
+  // hoods, adjustment turrets and recessed screw heads. Rifle/arms stay intact.
+  function ring(out,y,z,r,wall,depth,color,segments=16){
+    for(let i=0;i<segments;i++){const a=i/segments*TAU,b=(i+1)/segments*TAU;
+      const p=(t,rr,zz)=>[Math.cos(t)*rr,y+Math.sin(t)*rr,zz];
+      face(out,p(a,r,z),p(b,r,z),p(b,r,z+depth),p(a,r,z+depth),color);
+      face(out,p(b,r-wall,z),p(a,r-wall,z),p(a,r-wall,z+depth),p(b,r-wall,z+depth),color.map(v=>v*.66));
+      face(out,p(a,r-wall,z),p(b,r-wall,z),p(b,r,z),p(a,r,z),color.map(v=>v*1.3));
+      face(out,p(a,r,z+depth),p(b,r,z+depth),p(b,r-wall,z+depth),p(a,r-wall,z+depth),color);
+    }
+  }
+  function makeOptic(kind){
+    const a=[],dark=[.12,.15,.17],edge=[.26,.29,.28],metal=[.38,.40,.36],height={red:.382,holo:.391,scope:.397}[kind];
+    box(a,0,.326,-.035,.057,.018,.16,dark);box(a,0,.343,-.035,.038,.022,.11,edge);
+    for(const x of [-.031,.031])for(const z of [-.085,.025])cylinder(a,[x,.331,z],[x*1.12,.331,z],.007,metal,8);
+    if(kind==='red'){
+      ring(a,height,-.095,.038,.006,.065,dark,14);ring(a,height,-.098,.040,.005,.008,edge,14);
+      cylinder(a,[.035,height,-.055],[.054,height,-.055],.013,dark,12);box(a,0,.353,-.06,.043,.032,.05,dark);
+      box(a,-.032,height+.01,-.05,.005,.009,.021,metal);
+    }else if(kind==='holo'){
+      box(a,0,.35,-.055,.084,.026,.11,dark);
+      const outline=[[-.046,-.036],[.046,-.036],[.048,.023],[.034,.042],[-.034,.042],[-.048,.023]];
+      for(let i=0;i<outline.length;i++){const j=(i+1)%outline.length,point=(k,inner,z)=>[outline[k][0]*(inner?.82:1),height+outline[k][1]*(inner?.80:1),z];
+       face(a,point(i,false,-.076),point(j,false,-.076),point(j,false,-.034),point(i,false,-.034),dark);
+       face(a,point(i,true,-.076),point(j,true,-.076),point(j,false,-.076),point(i,false,-.076),edge);
+       face(a,point(j,true,-.076),point(i,true,-.076),point(i,true,-.034),point(j,true,-.034),dark);
+      }
+      box(a,0,height-.036,-.055,.091,.012,.042,dark);
+      box(a,.036,.355,-.11,.027,.018,.015,metal);box(a,-.036,.355,-.11,.027,.018,.015,dark);
+    }else{
+      ring(a,height,-.15,.052,.008,.19,dark,20);ring(a,height,-.158,.057,.007,.015,edge,20);ring(a,height,.025,.054,.007,.025,edge,20);
+      for(const z of [-.09,-.005]){ring(a,height,z,.056,.004,.014,metal,16);box(a,0,.35,z,.044,.035,.017,dark);}
+      cylinder(a,[0,height+.043,-.045],[0,height+.071,-.045],.017,dark,14);cylinder(a,[.043,height,-.045],[.069,height,-.045],.017,dark,14);
+      for(let j=0;j<5;j++)box(a,0,height+.072,-.057+j*.006,.022,.002,.002,metal);
+    }
+    return mesh(a);
+  }
+  const opticMeshes={red:makeOptic('red'),holo:makeOptic('holo'),scope:makeOptic('scope')};
   const reloadKeys=[[0,'hip',[0,0,0]],[.17,'reach',[0,0,0]],[.34,'extract',[0,-.22,0]],[.51,'low',[-.055,-.30,-.04]],[.65,'extract',[0,-.22,0]],[.80,'reach',[0,0,0]],[1,'hip',[0,0,0]]];
   function reloadPose(progress){
     for(let i=1;i<reloadKeys.length;i++){const a=reloadKeys[i-1],b=reloadKeys[i];if(progress<=b[0]){let t=clamp((progress-a[0])/(b[0]-a[0]));t=t*t*(3-2*t);return{a:a[1],b:b[1],t,mag:a[2].map((v,j)=>mix(v,b[2][j],t))};}}
@@ -83,18 +121,23 @@
     const gl=this.gl,p=this.battleP;gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(p.id);
     gl.uniform3fv(p.eye,camera.o);gl.uniformMatrix3fv(p.view,false,camera.m.flat());gl.uniform2f(p.screen,gl.canvas.width,gl.canvas.height);gl.uniform1f(p.F,.77*gl.canvas.height);gl.uniform3fv(p.jet,[0,-10000,0]);
     const player=G.player,weapon=G.weapon||{},duration=Math.max(.001,Number(weapon.reloadTime)||1),rem=Math.max(0,Number(player.reload)||0),progress=rem>0?clamp(1-rem/duration):0,reload=rem>0?Math.sin(Math.PI*progress):0;
+    const opticId=weapon.model==='rifle'?(G.optic||'iron'):'iron',optic=globalThis.AFEquipment?.optics[opticId],mounted=optic&&opticId!=='iron';
     const ads=clamp(Number(G.ads)||0)*(1-reload),speed=Math.min(1,(Number(player.speed)||0)/4),phase=Number(player.walk)||0;
+    // At eye relief the scope's optical image fills its circular eyepiece;
+    // do not render the physical tube a second time inside that image.
+    if(opticId==='scope'&&ads>.94)return;
     const vs=this._afViewState??={weapon:weapon.model,changedAt:-100,sprint:0};if(vs.weapon!==weapon.model){vs.weapon=weapon.model;vs.changedAt=G.time;}
     vs.sprint=mix(vs.sprint,player.speed>5&&rem===0?1:0,.14);
     const changing=Math.exp(-Math.max(0,G.time-vs.changedAt)*16),recoil=Number(G.recoil)||0,bobX=Math.sin(phase)*.008*speed*(1-ads*.8),bobY=Math.abs(Math.cos(phase))*.008*speed*(1-ads*.8);
     // The authored rear sight (~.297m) and front post (.319m) share the
     // camera sightline with a small fixed weapon pitch, without floating sights.
-    const off=[mix(.18,0,ads)+bobX-reload*.03,mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22,mix(.50,.58,ads)+reload*.12-recoil*.075];
-    const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*.05,roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12,mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
+    const off=[mix(.18,0,ads)+bobX-reload*.03,mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:mounted?-optic.height:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
+    const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*(mounted?0:.05),roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12,mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
     const muzzle=local(root,mat,[0,weapon.model==='pistol'?.15:.25,weapon.model==='pistol'?.14:.46]),md=add(muzzle,camera.o,-1),mz=dot(md,camera.m[2]);G.weaponMuzzleScreen=[glass.width/2+dot(md,camera.m[0])*.77*glass.height/mz,glass.height/2-dot(md,camera.m[1])*.77*glass.height/mz];
     const authored=globalThis.AFViewAssets,authoredRifle=authored?.rifle&&(!weapon.model||weapon.model==='rifle');
     const gun=authoredRifle?cached(this,'authoredRifleBody',authored.rifleBody||authored.rifle):(this.modelBank?.[weapon.model]||this.modelBank?.rifle);
     if(gun)this.object(gun,root,mat,[1.08,1.04,1.01]);
+    if(authoredRifle&&mounted&&opticMeshes[opticId])this.object(cached(this,'optic-'+opticId,opticMeshes[opticId]),root,mat,[1,1,1]);
     if(authoredRifle&&authored?.arms){
       const pose=rem>0?reloadPose(progress):{a:'hip',b:'ads',t:ads,mag:[0,0,0]};
       for(const side of ['left','right']){
@@ -112,6 +155,6 @@
 
   }
   if(typeof Renderer!=='undefined')Renderer.prototype.drawWeapon=drawVM;
-  globalThis.AFViewmodel={drawWeapon:drawVM,reloadPose};
+  globalThis.AFViewmodel={drawWeapon:drawVM,reloadPose,opticMeshes};
   if(typeof module!=='undefined')module.exports=globalThis.AFViewmodel;
 })();

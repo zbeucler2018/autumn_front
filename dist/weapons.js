@@ -29,11 +29,13 @@ function impactArt(hit,material,dist){
  const count=material==='metal'?5:material==='flesh'?3:4;
  for(let i=0;i<count;i++)fx.puff(p.slice(),[(Math.random()-.5)*styles.vel[0],Math.random()*styles.vel[1],(Math.random()-.5)*styles.vel[2]],styles.size,.18+Math.random()*.16,styles.color,styles.grow,.8,material==='earth'?3:0,1.2);
 }
-function fireWeapon(e,target){const G=AFGame,w=AFWeapons[e.weapon];if(!e.alive||e.reload||G.time<e.fireAt)return;if(e.ammo<=0){reloadWeapon(e);return}e.ammo--;e.fireAt=G.time+w.interval;
+function fireWeapon(e,target){const G=AFGame,w=AFWeapons[e.weapon];if(!e.alive||e.reload||G.time<e.fireAt)return;if(!e.player&&target&&globalThis.AFAwareness?.canFire&&!AFAwareness.canFire(e,target,G))return;if(e.ammo<=0){reloadWeapon(e);return}e.ammo--;e.fireAt=G.time+w.interval;
+ const previousShot=e.lastShot??-99;e.lastShot=G.time;
+ if(globalThis.AFAwareness?.recordShot)AFAwareness.recordShot(e,G,e.player?'rifle':e.weapon);
  let origin=[e.x,e.y+(e.crouch?.37:.65),e.z],dir;
- const burst=(G.time-(e.lastShot??-99)<.36)?Math.min(6,e.shotCount||0):0;e.shotCount=burst+1;e.lastShot=G.time;
+ const burst=(G.time-previousShot<.36)?Math.min(6,e.shotCount||0):0;e.shotCount=burst+1;
  if(e.player){origin=cam.o.slice();dir=cam.m[2].slice();const spread=mix(w.spread,w.adsSpread,G.ads)*(e.speed>4?1.7:1)*(1+burst*.045);dir=unit(add(add(dir,cam.m[0],(Math.random()-.5)*spread),cam.m[1],(Math.random()-.5)*spread));G.recoil=Math.min(2,G.recoil+w.recoil*(.37+burst*.018));e.pitch=clamp(e.pitch+w.recoil*.002,-1.45,1.45);G.muzzle=.05}
- else{dir=unit(add([target.x,target.y+.30,target.z],origin,-1));let inaccuracy=.016+Math.hypot(target.x-e.x,target.z-e.z)*.00006;dir=unit(add(dir,[(Math.random()-.5)*inaccuracy,(Math.random()-.5)*inaccuracy,(Math.random()-.5)*inaccuracy]));}
+ else{dir=unit(add([target.x,target.y+.30,target.z],origin,-1));let inaccuracy=.016+Math.hypot(target.x-e.x,target.z-e.z)*.00006;const stance=e.crouch?.78:e.speed>2?1.22:1;const role=e.squadRole==='support'?.94:e.squadRole==='scout'?1.08:1;inaccuracy*=stance*role;dir=unit(add(dir,[(Math.random()-.5)*inaccuracy,(Math.random()-.5)*inaccuracy,(Math.random()-.5)*inaccuracy]));}
  const hit=AFPhysics.raycast(origin,dir,w.range,e.id),dist=hit?.distance||w.range,end=add(origin,dir,dist);G.tracers.push({a:add(origin,dir,1),b:end,t:.055,team:e.team});
  sound.weaponReport(e.player?0:Math.hypot(e.x-G.player.x,e.z-G.player.z),e.weapon,!!G.ads);
  fx.puff(add(origin,dir,.9),[0,.3,0],e.player?.09:.17,.045,0xffe3a0,0,1);
@@ -42,7 +44,7 @@ function fireWeapon(e,target){const G=AFGame,w=AFWeapons[e.weapon];if(!e.alive||
  }
 }
 function damageEntity(e,amount,source){if(!e?.alive)return;if(e.player&&AFGame.time<e.spawnProtection)return;e.health-=amount;e.lastHit=AFGame.time;e.hitAt=AFGame.time;e.attacker=source;if(e.player){AFGame.hurt=Math.min(1,AFGame.hurt+amount/70);AFGame.damageDirection=source?Math.atan2(source.x-e.x,source.z-e.z):e.heading}
- if(e.health<=0){e.health=0;e.alive=false;e.deadAt=AFGame.time;if(AFGame.gameMode!=='sandbox')AFGame.tickets[e.team]=Math.max(0,AFGame.tickets[e.team]-1);if(source?.player||source===AFGame.vehicle){AFGame.kills++;notice(e.type==='soldier'?'ELIMINATION  +100':'VEHICLE DESTROYED  +250',2);AFGame.score+=e.type==='soldier'?100:250}
+ if(e.health<=0){e.health=0;e.alive=false;e.deadAt=AFGame.time;e.deaths=(e.deaths||0)+1;if(source&&source!==e&&source.team!==e.team)source.kills=(source.kills||0)+1;if(source?.player||source===AFGame.vehicle){AFGame.kills++;notice(e.type==='soldier'?'ELIMINATION  +100':'VEHICLE DESTROYED  +250',2);AFGame.score+=e.type==='soldier'?100:250}
  if(e.type==='soldier'){AFPhysics.setEnabled(e.id,false);AFGame.corpses.push({type:'soldier',weapon:e.weapon,team:e.team,x:e.x,y:e.y,z:e.z,walk:e.walk,crouch:e.crouch,pitch:e.pitch,heading:e.heading,time:AFGame.time,deadAt:AFGame.time,alive:false,speed:0});if(AFGame.corpses.length>24)AFGame.corpses.shift();if(e.player){AFGame.deaths++;AFGame.respawnAt=AFGame.time+4;notice('DOWNED • REDEPLOYING',4)}}
  else{fx.baseImpact(e.x,e.z,e.type==='jet'?.65:.24);blastDamage([e.x,e.y+1,e.z],e.type==='jet'?38:17,e.type==='jet'?300:150,source||e);e.speed*=.2;AFPhysics.setEnabled(e.id,true);if(e.occupant){let rider=e.occupant;e.occupant=null;rider.vehicle=null;rider.lastVehicleDeath=e.type;if(rider.player)AFGame.vehicle=null;damageEntity(rider,1000,source)}e.respawnAt=AFGame.time+35}
  }

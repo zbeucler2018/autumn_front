@@ -43,15 +43,34 @@
     for(const x of [126,874]){line(c,'#78949a',3,x,86,x+(x<500?35:-35),315);line(c,'#263c44',8,x+2,86,x+(x<500?37:-37),315);}
   }
   function tankPeriscope(c,state){
-    // Heavy split armor and a narrow periscope slit distinguish the tank seat
-    // from the open jeep/boat windshield without painting a fake background.
-    poly(c,'#101820',370,44,438,44,451,314,392,314);
-    poly(c,'#101820',630,44,562,44,549,314,608,314);
-    line(c,'#756c61',3,370,44,438,44,451,314);line(c,'#756c61',3,630,44,562,44,549,314);
-    box(c,466,74,68,74,'rgba(7,12,16,.78)');box(c,476,86,48,26,'#2b3439');box(c,482,91,36,10,'#03070a');
-    line(c,'#a08c72',2,466,74,534,74,534,148,466,148,466,74);
-    text(c,'PERISCOPE',500,130,8,amber);
-    for(const [sx,sy] of [[380,60],[620,60],[405,290],[595,290],[474,82],[526,82]])screw(c,sx,sy,3);
+    // Heavy split armor leaves a broad central aperture aligned with the
+    // magnified barrel ray. The terrain and targets remain visible through it.
+    poly(c,'#101820',0,0,246,0,322,424,0,455);
+    poly(c,'#101820',1000,0,754,0,678,424,1000,455);
+    line(c,'#756c61',3,246,0,322,424);line(c,'#756c61',3,754,0,678,424);
+    box(c,332,218,336,244,'rgba(7,12,16,.16)');
+    line(c,'#a08c72',5,332,218,668,218,668,462,332,462,332,218);
+    for(const [sx,sy] of [[350,236],[650,236],[350,444],[650,444],[382,258],[618,258]])screw(c,sx,sy,4);
+    // Central optical reticle: its center is the canvas center, matching the
+    // barrel basis returned by AFVehicleView.camera.
+    line(c,'#8fe6bf',2,420,340,580,340);line(c,'#8fe6bf',2,500,260,500,420);circle(c,500,340,5,'#ffb24f');
+    for(const dx of [-64,-44,-24,24,44,64])line(c,'#d8d7c5',1,500+dx,336,500+dx,344);
+    for(const dy of [-64,-44,-24,24,44,64])line(c,'#d8d7c5',1,496,340+dy,504,340+dy);
+    text(c,'GUNNER OPTIC',500,426,10,amber);
+    const turretDeg=((Number(state.turretYaw)||Number(state.aiYaw)||0)*180/Math.PI);
+    text(c,`TURRET ${turretDeg>=0?'+':''}${Math.round(turretDeg)}°`,500,176,10,mint);
+  }
+  function tankGunnerConsole(c,state,heading){
+    const health=clamp(Number(state.health??1)),speed=Math.abs(Number(state.speed)||0)*3.6;
+    poly(c,'#111923',0,440,112,414,888,414,1000,440,1000,680,0,680);
+    line(c,'#78695e',4,0,440,112,414,888,414,1000,440);
+    gauge(c,170,520,66,'KM/H',speed,0,80,mint);gauge(c,330,520,66,'HDG',((heading*180/Math.PI)%360+360)%360,0,360,amber);gauge(c,830,520,66,'HULL',health*100,0,100,health<.3?red:mint);
+    box(c,430,460,140,115,'#29343d');box(c,440,470,120,96,'#10171e');
+    text(c,'CANNON CHAMBER',500,486,10,amber);text(c,state.cooldown>0?'LOADING':'READY',500,522,25,state.cooldown>0?amber:'#8fe6bf');
+    text(c,'UNLIMITED RESERVE',500,551,9,mint);
+    text(c,`TRV ${(Number(state.turretYaw)||Number(state.aiYaw)||0)*180/Math.PI>=0?'+':''}${Math.round((Number(state.turretYaw)||Number(state.aiYaw)||0)*180/Math.PI)}°`,500,594,10,pale);
+    for(const sx of [40,960])for(let sy=470;sy<635;sy+=35)screw(c,sx,sy,4);
+    for(let sx=240;sx<760;sx+=72)screw(c,sx,640,3);
   }
   function drawGroundCockpit(ctx,w,h,state={}){
     const s=Math.max(.45,Math.min(w/1000,h/680)), W=1000*s,H=680*s, x=(w-W)/2,y=(h-H)/2;
@@ -62,7 +81,10 @@
     windshield(c,92,44,816,365,state);
     const heading=((state.heading||0)%tau+tau)%tau;
     if(state.type==='boat')boatHelm(c,state,heading);
-    if(state.type==='tank')tankPeriscope(c,state);
+    if(state.type==='tank'){
+      tankPeriscope(c,state);tankGunnerConsole(c,state,heading);
+      ctx.restore();return;
+    }
     poly(c,'#111923',0,0,78,0,92,44,92,409,0,455);
     poly(c,'#111923',1000,0,922,0,908,44,908,409,1000,455);
     if(state.type!=='tank'){box(c,592,40,18,375,'#141b24');box(c,595,48,3,355,'#45515b');}
@@ -86,7 +108,7 @@
     box(c,424,388,152,172,'#29343d');box(c,433,397,134,154,'#10171e');
     text(c,(state.type||'jeep').toUpperCase(),500,416,16,amber);text(c,`THR ${Math.round(throttle*100)}%`,500,441,14,mint);text(c,`SPD ${Math.round(speed)}`,500,466,14,pale);text(c,`HULL ${Math.round(health*100)}%`,500,491,14,health<.3?red:mint);
     if(state.type==='boat'){box(c,442,500,116,42,'#10262d');text(c,health<.3?'HULL WARNING':'BILGE  OK',500,514,10,health<.3?red:mint);text(c,`DEPTH ${Math.round(state.depth||0)} M`,500,534,10,pale);}
-    if(state.type==='tank'){box(c,442,500,116,42,'#252a2c');text(c,state.cooldown>0?'LOADING':'GUN READY',500,514,10,state.cooldown>0?amber:mint);text(c,`ARMOR ${Math.round(health*100)}%`,500,534,10,pale);}
+    if(state.type==='tank'){box(c,442,500,116,42,'#252a2c');text(c,state.cooldown>0?'LOADING':'GUN READY',500,514,10,state.cooldown>0?amber:mint);text(c,`AP ${Math.max(0,Math.round(state.ammo??4))}  ARM ${Math.round(health*100)}%`,500,534,9,health<.3?red:pale);}
     for(let i=0;i<5;i++){const on=i<Math.ceil(throttle*5);box(c,449+i*22,516,15,14,on?amber:'#2e3740');screw(c,456+i*22,543,2);}
     // Recessed ancillary panels: radio, switch guards and warning annunciators.
     for(let px of[128,690]){box(c,px,548,182,48,'#090f17');line(c,'#56616a',1,px,596,px,548,px+182,548);for(let i=0;i<4;i++){let xx=px+24+i*43;box(c,xx-13,558,26,24,'#313b43');box(c,xx-8,562,16,15,'#0a1018');line(c,'#9a9c91',3,xx,575,xx+2,563);screw(c,xx-10,553,1.5);text(c,['LTS','PUMP','AUX','IGN'][i],xx,590,7,pale);}}
@@ -105,7 +127,7 @@
     // Lower lip and fasteners frame the driver's view.
     poly(c,'#0a1017',0,625,220,606,780,606,1000,625,1000,680,0,680);line(c,'#7a675c',3,0,625,220,607,780,607,1000,625);
     for(let sx=24;sx<980;sx+=72)screw(c,sx,648,3);
-    ctx.restore();ctx.restore();
+    ctx.restore();
   }
   globalThis.drawGroundCockpit=drawGroundCockpit;
   if(typeof module!=='undefined')module.exports={drawGroundCockpit};

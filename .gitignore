@@ -47,3 +47,6 @@ artifacts/
 *.log
 assets/third_party/.tmp/
 # Generated build timestamp
+
+# Intermediate frames; curated GIF/video is retained
+dist/media/.tank-destruction-*.png

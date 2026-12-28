@@ -4,8 +4,8 @@ A playable, offline combined-arms conquest game built on the actual **Amber Skie
 
 ## Play on box
 
-**Private Tailscale URL:** http://127.0.0.1:8787  
-**On box:** http://127.0.0.1:8787  
+**Private Tailscale URL:** printed by `./launch.sh` (requires your authorized tailnet device).
+**On box:** http://127.0.0.1:8787
 **Screenshots and gameplay:** http://127.0.0.1:8787/field-report.html
 
 ```bash
@@ -17,15 +17,21 @@ cd ~/repos/autumn-front
 
 The server binds only loopback and the machine's existing Tailscale address. It does not publish the game or change firewall/Tailscale settings. The private address is this machine's current address; `launch.sh` prints it again. Access requires an authorized device on the existing tailnet. A desktop Chromium browser with WebGL2 is the tested configuration. Press any controller button to activate controller navigation, then select a deployment with A / ✕. Menu / Options opens the field manual. Browser audio restrictions may require one initial click or tap to enable sound.
 
+## Combined-arms update
+
+An authored Quaternius tank replaces the rejected model, with one shared turret/barrel/muzzle transform, four-point ground fitting and a magnified gunner view. Rifle attachments provide real ADS magnification. Four classes bring healing, repair/rockets, ammunition and observation; choices persist between sessions. Four-person squads receive advance/hold orders. NPC awareness combines field of view, visibility, recognition delay, remembered contacts and approximate sounds. Two furnished buildings connect directly to the battlefield.
+
+Choose **Observe battle** to watch the live match, then deploy when ready. New release evidence and limitations are in the field report.
+
 ## Infantry overhaul
 
 The approved Mint soldier now uses a fitted 22-bone skeleton, retargeted UAL locomotion, a rifle upper-body layer and GPU skinning with three distance LODs. Movement has acceleration and braking, ceiling-aware jumping, crouch clearance and actual-travel animation. Bots stop to aim between tactical moves. See [infantry pipeline](docs/webgl/INFANTRY-PIPELINE.md), [validation](docs/webgl/INFANTRY-VALIDATION.md), [credits](CREDITS.md) and the private field report for before/after media. The pre-overhaul checkpoint is `pre-infantry-overhaul-20261227`.
 
 ## Match
 
-Default battles contain 32 active combatants (you plus 31 bots), split 16 versus 16. The deployment selector also offers 32 versus 32 (64 active combatants). Both teams start with 360 tickets. Capture by standing within a sector without hostile opposition. Holding more sectors drains enemy tickets; eliminations also consume tickets. The battle ends at zero tickets or after twelve minutes. Friendly sectors replenish reserve ammunition. Health regenerates after six seconds without damage. Death returns you to your selected friendly sector, falling back to HQ if it was lost.
+Default battles contain 32 active combatants (you plus 31 bots), split 16 versus 16. The deployment selector also offers 32 versus 32 (64 active combatants). Both teams start with 360 tickets. Capture by standing within a sector without hostile opposition. Holding more sectors drains enemy tickets; each respawn also consumes one ticket. The battle ends at zero tickets or after twelve minutes. Friendly sectors replenish reserve ammunition. Health regenerates after six seconds without damage. Death opens live tactical deployment while the battle continues. Select HQ, an uncontested friendly sector, or an eligible safe squadmate; unsafe selections fall back to HQ.
 
-Choose assault or support, then deploy on foot or directly into an available friendly vehicle. The fighter deployment starts airborne. Nearby unoccupied vehicles can be entered; friendly AI crews relinquish their vehicle when you take over. Destroyed vehicles leave wreckage and respawn after a delay. The same existing soldiers crew AI vehicles: crews are not extra decorative combatants.
+Choose Assault, Engineer, Support or Recon, select a compatible optic, then deploy on foot or directly into an available friendly vehicle. The fighter deployment starts airborne. Nearby unoccupied vehicles can be entered; friendly AI crews relinquish their vehicle when you take over. Destroyed vehicles leave wreckage and respawn after a delay. The same existing soldiers crew AI vehicles: crews are not extra decorative combatants.
 
 ## Solo sandbox
 
@@ -57,13 +63,13 @@ The default mapping now follows Battlefield 3's PS3 layout for implemented actio
 | Jet afterburner toggle | L3 | Click left stick |
 | Pause / resume | Start | Menu |
 
-Menus: D-pad or left stick navigates; left/right adjusts options and volume; ✕ / A selects; ○ / B resumes from pause. Disconnecting pauses play. **Sandbox extension:** D-pad right spawns an enemy; the pause menu provides Clear enemies. Select/View is reserved rather than changing cameras. Choose Assault or Support at deployment to set the primary weapon.
+Menus: D-pad or left stick navigates; left/right adjusts options and volume; ✕ / A selects; ○ / B resumes from pause. Disconnecting pauses play. **Sandbox extension:** D-pad right spawns an enemy; the pause menu provides Clear enemies. D-pad left uses class equipment; D-pad up fires the Engineer rocket. Select/View orders your squad to advance; D-pad down orders it to hold. These are original extensions to the implemented BF3-style layout.
 
-Prone, vaulting, grenades, knife, gadgets, spotting, alternate vehicle weapons and seat switching are not implemented; this is a mapping of available actions, not a complete reproduction of BF3 mechanics. Infantry L2/LT and R2/RT are reserved for grenade/melee rather than assigned unrelated actions. Vehicle R1/RB is reserved for future countermeasures. Browser autoplay restrictions may require an initial click or tap for audio.
+Prone, vaulting, grenades, knife, alternate vehicle weapons and seat switching are not implemented; this is a mapping of available actions, not a complete reproduction of BF3 mechanics. Infantry L2/LT and R2/RT are reserved for grenade/melee rather than assigned unrelated actions. Vehicle R1/RB is reserved for future countermeasures. Browser autoplay restrictions may require an initial click or tap for audio.
 
 References: [EA's PS3 manual, pages 3–5](https://eaassets-a.akamaihd.net/eahelp/manuals/battlefield-3-manuals_Sony%20Playstation%203.pdf), [official guide author's flight tutorial](https://primagames.com/news/battlefield-3-how-fly), [Ohsnap MCON input modes](https://ohsnap.com/pages/mcon-tutorial).
 
-Keyboard/mouse remain available: WASD move, mouse aim, Shift sprint, Ctrl/Z crouch, Space jump/brake, left/right mouse fire/aim, R reload, 1–3 weapons, F enter/exit, C camera, Escape pause, M mute, N sandbox enemy. Fighter: W/S pitch, A/D bank, Q/E yaw, T/G throttle, Shift afterburner. Touch uses the left thumb pad, world dragging to aim and labeled action buttons.
+Keyboard/mouse remain available: WASD move, mouse aim, Shift sprint, Ctrl/Z crouch, Space jump/brake, left/right mouse fire/aim, R reload, 1–3 weapons, F use door/enter/exit, Q class equipment, X Engineer rocket, V squad advance, B hold, C camera, Escape pause, M mute, N sandbox enemy. Fighter: W/S pitch, A/D bank, Q/E yaw, T/G throttle, Shift afterburner. Touch uses the left thumb pad, world dragging to aim and labeled action buttons.
 
 ## Development and verification
 
@@ -84,7 +90,7 @@ node tests/physics-probe.mjs
 node tests/navigation-probe.mjs
 ```
 
-The build copies pinned Rapier and bundles Recast/WASM. `node tools/convert-models.mjs` rebuilds vehicle, weapon and soldier mesh data from retained source assets. Gameplay code uses classic browser scripts; navigation and physics load self-contained ESM modules. See [architecture](docs/webgl/ARCHITECTURE.md), [dependency evaluation](docs/webgl/DEPENDENCIES.md), [asset manifest](docs/webgl/ASSETS.md), and [release validation](docs/webgl/VALIDATION.md).
+The build copies pinned Rapier and bundles Recast/WASM. The ordinary build uses committed baked assets. Asset rebakes use separate source pipelines; follow [dependency notes](docs/webgl/DEPENDENCIES.md) and [building notes](docs/webgl/BUILDINGS.md). After the legacy general vehicle converter, reapply the new tank bake so it is not replaced by the historical model. Gameplay code uses classic browser scripts; navigation and physics load self-contained ESM modules. See [architecture](docs/webgl/ARCHITECTURE.md), [dependency evaluation](docs/webgl/DEPENDENCIES.md), [asset manifest](docs/webgl/ASSETS.md), and [release validation](docs/webgl/VALIDATION.md).
 
 ## Amber Skies and preservation
 
@@ -92,8 +98,8 @@ Source retrieval **succeeded** through authorized Sites Git access. The source w
 
 This is a true source fork: original heightfield worker, camera-centered terrain LOD, ordered dithering, tree atlas, clouds, water, aircraft geometry, aircraft cockpit and effects remain the foundation. The central battlefield terrain and gameplay are new.
 
-The former Godot project is recoverable at Git tag `pre-webgl2-20261227`. A verified, complete Git bundle also exists locally at `preservation/autumn-front-godot.bundle`; its former working files are in `preservation/legacy-working-tree/`. These ignored backups are not required to run the browser game. Retained source models and older asset documentation support reproducible conversion; only `dist/` is served.
+The former Godot project is recoverable at Git tag `pre-webgl2-20261227`. A verified, complete Git bundle also exists locally at `preservation/autumn-front-godot.bundle`; its former working files are in `preservation/legacy-working-tree/`. These ignored backups are not required to run the browser game. Historical tags and the original full history are retained locally; see [publication record](docs/release/PUBLICATION.md) for the sanitized public history. Retained source models and older asset documentation support reproducible conversion; only `dist/` is served.
 
 ## Scope
 
-This is an early playable game, not a finished commercial release. Vehicle movement uses custom handling with Rapier collision sweeps, rather than full suspension or aerodynamic rigid-body simulation. Soldiers use the approved Mint mesh with retargeted skeletal animation; simplified hands and short vehicle boarding transitions still need further polish. Buildings are exterior cover; they have no navigable interiors or structural destruction. No multiplayer, helicopter, carriers, GIS map, campaign, or persistent progression is included. The map data API leaves room for future imported heightfields. See validation for the tested behavior and remaining limitations.
+This is an early playable game, not a finished commercial release. Vehicle movement uses custom handling with Rapier collision sweeps, rather than full suspension or aerodynamic rigid-body simulation. Soldiers use the approved Mint mesh with retargeted skeletal animation; simplified hands and short vehicle boarding transitions still need further polish. The inn and farmhouse have furnished rooms, doors, windows and navigable upper floors; other buildings remain exterior scenery. Structural destruction is not included. No multiplayer, helicopter, carriers, GIS map, campaign, or persistent progression is included. The map data API leaves room for future imported heightfields. See validation for the tested behavior and remaining limitations.

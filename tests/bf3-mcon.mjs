@@ -8,7 +8,7 @@ const button=async(i,value)=>page.evaluate(({i,value})=>Object.assign(testPad.bu
 const press=async(i,ms=180)=>{await button(i,1);await page.waitForTimeout(ms);await button(i,0);await page.waitForTimeout(160)};
 const check=async(name,fn)=>{const pass=await page.evaluate(fn);checks.push({name,pass});if(!pass)throw Error(name)};
 try{
- await page.goto('http://127.0.0.1:8787');await page.waitForFunction(()=>AFGame?.ready,{timeout:90000});await press(8);await press(15);await press(9);
+ await page.goto('http://127.0.0.1:8787');await page.waitForFunction(()=>AFGame?.ready,{timeout:90000});await press(8);for(let i=0;i<20&&await page.evaluate(()=>AFInput.menuFocus?.id!=='gameMode');i++)await press(12);await press(15);await press(9);
  await check('MCON sandbox deployment and dual button labels',()=>AFGame.mode==='play'&&AFGame.gameMode==='sandbox'&&AFInput.label('rb')==='RB/R1');
  await press(7);await check('R2 does not fire infantry weapon',()=>AFGame.player.ammo===30);
  await press(5,320);await check('R1 fires infantry weapon',()=>AFGame.player.ammo<30);
@@ -30,6 +30,6 @@ try{
  await page.evaluate(()=>testPad.axes[0]=.8);await page.waitForTimeout(100);await check('Left stick supplies yaw rather than bank',()=>AFInput.pad.lookX>.6&&AFInput.pad.x===0);await page.evaluate(()=>testPad.axes[0]=0);
  await press(10);await check('L3 toggles afterburner on',()=>AFGame.vehicle.burn);await press(10);await check('L3 toggles afterburner off',()=>!AFGame.vehicle.burn);
  await press(4);await check('L1 launches missile',()=>AFGame.vehicle.ammo<4);await press(11);await check('R3 switches cockpit',()=>AFGame.cameraMode===1);await press(1);await check('Circle ejects with parachute',()=>!AFGame.vehicle&&AFGame.player.parachute);
- await press(9);await check('Manual shows BF3 profile and unavailable actions',()=>document.querySelector('#controllerManual').textContent.includes('BF3 PS3 DEFAULT')&&document.querySelector('#controllerManual').textContent.includes('not yet available'));
+ await press(9);await check('Manual shows BF3 profile and functional class kit',()=>document.querySelector('#controllerManual').textContent.includes('BF3 PS3 DEFAULT')&&document.querySelector('#controllerManual').textContent.includes('D-pad left: class kit')&&document.querySelector('#controllerManual').textContent.includes('D-pad up: engineer rocket'));
  await page.screenshot({path:'artifacts/webgl/bf3-mcon-menu.png'});
 }catch(e){errors.push(e.message);process.exitCode=1}finally{await writeFile('artifacts/webgl/bf3-mcon.json',JSON.stringify({method:'Emulated standard-mapped OHSNAP MCON I; fixture positions only for vehicle entry and airborne deployment; physical MCON untested',checks,errors},null,2));console.log({checks,errors});await browser.close()}

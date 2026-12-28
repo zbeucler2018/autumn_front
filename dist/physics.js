@@ -27,8 +27,12 @@ const api={
    const c=world.createCollider(R.ColliderDesc.cuboid(o.w/2,o.h/2,o.d/2).setTranslation(o.x,base+o.h/2,o.z).setRotation(q));tag(c,'obstacle-'+i,o,'obstacle');
   }
   controller=world.createCharacterController(.035);controller.enableAutostep(.4,.25,false);controller.enableSnapToGround(.35);controller.setMaxSlopeClimbAngle(Math.PI/4);controller.setMinSlopeSlideAngle(Math.PI*5/18);
-  botController=world.createCharacterController(.035);botController.enableSnapToGround(.35);botController.setMaxSlopeClimbAngle(Math.PI*.28);botController.setMinSlopeSlideAngle(Math.PI*.32);
+  botController=world.createCharacterController(.035);botController.enableAutostep(.4,.25,false);botController.enableSnapToGround(.35);botController.setMaxSlopeClimbAngle(Math.PI*.28);botController.setMinSlopeSlideAngle(Math.PI*.32);
   world.step();api.ready=true;return api;
+ },
+ createStaticBox(id,position,halfExtents,heading,entity){
+  api.remove(id);const p=vec(position),e=vec(halfExtents),q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
+  const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z).setRotation(q));actors.set(id,{id,collider,entity,kind:"obstacle"});tag(collider,id,entity,"obstacle");return collider;
  },
  createCharacter(id,position,entity,options={}){
   api.remove(id);const radius=options.radius||.35,height=options.height||1.8;

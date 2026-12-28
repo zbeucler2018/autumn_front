@@ -325,8 +325,8 @@
     const add = (m, x, z, y = groundAt(ground, x, z), h = 0, r = 8, kind = 'prop', scale = 1) => staticObjects.push(object(m, x, y, z, h, r, kind, scale))
     const buildingMeshes = new Map()
     for (const b of map.buildings) {
-      const m = buildingMeshes.get(b.kind) || buildingMesh(b); buildingMeshes.set(b.kind, m)
-      add(m, b.x, b.z, M.max(0, groundAt(ground, b.x, b.z) + .1), b.heading, M.max(b.w, b.d) * .75, 'building')
+      const m = b.enterable ? root.AFBuildings.mesh(b) : (buildingMeshes.get(b.kind) || buildingMesh(b)); if(!b.enterable) buildingMeshes.set(b.kind, m)
+      add(m, b.x, b.z, b.baseY ?? M.max(0, groundAt(ground, b.x, b.z) + .1), b.heading, M.max(b.w, b.d) * .75, 'building')
     }
     for (const road of map.roads) for (let i = 1; i < road.points.length; i++) {
       const a = road.points[i - 1], b = road.points[i], dx = b[0] - a[0], dz = b[1] - a[1]
@@ -413,5 +413,5 @@
     }
   }
 
-  root.AFScene = { build, helpers: { buildingMesh, treeMesh, roadMesh } }
+  root.AFScene = { build, helpers: { buildingMesh, treeMesh, roadMesh, box, roof, mesh, C } }
 })(typeof self !== 'undefined' ? self : globalThis)

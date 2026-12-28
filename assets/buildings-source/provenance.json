@@ -1,0 +1,17 @@
+{
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "original": "https://kenney.nl/assets/furniture-kit",
+  "mirror": "https://github.com/laanlabs/openPlan3D",
+  "revision": "afd4f46c721e5ba97bf6ec88c4e8b61c5c9fd17e",
+  "files": {
+    "chair.glb": "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883",
+    "table.glb": "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61",
+    "bookcaseOpen.glb": "750702218d68c062b15dfef6ab06a4014d1cfa8bd05f02e57c53b7e13bec157c",
+    "books.glb": "b8dc56e5d29f6fc1f4727fccb1b9642627fee9942c48060a00034e98df02701c",
+    "radio.glb": "1ba93d6ba6f049750853b4652b92f286f2898e527695a0705b75cc7615897fed",
+    "bedSingle.glb": "ca00c63f9a12da3138d902b2f5f18e0360fb6e8a5ac42ccb4bc3f185724b65d1",
+    "lampRoundTable.glb": "75bb644caaa3da003b4fcad7a931722dd61cd2858aab70cf660021d5061fa1b2",
+    "furniture-kit-License.txt": "78c8043c884b33abee06000a32e11530f25957c5210be8ae2573244f14ba9bbc"
+  }
+}

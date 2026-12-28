@@ -2,7 +2,7 @@
 const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0,y:0,lookX:0,lookY:0},touch:{x:0,y:0},prior:[],touchLook:null,controller:false,padId:'',menuMode:null,menuFocus:null,navHeld:0,navTimer:0,crouchToggle:false,sprintToggle:false,boostToggle:false,
  down(code){return !!this.keys[code]},take(code){let b=this.pressed.has(code);this.pressed.delete(code);return b},
  clear(){this.crouchToggle=this.sprintToggle=this.boostToggle=false;this.padFire=this.padAim=false;if(globalThis.AFGame?.mode==='play')document.activeElement?.blur();this.keys={};this.pressed.clear();this.fire=this.aim=false;this.mx=this.my=0;this.touch.x=this.touch.y=0},
- lock(){if(this.controller)return;try{world.requestPointerLock?.()?.catch?.(()=>{})}catch{}},
+ lock(){if(this.controller||matchMedia('(pointer:coarse)').matches)return;try{world.requestPointerLock?.()?.catch?.(()=>{})}catch{}},
  poll(dt){let p;try{p=[...navigator.getGamepads()].find(x=>x?.connected)}catch{}const a=this.pad;a.x=a.y=a.lookX=a.lookY=0;if(!p){this.padFire=this.padAim=false;for(let k of ['PadCrouch','PadSprint','PadBoost','PadBrake'])this.keys[k]=false;this.prior=[];if(this.connected&&globalThis.AFGame?.mode==='play'){pause();notice('CONTROLLER DISCONNECTED • RECONNECT TO RESUME',4)}this.connected=false;return;}
  this.connected=true;this.padId=p.id;
  const ax=i=>Math.abs(p.axes[i]||0)>.16?(Math.abs(p.axes[i])-.16)/.84*Math.sign(p.axes[i]):0;
@@ -23,20 +23,23 @@ const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0
    else a.y=throttle;
  }
  for(let [i,key] of [[0,'Space'],[1,'KeyF'],[2,'KeyR'],[9,'Escape'],[15,'KeyN']])if(edge(i))this.pressed.add(key);
+ if(!vehicle&&edge(8))this.pressed.add('KeyV');if(!vehicle&&edge(13))this.pressed.add('KeyB');
+ if(!vehicle&&edge(14))this.pressed.add('KeyQ');if(!vehicle&&edge(12))this.pressed.add('KeyX');
  if(!vehicle&&edge(3))this.pressed.add(globalThis.AFGame.player.weapon==='pistol'?'Digit1':'Digit3');
  this.prior=b;
  },
  label(button){const ps=/dualsense|dualshock|playstation|054c/i.test(this.padId),mcon=/mcon|ohsnap/i.test(this.padId);const xbox={a:'A',b:'B',x:'X',y:'Y',lt:'LT',rt:'RT',lb:'LB',rb:'RB',view:'View',menu:'Menu'},sony={a:'✕',b:'○',x:'□',y:'△',lt:'L2',rt:'R2',lb:'L1',rb:'R1',view:'Select',menu:'Start'};return mcon?(xbox[button]&&sony[button]?xbox[button]+'/'+sony[button]:button):(ps?sony:xbox)[button]||button;},
  menuPoll(dt,b,edge,axes){
- const G=globalThis.AFGame;if(!G||!['menu','paused','ended'].includes(G.mode))return;
- const panel=document.getElementById(G.mode==='menu'?'deploy':G.mode==='paused'?'pausePanel':'result');
+ const G=globalThis.AFGame;if(!G||!['menu','deployment','paused','ended'].includes(G.mode))return;
+ if(G.mode==='deployment'&&G.observing){if(edge(0)||edge(9)||edge(1))openDeployment(false);return;}
+ const panel=document.getElementById(['menu','deployment'].includes(G.mode)?'deploy':G.mode==='paused'?'pausePanel':'result');
  const controls=[...panel.querySelectorAll('button,select,input')].filter(e=>!e.disabled&&e.getClientRects().length);
  if(!controls.length)return;
- if(this.menuMode!==G.mode||!controls.includes(this.menuFocus)){this.menuMode=G.mode;this.menuFocus=document.getElementById(G.mode==='menu'?'gameMode':G.mode==='paused'?'resume':'playAgain');if(!controls.includes(this.menuFocus))this.menuFocus=controls[0];this.navHeld=0;this.navTimer=0;}
+ if(this.menuMode!==G.mode||!controls.includes(this.menuFocus)){this.menuMode=G.mode;this.menuFocus=document.getElementById(['menu','deployment'].includes(G.mode)?'deployInfantry':G.mode==='paused'?'resume':'playAgain');if(!controls.includes(this.menuFocus))this.menuFocus=controls[0];this.navHeld=0;this.navTimer=0;}
  const vertical=b[12]||axes[1]<-.55?-1:b[13]||axes[1]>.55?1:0,horizontal=b[14]||axes[0]<-.55?-1:b[15]||axes[0]>.55?1:0,dir=vertical||horizontal*2;
  this.navTimer-=dt;const move=dir&&(dir!==this.navHeld||this.navTimer<=0);if(move){this.navTimer=dir!==this.navHeld?.35:.16;const el=this.menuFocus;if(!vertical&&(el.tagName==='SELECT'||el.type==='range')){if(el.tagName==='SELECT'){el.selectedIndex=(el.selectedIndex+horizontal+el.options.length)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));}else{el.value=Math.max(+el.min,Math.min(+el.max,+el.value+horizontal*(+el.step||.05)));el.dispatchEvent(new Event('input',{bubbles:true}));}}else this.menuFocus=controls[(controls.indexOf(el)+(vertical||horizontal)+controls.length)%controls.length];}this.navHeld=dir;
  document.querySelectorAll('.pad-focus').forEach(e=>e.classList.toggle('pad-focus',e===this.menuFocus));this.menuFocus.classList.add('pad-focus');if(document.activeElement!==this.menuFocus){this.menuFocus.focus({preventScroll:true});this.menuFocus.scrollIntoView({block:'nearest'});}
- if(edge(1)||edge(9)){if(G.mode==='paused')pause();else if(edge(9)&&G.mode==='menu')deploy();}
+ if(edge(1)||edge(9)){if(G.mode==='paused')pause();else if(edge(9)&&['menu','deployment'].includes(G.mode))deploy();}
  else if(edge(0)){const el=this.menuFocus;if(el.tagName==='SELECT'){el.selectedIndex=(el.selectedIndex+1)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));}else if(el.tagName==='BUTTON')el.click();}
  },
  init(){

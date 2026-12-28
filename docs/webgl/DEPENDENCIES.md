@@ -1,15 +1,16 @@
-> Historical initial WebGL integration notes. For the current Mint soldier, WRAD arms, rifle and GPU skinning pipeline, see [INFANTRY-SOURCES.md](INFANTRY-SOURCES.md) and [INFANTRY-PIPELINE.md](INFANTRY-PIPELINE.md).
+> Current runtime dependencies with retained evaluation notes. For the Mint soldier, WRAD arms, rifle and GPU skinning pipeline, see [INFANTRY-SOURCES.md](INFANTRY-SOURCES.md) and [INFANTRY-PIPELINE.md](INFANTRY-PIPELINE.md).
 
 # WebGL dependencies and asset review
 
-Research performed 2026-12-26 against official documentation and npm package metadata. No renderer or engine migration is required by any candidate.
+Initial research performed 2026-12-26 against official documentation and npm package metadata; combined-arms additions are documented below. No renderer or engine migration is required by any candidate.
 
 | Component | Tested version | License | Decision |
 | --- | --- | --- | --- |
 | @dimforge/rapier3d-compat | 0.21.0 | Apache-2.0 | Use for terrain, obstacles, actor collision and projectile queries. Self-contained WASM compatibility module works with native browser dynamic imports. |
 | recast-navigation | 0.44.0 | MIT (wrapper); retain upstream Recast/Detour notices | Used for AI pathfinding. Navmesh generation, path query and crowd movement integration probe passed. |
 | @loaders.gl/core and @loaders.gl/gltf | both 4.5.5 | MIT | Evaluated for optional existing GLB import/build conversion; not shipped. Rifle, soldier and jeep parsed successfully. Preserve matching versions. |
-| gl-matrix | 3.4.4 | MIT | Optional: established renderer already has its own vector/matrix API. Tested perspective matrix generation. |
+| gl-matrix | 3.4.4 | MIT | Shipped for skinned-infantry quaternion interpolation; the world renderer retains its existing matrix API. |
+| Yuka memory classes | 0.7.8 / pinned revision below | MIT | Vendored adapted MemorySystem and MemoryRecord; no steering, navigation or entity manager. |
 
 Rapier's Apache-2.0 package license differs from old assumptions that all Rapier builds are Apache/MIT dual licensed. Retain the installed package's actual license. Current loaders.gl online docs now describe `@loaders.gl/scene/gltf` v5; they do not match the legacy `@loaders.gl/gltf` v4 package. Do not mix core v5 with gltf v4.
 
@@ -32,9 +33,9 @@ Preserved project assets are available without further downloading:
 - `assets/models/weapons/quaternius_rifle.glb`, `quaternius_pistol.glb`, `quaternius_sniper.glb`: Quaternius Ultimate Guns, CC0. Source license under `assets/third_party/quaternius_ultimate_guns`.
 - `assets/third_party/zsky/converted/{jeep,tank,helicopter}.glb`: Zsky, CC BY 4.0. Original `MilitaryBoat.obj` is in the source pack; attribution and source license retained alongside it.
 - `assets/third_party/shuriken/armoured_personnel_carrier.glb`: Shuriken Studio Free Model License. Project distribution allowed, standalone asset redistribution forbidden. Full attribution under its source directory; not CC0.
-- `assets/models/characters/infantry_soldier.glb`: original prior-project geometry, 40 mesh parts with named pivots, no baked animation tracks. Requires code-driven limb animations. Original Blender source retained. Distinct from `models/people/AutumnSoldier.glb`, which contains CC BY and CC BY-SA sources and is not recommended for this release.
+- `assets/models/characters/infantry_soldier.glb`: current Mint CC0 derivative with a fitted rig and retargeted Quaternius UAL CC0 animation. See INFANTRY-SOURCES.md for authoritative current hashes. Historical `models/people/AutumnSoldier.glb` contains CC BY and CC BY-SA sources and is not used by the current WebGL renderer.
 - `assets/models/environment`, `assets/models/staging`, original weapon and vehicle batches: authored project geometry with retained Blender/Python sources; see preserved `docs/ASSET_ORIGINS.md`.
-- `assets/audio/*.wav`: existing user-provided sound effects generated in the previous project, no music or voices. Provenance says provider terms apply and does not claim CC0. These files may be reused as user-provided audio; do not describe them as public-domain recordings.
+- `assets/audio/*.wav`: existing user-provided sound effects generated in the previous project, no music or voices. Provenance says provider terms apply and does not claim CC0. These files are not used by the current procedural Web Audio runtime; do not describe them as public-domain recordings or assume independent redistribution rights.
 
 ## Navigation integration
 
@@ -44,8 +45,28 @@ Preserved project assets are available without further downloading:
 
 Rapier 0.21 compatibility note: a horizontal sphere sweep across a sloped heightfield returned null in a repeatable probe while the corresponding ray hit the correct slope. `sweepSphere` therefore also checks a Rapier centre-line ray and conservatively backs its hit off by the sphere radius projected along the surface normal, choosing the earlier hit. Terrain remains enabled for aircraft and projectile queries. This is tested by an aircraft-sized sphere crossing a steep ridge.
 
-Characters now have `setCrouch(id,on)`: it resizes the capsule while preserving foot height and returns `{x,y,z,crouched,height,blocked?}`. Standing up first queries the taller capsule and remains crouched if obstructed. Gameplay must adopt the returned Y and crouch state. Bots use a controller without automatic stair stepping; player autostep remains enabled. This avoids unnecessary contact probes in crowds without removing building/terrain/actor collision.
+Characters now have `setCrouch(id,on)`: it resizes the capsule while preserving foot height and returns `{x,y,z,crouched,height,blocked?}`. Standing up first queries the taller capsule and remains crouched if obstructed. Gameplay must adopt the returned Y and crouch state. Both player and bot controllers now enable 40 cm autostep so physical building stairs are traversable. Earlier profiling used bot autostep disabled; those historical timings do not establish the current combined-arms build performance.
 
 Integrated profiling found severe initial overlapping-bot spawn collisions (all teammates were placed at exactly their objective centre). With distributed spawn positions and the bot controller, sampled actual-map bot movement fell from roughly 2–3.8ms/call to 0.01–0.04ms/call. Avoid spawning multiple actors at the same point; low-level flat-terrain microbenchmarks do not reveal this failure.
 
 The shipped model converter is a deliberately limited offline decoder for the retained, known GLB and OBJ sources, not a general-purpose runtime asset loader. loaders.gl successfully parsed representative sources during evaluation; runtime glTF loading was unnecessary after baking static meshes.
+
+
+## Combined-arms additions
+
+`dist/vendor/yuka-memory.js` adapts Yuka 0.7.8 `MemorySystem` and `MemoryRecord` from audited revision `10591304811222d6856020d5de129b39ef43b58d` of [Mugen87/yuka](https://github.com/Mugen87/yuka). The retained MIT notice is `dist/vendor/YUKA-LICENSE`. These classes manage per-actor memory records, sensed positions/timestamps and record expiry; `dist/awareness.js` supplies game-specific field of view, recognition, ray queries and sound handling. `dist/squads.js` supplies project-authored squad coordination. No full Yuka runtime, Yuka navigation, steering, or external behavior-tree engine is claimed. Recast remains the route provider and Rapier remains the collision provider.
+
+Enterable structures add local fine-resolution Recast meshes around each building, connected to the coarse outside mesh through portals. Structural geometry and collider boxes share dimensions. See [BUILDINGS.md](BUILDINGS.md) for navigation limitations, actual movement tests, Kenney CC0 provenance and furniture baking.
+
+The current tank is **Quaternius Animated Tank 3**, CC0, from [Poly Pizza](https://poly.pizza/m/FA5daiyZQq). Retained source: `assets/infantry-source/models/tank-animated-3.glb`; download URL and SHA-256: `assets/infantry-source/download-verification.json`. `tools/convert-quaternius-tank.py` bakes the rest-pose authored hull/tracks/turret/barrel, converts axes and applies scale 0.42 and a restrained palette. Runtime articulates those buffers; it does not play the source GLB animation tracks.
+
+Rebuild the tank after any general `tools/convert-models.mjs` bake, so the old Zsky tank is not restored:
+
+```sh
+mkdir -p preservation/research/tank
+PYTHONPATH=.tools/bpy .tools/python-runtime/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11 tools/convert-quaternius-tank.py assets/infantry-source/models/tank-animated-3.glb preservation/research/tank/tank3.json .42 --apply
+```
+
+This uses the existing repo-local Blender Python setup. A compatible `bpy` environment can be substituted. Source-derived pivot and muzzle information and the tank test command are documented in `assets/infantry-source/models/tank-animated-README.md`. No new runtime dependency is required by the tank converter.
+
+The modular sight meshes and equipment systems are original project code/geometry, with no additional asset package or runtime dependency. [EQUIPMENT.md](EQUIPMENT.md) records exact effects, optics, integration and the limits of the browser evidence. Build-time Blender/Python conversion is separate from browser runtime licensing. Retain the source licenses and notices when redistributing baked derivatives; CC0 for an asset does not apply to unrelated project files.

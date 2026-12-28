@@ -1,0 +1,107 @@
+{
+  "started": "2026-12-28T02:35:02.923Z",
+  "method": "Headed Chromium WebGL2 with live Rapier raycasts; controlled target placements and a real wall collider; simulation paused only between observations.",
+  "cases": [
+    {
+      "first": {
+        "direct": null,
+        "confidence": 0.62
+      },
+      "direct": "s1",
+      "focus": {
+        "x": -100,
+        "y": 18.55976885318756,
+        "z": 132,
+        "visible": true
+      },
+      "confidence": 0.9176,
+      "pixels": 12.81375,
+      "expected": "reaction-delayed-direct-recognition",
+      "pass": true,
+      "screenshot": "dist/media/combined-perception-near.png"
+    },
+    {
+      "first": {
+        "direct": null,
+        "confidence": 0.62,
+        "pixels": 5.857714285714286
+      },
+      "second": {
+        "direct": "s1",
+        "confidence": 0.9176,
+        "pixels": 5.857714285714286
+      },
+      "expected": "delayed-recognition",
+      "pass": true,
+      "screenshot": "dist/media/combined-perception-mid.png"
+    },
+    {
+      "direct": null,
+      "focus": null,
+      "confidence": null,
+      "pixels": null,
+      "memory": false,
+      "heard": null,
+      "time": 1.3,
+      "expected": "outside-108m-vision-range",
+      "pass": true,
+      "screenshot": "dist/media/combined-perception-invisible.png"
+    },
+    {
+      "direct": null,
+      "focus": null,
+      "confidence": null,
+      "pixels": null,
+      "memory": false,
+      "heard": null,
+      "time": 1.4000000000000001,
+      "expected": "rapier-wall-occlusion",
+      "pass": true,
+      "screenshot": "dist/media/combined-perception-wall.png"
+    },
+    {
+      "seen": {
+        "direct": "s1",
+        "focus": {
+          "x": -100,
+          "y": 19.257719812393187,
+          "z": 152,
+          "visible": true
+        }
+      },
+      "afterMove": {
+        "direct": null,
+        "focus": {
+          "x": -100,
+          "y": 19.257719812393187,
+          "z": 152,
+          "visible": false
+        }
+      },
+      "expired": {
+        "direct": null,
+        "focus": null
+      },
+      "expected": "last-known-snapshot-then-expiry",
+      "pass": true,
+      "screenshot": "dist/media/combined-perception-lost.png"
+    }
+  ],
+  "screenshots": [
+    "dist/media/combined-perception-near.png",
+    "dist/media/combined-perception-mid.png",
+    "dist/media/combined-perception-invisible.png",
+    "dist/media/combined-perception-wall.png",
+    "dist/media/combined-perception-lost.png"
+  ],
+  "errors": [],
+  "renderer": {
+    "webgl2": true,
+    "ready": true,
+    "entityCount": 4,
+    "visionRange": 108,
+    "soundErrorBound": 12
+  },
+  "pass": true,
+  "finished": "2026-12-28T02:35:05.905Z"
+}

@@ -29,8 +29,17 @@ Sound effects and ambience are original procedural Web Audio synthesis extending
 - Rapier 0.21.0: [Apache-2.0](dist/vendor/RAPIER-LICENSE), terrain and gameplay collision.
 - Recast Navigation JS 0.44.0: [MIT wrapper](dist/vendor/RECAST-JS-LICENSE), [WASM wrapper notice](dist/vendor/RECAST-WASM-LICENSE), and [upstream license](dist/vendor/RECAST-UPSTREAM-LICENSE).
 - gl-matrix 3.4.4: [MIT](dist/vendor/GL-MATRIX-LICENSE), runtime quaternion interpolation for skinned infantry.
+- Yuka 0.7.8: [MIT](dist/vendor/YUKA-LICENSE), adapted MemorySystem and MemoryRecord only, pinned upstream revision `10591304811222d6856020d5de129b39ef43b58d`. No Yuka steering/navigation engine is included.
 - Development: Playwright and esbuild. Runtime files are self-contained; no CDN requests.
 
 ## Ground vehicles
 
-Jeep, Light Tank and MilitaryBoat: Zsky, Low Poly Military Vehicles, CC BY 4.0. Source and attribution: [asset notice](assets/third_party/zsky/ATTRIBUTION.md).
+Jeep and MilitaryBoat: Zsky, Low Poly Military Vehicles, CC BY 4.0. The retained historical Light Tank is from the same pack; the current tank uses Quaternius instead. Source and attribution: [asset notice](assets/third_party/zsky/ATTRIBUTION.md).
+
+**Animated Tank 3** — Quaternius via [Poly Pizza](https://poly.pizza/m/FA5daiyZQq), CC0 1.0. Retained GLB is baked into separate hull, turret and barrel buffers with adapted palette and scale. [Source and rebuild notes](assets/infantry-source/models/tank-animated-README.md); exact download metadata and hashes are in `assets/infantry-source/download-verification.json`.
+
+## Interiors and equipment
+
+**Furniture Kit 2.0** — Kenney, [original pack](https://kenney.nl/assets/furniture-kit), CC0 1.0. Seven furniture GLBs and the original license are retained under `assets/buildings-source`. They were retrieved from the laanlabs/openPlan3D mirror pinned to `afd4f46c721e5ba97bf6ec88c4e8b61c5c9fd17e`; [provenance manifest](assets/buildings-source/provenance.json) records every file hash. [Building and bake documentation](docs/webgl/BUILDINGS.md).
+
+Building structural geometry, removable reflex/holographic/4× optic meshes, field-equipment visuals and gameplay are original project work. The optics preserve the existing CC0 rifle and WRAD hands; no commercial optic model or branded design was extracted. [Equipment documentation](docs/webgl/EQUIPMENT.md).
