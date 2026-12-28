@@ -18,13 +18,13 @@ const check = (name, pass, data = {}) => {
 check('authored receiver rail was measured', Number.isFinite(report.rail.top), report.rail);
 for (const id of ['red', 'holo', 'scope']) {
   const socket = report.sockets[id];
-  const base = report.opticBases[id];
+  const base = report.sockets[id];
   check(`${id} socket is finite`, socket.position.every(Number.isFinite), socket);
   check(`${id} base reaches measured rail plane`,
-    Math.abs((base.bottom + socket.position[1]) - socket.railTop) < 1e-6,
-    { baseBottom: base.bottom, mountY: socket.position[1], railTop: socket.railTop });
+    Math.abs((base.baseBottom + socket.position[1]) - socket.railTop) < 1e-6,
+    { baseBottom: base.baseBottom, mountY: socket.position[1], railTop: socket.railTop, weaponScale: socket.weaponScale });
   check(`${id} sight height includes socket correction`,
-    Math.abs(socket.sightHeight - ({ red: .382, holo: .391, scope: .397 }[id] + socket.position[1])) < 1e-9,
+    Math.abs(socket.sightHeight - (({ red: .382, holo: .391, scope: .397 }[id] * socket.weaponScale[1]) + socket.position[1])) < 1e-9,
     { sightHeight: socket.sightHeight });
 }
 

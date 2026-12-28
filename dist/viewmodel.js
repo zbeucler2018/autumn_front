@@ -114,8 +114,8 @@
   function bounds(raw,filter){
     const b=[Infinity,-Infinity,Infinity,-Infinity,Infinity,-Infinity];
     if(!raw)return b;
-    for(let i=0;i<raw.length;i+=9)for(let k=0;k<3;k++){
-      const p=[raw[i+k*9],raw[i+1+k*9],raw[i+2+k*9]];
+    for(let i=0;i<raw.length;i+=9){
+      const p=[raw[i],raw[i+1],raw[i+2]];
       if(filter&&!filter(p))continue;
       b[0]=Math.min(b[0],p[0]);b[1]=Math.max(b[1],p[0]);b[2]=Math.min(b[2],p[1]);b[3]=Math.max(b[3],p[1]);b[4]=Math.min(b[4],p[2]);b[5]=Math.max(b[5],p[2]);
     }
@@ -134,14 +134,25 @@
     const b=bounds(raw,p=>p[1]<=.36);
     return{bottom:b[2],center:[(b[0]+b[1])*.5,(b[4]+b[5])*.5],bounds:b};
   }
+  const weaponScale=[1.08,1.04,1.01];
   const rail=rifleRail(),opticBases=Object.fromEntries(Object.entries(opticMeshes).map(([id,raw])=>[id,opticBase(raw)]));
   const attachmentSockets=Object.fromEntries(Object.entries(opticBases).map(([id,base])=>{
-    const dz=rail.center[1]-base.center[1];
+    const dx=(rail.center[0]-base.center[0])*weaponScale[0],dz=(rail.center[1]-base.center[1])*weaponScale[2];
     // z alignment is measured from the rail/optic footprints.  It is tiny for
     // the current authored assets but remains explicit for future attachments.
-    const dy=rail.top-base.bottom;
-    return[id,{id,position:[rail.center[0]-base.center[0],dy,dz],railTop:rail.top,baseBottom:base.bottom,railCenter:rail.center,baseCenter:base.center,sightHeight:OPTIC_SIGHT_HEIGHT[id]+dy}];
+    const dy=(rail.top-base.bottom)*weaponScale[1];
+    return[id,{id,position:[dx,dy,dz],orientation:[0,0,0],weaponScale:weaponScale.slice(),railTop:rail.top*weaponScale[1],baseBottom:base.bottom*weaponScale[1],railCenter:rail.center.map((v,i)=>v*weaponScale[i===0?0:2]),baseCenter:base.center.map((v,i)=>v*weaponScale[i===0?0:2]),sightHeight:OPTIC_SIGHT_HEIGHT[id]*weaponScale[1]+dy,raw:{railTop:rail.top,baseBottom:base.bottom,position:[rail.center[0]-base.center[0],rail.top-base.bottom,rail.center[1]-base.center[1]]}}];
   }));
+  function scaledRaw(raw,scale){
+    const out=new Float32Array(raw.length);
+    for(let i=0;i<raw.length;i+=9){
+      out[i]=raw[i]*scale[0];out[i+1]=raw[i+1]*scale[1];out[i+2]=raw[i+2]*scale[2];
+      const nx=raw[i+3]/scale[0],ny=raw[i+4]/scale[1],nz=raw[i+5]/scale[2],n=Math.hypot(nx,ny,nz)||1;
+      out[i+3]=nx/n;out[i+4]=ny/n;out[i+5]=nz/n;out[i+6]=raw[i+6];out[i+7]=raw[i+7];out[i+8]=raw[i+8];
+    }
+    return out;
+  }
+  function scaledCached(r,key,raw){return cached(r,key,scaledRaw(raw,weaponScale));}
   const reloadKeys=[[0,'hip',[0,0,0]],[.17,'reach',[0,0,0]],[.34,'extract',[0,-.22,0]],[.51,'low',[-.055,-.30,-.04]],[.65,'extract',[0,-.22,0]],[.80,'reach',[0,0,0]],[1,'hip',[0,0,0]]];
   function reloadPose(progress){
     for(let i=1;i<reloadKeys.length;i++){const a=reloadKeys[i-1],b=reloadKeys[i];if(progress<=b[0]){let t=clamp((progress-a[0])/(b[0]-a[0]));t=t*t*(3-2*t);return{a:a[1],b:b[1],t,mag:a[2].map((v,j)=>mix(v,b[2][j],t))};}}
@@ -182,11 +193,11 @@
     const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*(mounted?0:.05)-Number(feel.recoilKick||0)*.045,roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12+sway[2]+Number(feel.recoilYaw||0),mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
     const muzzle=local(root,mat,[0,weapon.model==='pistol'?.15:.25,weapon.model==='pistol'?.14:.46]),md=add(muzzle,camera.o,-1),mz=dot(md,camera.m[2]);G.weaponMuzzleScreen=[glass.width/2+dot(md,camera.m[0])*.77*glass.height/mz,glass.height/2-dot(md,camera.m[1])*.77*glass.height/mz];
     const authored=globalThis.AFViewAssets,authoredRifle=authored?.rifle&&(!weapon.model||weapon.model==='rifle');
-    const gun=authoredRifle?cached(this,'authoredRifleBody',authored.rifleBody||authored.rifle):(this.modelBank?.[weapon.model]||this.modelBank?.rifle);
-    if(gun)this.object(gun,root,mat,[1.08,1.04,1.01]);
+    const gun=authoredRifle?scaledCached(this,'authoredRifleBody',authored.rifleBody||authored.rifle):(this.modelBank?.[weapon.model]||this.modelBank?.rifle);
+    if(gun)this.object(gun,root,mat,[1,1,1]);
     if(authoredRifle&&mounted&&opticMeshes[opticId]){
       const mount=socket?.position||[0,0,0];
-      this.object(cached(this,'optic-'+opticId,opticMeshes[opticId]),local(root,mat,mount),mat,[1,1,1]);
+      this.object(scaledCached(this,'optic-'+opticId,opticMeshes[opticId]),local(root,mat,mount),mat,[1,1,1]);
     }
     if(authoredRifle&&authored?.arms){
       const pose=rem>0?reloadPose(progress):{a:'hip',b:'ads',t:ads,mag:[0,0,0]};
@@ -195,7 +206,7 @@
         this.object(arm,root,mat,[1,1,1]);
       }
       const magVisible=rem<=0||progress<.34||progress>.66;
-      if(authored.rifleMagazine&&magVisible)this.object(cached(this,'authoredMagazine',authored.rifleMagazine),local(root,mat,pose.mag),mat,[1.08,1.04,1.01]);
+      if(authored.rifleMagazine&&magVisible)this.object(scaledCached(this,'authoredMagazine',authored.rifleMagazine),local(root,mat,pose.mag),mat,[1,1,1]);
     }else{
       const draw=(raw,key,d)=>{const o=local(root,mat,d);this.object(cached(this,key,raw),o,mat,[1,1,1])};
       draw(sleeveL,'sleeveL',[.025-reload*.045,.19-reload*.10,.12]);
