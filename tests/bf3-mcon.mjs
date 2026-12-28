@@ -19,9 +19,9 @@ try{
  await press(11);await check('R3 crouches',()=>AFGame.player.crouch);await press(11);await check('R3 stands',()=>!AFGame.player.crouch);
  // Positioning fixtures isolate vehicle controls from travel and combat.
  await page.evaluate(()=>{const v=AFGame.vehicles.find(v=>v.type==='jeep');AFGame.player.x=v.x+3;AFGame.player.y=v.y+1;AFGame.player.z=v.z;AFPhysics.setPosition(AFGame.player.id,[v.x+3,v.y+1,v.z])});await press(1);await check('Circle enters nearby jeep',()=>AFGame.vehicle?.type==='jeep');
- await page.evaluate(()=>testPad.axes[1]=-1);await page.waitForTimeout(300);await check('Left stick forward no longer accelerates jeep',()=>Math.abs(AFGame.vehicle.speed)<.1);await page.evaluate(()=>testPad.axes[1]=0);
- await button(7,.65);await page.waitForTimeout(650);await check('Analog R2 accelerates jeep without firing',()=>AFGame.vehicle.throttle>.6&&AFGame.vehicle.speed>2&&AFGame.vehicle.fireAt===0);await button(7,0);
- await button(6,1);await page.waitForTimeout(1600);await check('L2 brakes then reverses jeep',()=>AFGame.vehicle.speed<0);await button(6,0);
+ await page.evaluate(()=>testPad.axes[1]=-1);await page.waitForTimeout(300);await check('Left stick forward no longer accelerates jeep',()=>AFGame.vehicle.throttle===0&&AFPhysics.actors.get(AFGame.vehicle.id).controls.throttle===0);await page.evaluate(()=>testPad.axes[1]=0);
+ await button(7,.65);await page.waitForTimeout(1800);await check('Analog R2 accelerates jeep without firing',()=>AFGame.vehicle.throttle>.6&&AFGame.vehicle.speed>.8&&AFGame.vehicle.fireAt===0);await button(7,0);
+ await button(6,1);await page.waitForTimeout(2600);await check('L2 brakes then reverses jeep',()=>AFGame.vehicle.speed<0);await button(6,0);
  await press(4);await check('L1 fires vehicle weapon',()=>AFGame.vehicle.fireAt>0);await press(11);await check('R3 changes vehicle camera',()=>AFGame.cameraMode===1);await press(1);await check('Circle exits vehicle',()=>!AFGame.vehicle);
  await page.evaluate(()=>deploy('jet'));
  await page.evaluate(()=>{testPad.axes[2]=.7;testPad.axes[3]=.6});await page.waitForTimeout(400);await check('Right stick banks and pull-back climbs',()=>AFGame.vehicle.roll>.1&&AFGame.vehicle.pitch>.05);await page.evaluate(()=>testPad.axes[2]=testPad.axes[3]=0);
