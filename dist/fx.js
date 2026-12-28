@@ -164,7 +164,7 @@ class Effects{
  }
  launchMissile(request){
   if(!request?.target?.alive||!Array.isArray(request.origin)||!Array.isArray(request.direction))return false
-  this.shots.push({p:request.origin.slice(),dir:unit(request.direction),t:0,target:request.target,slot:-1,bank:0,initial:request.speed||520,source:request.source||null,damage:request.damage||0,blastRadius:request.blastRadius||0,ttl:request.ttl||14,team:request.team,aircraft:true})
+  this.shots.push({p:request.origin.slice(),dir:unit(request.direction),t:0,target:request.target,slot:Number.isInteger(request.slot)&&request.slot>=0?request.slot:0,bank:0,initial:request.speed||520,source:request.source||null,damage:request.damage||0,blastRadius:request.blastRadius||0,ttl:request.ttl||14,team:request.team,aircraft:true})
   sound.effect('launch');return true
  }
  update(dt){
@@ -200,9 +200,15 @@ class Effects{
  let query=globalThis.AFGame&&AFPhysics.ready?AFPhysics.sweepSphere(old,add(m.p,old,-1),.22,[m.source?.id,m.source?.creditActor?.id]):null;
  if(query){x=query.point.x;y=query.point.y;z=query.point.z;m.p=[x,y,z];}
  let targetPoint=m.target?.o||[m.target?.x,m.target?.y,m.target?.z],targetHit=!!(m.damage&&m.target?.alive&&targetPoint&&Math.hypot(...add(m.p,targetPoint,-1))<12)
+ // Practice rounds have a visual target point but no damage/alive contract.
+ // Keep their established proximity impact while AI rounds use damageable targets.
+ let practiceHit=!!(m.target&&!m.damage&&targetPoint&&Math.hypot(...add(m.p,targetPoint,-1))<12)
  if(query?.entity===m.target)targetHit=true
- if(query||y<=Math.max(0,ground(x,z))+1||targetHit){
- if(targetHit&&typeof damageEntity==='function')damageEntity(m.target,m.damage,m.source)
+ if(query||y<=Math.max(0,ground(x,z))+1||targetHit||practiceHit){
+ if(targetHit){
+  if(globalThis.AFAircraftAI?.stats)globalThis.AFAircraftAI.stats.hits++;
+  if(typeof damageEntity==='function')damageEntity(m.target,m.damage,m.source)
+ }
  this.impact(x,z,m.source,y);this.shots.splice(i,1)
  }else if(m.t>(m.ttl||14))this.shots.splice(i,1)
  }
