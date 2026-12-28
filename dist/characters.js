@@ -24,19 +24,33 @@ const AFCharacters={
   for(let j=0;j<this.count;j++){let k=j*7;for(let c=0;c<3;c++)out[k+c]=mix(this.frames[A+k+c],this.frames[B+k+c],u);q.slerp(out.subarray(k+3,k+7),this.frames.subarray(A+k+3,A+k+7),this.frames.subarray(B+k+3,B+k+7),u);}
   return{clip,a,b,u};
  },
- pose(e,t,distance){const {mat4,quat}=glMatrix;let cache=e._character;if(!cache)cache=e._character={next:-1,pose:new Float32Array(this.count*7),previous:new Float32Array(this.count*7),matrices:new Float32Array(this.count*16),socket:new Float32Array(16),world:mat4.create(),state:null};
+  pose(e,t,distance){const {mat4,quat}=glMatrix;let cache=e._character;if(!cache)cache=e._character={next:-1,pose:new Float32Array(this.count*7),previous:new Float32Array(this.count*7),matrices:new Float32Array(this.count*16),socket:new Float32Array(16),world:mat4.create(),state:null};
   if(t<cache.next&&cache.state)return cache;cache.next=t+1/(distance<35?60:distance<110?20:8);this.stats.poses++;
   const [name,time]=this.state(e,t);if(name!==cache.state){cache.previous.set(cache.pose);cache.blendAt=t;cache.blend=cache.state!=null;cache.state=name;}
   const sampled=this.sample(name,time,cache.pose),alpha=Math.min(1,(t-cache.blendAt)/.16);
   if(cache.blend&&alpha<1)for(let j=0;j<this.count;j++){let k=j*7;for(let c=0;c<3;c++)cache.pose[k+c]=mix(cache.previous[k+c],cache.pose[k+c],alpha);quat.slerp(cache.pose.subarray(k+3,k+7),cache.previous.subarray(k+3,k+7),cache.pose.subarray(k+3,k+7),alpha);}
+  if(name==='driving'&&e.seatWorld)this.seatIK(cache.pose);
   for(let j=0;j<this.count;j++){let k=j*7;mat4.fromRotationTranslation(cache.world,cache.pose.subarray(k+3,k+7),cache.pose.subarray(k,k+3));mat4.multiply(cache.matrices.subarray(j*16,j*16+16),cache.world,this.inverse[j]);}
   const start=sampled.clip.offset/(this.count*7)*16;for(let k=0;k<16;k++)cache.socket[k]=mix(this.sockets[start+sampled.a*16+k],this.sockets[start+sampled.b*16+k],sampled.u);
   return cache;
  },
+ seatIK(pose){
+  // The authored driving loop places the boots below the Jeep footwell. Solve
+  // each thigh/calf chain in the animation's local Y/Z plane and lift the
+  // ankle endpoint into the measured footwell while retaining bone lengths.
+  const sides=[['thigh_l','calf_l','foot_l','ball_l'],['thigh_r','calf_r','foot_r','ball_r']];
+  for(const [hipName,kneeName,ankleName,ballName] of sides){
+   const h=this.manifest.bones.indexOf(hipName),k=this.manifest.bones.indexOf(kneeName),a=this.manifest.bones.indexOf(ankleName),b=this.manifest.bones.indexOf(ballName),hp=h*7,kp=k*7,ap=a*7,bp=b*7;
+   const H=[pose[hp],pose[hp+1],pose[hp+2]],K=[pose[kp],pose[kp+1],pose[kp+2]],A=[pose[ap],pose[ap+1],pose[ap+2]],B=[pose[bp],pose[bp+1],pose[bp+2]],target=[A[0],A[1]+.27,A[2]];
+   const l1=Math.hypot(K[1]-H[1],K[2]-H[2]),l2=Math.hypot(A[1]-K[1],A[2]-K[2]),dy=target[1]-H[1],dz=target[2]-H[2],d=Math.max(.001,Math.hypot(dy,dz)),q=Math.min(d,l1+l2-.001),alongY=dy/d,alongZ=dz/d,proj=(l1*l1-l2*l2+q*q)/(2*q),height=Math.sqrt(Math.max(0,l1*l1-proj*proj)),sign=((K[1]-H[1])*(-alongZ)+(K[2]-H[2])*alongY)>=0?1:-1;
+   pose[kp+1]=H[1]+alongY*proj+(-alongZ)*height*sign;pose[kp+2]=H[2]+alongZ*proj+alongY*height*sign;pose[ap+1]=target[1];pose[ap+2]=target[2];pose[bp+1]+=target[1]-A[1];pose[bp+2]+=target[2]-A[2];
+  }
+  for(const [upper,lower,hand] of [['upperarm_l','lowerarm_l','hand_l'],['upperarm_r','lowerarm_r','hand_r']])for(const n of [upper,lower,hand]){const i=this.manifest.bones.indexOf(n)*7;pose[i+2]+=.11;}
+ },
  draw(renderer,e,t,camera,use,shadow=false){if(!this.ready)return;const distance=Math.hypot(e.x-camera.o[0],e.y-camera.o[1],e.z-camera.o[2]);if(distance>420)return;if(dot([e.x-camera.o[0],e.y-camera.o[1],e.z-camera.o[2]],camera.m[2])<-2)return;
   const cache=this.pose(e,t,distance),lod=distance<32?0:distance<110?1:2,mesh=this.meshes[shadow?Math.max(1,lod):lod],gl=renderer.gl,p=renderer.characterP;
   use(p);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,this.texture);gl.activeTexture(gl.TEXTURE0);
-  const feet=e.y-(e.crouch?.54:.9),origin=[e.x,feet,e.z],basis=axes(e.heading||0,0,0);gl.uniform3fv(p.origin,origin);gl.uniformMatrix3fv(p.model,false,basis.flat());gl.uniformMatrix4fv(p['bones[0]'],false,cache.matrices);gl.uniform1f(p.faction,e.team===1?1:0);gl.uniform1f(p.shadowPass,shadow?1:0);gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);renderer.renderStats.drawCalls++;renderer.renderStats.triangles+=mesh.triangles;if(!shadow){this.stats.draws++;this.stats.triangles+=mesh.triangles;this.stats.lods[lod]++;}
+  const feet=e.y-(e.crouch?.54:.9),defaultOrigin=[e.x,feet,e.z],defaultBasis=axes(e.heading||0,0,0),basis=e.characterBasis||defaultBasis;const pelvis=e.seatWorld&&cache.pose?[cache.pose[0],cache.pose[1],cache.pose[2]]:null;const origin=e.characterOrigin||(pelvis?(globalThis.AFSeats?.characterOrigin({position:e.seatWorld,basis},pelvis)||local(e.seatWorld,basis,pelvis.map(v=>-v))):defaultOrigin);gl.uniform3fv(p.origin,origin);gl.uniformMatrix3fv(p.model,false,basis.flat());gl.uniformMatrix4fv(p['bones[0]'],false,cache.matrices);gl.uniform1f(p.faction,e.team===1?1:0);gl.uniform1f(p.shadowPass,shadow?1:0);gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);renderer.renderStats.drawCalls++;renderer.renderStats.triangles+=mesh.triangles;if(!shadow){this.stats.draws++;this.stats.triangles+=mesh.triangles;this.stats.lods[lod]++;}
   if(!shadow&&distance<170&&e.alive!==false&&!['enter','exit','driving','death'].includes(cache.state)){use(renderer.battleP);const w=cache.socket,wm=[[w[0],w[1],w[2]],[w[4],w[5],w[6]],[w[8],w[9],w[10]]],worldBasis=wm.map(v=>local([0,0,0],basis,v)),position=local(origin,basis,[w[12],w[13],w[14]]);const mesh=e.weapon==='lmg'?renderer.modelBank.lmg:e.weapon==='pistol'?renderer.modelBank.pistol:(this.rifleMesh||(this.rifleMesh=renderer.meshOf(AFViewAssets.rifle))),offset=e.weapon==='pistol'?[0,-.04,.07]:e.weapon==='lmg'?[0,-.09,.14]:[0,-.12,.17];renderer.object(mesh,local(position,worldBasis,offset),worldBasis,[1,1,1]);}
  }
 };
