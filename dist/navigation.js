@@ -19,6 +19,16 @@ const nav={stats,createObstacleIndex,
   for(let z=0;z<=nz;z++)for(let x=0;x<=nx;x++){const wx=bounds.minX+x*spacing,wz=bounds.minZ+z*spacing,y=ground(wx,wz);p.push(wx,y,wz);blocked.push(blockedAt(wx,wz,y));}
   for(let z=0;z<nz;z++)for(let x=0;x<nx;x++){const a=z*(nx+1)+x,b=a+1,c=a+nx+1,d=c+1;if(!blocked[a]&&!blocked[b]&&!blocked[c]&&!blocked[d])ix.push(a,c,b,b,c,d);}
 
+  // Vertex-only masking can miss a narrow trunk between the 4 m samples.
+  // Rasterize the actual solid as well, so Recast sees its occupied spans and
+  // applies normal agent-radius erosion without removing whole terrain cells.
+  for(const o of map?.obstacles||[]){
+   const radius=Math.hypot(o.w,o.d)/2;
+   if(o.navGeometry||!o.h||o.x+radius<bounds.minX||o.x-radius>bounds.maxX||o.z+radius<bounds.minZ||o.z-radius>bounds.maxZ)continue;
+   const base=o.y??ground(o.x,o.z),c=Math.cos(o.heading||0),s=Math.sin(o.heading||0),first=p.length/3;
+   for(const y of [base-.1,base+o.h])for(const [x,z] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const lx=x*o.w/2,lz=z*o.d/2;p.push(o.x+c*lx+s*lz,y,o.z-s*lx+c*lz);}
+   for(const j of [0,1,2,0,2,3,4,7,6,4,6,5,0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0])ix.push(first+j);
+  }
   const result=M.generateSoloNavMesh(p,ix,{cs:1,ch:.2,walkableSlopeAngle:48,walkableHeight:9,walkableClimb:3,walkableRadius:1,maxEdgeLen:32,maxSimplificationError:1.3,minRegionArea:8,mergeRegionArea:20});
   if(!result.success)throw Error('Recast navmesh generation failed: '+result.error);
   query?.destroy();mesh?.destroy();mesh=result.navMesh;query=new M.NavMeshQuery(mesh);query.defaultQueryHalfExtents={x:8,y:12,z:8};
