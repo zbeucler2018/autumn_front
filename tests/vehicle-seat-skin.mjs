@@ -46,3 +46,17 @@ for(let f=0;f<manifest.clips.driving.frames;f++){
  for(const [a,b]of[['thigh_l','calf_l'],['calf_l','foot_l'],['thigh_r','calf_r'],['calf_r','foot_r'],['upperarm_l','lowerarm_l'],['lowerarm_l','hand_l'],['upperarm_r','lowerarm_r'],['lowerarm_r','hand_r']]){let x=manifest.bones.indexOf(a)*7,y=manifest.bones.indexOf(b)*7,length=q=>Math.hypot(...[0,1,2].map(j=>q[x+j]-q[y+j]));assert(Math.abs(length(original)-length(cache.pose))<1e-5,'IK must preserve 3D segment length');}
 }
 console.log(JSON.stringify({pass:true,frames:manifest.clips.driving.frames,minimum,contactMin,contactMax,maxHandDistance,contactVertices:buttIndices.length}));
+// Exercise production draw upload, not just the anchor helper. Seated mesh must
+// inherit chassis pitch/roll; ordinary infantry still uses its yaw-only basis.
+const uniforms={},gl=new Proxy({uniform3fv:(k,v)=>uniforms[k]=Array.from(v),uniformMatrix3fv:(k,t,v)=>uniforms[k]=Array.from(v)}, {get:(o,k)=>o[k]??(()=>{})});
+const renderer={gl,characterP:{origin:'origin',model:'model'},renderStats:{drawCalls:0,triangles:0}};
+C.ready=true;C.meshes=[0,1,2].map(()=>({vao:null,count:3,triangles:1}));C.stats={draws:0,triangles:0,poses:0,lods:[0,0,0]};
+const vehicle={type:'jeep',x:10,y:20,z:30,heading:.8,pitch:.25,roll:-.4},occupant={...actor,seatWorld:null,seatBasis:null,seatPose:null,animationOverride:'driving',_character:null};
+const proxy=context.AFSeats.renderEntity(vehicle,occupant),frame=context.AFSeats.anchor(vehicle),camera={o:[10,20,20],m:[[1,0,0],[0,1,0],[0,0,1]]};
+C.draw(renderer,proxy,4,camera,()=>{});
+frame.basis.flat().forEach((v,i)=>assert(Math.abs(v-uniforms.model[i])<1e-7,'draw uploads full seat basis'));
+const worldPelvis=context.local(uniforms.origin,frame.basis,Array.from(proxy._character.pose.slice(0,3)));
+worldPelvis.forEach((v,i)=>assert(Math.abs(v-frame.position[i])<1e-6,'draw places actual pelvis at anchor'));
+C.draw(renderer,{...occupant,x:10,y:20,z:30,heading:.8},4,camera,()=>{});
+context.axes(.8,0,0).flat().forEach((v,i)=>assert(Math.abs(v-uniforms.model[i])<1e-7,'ordinary infantry yaw unchanged'));
+console.log('PASS production character draw seat transforms and infantry isolation');
