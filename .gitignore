@@ -55,3 +55,6 @@ dist/media/.tank-destruction-*.png
 /node_modules
 /.cache
 /.tools
+
+# Rebuilt local deployment metadata
+/dist/build.json
