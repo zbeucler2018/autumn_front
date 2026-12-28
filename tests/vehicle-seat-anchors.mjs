@@ -27,6 +27,7 @@ for (let frame = 0; frame < driving.frames; frame++) {
   const base = driving.offset + frame * stride
   assert(Math.abs(animation[base + 1] - .587344) < .001, 'driving pelvis calibration changed')
   for (const bone of [...feet, ...hands]) for (let c = 0; c < 3; c++) assert(Number.isFinite(animation[base + bone * 7 + c]))
+  for (const bone of feet) assert(animation[base + bone * 7 + 1] + .27 > .43, 'seat IK must lift each boot into the footwell')
 }
 
 const jeep = { type: 'jeep', x: 10, y: 2, z: -4, heading: .7, pitch: .18, roll: -.11 }
