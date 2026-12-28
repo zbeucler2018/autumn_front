@@ -54,7 +54,7 @@ if((v.type==='jeep'||v.type==='tank')&&AFPhysics.actors.get(v.id)?.dynamic){
  }
  const shoreline=ahead<-.7;
  if(shoreline&&!a.shorelineGuard){stats.shorelineGuards++;a.shorelineGuard=true;}else if(!shoreline)a.shorelineGuard=false;
- const persistent=blocked&&G.time-a.blockedSince>.7;
+ const persistent=Math.abs(desired)>1&&blocked&&G.time-a.blockedSince>.7;
  if(!reverse&&((a.stuck>2.5)||shoreline||persistent)){a.reverse=G.time+1.4;a.stuck=0;a.escapeSide=(a.escapeSide||1)*-1;a.recoveryCount=(a.recoveryCount||0)+1;stats.blocked++;}
  const escaping=a.reverse>G.time;if(escaping)desired=-4;
  const speed=Number(v.speed)||0,steering=escaping?(a.escapeSide||1)*.8:Math.max(-1,Math.min(1,error*1.35));
