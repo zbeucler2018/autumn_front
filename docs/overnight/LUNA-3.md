@@ -1,0 +1,75 @@
+# Luna 3 infantry feel pass
+
+Branch: `overnight/luna-3-infantry`  
+Scope: issue #5, on top of approved `root/main/v0.3.0/8787`.
+
+## Research and asset decision
+
+The current Mint mesh, fitted 22-bone rig, Quaternius Universal Animation
+Library (UAL) retarget, WRAD first-person arms, and authored rifle/optics remain
+the runtime sources. Their existing provenance is recorded in `CREDITS.md` and
+`docs/webgl/INFANTRY-SOURCES.md`; this pass adds no replacement meshes or
+animation files.
+
+I checked the retained-source options before implementing the feel changes:
+
+- Quaternius' [Ultimate Animated Character Pack](https://quaternius.com/packs/ultimatedanimatedcharacter)
+  is listed as CC0 and contains many animated characters, while the current
+  project already has a fitted Mint/UAL pipeline. Retargeting another rig would
+  risk silhouette and socket drift, so it was not imported.
+- Quaternius' current [asset license](https://quaternius.com/license) permits
+  use in games but prohibits redistributing the source assets as a standalone
+  pack. That is compatible with the retained, baked project assets and is a
+  reason to avoid adding a new animation pack for this focused pass.
+- Kenney's [animated character pack](https://kenney.nl/assets/animated-characters)
+  is CC0, but it uses a different character style and skeleton. It was retained
+  as a research reference only; no source files were copied.
+
+## Design
+
+`dist/infantry-handling.js` is a small adapter called by `AFInput.poll`. It
+filters mouse impulses into deterministic hand sway, smooths ADS, produces a
+short recoil kick/yaw recovery channel, and records stand/crouch locomotion
+transitions. The adapter is presentation state only: physics, damage, aircraft
+input, and weapon timing remain in their existing owners.
+
+`dist/viewmodel.js` consumes that state so the authored arms and rifle move as
+one. Reload now has an observable magazine extraction/insertion window, and an
+empty weapon keeps the magazine absent until a reload restores it. `dist/input.js`
+is the only player-loop hook: the existing keyboard, touch, controller, and
+aircraft mappings are preserved.
+
+`dist/infantry-course.js` exposes `AFDebug.startInfantryCourse()` and tracks a
+normal-control route through existing cover, the enterable building's visible
+entry steps, its upper floor, and a firing-from-cover position. It records
+teleports separately and never moves the player itself.
+
+Root coordination hooks:
+
+- `AFGame.afInfantry` is a read-only presentation channel for future
+  `game.js` camera integration. It contains `sway`, `recoilKick`, `recoilYaw`,
+  `aim`, `transition`, and `locomotion`.
+- `AFGame.player._afLocomotion` contains the current transition label and phase
+  for `characters.js` third-person blending. Root can consume this in the
+  player camera or character state without rewriting the simulation loop.
+- `weapons.js` can optionally set a weapon-specific recovery coefficient on the
+  weapon record; the current adapter falls back to the existing `recoil` value.
+
+## Tests and evidence
+
+Static checks run with `node --check` on the new modules and viewmodel. Existing
+headless infantry, reload, input-layout, controller, optics, and hit-registration
+fixtures remain the regression set. A headed GPU/input run is intentionally
+left to the reserved window owner; this branch makes no performance claim.
+
+Course evidence should report the route status object, including `index`,
+`total`, `elapsed`, and `teleports`, alongside the three requested short clips:
+movement, combat/reload, and action from cover. Controller and touch fixtures
+must remain labelled as emulated fixtures unless a physical device is tested.
+
+## Limits
+
+The course route depends on the existing Meridian Coast cover and enterable
+building geometry. Prone and vaulting are not added because there is no complete
+pose, collider, and input contract in this branch. Weapon damage, reload timing,
+and actual hit registration stay under the shared weapons/game owners.
