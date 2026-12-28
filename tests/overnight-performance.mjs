@@ -1,0 +1,21 @@
+// Run only after all other game browser captures/tests have closed.
+import {chromium} from 'playwright';import {mkdir,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+if(process.env.AF_EXCLUSIVE_GPU!=='1')throw Error('Reserve the GPU and set AF_EXCLUSIVE_GPU=1 before benchmarking.');
+await mkdir('artifacts/overnight',{recursive:true});
+const browser=await chromium.launch({headless:false,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--enable-precise-memory-info']});
+const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[],results=[];
+page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+try{
+ await page.goto(process.env.AF_URL||'http://127.0.0.1:8788');await page.waitForFunction(()=>globalThis.AFGame?.ready,null,{timeout:90000});await page.bringToFront();
+ const gpu=await page.evaluate(()=>{const gl=renderer.gl,e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)});
+ for(const scenario of [{name:'conquest-24',count:24},{name:'conquest-64',count:64},{name:'fighter',count:24,jet:true}]){
+  await page.evaluate(scenario=>{AFGame.gameMode='conquest';setupMatch(scenario.count);deploy(scenario.jet?'jet':undefined);AFInput.controller=true;document.exitPointerLock?.();AFGame.mode='play';AFInput.clear();if(!scenario.jet)openDeployment(true);},scenario);
+  await page.waitForTimeout(10000);
+  await page.evaluate(()=>{AFProfile.reset();AFGame.frameTimes=[];globalThis.perfOvernight={samples:[],timer:setInterval(()=>{const G=AFGame;perfOvernight.samples.push({time:G.elapsed,alive:G.entities.filter(e=>e.alive).length,activeNPCs:G.entities.filter(e=>!e.player&&e.alive).length,vehicles:G.vehicles.filter(v=>v.alive&&v.occupant).length,resolution:[world.width,world.height],heap:performance.memory?.usedJSHeapSize});},1000)};});
+  await page.waitForTimeout(55000);
+  const sample=await page.evaluate(()=>{clearInterval(perfOvernight.timer);const frames=AFGame.frameTimes.slice(),sorted=frames.slice().sort((a,b)=>a-b),n=frames.length,percentile=p=>sorted[Math.min(n-1,Math.floor(n*p))];return {frames:n,mean:frames.reduce((a,b)=>a+b,0)/n,p50:percentile(.5),p95:percentile(.95),p99:percentile(.99),max:sorted.at(-1),over20ms:frames.filter(x=>x>20).length,over33ms:frames.filter(x=>x>33.334).length,over50ms:frames.filter(x=>x>50).length,cpu:AFProfile.report(),samples:perfOvernight.samples,mode:AFGame.mode,playerVehicle:AFGame.vehicle?.type,nav:{...AFNavigation.stats}};});
+  results.push({...scenario,...sample});await page.screenshot({path:`artifacts/overnight/perf-${scenario.name}.png`});console.log(JSON.stringify({scenario:scenario.name,p50:sample.p50,p95:sample.p95,p99:sample.p99,frames:sample.frames}));
+ }
+ const report={testedLabel:process.env.AF_BUILD_LABEL||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),gpu,viewport:[1280,800],method:'Exclusive headed Chromium real-time RAF. Ten-second warmup then55-second sample per scenario. Conquest spectator and normal player jet. No simulation acceleration. CPU timings are inclusive; draw is submission CPU, not GPU execution. Active/resolution/heap sampled each second. No physical mobile/controller benchmark.',errors,results};await writeFile(process.env.QA_REPORT||'artifacts/overnight/performance.json',JSON.stringify(report,null,2));if(errors.length||results.some(r=>r.frames<100))process.exitCode=1;
+}finally{await browser.close()}
