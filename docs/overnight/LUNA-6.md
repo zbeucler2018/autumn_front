@@ -59,6 +59,8 @@ node tests/aircraft-ai.mjs
 node tests/flight-regression.mjs
 # With the loopback server running and headed Chromium available:
 PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/aircraft-browser.mjs
+# Camera-only spectator footage with the 360m arranged dogfight fixture:
+PLAYWRIGHT_BROWSERS_PATH=.cache/playwright DISPLAY=:0 node tests/aircraft-spectator-capture.mjs
 ```
 
 The headless checks cover roster and pilot availability, a ridge climb,
@@ -75,6 +77,13 @@ missile and respawn assertions reproducible; it does not inject shots or call
 damage directly. The curated capture is
 `dist/media/autonomous-dogfight-respawn.webm`; the JSON and PNG are ignored
 runtime artifacts.
+
+The dedicated spectator capture is `dist/media/autonomous-dogfight-spectator.webm`,
+with launch, missile, chase, and post-join stills beside it. Its overlay labels
+the camera-only follow and states that flight, targets, and missiles are
+unmodified after the initial 360m arrangement. The camera follows an AI
+aircraft long enough to show a fighter, missile trail, impact, and explosion,
+then restores the normal camera before the player joins the existing jet.
 
 ## Limits and review notes
 
