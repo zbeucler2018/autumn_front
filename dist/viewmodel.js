@@ -117,7 +117,13 @@
   }
   function cached(r,key,raw){r._afViewMeshes??={};return r._afViewMeshes[key]||(r._afViewMeshes[key]=r.meshOf(raw))}
   function drawVM(G,camera){
-    if(!this.battleP||!G?.player?.alive||G.vehicle||G.mode==='menu')return;
+    if(!this.battleP||!G?.player)return;
+    // This cache belongs to one life/seat, even when the weapon was not drawn
+    // while dead or aboard. Exit transitions also cover skipped vehicle draws.
+    const actor=G.player,old=this._afViewState;
+    if(!old||old.player!==actor||old.spawnedAt!==actor.spawnedAt||old.vehicle!==G.vehicle||old.transitionAt!==actor.transitionAt)
+      this._afViewState={player:actor,spawnedAt:actor.spawnedAt,vehicle:G.vehicle,transitionAt:actor.transitionAt,weapon:G.weapon?.model,changedAt:-100,sprint:0,lastTime:G.time};
+    if(!actor.alive||G.vehicle||G.mode==='menu')return;
     const gl=this.gl,p=this.battleP;gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(p.id);
     gl.uniform3fv(p.eye,camera.o);gl.uniformMatrix3fv(p.view,false,camera.m.flat());gl.uniform2f(p.screen,gl.canvas.width,gl.canvas.height);gl.uniform1f(p.F,.77*gl.canvas.height);gl.uniform3fv(p.jet,[0,-10000,0]);
     const player=G.player,weapon=G.weapon||{},duration=Math.max(.001,Number(weapon.reloadTime)||1),rem=Math.max(0,Number(player.reload)||0),progress=rem>0?clamp(1-rem/duration):0,reload=rem>0?Math.sin(Math.PI*progress):0;

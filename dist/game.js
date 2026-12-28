@@ -40,7 +40,8 @@ function updatePlayer(dt){const G=AFGame,p=G.player,I=AFInput;tickWeapon(p,dt);i
  const inputMagnitude=Math.min(1,Math.hypot(forward,right)),desiredSpeed=inputMagnitude*speed,b=axes(p.heading,0,0),target=add(b[2].map(n=>n*forward/len*speed),b[0],right/len*speed);
  // Keep intent responsive while letting Rapier's character controller resolve
  // the resulting sweep against walls, stairs, and slopes. Acceleration is
- // measured in m/s² and scaled by dt, so 30/60/120 Hz produce the same curve.
+ // measured in m/s² and scaled by dt; production physics stays fixed at 60 Hz.
+ // Collision contact and discrete integration can differ at other step sizes.
  const grounded=p.grounded,acceleration=grounded?(desiredSpeed>.05?28:38):7,maxChange=acceleration*dt,dx=target[0]-(p.vx||0),dz=target[2]-(p.vz||0),diff=Math.hypot(dx,dz),factor=Math.min(1,maxChange/(diff||1));p.vx=(p.vx||0)+dx*factor;p.vz=(p.vz||0)+dz*factor;
  let delta=[p.vx*dt,0,p.vz*dt];const wasGrounded=p.grounded;
  if(I.take('Space')&&p.grounded&&!p.crouch){p.vy=6.2;p.grounded=false;p.jumpedAt=G.time}p.vy-=18*dt;if(p.parachute)p.vy=Math.max(-4,p.vy);delta[1]=p.vy*dt;const r=AFPhysics.moveCharacter(p.id,delta,dt);if(r){if(r.grounded&&p.vy<-13)damageEntity(p,(-p.vy-12)*8,null);const actualVx=(r.x-p.x)/dt,actualVz=(r.z-p.z)/dt,travelled=Math.hypot(r.x-p.x,r.z-p.z),attempted=Math.hypot(p.vx||0,p.vz||0)*dt;p.speed=travelled/dt;p.walk+=travelled*2.6;if(attempted>.001&&travelled<attempted*.75){p.vx=actualVx;p.vz=actualVz;}if(!wasGrounded&&r.grounded)p.landedAt=G.time;Object.assign(p,r);if(r.hitCeiling&&p.vy>0)p.vy=0;if(r.grounded){p.vy=0;p.parachute=false}}
