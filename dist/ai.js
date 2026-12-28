@@ -10,7 +10,7 @@ function botPath(e,x,z,y){const end={x,y:y??ground(x,z),z};let path=AFNavigation
 function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThis.AFSquads?.init?.(G);globalThis.AFSquads?.update?.(G,dt);
  for(let i=1;i<G.entities.length;i++){
   const e=G.entities[i];
-  if(!e.alive){if(G.gameMode!=='sandbox'&&G.time-e.deadAt>6+e.team*.5)spawnSoldier(e);continue}
+  if(!e.alive){if(G.gameMode!=='sandbox'&&G.time-e.deadAt>6)spawnSoldier(e);continue}
   if(e.vehicle)continue;
   if(e.vehicleAssignment&&(!e.vehicleAssignment.alive||e.vehicleAssignment.occupant))e.vehicleAssignment=null;
   tickWeapon(e,dt);

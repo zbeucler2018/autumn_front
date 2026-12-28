@@ -15,8 +15,9 @@ await page.keyboard.down('Space');await page.waitForTimeout(200);const jump=awai
 await page.screenshot({path:'artifacts/webgl/qa-infantry.png'});
 // Deterministic isolated weapon target; firing still goes through input and Rapier hit query.
 await page.evaluate(()=>{AFDebug.setupMatch(2);AFGame.mode='play';AFDebug.teleport(-450,25);let p=AFGame.player,e=AFGame.entities[1];p.heading=0;p.pitch=-.03;p.spawnProtection=Infinity;for(const v of AFGame.vehicles)v.alive=false;if(e.vehicle){e.vehicle.occupant=null;e.vehicle=null;AFPhysics.setEnabled(e.id,true)}Object.assign(e,{x:p.x,z:p.z+7,y:p.y,health:100,thinkAt:Infinity,pathAt:Infinity,goal:{x:p.x,z:p.z+7,owner:1},goalAt:Infinity,path:[{x:p.x,y:p.y,z:p.z+7}],waypoint:0,target:null});AFPhysics.setPosition(e.id,[e.x,e.y,e.z]);AFPhysics.step()});
-// Let both capsules settle on the road, then aim the fixture at the actual torso.
-await page.mouse.move(640,400);await page.waitForTimeout(350);await page.evaluate(()=>{const p=AFGame.player,e=AFGame.entities[1];p.heading=Math.atan2(e.x-p.x,e.z-p.z);p.pitch=Math.atan2(e.y+.15-cam.o[1],Math.hypot(e.x-p.x,e.z-p.z));});await page.waitForTimeout(100);
+// Let both capsules settle and the normal two-second enemy spawn protection expire,
+// then aim the fixture at the actual torso.
+await page.mouse.move(640,400);await page.waitForTimeout(2100);await page.evaluate(()=>{const p=AFGame.player,e=AFGame.entities[1];p.heading=Math.atan2(e.x-p.x,e.z-p.z);p.pitch=Math.atan2(e.y+.15-cam.o[1],Math.hypot(e.x-p.x,e.z-p.z));});await page.waitForTimeout(100);
 // Headless pointer-lock synthesizes a position delta on mouse.down; restore the fixture aim
 // after that first input event while the real mouse button stays held. Ray results are recorded.
 const aimFixture=await page.evaluate(()=>{const hit=AFPhysics.raycast(cam.o,cam.m[2],20,AFGame.player.id);return {origin:cam.o.slice(),dir:cam.m[2].slice(),target:{x:AFGame.entities[1].x,y:AFGame.entities[1].y,z:AFGame.entities[1].z},hit:hit?{kind:hit.kind,entity:hit.entity?.id,distance:hit.distance}:null}});
