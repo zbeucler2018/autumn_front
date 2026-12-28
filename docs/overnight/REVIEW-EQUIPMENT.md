@@ -1,0 +1,17 @@
+# Equipment review 14
+
+Source: `overnight/2026-12-28` at `d82c48d`.
+
+The review reproduced three equipment regressions in the native harness:
+
+- `botUse` accepted missing or non-play modes, so menu, pause, and ended state could run bot equipment. Observer deployment is an active simulation state and remains supported.
+- Medical pulses added player score for any healed non-owner, including NPC-owned stations healing NPCs. Score now credits only ally healing from a player-owned station, once per eligible pulse; self healing and opposing teams remain excluded.
+- Bot spawn equipment was selected by a two-weapon rotation in game integration, while authored classes define assault/engineer/recon as rifle and support as LMG. `AFEquipment.loadoutFor(entity, G)` is now the authoritative class/primary resolver for both teams and respawns; the player path still follows the selected loadout.
+
+Validation:
+
+```text
+node tests/equipment-review.mjs
+```
+
+Browser and GPU validation were intentionally deferred to the coordinated integration pass. Existing models, optics, flight, and rendering paths were not changed.
