@@ -45,12 +45,14 @@ AF_URL=http://127.0.0.1:8792 \
   node tests/destruction.mjs
 ```
 
-The live-input course uses the production mouse fire path and production WASD
+The live-input course selects the production engineer class, launches its
+anti-armor rocket with the real `X` input, and then uses production WASD
 movement. Teleporting only places the inspection player at the authored wall;
-no destruction call is made by the course. It verifies rifle attribution,
-health depletion, ammunition use, player survival, and crossing the new
-passage. `LIVE_CAPTURE=1` also writes the four browser frames and
-`artifacts/destruction/destruction-live.gif`.
+no destruction call is made by the course. It verifies explosion attribution,
+health depletion, rocket ammunition use, player survival, and crossing the new
+passage. Rifle hits are intentionally reduced against masonry so small arms
+chip walls without erasing a structural panel. `LIVE_CAPTURE=1` also writes the four browser frames and
+`artifacts/destruction/overnight-destruction-live.gif`.
 
 ```sh
 AF_URL=http://127.0.0.1:8792 \
@@ -60,13 +62,14 @@ python3 - <<'PY'
 from PIL import Image
 from pathlib import Path
 frames = [Image.open(p).convert('RGB') for p in sorted(Path('artifacts/destruction').glob('live-*.png'))]
-frames[0].save('artifacts/destruction/destruction-live.gif', save_all=True,
+frames[0].save('artifacts/destruction/overnight-destruction-live.gif', save_all=True,
                append_images=frames[1:], duration=260, loop=0)
 PY
 ```
 
 The captured evidence reports page URL `http://127.0.0.1:8792/`, build
-`0.3.0`, no page errors, four rifle-attributed hits, wall health `-16`, and
+`0.3.0`, no page errors, an explosion-attributed breach, wall health below
+zero, and
 local player Z `5.14` after crossing from `-2.2` through `wall-lower-a`.
 The GIF and JSON report are under `artifacts/destruction/`.
 

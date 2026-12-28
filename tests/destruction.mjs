@@ -32,6 +32,13 @@ const result = await page.evaluate(async () => {
   const glazingId = glazing._physicsId;
   const glazingDestroyed = AFDestruction.damage({ building, part: glazing }, 100, 'course-glazing');
   const glazingState = { destroyed: glazing.destroyed, colliderRemoved: !AFPhysics.actors.has(glazingId) };
+  const door = AFBuildings.doors.find(item => item.b === building);
+  const doorPose = AFBuildings.doorPose(door);
+  const doorDestroyed = AFDestruction.damage({ entity: door.obstacle, point: doorPose.p }, 100, 'course-door');
+  const doorState = { destroyed: door.destroyed, colliderRemoved: !AFPhysics.actors.has(door.id) };
+  const cover = building.destructibles.find(item => item.destructionKind === 'cover');
+  const coverWorld = AFBuildings.point(building, [cover.x, cover.y + cover.h * .5, cover.z]);
+  const explosionDestroyed = AFDestruction.explode(coverWorld, 1, 100, null) > 0;
   const rubbleBounded = AFDestruction.active.length <= AFDestruction.debrisCap;
   AFDestruction.reset();
   await new Promise(resolve => setTimeout(resolve, 80));
@@ -40,12 +47,17 @@ const result = await page.evaluate(async () => {
     destructibles: building.destructibles.length,
     wallDestroyed,
     glazingDestroyed,
+    doorDestroyed,
+    doorState,
+    explosionDestroyed,
     wallState,
     glazingState,
     rubbleBounded,
     reset: {
       wallRestored: !wall.destroyed && AFPhysics.actors.has(wallId),
       glazingRestored: !glazing.destroyed && AFPhysics.actors.has(glazingId),
+      doorRestored: !door.destroyed && AFPhysics.actors.has(door.id),
+      coverRestored: !cover.destroyed,
       rubbleCleared: AFDestruction.active.length === 0,
       meshRestored: AFBuildings.mesh(building).length === beforeMesh
     },
@@ -64,8 +76,13 @@ assert.equal(result.wallState.destroyed, true);
 assert.equal(result.wallState.colliderRemoved, true);
 assert.equal(result.wallState.visibleChanged, true);
 assert.equal(result.glazingState.colliderRemoved, true);
+assert.equal(result.doorDestroyed, true);
+assert.equal(result.doorState.colliderRemoved, true);
+assert.equal(result.explosionDestroyed, true);
 assert.equal(result.rubbleBounded, true);
 assert.equal(result.reset.wallRestored, true);
 assert.equal(result.reset.glazingRestored, true);
+assert.equal(result.reset.doorRestored, true);
+assert.equal(result.reset.coverRestored, true);
 assert.equal(result.reset.rubbleCleared, true);
 assert.equal(result.reset.meshRestored, true);
