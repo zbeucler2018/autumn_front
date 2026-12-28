@@ -11,8 +11,9 @@
       const p = game?.player;
       if (!p) return null;
       const now = Number(game.time) || 0;
-      const s = p._afFeel || (p._afFeel = { swayX: 0, swayY: 0, swayRoll: 0, recoilKick: 0, recoilYaw: 0, aim: 0, speed: 0, acceleration: 0, momentum: 0, stance: p.crouch ? 'crouch' : 'stand', previousMuzzle: 0, previousLookX: 0, previousLookY: 0, previousAlive: p.alive !== false, transitionAt: now, shotCount: 0 });
-      if (s.previousAlive === false && p.alive !== false) { s.swayX = s.swayY = s.swayRoll = s.recoilKick = s.recoilYaw = 0; s.transitionAt = now; }
+      const s = p._afFeel || (p._afFeel = { swayX: 0, swayY: 0, swayRoll: 0, recoilKick: 0, recoilYaw: 0, aim: 0, speed: 0, acceleration: 0, momentum: 0, vehicle: !!p.vehicle, stance: p.crouch ? 'crouch' : 'stand', previousMuzzle: 0, previousLookX: 0, previousLookY: 0, previousAlive: p.alive !== false, transitionAt: now, shotCount: 0 });
+      if (s.previousAlive === false && p.alive !== false) { s.swayX = s.swayY = s.swayRoll = s.recoilKick = s.recoilYaw = 0; s.speed = s.acceleration = s.momentum = 0; s.transitionAt = now; }
+      if (s.vehicle !== !!p.vehicle) { s.speed = 0; s.acceleration = 0; s.momentum = 0; s.swayX = s.swayY = s.swayRoll = 0; s.vehicle = !!p.vehicle; s.transitionAt = now; }
       s.previousAlive = p.alive !== false;
       const speed = Number(p.speed) || 0;
       // Physics owns the actual character velocity. This critically damped

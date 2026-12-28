@@ -27,4 +27,15 @@ assert(braking.momentum < settled.momentum, 'stopping should decay momentum')
 
 handling.reset(game.player)
 assert.equal(game.player._afFeel, undefined)
-console.log(JSON.stringify({ pass: true, accelerating: accelerating.momentum, settled: settled.momentum, braking: braking.momentum }))
+
+function settledMomentum(step) {
+  const fixture = { mode: 'play', time: 0, ads: 0, muzzle: 0, weapon: { recoil: .7 }, player: { alive: true, grounded: true, crouch: false, speed: 6.4, walk: 0, x: 0, y: 1, z: 0 } }
+  const control = { mx: 0, my: 0, pad: { lookX: 0, lookY: 0 }, down: () => false, take: () => false }
+  for (let t = 0; t < 1 - step / 2; t += step) { fixture.time += step; handling.frame(step, control, fixture) }
+  const result = fixture.afInfantry.momentum
+  handling.reset(fixture.player)
+  return result
+}
+const frameRates = [1 / 30, 1 / 60, 1 / 120].map(settledMomentum)
+assert(Math.max(...frameRates) - Math.min(...frameRates) < .025, 'momentum should be stable across frame rates')
+console.log(JSON.stringify({ pass: true, accelerating: accelerating.momentum, settled: settled.momentum, braking: braking.momentum, frameRates }))

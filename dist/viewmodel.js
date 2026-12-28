@@ -122,12 +122,13 @@
     gl.uniform3fv(p.eye,camera.o);gl.uniformMatrix3fv(p.view,false,camera.m.flat());gl.uniform2f(p.screen,gl.canvas.width,gl.canvas.height);gl.uniform1f(p.F,.77*gl.canvas.height);gl.uniform3fv(p.jet,[0,-10000,0]);
     const player=G.player,weapon=G.weapon||{},duration=Math.max(.001,Number(weapon.reloadTime)||1),rem=Math.max(0,Number(player.reload)||0),progress=rem>0?clamp(1-rem/duration):0,reload=rem>0?Math.sin(Math.PI*progress):0;
     const opticId=weapon.model==='rifle'?(G.optic||'iron'):'iron',optic=globalThis.AFEquipment?.optics[opticId],mounted=optic&&opticId!=='iron';
-    const feel=G.afInfantry||{},sway=feel.sway||[0,0,0],ads=clamp(Number(G.ads)||0)*(1-reload),momentum=clamp(Number(feel.momentum)||Math.min(1,(Number(player.speed)||0)/6.4)),phase=Number(player.walk)||0;
+    const feel=G.afInfantry||{},sway=feel.sway||[0,0,0],ads=clamp(Number(G.ads)||0)*(1-reload),momentum=clamp(feel.momentum??Math.min(1,(Number(player.speed)||0)/6.4)),phase=Number(player.walk)||0;
     // At eye relief the scope's optical image fills its circular eyepiece;
     // do not render the physical tube a second time inside that image.
     if(opticId==='scope'&&ads>.94)return;
     const vs=this._afViewState??={weapon:weapon.model,changedAt:-100,sprint:0};if(vs.weapon!==weapon.model){vs.weapon=weapon.model;vs.changedAt=G.time;}
-    vs.sprint=mix(vs.sprint,momentum>.78&&rem===0?1:0,1-Math.exp(-10/60));
+    const frameDt=Math.max(0,Math.min(.1,Number(G.time)-Number(vs.lastTime??G.time)));vs.lastTime=Number(G.time);
+    vs.sprint=mix(vs.sprint,momentum>.78&&rem===0?1:0,1-Math.exp(-10*frameDt));
     const changing=Math.exp(-Math.max(0,G.time-vs.changedAt)*16),recoil=Number(G.recoil)||0,bobX=Math.sin(phase)*.008*momentum*(1-ads*.8),bobY=Math.abs(Math.cos(phase))*.008*momentum*(1-ads*.8);
     // The authored rear sight (~.297m) and front post (.319m) share the
     // camera sightline with a small fixed weapon pitch, without floating sights.
