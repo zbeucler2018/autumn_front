@@ -1,5 +1,15 @@
 # Changelog
 
+## Gameplay-quality candidate — owner approval pending
+
+- Mount rifle optics against the decoded receiver rail with shared weapon transforms; verify GPU-uploaded geometry through ADS, recoil, sprint and reload.
+- Refine grounded movement, forward sprint, reversal braking, buffered/coyote jumps, stance camera transitions, weapon readiness and dry-fire feedback.
+- Tune native Rapier suspension, chassis-relative steering/traction and tank momentum; report actual wheel contact instead of a terrain-distance fallback.
+- Allow recent copied enemy reports to inform cover selection without authorizing fire or tracking concealed actors.
+- Add bounded nearby vehicle audio, delayed distant reports, surface footsteps and material-specific destruction feedback.
+- Add 20 resettable development trials, real audiovisual captures, independent production regressions and side-by-side vehicle evidence.
+- Serve candidate on private 8789; preserve stable8787, frozen development8788, main, PR14 and existing tags. Broader squad-support routing failed acceptance and remains isolated.
+
 ## Road and occupant playtest corrections — development only
 
 - Replace raised road/runway ribbons with full-width terrain material coverage, rounded joins, shoulders and junction-aware paint; preserve terrain geometry, Rapier collision and navigation.

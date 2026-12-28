@@ -1,20 +1,33 @@
-> Owner-playtest development: main and the approved v0.3.0 release remain unchanged. See the [road and occupant correction report](docs/road-seat/REPORT.md), [Conquest cycle report](docs/conquest-cycle/REPORT.md), [playtest checklist](docs/conquest-cycle/PLAYTEST.md) and [earlier overnight report](docs/overnight/REPORT.md). Use `launch-dev.sh` for the separate development service. Only Zack’s explicit playtest approval can authorize a merge into main.
+> Gameplay-quality candidate: [field report](docs/gameplay-quality/REPORT.md), [component evaluation](docs/gameplay-quality/RESEARCH.md), and [draft PR19](https://github.com/zbeucler2018/autumn_front/pull/19). Main/8787 and the 38f7317 development baseline/8788 are preserved. Only Zack can approve a main-branch merge.
 
 # Autumn Front — Meridian Coast
 
 A playable, offline combined-arms conquest game built on the actual **Amber Skies WebGL2 renderer**. Infantry, patrol jeeps, light tanks, combat boats and the Kestrel fighter share one continuous autumn battlefield. Capture and hold sectors with Raven Company against the Ember Guard.
 
-## Play the development build on box
+## Play the separate gameplay candidate on box
 
-From this development checkout, run:
+Use the candidate worktree, not the stable checkout:
 
 ```bash
-./launch-dev.sh
-# Stop only the development server:
-./stop-dev.sh
+cd ~/repos/autumn-front/preservation/gameplay-quality/integration
+npm ci
+./launch-candidate.sh
+# Stop only the candidate service:
+./stop-candidate.sh
 ```
 
-The launcher prints the private Tailscale URL. Local development play is at http://127.0.0.1:8788 and the evidence report is at http://127.0.0.1:8788/field-report.html. The approved checkout remains at `~/repos/autumn-front` on port8787; its original `launch.sh` and `stop.sh` are separate. Do not use those approved-service scripts from this development worktree.
+The launcher prints the private Tailscale address. Candidate play is on port
+8789; `/field-report.html` contains evidence and `/?testing=red` opens the
+20-scenario testing menu. Start or reset replaces the current match. The menu
+supports pointer, touch and controller navigation. Helicopter scenarios are
+not included because that experiment was deferred.
+
+The approved checkout remains `~/repos/autumn-front` on 8787. The previous
+development worktree remains `preservation/overnight/integration` on 8788.
+Do not run `launch.sh` or `launch-dev.sh` from this candidate worktree. Use
+`launch-candidate.sh` / `stop-candidate.sh`; they protect the comparison ports.
+A repeatable build is `npm ci && npm run build`. See the engineering report
+for validation commands and known limitations.
 
 The development server binds only loopback and the machine's existing Tailscale address. It does not publish the game or change firewall/Tailscale settings. Access requires an authorized device on the existing tailnet. Press any controller button to activate controller navigation, then select a deployment with A / ✕. Menu / Options opens the field manual. Browser audio restrictions may require one initial click or tap to enable sound. Chromium on box and desktop WebKit mobile emulation are tested; physical iPhone and MCON testing remain outstanding.
 

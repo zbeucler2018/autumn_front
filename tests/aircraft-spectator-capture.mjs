@@ -9,7 +9,7 @@ import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const url = process.env.AF_URL || 'http://127.0.0.1:8796';
-const media = 'dist/media';
+const media = process.env.AF_MEDIA_DIR || 'dist/media';
 const natural=process.env.AF_NATURAL==='1';
 const prefix=natural?'autonomous-dogfight-natural':'autonomous-dogfight';
 const work = 'artifacts/overnight/spectator-capture';

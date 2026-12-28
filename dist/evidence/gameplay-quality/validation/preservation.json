@@ -1,0 +1,65 @@
+{
+  "baseline": "38f73170f32a5c39bf5041eb13782696991ed135",
+  "files": [
+    {
+      "path": "dist/render.js",
+      "unchanged": true,
+      "sha256": "6397b4c701929350de750b2d8aa79751570b8d465f9e0d426d544c3e8cf9a165"
+    },
+    {
+      "path": "dist/world.js",
+      "unchanged": true,
+      "sha256": "bb3f8b2102f0cab49f995492cb849b29847a196996b540117635fd982c5deb4d"
+    },
+    {
+      "path": "dist/jet.js",
+      "unchanged": true,
+      "sha256": "d5fb8dabdc1681e35130b72b802f0f5a6a9c91eebb4e8ad1b6dec45056b1713d"
+    },
+    {
+      "path": "dist/cockpit.js",
+      "unchanged": true,
+      "sha256": "5b6145bc1c6a686e3f7c0d5ca044df6e8f504e45e8e37ac26d8fc47f2ad4dfdf"
+    },
+    {
+      "path": "dist/fx.js",
+      "unchanged": true,
+      "sha256": "1c9374afeb3f2d5031be8e6b0b604457ffd0531ea7e2030eed694647c829972e"
+    },
+    {
+      "path": "dist/audio.js",
+      "unchanged": true,
+      "sha256": "dbb7e9485957e638219a12c50031745da36388528b5ac44043c399587385ff98"
+    },
+    {
+      "path": "dist/scene.js",
+      "unchanged": true,
+      "sha256": "63b67ac273a813a750d94cda5c4052d2b28d6fb703f1cb78713b07afe4f32442"
+    },
+    {
+      "path": "dist/characters.js",
+      "unchanged": true,
+      "sha256": "73f09a0b89388e32e1da03d80e71bf292fe2072e5989927ecba3e6077f24f91b"
+    },
+    {
+      "path": "dist/vehicles.js",
+      "unchanged": true,
+      "sha256": "a4ad3acd5a045de823d85207f866d5749bac0dfa164168c86a32cd60665d6ac9"
+    },
+    {
+      "path": "dist/battle-render.js",
+      "unchanged": true,
+      "sha256": "9f94e645605d1d8ef3269fd07451a55a10d1dae71415baac44ca1148481a9aaa"
+    },
+    {
+      "path": "dist/models.js",
+      "unchanged": true,
+      "sha256": "7de6148a890943ae14e35b0fe1ef7d7d02c5ceefe6252d1d16bf6ff18d5f7083"
+    },
+    {
+      "path": "dist/viewmodel-assets.js",
+      "unchanged": true,
+      "sha256": "cfbf7b7d1ff8cd31b405c093c6f11cdbedcf34c4943bb8899fde311dfeaa59f0"
+    }
+  ]
+}

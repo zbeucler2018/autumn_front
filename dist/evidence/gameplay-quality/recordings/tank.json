@@ -1,0 +1,33 @@
+{
+  "scene": "tank",
+  "source": {
+    "commit": "e0fd5e9bdf00b54d2b59e06313a53b9e23358ac4",
+    "physicsSHA256": "ad9647b53b7b8907a797718ea4155034b1ae6e5a1c7deca2ff4e0e29e4aa567c",
+    "endpoint": "http://127.0.0.1:8789",
+    "servedBuild": {
+      "name": "Autumn Front",
+      "version": "0.3.1-dev.20261228",
+      "built": "2026-12-28T20:38:28.109Z",
+      "commit": "e0fd5e9bdf00b54d2b59e06313a53b9e23358ac4"
+    }
+  },
+  "state": {
+    "alive": true,
+    "health": 100,
+    "position": [
+      -517.2092943161,
+      13.570816021317942,
+      -333.85868141189013
+    ],
+    "buildings": [],
+    "destroyedParts": 0
+  },
+  "recording": {
+    "frames": 692,
+    "peak": 0.6019493937492371,
+    "rms": 0.3383456969686728,
+    "audioTracks": 1,
+    "method": "Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs"
+  },
+  "errors": []
+}

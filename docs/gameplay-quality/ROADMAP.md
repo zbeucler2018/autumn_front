@@ -23,3 +23,12 @@ Review diffs and evidence before integration. Run full existing suites plus new 
 - Initial vehicle tuning rejected for world-axis steering, airborne tire damping and excessive brake impulses. Require production transform/contact and stopping tests.
 - Initial infantry tests expanded to cover jump state lifecycle and actual Rapier movement. Integration adds switch timing, dry-fire bounds and stance camera smoothing. Landing and recoil remain grounded in the existing presentation pipeline.
 - Testing menu scenarios exercise production systems and explicitly reset the match. They are development fixtures, not a new map or evidence of natural Conquest balance.
+
+## Final integration decisions
+
+- P0 attachment sockets, infantry handling and native dynamics are integrated. Geometry and runtime checks, not screenshots alone, gate the optic correction.
+- P1 audio/material feedback and remembered-threat cover are integrated. Existing classes and squads remain available in direct trials.
+- The broader `quality/team-support` experiment (89d805a, corrected report9d8b80f) is rejected for integration: its normal routing fixture demonstrated no station or repair benefit. Its manual station fallback is not accepted evidence of autonomous teamwork.
+- Wheel/track visual animation, full-body animation/IK upgrades, new destructible archetypes, coordinated transport, revive expansion and helicopters remain deferred. Existing systems are preserved rather than presented as newly completed work.
+- Root strengthened the vehicle test to check the production tank before replacing its physics world with an isolated rate diagnostic, corrected a furniture-blocked destruction route, and required an actual single buffered jump input.
+- Independent review of8bcea43 confirmed copied-contact cover does not acquire a hidden live target or authorize shooting. e0fd5e9 adds genuine airborne telemetry validation.
