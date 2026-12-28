@@ -11,14 +11,19 @@
       const p = game?.player;
       if (!p) return null;
       const now = Number(game.time) || 0;
-      const s = p._afFeel || (p._afFeel = { swayX: 0, swayY: 0, swayRoll: 0, recoilKick: 0, recoilYaw: 0, aim: 0, stance: p.crouch ? 'crouch' : 'stand', previousMuzzle: 0, transitionAt: now, shotCount: 0 });
+      const s = p._afFeel || (p._afFeel = { swayX: 0, swayY: 0, swayRoll: 0, recoilKick: 0, recoilYaw: 0, aim: 0, stance: p.crouch ? 'crouch' : 'stand', previousMuzzle: 0, previousLookX: 0, previousLookY: 0, previousAlive: p.alive !== false, transitionAt: now, shotCount: 0 });
+      if (s.previousAlive === false && p.alive !== false) { s.swayX = s.swayY = s.swayRoll = s.recoilKick = s.recoilYaw = 0; s.transitionAt = now; }
+      s.previousAlive = p.alive !== false;
       const speed = Number(p.speed) || 0;
-      const sprinting = !!(input?.down?.('ShiftLeft') || input?.down?.('PadSprint')) && !p.crouch;
+      const sprinting = !!(input?.down?.('ShiftLeft') || input?.down?.('PadSprint')) && (Number(game.ads) || 0) < .2 && !p.crouch;
       const locomotion = !p.alive ? 'death' : p.reload > 0 ? 'reload' : !p.grounded ? 'air' : p.crouch ? (speed > .15 ? 'crouchWalk' : 'crouchIdle') : sprinting ? 'sprint' : speed > 2.8 ? 'jog' : speed > .15 ? 'walk' : 'idle';
       const stance = p.crouch ? 'crouch' : 'stand';
       if (stance !== s.stance) { s.stance = stance; s.transitionAt = now; }
       const transition = clamp((now - s.transitionAt) / .22);
-      const mx = clamp(Number(input?.mx) || 0, -55, 55) / 55, my = clamp(Number(input?.my) || 0, -55, 55) / 55;
+      const mouseX = clamp(Number(input?.mx) || 0, -55, 55) / 55, mouseY = clamp(Number(input?.my) || 0, -55, 55) / 55;
+      const lookX = Number(input?.pad?.lookX) || 0, lookY = Number(input?.pad?.lookY) || 0;
+      const mx = mouseX + clamp(lookX - s.previousLookX, -1, 1) * .22, my = mouseY + clamp(lookY - s.previousLookY, -1, 1) * .22;
+      s.previousLookX = lookX; s.previousLookY = lookY;
       s.swayX = mix(s.swayX, mx * .018 + Math.sin(now * 1.7) * Math.min(speed / 7, 1) * .0035, exp(12, dt));
       s.swayY = mix(s.swayY, my * .012 + Math.cos(now * 2.1) * Math.min(speed / 7, 1) * .003, exp(12, dt));
       s.swayRoll = mix(s.swayRoll, -mx * .012 + Math.sin(now * 1.2) * Math.min(speed / 7, 1) * .002, exp(10, dt));
@@ -29,7 +34,10 @@
       const phase = Number(p.walk) || 0;
       p._afLocomotion = { name: locomotion, phase, transition, stance, sprinting };
       game.afInfantry = { sway: [s.swayX * (1 - s.aim * .78), s.swayY * (1 - s.aim * .86), s.swayRoll * (1 - s.aim * .72)], recoilKick: s.recoilKick, recoilYaw: s.recoilYaw, aim: s.aim, transition, locomotion };
-      if (root.AFInfantryCourse) root.AFInfantryCourse.update(game, dt, input);
+      if (root.AFInfantryCourse) {
+        if (game.mode === 'play' && input?.take?.('KeyO')) root.AFInfantryCourse.start(game);
+        root.AFInfantryCourse.update(game, dt, input);
+      }
       return game.afInfantry;
     },
     reset(player) { if (player?._afFeel) delete player._afFeel; if (player) delete player._afLocomotion; }

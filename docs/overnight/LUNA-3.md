@@ -39,10 +39,14 @@ empty weapon keeps the magazine absent until a reload restores it. `dist/input.j
 is the only player-loop hook: the existing keyboard, touch, controller, and
 aircraft mappings are preserved.
 
-`dist/infantry-course.js` exposes `AFDebug.startInfantryCourse()` and tracks a
-normal-control route through existing cover, the enterable building's visible
-entry steps, its upper floor, and a firing-from-cover position. It records
-teleports separately and never moves the player itself.
+`dist/infantry-course.js` exposes `AFDebug.startInfantryCourse()` and a visible
+pause-panel start button. It tracks a normal-control route through farmhouse
+cover, the enterable building's visible entry steps, its upper-floor stair
+target, and a firing-from-cover position. It records any >3 m position jump as
+an invalid run and never moves the player itself. The existing Rapier character
+controller does not step over the farmhouse's 20 cm stair risers, so the upper
+floor target remains an explicit integration limitation until the shared
+controller gains a step-height contract; the course does not fake completion.
 
 Root coordination hooks:
 
@@ -62,10 +66,14 @@ headless infantry, reload, input-layout, controller, optics, and hit-registratio
 fixtures remain the regression set. A headed GPU/input run is intentionally
 left to the reserved window owner; this branch makes no performance claim.
 
-Course evidence should report the route status object, including `index`,
-`total`, `elapsed`, and `teleports`, alongside the three requested short clips:
-movement, combat/reload, and action from cover. Controller and touch fixtures
-must remain labelled as emulated fixtures unless a physical device is tested.
+`tests/infantry-optics.mjs` captured iron, red, holo, and scope at desktop and
+mobile aspect ratios; each report has a centered glass sight target. Curated
+captures are under `dist/media/overnight-infantry-*`. The three short browser
+clips are `overnight-infantry-movement.webm`,
+`overnight-infantry-combat-reload.webm`, and `overnight-infantry-cover.webm`.
+`tests/infantry-footage.mjs` drives them with ordinary keyboard and mouse input.
+Controller and touch fixtures must remain labelled as emulated fixtures unless
+a physical device is tested.
 
 ## Limits
 

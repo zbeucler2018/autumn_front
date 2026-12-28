@@ -5,6 +5,7 @@ await import('../dist/infantry-course.js')
 const handling = globalThis.AFInfantryHandling
 const course = globalThis.AFInfantryCourse
 assert.equal(handling.version, 'infantry-feel-1')
+globalThis.ground = () => 0
 
 const input = { mx: 18, my: -9, aim: false, padAim: false, down: key => key === 'ShiftLeft' }
 const game = { mode: 'play', time: 0, ads: 0, muzzle: 0, weapon: { recoil: .7 }, player: { alive: true, grounded: true, crouch: false, speed: 6, walk: 1, reload: 0, x: 0, y: 1, z: 0 } }
@@ -19,15 +20,17 @@ const crouched = handling.frame(.1, input, game)
 assert.equal(crouched.locomotion, 'crouchIdle')
 assert.ok(crouched.transition < 1, 'stance transition is blended')
 
-const courseGame = { mode: 'play', time: 0, player: { alive: true, x: 0, y: 1, z: 0, speed: 1, crouch: false } }
+const courseGame = { mode: 'play', time: 0, player: { alive: true, x: 0, y: 0, z: 0, speed: 1, crouch: false } }
 assert.equal(course.start(courseGame), true)
 for (const task of course.route) {
-  courseGame.time += 1
-  courseGame.player.x = task.x
-  courseGame.player.z = task.z
-  courseGame.player.speed = 1
-  courseGame.player.y = task.requirement === 'stairs' ? 1 : 0
-  handling.frame(1 / 60, { ...input, aim: task.requirement === 'aim' }, courseGame)
+  const dx = task.x - courseGame.player.x, dz = task.z - courseGame.player.z, steps = Math.ceil(Math.hypot(dx, dz))
+  for (let i = 1; i <= steps; i++) {
+    courseGame.time += 1 / 60
+    courseGame.player.x += dx / steps; courseGame.player.z += dz / steps
+    courseGame.player.speed = 1
+    courseGame.player.y = task.requirement === 'stairs' ? (task.minRise > 2 ? 3 : 1) : 0
+    handling.frame(1 / 60, { ...input, aim: task.requirement === 'aim' }, courseGame)
+  }
 }
 assert.equal(course.complete, true)
 assert.equal(course.teleports, 0)
