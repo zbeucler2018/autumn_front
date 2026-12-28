@@ -1,4 +1,4 @@
-> Overnight development branch: the approved v0.3.0 release remains unchanged. See [development report](docs/overnight/REPORT.md) and [validation commands](docs/overnight/TESTING.md). Use `launch-dev.sh` for the separate development service.
+> Owner-playtest development: main and the approved v0.3.0 release remain unchanged. See the [Conquest cycle report](docs/conquest-cycle/REPORT.md), [playtest checklist](docs/conquest-cycle/PLAYTEST.md) and [earlier overnight report](docs/overnight/REPORT.md). Use `launch-dev.sh` for the separate development service. Only Zack’s explicit playtest approval can authorize a merge into main.
 
 # Autumn Front — Meridian Coast
 
