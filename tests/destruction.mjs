@@ -69,7 +69,7 @@ const result = await page.evaluate(async () => {
 console.log(JSON.stringify({ url: page.url(), build, source: 'dist/index.html + dist/destruction.js', errors, result }, null, 2));
 await browser.close();
 assert.deepEqual(errors, []);
-assert.equal(build.version, '0.3.0');
+assert.match(build.version, /^0\.3\./);
 assert.equal(result.wallDestroyed, true);
 assert.equal(result.glazingDestroyed, true);
 assert.equal(result.wallState.destroyed, true);

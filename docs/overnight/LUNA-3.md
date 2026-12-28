@@ -66,14 +66,22 @@ headless infantry, reload, input-layout, controller, optics, and hit-registratio
 fixtures remain the regression set. A headed GPU/input run is intentionally
 left to the reserved window owner; this branch makes no performance claim.
 
-`tests/infantry-optics.mjs` captured iron, red, holo, and scope at desktop and
-mobile aspect ratios; each report has a centered glass sight target. Curated
-captures are under `dist/media/overnight-infantry-*`. The three short browser
-clips are `overnight-infantry-movement.webm`,
-`overnight-infantry-combat-reload.webm`, and `overnight-infantry-cover.webm`.
-`tests/infantry-footage.mjs` drives them with ordinary keyboard and mouse input.
-Controller and touch fixtures must remain labelled as emulated fixtures unless
-a physical device is tested.
+Root integration review replaced the original optic test because its center
+assertion was tautological and headless pointer-lock warping pointed captures
+at the sky. The replacement `tests/infantry-optics.mjs` uses an explicitly
+positioned stationary target and virtual standard MCON gamepad input. All eight
+optic/layout cases fire a real raycast round and reduce target health from100
+to71. Red/holo mounted geometry projects within0.05 internal pixels of center;
+scope camera focal length is4x the hip-fire focal length. These are controlled
+fixtures, not autonomous combat or physical-device tests. Refreshed captures
+are under `dist/media/overnight-infantry-optic-*`.
+
+The initial three clips and hip/reload screenshots are provisional until root
+recaptures and visually reviews them. They are not accepted combat evidence.
+The normal-input course reached cover and entry but has not completed the
+upper-floor section. Existing Rapier autostep already exists; the initial claim
+that step-height support was absent was incorrect. Geometry/contact diagnosis
+remains in progress.
 
 ## Limits
 

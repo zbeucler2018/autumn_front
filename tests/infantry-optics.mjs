@@ -1,24 +1,26 @@
-// Rendered optic alignment evidence across desktop and mobile aspect ratios.
+// Controlled downrange fixture; actual ADS/fire inputs, rendered optic transforms,
+// physical ray hits and camera magnification. Does not claim physical device testing.
 import { chromium } from 'playwright';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
-const url = process.env.AF_URL || 'http://127.0.0.1:8793';
-const media = resolve('dist/media'); await mkdir(media, { recursive: true });
-const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
-const cases = [['desktop', 1280, 800], ['mobile', 844, 390]]; const optics = ['iron', 'red', 'holo', 'scope']; const results=[];
-for (const [layout, width, height] of cases) {
-  const page = await browser.newPage({ viewport: { width, height }, isMobile: layout === 'mobile', hasTouch: layout === 'mobile' });
-  await page.goto(url); await page.waitForFunction(() => globalThis.AFGame?.ready, { timeout: 90000 }); await page.click('#deployInfantry'); await page.waitForTimeout(500);
-  for (const optic of optics) {
-    await page.evaluate(id => { AFGame.optic = id; AFEquipment.select(AFGame, { optic: id }); }, optic);
-    if (optic === 'iron') { await page.mouse.down({ button: 'right' }); await page.waitForTimeout(450); }
-    else { await page.mouse.down({ button: 'right' }); await page.waitForTimeout(450); }
-    const actual = await page.evaluate(() => ({ optic: AFGame.optic, ads: AFGame.ads, canvas: [glass.width, glass.height], center: [glass.width / 2, glass.height / 2] }));
-    const path = resolve(media, `overnight-infantry-optic-${optic}-${layout}.png`); await page.screenshot({ path });
-    results.push({ layout, optic, path, ...actual, centerAligned: Math.abs(actual.center[0] - actual.canvas[0] / 2) < .01 && Math.abs(actual.center[1] - actual.canvas[1] / 2) < .01 });
-    await page.mouse.up({ button: 'right' }); await page.waitForTimeout(100);
-  }
-  await page.close();
-}
-await browser.close(); await writeFile('artifacts/infantry/optics.json', JSON.stringify({ results, pass: results.every(r => r.centerAligned) }, null, 2)); console.log(JSON.stringify({ pass: results.every(r => r.centerAligned), results }));
-if (!results.every(r => r.centerAligned)) process.exitCode = 1;
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const url=process.env.AF_URL||'http://127.0.0.1:8788';await mkdir('artifacts/infantry',{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});
+const results=[],errors=[];
+try{for(const [layout,width,height] of [['desktop',1280,800],['mobile',844,390]]){
+ const page=await browser.newPage({viewport:{width,height},isMobile:layout==='mobile',hasTouch:layout==='mobile'});page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{globalThis.qaPad={id:'MCON simulated standard gamepad',connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};Object.defineProperty(navigator,'getGamepads',{value:()=>[qaPad]});});await page.goto(url);await page.waitForFunction(()=>AFGame?.ready,null,{timeout:90000});
+ await page.selectOption('#gameMode','sandbox');await page.click('#deployInfantry');
+ await page.evaluate(()=>{AFInput.mx=AFInput.my=0;const p=AFGame.player;p.heading=0;p.pitch=0;AFDebug.teleport(-350,145);globalThis.__opticDraws={};const original=renderer.object;renderer.object=function(mesh,o,m,...rest){for(const id of ['red','holo'])if(mesh===this._afViewMeshes?.['optic-'+id]){const c=local(o,m,[0,AFEquipment.optics[id].height,-.06]),d=add(c,cam.o,-1),z=dot(d,cam.m[2]);__opticDraws[id]={x:glass.width/2+dot(d,cam.m[0])*.77*glass.height/z,y:glass.height/2-dot(d,cam.m[1])*.77*glass.height/z};}return original.call(this,mesh,o,m,...rest);};});
+ await page.waitForTimeout(600);
+ for(const optic of ['iron','red','holo','scope']){
+  await page.evaluate(id=>{AFEquipment.select(AFGame,{optic:id});AFGame.optic=id;const p=AFGame.player;p.pitch=0;p.heading=0;AFInput.mx=AFInput.my=0;p.ammo=30;p.fireAt=0;AFGame.recoil=0;const previous=AFGame.entities.find(e=>e.id==='optic-target');if(previous){AFPhysics.remove(previous.id);AFGame.entities.splice(AFGame.entities.indexOf(previous),1);}const t={id:'optic-target',index:99,type:'soldier',team:1,alive:true,health:100,spawnProtection:0,x:p.x,y:p.y+.25,z:p.z+25,heading:Math.PI,pitch:0,speed:0,walk:0,weapon:'rifle',ammo:30,reserve:180,reload:0,player:false};AFGame.entities.push(t);AFPhysics.createCharacter(t.id,[t.x,t.y,t.z],t);globalThis.__opticTarget=t;globalThis.updateAI=()=>{};AFPhysics.step();},optic);
+  await page.evaluate(()=>{qaPad.buttons[4]={pressed:true,value:1};AFInput.mx=AFInput.my=0;AFGame.player.pitch=0;AFGame.player.heading=0;});await page.waitForFunction(()=>AFGame.ads>.99,null,{timeout:10000});await page.waitForTimeout(300);
+  const before=await page.evaluate(()=>({ads:AFGame.ads,canvas:[glass.width,glass.height],focal:AFEquipment.focal(AFGame),targetHeight:1.8*AFEquipment.focal(AFGame)*glass.height/25,aperture:__opticDraws[AFGame.optic]||null,pitch:AFGame.player.pitch,health:__opticTarget.health,ray:AFPhysics.raycast(cam.o,cam.m[2],30,AFGame.player.id)?.entity?.id}));
+  await page.screenshot({path:`dist/media/overnight-infantry-optic-${optic}-${layout}.png`});
+  await page.evaluate(()=>qaPad.buttons[5]={pressed:true,value:1});await page.waitForFunction(()=>AFGame.player.ammo<30,null,{timeout:10000});await page.evaluate(()=>qaPad.buttons[5]={pressed:false,value:0});
+  const after=await page.evaluate(()=>({health:__opticTarget.health,ammo:AFGame.player.ammo}));await page.evaluate(()=>qaPad.buttons[4]={pressed:false,value:0});
+  const apertureError=before.aperture?Math.hypot(before.aperture.x-before.canvas[0]/2,before.aperture.y-before.canvas[1]/2):null;
+  results.push({layout,optic,...before,after,apertureError});assert(before.ads>.99);assert.equal(before.ray,'optic-target');assert(after.health<before.health,`${layout} ${optic} must hit physical target`);if(apertureError!==null)assert(apertureError<4,`optic housing center drift ${apertureError}`);
+ }
+ const r=results.filter(r=>r.layout===layout);assert(r.find(r=>r.optic==='scope').focal/.67>3.99,'scope must actually magnify');await page.close();
+}assert.deepEqual(errors,[]);}finally{await browser.close();await writeFile('artifacts/infantry/optics.json',JSON.stringify({url,results,errors},null,2));}console.log(JSON.stringify({pass:true,results}));

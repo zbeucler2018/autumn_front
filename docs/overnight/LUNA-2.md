@@ -89,3 +89,13 @@ claim a dedicated NPC-route demonstration. Trees and full structural collapse
 are not enabled. Dynamic rubble requires Luna 1's tagged adapter when the
 branches are combined; until then the local fallback is static but capped,
 sleep-safe, and traversability-tested.
+
+## Integration corrections
+
+Root corrected the mutable-building draw order to bind the battle shader before
+using its uniforms. Rubble uses a centered mesh and the body's quaternion basis
+directly, avoiding the previous axis-swapped Euler conversion and doubled height
+offset. Native Rapier sleep is respected; low linear velocity alone no longer
+freezes airborne fragments. Retired mesh buffers are deleted after revisions or
+cleanup, door state resets on match restart, and debris IDs use a monotonic
+counter. `tests/destruction-transforms.mjs` covers these transform/program rules.
