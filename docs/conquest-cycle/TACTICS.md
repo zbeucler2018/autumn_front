@@ -19,6 +19,10 @@ Evidence from the 28 December validation work:
 - `npm run test:unit` passes all existing component contracts.
 - `tests/tactics-contract.mjs` verifies newest-report selection, snapshot
   stability after the hostile moves, and absence of a live hostile reference.
+- `tests/tactics-live.mjs` runs the production `coverPoint` against a real
+  Rapier wall and Recast route, checks the query budget, rejects an actor
+  masquerading as an occluder, rejects an unreachable route, and verifies
+  snapshot memory remains stable.
 - `tests/squad-allocation.mjs` still verifies symmetric guard and attack
   allocation, staged approaches, and manual hold orders.
 - A real 64-slot browser soak on port 8791 produced captures in both
