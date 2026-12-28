@@ -5,6 +5,7 @@
 - Proportional analog movement, collision-derived velocity feedback and smoothed movement presentation; reset first-person presentation on respawn and vehicle transitions.
 - Bounded, physically validated cover searches; recent-hit suppression, newer remembered contacts and on-foot squad leadership independent of mounted members.
 - Both factions use the same jeep/tank crew eligibility. Raised obstacle probes retain shoreline avoidance; objective-holding crews no longer reverse simply because cover is nearby.
+- Jeep and boat dashboards retain their canvas state across repeated frames; real raster checks cover all ground interiors and three sizes.
 - Recast now rasterizes physical thin solids missed between terrain samples. Real Rapier traversal tests cover off-grid and rotated obstacles.
 - Seeded whole-game starting-side comparisons and uninterrupted matches expose remaining balance and congestion limits without changing faction health, damage or ticket rules.
 - No change to approved flight equations, aircraft mesh, renderer or terrain art. No new dependency or asset license.

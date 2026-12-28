@@ -1,0 +1,404 @@
+{
+  "runtimeCommit": "03166c2ccde9e360486329c04046be821e31f74f",
+  "suites": [
+    {
+      "date": "2026-12-28T17:01:45.124Z",
+      "suite": "unit",
+      "results": [
+        {
+          "name": "navigation-thin-obstacles",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.49
+        },
+        {
+          "name": "navigation-probe",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 1.18
+        },
+        {
+          "name": "infantry-polish",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "tactics-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "dynamic-hazards",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.46
+        },
+        {
+          "name": "crew-reservations",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "respawn-authorization",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "equipment-review",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "audio-lifecycle",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "aircraft-patrol-geometry",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.77
+        },
+        {
+          "name": "audio-routing",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "server-media",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.12
+        },
+        {
+          "name": "aircraft-ai",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        },
+        {
+          "name": "dynamics-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.47
+        },
+        {
+          "name": "destruction-transforms",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "infantry-feel",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "effect-anchors",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "flight-regression",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        },
+        {
+          "name": "profile-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "combat-correctness",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "physics-probe",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.45
+        },
+        {
+          "name": "infantry-physics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.6
+        },
+        {
+          "name": "ai-awareness",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.51
+        },
+        {
+          "name": "recognition",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.46
+        },
+        {
+          "name": "vehicle-perception",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "squad-allocation",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "conquest-ai",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        },
+        {
+          "name": "conquest-economy",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "equipment",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.53
+        },
+        {
+          "name": "infantry-assets",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.29
+        },
+        {
+          "name": "viewmodel-assets",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.05
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28T17:03:55.813Z",
+      "suite": "browser",
+      "results": [
+        {
+          "name": "sandbox-memory",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.18
+        },
+        {
+          "name": "gameplay",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 126.44
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28T17:05:20.160Z",
+      "suite": "controls",
+      "results": [
+        {
+          "name": "controller-native",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 23.78
+        },
+        {
+          "name": "bf3-mcon",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 22.38
+        },
+        {
+          "name": "deployment-browser",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.67
+        },
+        {
+          "name": "input-layout",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 33.45
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28T17:07:23.359Z",
+      "suite": "integration",
+      "results": [
+        {
+          "name": "interior-canvas-state",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.34
+        },
+        {
+          "name": "vehicle-hold-position",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.51
+        },
+        {
+          "name": "buildings",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 5.01
+        },
+        {
+          "name": "infantry-movement-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.65
+        },
+        {
+          "name": "tactics-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.53
+        },
+        {
+          "name": "conquest-cycle-vehicles",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 58.75
+        },
+        {
+          "name": "review14-browser",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.11
+        },
+        {
+          "name": "destruction-navigation",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.09
+        },
+        {
+          "name": "destruction-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 5.98
+        },
+        {
+          "name": "infantry-optics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 11.15
+        },
+        {
+          "name": "infantry-course-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 10.66
+        },
+        {
+          "name": "vehicle-ai-dynamics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.27
+        },
+        {
+          "name": "vehicle-cannon",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.1
+        },
+        {
+          "name": "aerial-impact",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.98
+        }
+      ]
+    }
+  ],
+  "licenses": {
+    "pass": true,
+    "notices": 11
+  },
+  "extraChecks": {
+    "desktopWebKitTouchEmulation": true,
+    "aircraftBrowserLifecycle": true
+  },
+  "aircraftGoldenTrajectories": 7,
+  "ci": {
+    "conclusion": "success",
+    "url": "https://github.com/zbeucler2018/autumn_front/actions/runs/52342782087"
+  },
+  "limitations": [
+    "Controller and touchscreen browser emulation; no physical MCON or iPhone test.",
+    "Natural observer and seeded telemetry identify their own tested commits.",
+    "CPU profile timings are inclusive; browser frame timings are not GPU execution timings."
+  ]
+}

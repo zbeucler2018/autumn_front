@@ -10,3 +10,5 @@ Baseline: f19d4aa. Integration: overnight/2026-12-28.
 4. Reserve exclusive GPU testing for the final build. Capture actual infantry, ground vehicles and Conquest gameplay; refresh the field report and owner checklist.
 
 Ownership: integration owner game/map/deployment/navigation and balance harness; tactics agent ai/squads/awareness; infantry agent handling/viewmodel/characters; vehicle agent physics/vehicle-ai/models/interiors. Shared hooks require coordination. Effects/QA follow in a later batch. No engine migration, new maps or artificial faction advantages.
+
+Current integration: independent features reviewed and merged into development; physical thin-solid navigation and cockpit canvas-state corrections added during QA. Final validation/evidence are recorded in REPORT.md. Remaining work is owner playtesting, vehicle route recovery, sparse support-class usage and larger balance sampling; main remains unchanged.

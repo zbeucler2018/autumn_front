@@ -26,7 +26,7 @@ const browser = await chromium.launch({
   headless: true,
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist']
 });
-const runtimeCommit = process.env.RUNTIME_COMMIT || process.env.GIT_COMMIT || spawnSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
+const runtimeCommit = process.env.RUNTIME_COMMIT || await fetch(URL+'/build.json').then(r=>r.ok?r.json():{}).then(b=>b.commit||'unavailable').catch(()=>'unavailable');
 const manifest = {
   started: new Date().toISOString(),
   commit: runtimeCommit,

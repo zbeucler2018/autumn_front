@@ -1,6 +1,6 @@
 {
   "started": "2026-12-28T17:03:30.870Z",
-  "commit": "73ce775",
+  "commit": "03166c2ccde9e360486329c04046be821e31f74f",
   "endpoints": {
     "integrated": "http://127.0.0.1:8788",
     "frozen": "http://127.0.0.1:8789"
@@ -332,6 +332,9 @@
   },
   "limitations": [
     "The infantry fixture sets initial position and aim only; the final state may be downed after the pre-down ADS/reload stills.",
-    "The integrated jeep interior now shows the restored dashboard; frozen :8789 is retained as the pre-fix comparison."
-  ]
+    "The integrated jeep interior now shows the restored dashboard; frozen :8789 is retained as the pre-fix comparison.",
+    "Infantry GIF is a three-still slideshow, not continuous gameplay. WebM files and paired jeep GIF preserve continuous capture frames."
+  ],
+  "commitVerification": "Corrected stale capture environment label73ce775. Server build.json generated17:01:31 reports03166c2 before this17:03:30\u201317:04:51 capture; source includes balanced cockpit state.",
+  "frozenCommit": "f19d4aaea25bf0c1da26224b27655fe991a1a55b"
 }
