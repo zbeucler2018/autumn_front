@@ -28,6 +28,7 @@
  };
  const boxMesh=(p,color)=>{const a=[];AFScene.helpers.box(a,0,-p.h/2,0,p.w,p.h,p.d,color||p.color);return new Float32Array(a);};
  function spawnRubble(b,p){
+  if(p.destructionKind==='glazing')return; // Glass fragments are short-lived particles, never ankle-high rubble boxes.
   const room=Math.max(0,D.debrisCap-D.active.length),count=Math.min(4,room);if(!count)return;
   const shades=[.68,.82,.58,1.02];
   for(let i=0;i<count;i++){
@@ -43,6 +44,16 @@
    D.active.push({id,b,p,mesh:boxMesh({w:half.x*2,h:half.y*2,d:half.z*2},p.color),origin:[q[0],q[1]+half.y,q[2]],heading:b.heading,pitch:0,roll:0,half,dynamic:!!dynamic,age:0,sleeping:!dynamic});
   }
  }
+ function breakFeedback(b,p){
+  const q=worldPart(b,{x:p.x,y:p.y+p.h*.5,z:p.z}),glass=p.destructionKind==='glazing',wood=p.destructionKind==='cover',frame=root.AFGame?.frame??0;
+  if(D.feedbackFrame!==frame){D.feedbackFrame=frame;D.feedbackCount=0;}
+  const count=Math.min(glass?16:22,Math.max(0,48-(D.feedbackCount||0)));D.feedbackCount=(D.feedbackCount||0)+count;
+  const effects=root.AFEffects;
+  for(let i=0;i<count;i++){const a=i*2.399,spread=glass?2.4:1.5,vel=[Math.cos(a)*spread,1+Math.random()*2,Math.sin(a)*spread];
+   effects?.puff(q.slice(),vel,glass?.025:wood?.05:.16,glass?.65:1.2,glass?0xb7dcd9:wood?0x9a785d:0xb7ada3,glass?-.02:wood?.1:1.1,glass?.9:.5,glass?9:wood?8:.3,glass?2.5:1);
+  }
+  if(typeof sound!=='undefined')sound.impact(glass?'glass':wood?'wood':'masonry',0,q);
+ }
  function rebuildNav(b){
   if(!b)return Promise.resolve(null);
   const existing=D.navPending.get(b.id);if(existing){existing.version++;return existing.promise;}
@@ -56,7 +67,7 @@
  function destroyPart(b,p,reason='impact',amount=Infinity){
   if(!p||p.destroyed)return false;
   p.health=(p.health??healthFor(p))-amount;if(p.health>0){event({type:'hit',building:b.id,part:p.destructionId,kind:p.destructionKind,reason,health:p.health,time:performance.now()});return false;}
-  p.destroyed=true;removePartCollider(p);spawnRubble(b,p);rebuildNav(b);
+  p.destroyed=true;removePartCollider(p);spawnRubble(b,p);breakFeedback(b,p);rebuildNav(b);
   b._meshRevision=(b._meshRevision||0)+1;event({type:'destroy',building:b.id,part:p.destructionId,kind:p.destructionKind,reason,time:performance.now()});
   return true;
  }
