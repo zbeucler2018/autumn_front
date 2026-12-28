@@ -322,11 +322,12 @@
 
   function build(ground, renderer) {
     const staticObjects = [], map = root.AFMap || { buildings: [], roads: [], obstacles: [] }
-    const add = (m, x, z, y = groundAt(ground, x, z), h = 0, r = 8, kind = 'prop', scale = 1) => staticObjects.push(object(m, x, y, z, h, r, kind, scale))
+    const add = (m, x, z, y = groundAt(ground, x, z), h = 0, r = 8, kind = 'prop', scale = 1) => { const item = object(m, x, y, z, h, r, kind, scale); staticObjects.push(item); return item }
     const buildingMeshes = new Map()
     for (const b of map.buildings) {
       const m = b.enterable ? root.AFBuildings.mesh(b) : (buildingMeshes.get(b.kind) || buildingMesh(b)); if(!b.enterable) buildingMeshes.set(b.kind, m)
-      add(m, b.x, b.z, b.baseY ?? M.max(0, groundAt(ground, b.x, b.z) + .1), b.heading, M.max(b.w, b.d) * .75, 'building')
+      const buildingObject = add(m, b.x, b.z, b.baseY ?? M.max(0, groundAt(ground, b.x, b.z) + .1), b.heading, M.max(b.w, b.d) * .75, 'building')
+      if (b.enterable) buildingObject.buildingId = b.id
     }
     for (const road of map.roads) for (let i = 1; i < road.points.length; i++) {
       const a = road.points[i - 1], b = road.points[i], dx = b[0] - a[0], dz = b[1] - a[1]
