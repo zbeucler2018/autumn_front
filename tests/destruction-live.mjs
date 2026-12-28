@@ -13,7 +13,8 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
-let frame = 0;
+let frame = 0, recording=false, sequenceCount=0, sequenceTask;
+if(capture)await mkdir(`${dir}/sequence`,{recursive:true});
 const snap = async name => {
   if (capture) await page.screenshot({ path: `${dir}/live-${String(++frame).padStart(2, '0')}-${name}.png` });
 };
@@ -37,6 +38,7 @@ try {
   });
   await page.waitForTimeout(160);
   await snap('before');
+  if(capture){recording=true;sequenceTask=(async()=>{while(recording){await page.screenshot({path:`${dir}/sequence/frame-${String(sequenceCount++).padStart(4,'0')}.png`});await new Promise(r=>setTimeout(r,100));}})();}
 
   // The engineer's real secondary equipment input launches the authored
   // anti-armor projectile. Its collision and explosion then reach destruction.
@@ -70,7 +72,7 @@ try {
   await page.keyboard.down('KeyW');
   await page.waitForTimeout(300);await page.keyboard.press('Space');await page.waitForTimeout(1500);
   await page.keyboard.up('KeyW');
-  await snap('entered');
+  await snap('entered');recording=false;if(sequenceTask)await sequenceTask;
   const entered = await page.evaluate(() => {
     const course = globalThis.__destructionCourse;
     const b = AFBuildings.buildings.find(item => item.id === course.building);
@@ -92,9 +94,9 @@ try {
   assert.equal(entered.playerAlive, true, 'player should remain alive during breach entry');
   assert(entered.localZ > 3.5, `player did not cross the opened passage (local z ${entered.localZ})`);
   assert.equal(errors.length, 0, errors.join('\n'));
-  const report = { url: page.url(), build, source: 'dist/index.html + normal engineer rocket input + normal WASD movement', errors, fired, entered };
+  const report = { sequenceCount, url: page.url(), build, source: 'dist/index.html + normal engineer rocket input + normal WASD movement', errors, fired, entered };
   await writeFile(`${dir}/destruction-live.json`, JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 } finally {
-  await browser.close();
+  recording=false;if(sequenceTask)await sequenceTask.catch(()=>{});await browser.close();
 }
