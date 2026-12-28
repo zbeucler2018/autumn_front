@@ -9,7 +9,7 @@ const PROJECTED_HEIGHT=340*.67*1.8, RECOGNIZABLE_PIXELS=4.5, RECOGNIZABLE_CONFID
 const distance=(a,b)=>Math.hypot((a.x||0)-(b.x||0),(a.z||0)-(b.z||0));
 const headingDot=(e,t)=>{const dx=t.x-e.x,dz=t.z-e.z,d=Math.hypot(dx,dz)||1;return (dx*Math.sin(e.heading||0)+dz*Math.cos(e.heading||0))/d};
 function hasLOS(e,t,range=VISION_RANGE){
- const dx=t.x-e.x,dy=(t.y+.35)-(e.y+(e.crouch?.32:.55)),dz=t.z-e.z,d=Math.hypot(dx,dy,dz);
+ const dx=t.x-e.x,dy=(t.y+(t.type==='soldier'?.35:(t.half?.[1]||.8)))-(e.y+(e.crouch?.32:.55)),dz=t.z-e.z,d=Math.hypot(dx,dy,dz);
  if(d>range)return false;const hit=AFPhysics.raycast([e.x,e.y+(e.crouch?.32:.55),e.z],unit([dx,dy,dz]),d+.5,e.id);return hit?.entity===t||!hit;
 }
 function exposure(e,t){const d=Math.max(1,distance(e,t));const pixels=PROJECTED_HEIGHT/d*(e.crouch?.88:1)*(e.speed>2?.86:1)*(t.crouch?.82:1);const score=clamp((pixels-1.7)/(RECOGNIZABLE_PIXELS-1.7),0,1);return {pixels,score};}
@@ -29,7 +29,7 @@ function remember(e,t,G,heard=false){const a=e.awareness||(e.awareness={memory:n
 function purge(e,G){const a=e.awareness;if(!a)return;if(a.memorySystem){for(const r of [...a.memorySystem.records])if(G.time-(r.lastSeenTime??r.timeLastSensed)>MEMORY_SPAN)a.memorySystem.deleteRecord(r.entity);}else for(const [id,r] of a.memory)if(G.time-r.lastSeenTime>MEMORY_SPAN)a.memory.delete(id);if(a.heard&&G.time-a.heard.time>HEARING_SPAN)a.heard=null;}
 function records(a){return a.memorySystem?.records||[...a.memory.values()];}
 function canFire(e,t,G=AFGame){const r=e.awareness&&records(e.awareness).find(x=>x.entity===t);return !!t?.alive&&!!r?.recognizable&&headingDot(e,t)>=HALF_FOV_COS&&hasLOS(e,t,VISION_RANGE)&&G.time-(r.lastSeenTime??-Infinity)<=.6;}
-function stepBot(e,G=AFGame){init(G);const a=e.awareness||(e.awareness={memory:new Map(),heard:null,lastContactAt:-Infinity});purge(e,G);const candidates=G.entities.filter(t=>t.alive&&t.team!==e.team&&!t.vehicle&&t!==e&&distance(e,t)<=VISION_RANGE&&headingDot(e,t)>=HALF_FOV_COS).sort((x,y)=>distance(e,x)-distance(e,y));let visible=null;for(const t of candidates.slice(0,6)){if(!hasLOS(e,t))continue;const r=remember(e,t,G,false);if(r.recognizable){visible=t;break;}}
+function stepBot(e,G=AFGame){init(G);const a=e.awareness||(e.awareness={memory:new Map(),heard:null,lastContactAt:-Infinity});purge(e,G);const targets=e.classId==='engineer'&&e.rocketAmmo>0?[...G.entities,...(G.vehicles||[]).filter(v=>v.occupant)]:G.entities;const candidates=targets.filter(t=>t.alive&&t.team!==e.team&&!t.vehicle&&t!==e&&distance(e,t)<=VISION_RANGE&&headingDot(e,t)>=HALF_FOV_COS).sort((x,y)=>distance(e,x)-distance(e,y));let visible=null;for(const t of candidates.slice(0,6)){if(!hasLOS(e,t))continue;const r=remember(e,t,G,false);if(r.recognizable){visible=t;break;}}
  if(!visible){const t=G.entities.find(t=>t.alive&&t.team!==e.team&&t.spottedBy===e.team&&t.spottedPosition&&G.time-t.spottedPosition.time<=HEARING_SPAN&&distance(e,t.spottedPosition)<=VISION_RANGE);if(t)a.heard={...t.spottedPosition,kind:'spot'};}
  const recentNoise=(G.aiEvents||[]).filter(n=>n.sourceId!==e.id&&n.team!==e.team&&G.time-n.time<=HEARING_SPAN&&distance(e,n)<=n.radius).sort((x,y)=>y.time-x.time)[0];if(recentNoise)a.heard=soundEstimate(e,recentNoise);
  a.visible=visible;a.target=visible;a.focus=visible?{x:visible.x,y:visible.y,z:visible.z,entity:visible,visible:true,time:G.time}:null;

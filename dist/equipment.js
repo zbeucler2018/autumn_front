@@ -9,11 +9,12 @@ const say=t=>{if(typeof notice==='function')notice(t,2.3)};
 const origin=e=>[e.x,e.y+(e.crouch?.32:.55),e.z];
 const direction=e=>[Math.sin(e.heading)*Math.cos(e.pitch||0),Math.sin(e.pitch||0),Math.cos(e.heading)*Math.cos(e.pitch||0)];
 function visible(a,b){const o=origin(a),p=[b.x,b.y+(b.type==='soldier'?.15:.5),b.z],d=p.map((v,i)=>v-o[i]),len=Math.hypot(...d);const h=AFPhysics.raycast(o,d,len+.3,a.id);return !h||h.entity===b;}
+function launchRocket(p,G,d){api.rockets.push({p:origin(p),vel:d.map(x=>x*85),life:5,owner:p});p.rocketAmmo--;p.rocketReady=G.time+2.8;if(typeof sound!=='undefined'&&(p.player||dist(p,G.player)<220))sound.effect('launch');}
 function persist(){try{localStorage.setItem('autumn-field-kit-v1',JSON.stringify(state))}catch{}}
 const api={classes:CLASSES,optics:OPTICS,get selection(){return {...state}},stations:[],rockets:[],
  init(G){if(!initialized){initialized=true;try{const s=JSON.parse(localStorage.getItem('autumn-field-kit-v1'));if(CLASSES[s?.classId])state.classId=s.classId;if(OPTICS[s?.optic])state.optic=s.optic;}catch{}}G.classId=state.classId;G.optic=state.optic;G.loadout=CLASSES[state.classId].primary;if(typeof document!=='undefined'&&!document.getElementById('touchEquipment')){const host=document.getElementById('touchControls');if(host)for(const [id,label,slot] of [['touchEquipment','KIT','primary'],['touchRocket','AT','secondary']]){const b=document.createElement('button');b.id=id;b.textContent=label;b.className='touchKit';b.setAttribute('aria-label',slot==='primary'?'Use class equipment':'Fire anti-armor rocket');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();api.use(G,slot)});host.append(b);}}},
  select(G,patch){if(CLASSES[patch.classId])state.classId=patch.classId;if(OPTICS[patch.optic])state.optic=patch.optic;G.classId=state.classId;G.optic=state.optic;G.loadout=CLASSES[state.classId].primary;persist();},
- onSpawn(e,G){if(api.entitySet!==G.entities){api.entitySet=G.entities;api.stations=[];api.rockets=[];api.lastTime=G.time;}const squadIndex=Math.floor(e.index/2);e.classId=e.player?(G.classId||state.classId):(['assault','engineer','support','recon'][squadIndex%4]);e.equipmentReady=0;e.rocketAmmo=2;e.spottedUntil=0;e.spottedPosition=null;},
+ onSpawn(e,G){if(api.entitySet!==G.entities){api.entitySet=G.entities;api.stations=[];api.rockets=[];api.lastTime=G.time;}const squadIndex=Math.floor(e.index/2);e.classId=e.player?(G.classId||state.classId):(['assault','engineer','support','recon'][squadIndex%4]);e.equipmentReady=0;e.rocketAmmo=2;e.rocketReady=0;e.spottedUntil=0;e.spottedPosition=null;},
  optic(G){return OPTICS[(G.player?.weapon==='rifle'&&!G.vehicle)?(G.optic||state.optic):'iron']||OPTICS.iron;},
  focal(G){const a=Math.max(0,Math.min(1,G.ads||0));return .67*(1+(api.optic(G).magnification-1)*a);},
  use(G,slot='primary'){
@@ -21,7 +22,7 @@ const api={classes:CLASSES,optics:OPTICS,get selection(){return {...state}},stat
   const c=CLASSES[p.classId||G.classId||state.classId];
   if(slot==='secondary'&&(p.classId||G.classId)==='engineer'){
    if((p.rocketReady||0)>G.time||p.rocketAmmo<=0){say(p.rocketAmmo<=0?'NO ROCKETS • FIND A SUPPLY CACHE':'LAUNCHER CYCLING');return false;}
-   const d=direction(p),o=origin(p);api.rockets.push({p:o,vel:d.map(x=>x*85),life:5,owner:p});p.rocketAmmo--;p.rocketReady=G.time+2.8;if(typeof sound!=='undefined')sound.effect('launch');say('ANTI-ARMOR ROCKET');return true;
+   launchRocket(p,G,direction(p));say('ANTI-ARMOR ROCKET');return true;
   }
   if(G.time<(p.equipmentReady||0)){say('EQUIPMENT READY IN '+Math.ceil(p.equipmentReady-G.time)+'s');return false;}
   if(c===CLASSES.engineer){
@@ -31,6 +32,17 @@ const api={classes:CLASSES,optics:OPTICS,get selection(){return {...state}},stat
    const d=direction(p);let count=0;for(const e of [...G.entities,...G.vehicles]){if(!e.alive||e.team===p.team||e.vehicle)continue;const delta=[e.x-p.x,e.y-p.y,e.z-p.z],len=Math.hypot(...delta);if(len>260||len<1||delta.reduce((s,v,i)=>s+v*d[i],0)/len<.82||!visible(p,e))continue;e.spottedUntil=G.time+12;e.spottedBy=p.team;e.spottedPosition={x:e.x,y:e.y,z:e.z,time:G.time};count++;}if(!count){say('NO VISIBLE CONTACTS IN OBSERVATION CONE');return false;}say(count+' CONTACT'+(count===1?'':'S')+' MARKED');G.score+=count*5;
   }else{api.stations=api.stations.filter(s=>s.owner!==p||s.type!==(c===CLASSES.assault?'medical':'supply'));api.stations.push({x:p.x,y:p.y-(p.crouch?.54:.9),z:p.z,type:c===CLASSES.assault?'medical':'supply',team:p.team,owner:p,expires:G.time+24,pulse:0});say(c===CLASSES.assault?'MEDICAL STATION • 12m HEALING RADIUS':'SUPPLY CACHE • 12m RESUPPLY RADIUS');}
   p.equipmentReady=G.time+c.cooldown;return true;
+ },
+ // Engineer bots use the same ammunition, cooldown, projectile and damage path.
+ // Recognition and fresh LOS are required again at launch; no hidden-target aim.
+ botRocket(e,t,G){
+  if(e.player||e.classId!=='engineer'||!e.alive||e.vehicle||!t?.alive||t.type==='soldier'||!t.occupant||t.team===e.team||e.rocketAmmo<=0||G.time<(e.rocketReady||0)||!globalThis.AFAwareness?.canFire(e,t,G))return false;
+  const o=origin(e),delta=[t.x-o[0],t.y+(t.half?.[1]||.8)-o[1],t.z-o[2]],range=Math.hypot(...delta);
+  if(range<12||range>108)return false;
+  delta[1]+=(range/85)**2;const spread=.004+range*.00004;
+  const d=delta.map(v=>v/range+(Math.random()-.5)*spread),length=Math.hypot(...d);
+  launchRocket(e,G,d.map(v=>v/length));e.fireAt=e.rocketReady;e.lastShot=G.time;e.botRocketShots=(e.botRocketShots||0)+1;
+  AFAwareness.recordShot(e,G,'rocket');return true;
  },
  update(dt,G){
   if(api.lastTime!=null&&G.time<api.lastTime){api.stations=[];api.rockets=[];}api.lastTime=G.time;

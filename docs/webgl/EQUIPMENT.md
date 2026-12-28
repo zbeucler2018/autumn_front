@@ -15,6 +15,8 @@ Metadata: mechanical sights preserve the existing 1.6× ADS projection, R-1 refl
 - Support: supply cache grants a weapon magazine's worth of reserve ammunition each second within 12 m, capped at normal reserve; replenishes rockets up to two. Station lasts 24 seconds, deployment cooldown 30 seconds. Obstacle queries block through-wall supply.
 - Recon: marks visible enemies within a forward cone and 260 m for 12 seconds; observation is blocked by collision geometry. Fields `spottedUntil` and `spottedBy` expose the result to squad/HUD systems.
 
+Engineer bots can recognize occupied hostile vehicles through the same delayed awareness and LOS system, then launch their two normal rockets. They use the shared 85 m/s projectile, swept collision, damage and 2.8-second cycle, with modest aim error. Solid occlusion cancels subsequent launches; no hidden-target tracking is granted. Other bot class gadgets remain manual/player features.
+
 The selected role and optic persist under localStorage key `autumn-field-kit-v1`. Gadget charges reset on spawning. Stations and rockets clear when match time resets. Neither action is allowed while dead, paused or occupying a vehicle.
 
 ## Integration contract
@@ -42,3 +44,5 @@ At full 4× ADS the physical tube transitions to the circular optical view, rath
 The three attachment meshes are authored directly in `dist/viewmodel.js`; no optic source download, bake step or separate asset license is required. Equipment and deployment logic are in `dist/equipment.js` and `dist/deployment.js`, with `dist/deployment.css` styling. Keep the rifle and arms source notices from CREDITS.md when distributing the combined viewmodel. Original project work is not automatically relicensed CC0 by sharing a renderer with CC0 assets.
 
 Browser probes can be repeated with `PLAYWRIGHT_BROWSERS_PATH=.cache/playwright node tests/equipment-browser.mjs` and `PLAYWRIGHT_BROWSERS_PATH=.cache/playwright node tests/deployment-browser.mjs`. They use a locally running game and labelled controlled fixtures. Their recorded success is functional evidence from that run, not a full conquest-match or physical-device performance claim.
+
+`tests/engineer-ai.mjs` exercises production recognition, AI weapon dispatch and physical rocket damage for both factions against positioned stationary armor. It verifies ammunition limits, launch delay/cooldown, an occluding wall and loss of contact after one shot. This is a controlled combat fixture, not a natural match benchmark.

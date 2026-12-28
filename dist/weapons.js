@@ -29,7 +29,7 @@ function impactArt(hit,material,dist){
  const count=material==='metal'?5:material==='flesh'?3:4;
  for(let i=0;i<count;i++)fx.puff(p.slice(),[(Math.random()-.5)*styles.vel[0],Math.random()*styles.vel[1],(Math.random()-.5)*styles.vel[2]],styles.size,.18+Math.random()*.16,styles.color,styles.grow,.8,material==='earth'?3:0,1.2);
 }
-function fireWeapon(e,target){const G=AFGame,w=AFWeapons[e.weapon];if(!e.alive||e.reload||G.time<e.fireAt)return;if(!e.player&&target&&globalThis.AFAwareness?.canFire&&!AFAwareness.canFire(e,target,G))return;if(e.ammo<=0){reloadWeapon(e);return}e.ammo--;e.fireAt=G.time+w.interval;
+function fireWeapon(e,target){const G=AFGame,w=AFWeapons[e.weapon];if(!e.alive||e.reload||G.time<e.fireAt)return;if(!e.player&&target&&globalThis.AFAwareness?.canFire&&!AFAwareness.canFire(e,target,G))return;if(!e.player&&target&&target.type!=='soldier'){globalThis.AFEquipment?.botRocket(e,target,G);return;}if(e.ammo<=0){reloadWeapon(e);return}e.ammo--;e.fireAt=G.time+w.interval;
  const previousShot=e.lastShot??-99;e.lastShot=G.time;
  if(globalThis.AFAwareness?.recordShot)AFAwareness.recordShot(e,G,e.player?'rifle':e.weapon);
  let origin=[e.x,e.y+(e.crouch?.37:.65),e.z],dir;
