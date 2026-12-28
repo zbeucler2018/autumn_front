@@ -15,7 +15,11 @@ await page.waitForFunction(() => AFGame.vehicle?.type === 'jeep');
 await page.evaluate(() => { AFGame.mode='paused'; document.querySelector('#pausePanel').hidden=false; });
 await page.waitForSelector('#vehicleProvingGroundButton');
 const discoverable = await page.isVisible('#vehicleProvingGroundButton');
+// Capture the active chase view, then restore pause before opening the diagnostic panel.
+await page.evaluate(() => { AFGame.mode='play'; AFGame.cameraMode=0; document.querySelector('#pausePanel').hidden=true; });
+await page.waitForTimeout(150);
 await page.screenshot({ path: 'artifacts/vehicles/dynamics-before.png' });
+await page.evaluate(() => { AFGame.mode='paused'; document.querySelector('#pausePanel').hidden=false; });
 await page.click('#vehicleProvingGroundButton', { force: true });
 const report = await page.evaluate(() => {
   const v = AFGame.vehicle, a = AFPhysics.actors.get(v.id);
@@ -48,7 +52,8 @@ const report = await page.evaluate(() => {
 await page.evaluate(() => AFProvingGround.close());
 await page.evaluate(() => { AFGame.mode='menu'; AFGame.gameMode='sandbox'; setupMatch(1); deploy('tank'); });
 await page.waitForFunction(() => AFGame.vehicle?.type === 'tank');
-await page.keyboard.press('Escape');
+await page.evaluate(() => { AFGame.mode='play'; AFGame.cameraMode=0; document.querySelector('#pausePanel').hidden=true; });
+await page.waitForTimeout(150);
 report.tank = await page.evaluate(() => {
   const v = AFGame.vehicle, a = AFPhysics.actors.get(v.id);
   const start = { heading: v.heading, x: v.x, z: v.z };

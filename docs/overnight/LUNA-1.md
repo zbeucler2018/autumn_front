@@ -39,3 +39,5 @@ The tank turn assist now targets a bounded grounded angular rate (1.8 rad/s at f
 ## Incline collision correction
 
 The dynamic chassis collider uses a wheel-supported footprint (`0.96 * halfX`, `0.88 * halfZ`) and a small local lift (`0.22 m` jeep, `0.28 m` tank) while render pose and model bounds continue to use the full mesh half extents. This keeps the hull above the wheel contact line so the front corner does not catch a moderate incline before the suspension can climb it. The independent Rapier heightfield contract now reaches x=12.04 on a 0.2 gradient, reaches 0.202 rad maximum pitch, remains above the sampled surface within 0.02 m, and stops at the wall. Flat acceleration, reverse, braking, rotated-offset and wall-stop checks remain passing.
+
+The proving capture test now records active chase-camera frames rather than a paused menu. `artifacts/vehicles/dynamics-before.png` visibly shows the jeep on the lane and `dynamics-after.png` visibly shows the tank after the native turn run; both were inspected after the port 8791 run. The JSON remains the executable measurement record; the captures are local ignored evidence.
