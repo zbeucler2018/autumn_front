@@ -49,13 +49,14 @@ try {
     const focused = { cases, drives, steps, stats: { ...AFVehicleAI.stats }, vehicles: watched.map(id => { const v = AFGame.vehicles.find(q => q.id === id); return { id, x: v.x, y: v.y, z: v.z, heading: v.heading, speed: v.speed, stuck: v.ai?.stuck, reverse: v.ai?.reverse, waypoint: v.ai?.waypoint, path: v.ai?.path }; }) };
     // Re-run the unmodified 64-slot deployment to capture the naturally occurring
     // stalls. This is diagnostic only; no game source is changed.
-    setupMatch(64); AFGame.mode = 'paused';
+    setupMatch(64); AFGame.mode = 'play';
     const natural = { samples: [], start: watched.map(id => { const v = AFGame.vehicles.find(q => q.id === id); return { id, x: v.x, y: v.y, z: v.z, heading: v.heading }; }) };
     for (let i = 0; i < 6000; i++) {
-      AFGame.time += 1 / 60; AFVehicleAI.update(1 / 60, AFGame); AFPhysics.step(1 / 60);
+      simStep(1 / 60);
       if (i % 30 === 0) for (const id of watched) { const v = AFGame.vehicles.find(q => q.id === id), a = AFPhysics.actors.get(id), pose = AFPhysics.dynamicSnapshot(id); let sweep; if (Math.abs(v.speed) < .1 && a?.body) { const h = AFPhysics.moveVehicle(id, [Math.sin(v.heading), 0, Math.cos(v.heading)], v.heading); sweep = h?.hit && { id: h.hit.id, kind: h.hit.kind, entity: h.hit.entity?.id ?? null, fraction: h.hit.fraction, normal: h.hit.normal }; } natural.samples.push({ t: AFGame.time, id, x: v.x, y: v.y, z: v.z, heading: v.heading, speed: v.speed, stuck: v.ai?.stuck, reverse: v.ai?.reverse, waypoint: v.ai?.waypoint, body: pose && { x: pose.x, y: pose.y, z: pose.z, linvel: pose.linvel }, wheels: pose?.wheels, sweep }); }
     }
     natural.end = watched.map(id => { const v = AFGame.vehicles.find(q => q.id === id); return { id, x: v.x, y: v.y, z: v.z, heading: v.heading, speed: v.speed, stuck: v.ai?.stuck, reverse: v.ai?.reverse, waypoint: v.ai?.waypoint }; });
+    natural.stats = { ...AFVehicleAI.stats };
     return { focused, natural };
   });
   await mkdir('artifacts/overnight', { recursive: true });

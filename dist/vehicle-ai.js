@@ -27,8 +27,10 @@ let desired=(v.type==='tank'?10:v.type==='boat'?12:16)*Math.max(.12,1-Math.abs(e
 if((v.type==='jeep'||v.type==='tank')&&AFPhysics.actors.get(v.id)?.dynamic){
  const travel=a.lastDrive?distance(v,a.lastDrive):0;a.lastDrive={x:v.x,z:v.z};
  a.stuck=Math.abs(desired)>1&&travel<dt*.25?a.stuck+dt:0;
+ const probe=AFPhysics.moveVehicle(v.id,[Math.sin(v.heading)*3,0,Math.cos(v.heading)*3],v.heading);
+ const characterBlock=probe?.hit?.kind==='character'&&probe.hit.fraction<.4;
  const ahead=ground(v.x+Math.sin(v.heading)*7,v.z+Math.cos(v.heading)*7);
- if(!reverse&&(a.stuck>2.5||ahead<-.7)){a.reverse=G.time+2;a.stuck=0;a.escapeSide=(a.escapeSide||1)*-1;stats.blocked++;}
+ if(!reverse&&(characterBlock||a.stuck>2.5||ahead<-.7)){a.reverse=G.time+(characterBlock?1.4:2);a.repath=G.time+1.5;a.path=[];a.stuck=0;a.escapeSide=(a.escapeSide||1)*-1;stats.blocked++;}
  const escaping=a.reverse>G.time;if(escaping)desired=-4;
  const speed=Number(v.speed)||0,steering=escaping?(a.escapeSide||1)*.8:Math.max(-1,Math.min(1,error*1.35));
  const throttle=Math.abs(desired)<.5?0:Math.max(-1,Math.min(1,(desired-speed)*.35+Math.sign(desired)*.16));
