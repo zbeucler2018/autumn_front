@@ -18,10 +18,18 @@ const G=globalThis.AFGame={entities:[bot,front,side,back,far],time:0,aiEvents:[]
 for(const e of G.entities)P.createCharacter(e.id,[e.x,e.y,e.z],e);P.step();
 assert.equal(AFAwareness.stepBot(bot,G),null,'first visual observation waits for reaction delay');G.time=.5;assert.equal(AFAwareness.stepBot(bot,G),front,'front target becomes recognizable after reaction delay');
 const first=bot.awareness.memorySystem.records.find(r=>r.entity===front);assert(first&&first.confidence>=AFAwareness.RECOGNIZABLE_CONFIDENCE,'close target accumulates recognition confidence');assert(first.pixels>AFAwareness.RECOGNIZABLE_PIXELS,'close target has readable projected size');
-// At the fair range boundary, the first observation is below recognition and a second delayed observation completes recognition.
-front.x=0;front.z=107;bot.awareness=undefined;G.time=1;assert.equal(AFAwareness.stepBot(bot,G),null,'single borderline observation is not instantly recognized');const delayed=bot.awareness.memorySystem.records.find(r=>r.entity===front);assert(delayed.confidence<1&&delayed.pixels<AFAwareness.PROJECTED_HEIGHT/100,'borderline confidence is accumulated');G.time=1.5;assert.equal(AFAwareness.stepBot(bot,G),front,'delayed observation reaches recognition threshold');
+// Subpixel camouflage is a hard rejection, not confidence accumulated forever.
+front.x=0;front.z=107;bot.awareness=undefined;G.time=1;
+for(let i=0;i<20;i++){G.time+=.2;assert.equal(AFAwareness.stepBot(bot,G),null,'under-floor infantry never recognized');assert.equal(AFAwareness.canFire(bot,front,G),false);}
+assert.equal(bot.awareness.memorySystem?.records.find(r=>r.entity===front),undefined,'unreadable target creates no exact visual memory');
+// Six-pixel silhouette requires sustained attention rather than two quick scans.
+front.z=AFAwareness.PROJECTED_HEIGHT/6;bot.awareness=undefined;G.time=6;
+assert.equal(AFAwareness.stepBot(bot,G),null);G.time=6.5;assert.equal(AFAwareness.stepBot(bot,G),null);
+G.time=7;assert.equal(AFAwareness.stepBot(bot,G),null);G.time=7.5;assert.equal(AFAwareness.stepBot(bot,G),null);
+G.time=7.8;assert.equal(AFAwareness.stepBot(bot,G),front);assert.equal(AFAwareness.canFire(bot,front,G),true);
+const lastZ=front.z;
 // A moved target leaves an old last-known snapshot, never an omniscient live position.
-front.x=0;front.z=-40;G.time=1.8;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus.entity,front);assert.equal(bot.awareness.focus.z,107,'lost contact keeps the last sensed position');G.time=6;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus,null,'visual memory expires');
+front.x=0;front.z=-40;G.time=8;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus.entity,front);assert.equal(bot.awareness.focus.z,lastZ,'lost contact keeps the last sensed position');G.time=12;AFAwareness.stepBot(bot,G);assert.equal(bot.awareness.focus,null,'visual memory expires');
 // FOV and range boundaries.
 front.x=0;front.z=-40;G.time=7;assert.equal(AFAwareness.stepBot(bot,G),null,'behind target is outside FOV');front.x=40;front.z=0;G.time=8;assert.equal(AFAwareness.stepBot(bot,G),null,'side target is outside FOV');front.x=0;front.z=120;G.time=9;assert.equal(AFAwareness.stepBot(bot,G),null,'target beyond fair visual range is not acquired');
 // Occlusion must not create visual memory, and sound is a bounded approximate location.

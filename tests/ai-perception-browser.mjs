@@ -1,13 +1,13 @@
-// Controlled headed WebGL2 perception evidence. Rapier remains live; only the
+// Controlled WebGL2 perception evidence. Rapier remains live; only the
 // simulation clock is paused between cases so the observations are reproducible.
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 
 await mkdir('dist/media',{recursive:true});
-const browser=await chromium.launch({headless:false,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+const browser=await chromium.launch({headless:process.env.QA_HEADLESS!=='0',args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
 const page=await browser.newPage({viewport:{width:1280,height:800}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-const report={started:new Date().toISOString(),method:'Headed Chromium WebGL2 with live Rapier raycasts; controlled target placements and a real wall collider; simulation paused only between observations.',cases:[],screenshots:[],errors};
+const report={started:new Date().toISOString(),method:'Chromium WebGL2 (headless by default; QA_HEADLESS=0 for headed) with live Rapier raycasts; controlled target placements and a real wall collider; simulation paused only between observations.',cases:[],screenshots:[],errors};
 try{
  await page.goto(process.env.AUTUMN_FRONT_URL||'http://127.0.0.1:8787');
  await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
@@ -26,11 +26,11 @@ try{
  });
  async function capture(name,fn){const data=await page.evaluate(fn);const path=`dist/media/combined-perception-${name}.png`;await page.screenshot({path});report.screenshots.push(path);report.cases.push({...data,screenshot:path});return data}
  const near=await capture('near',()=>{qaPerception.reset();qaPerception.move(qaPerception.base.z+32);const first=qaPerception.observe();qaPerception.G.time+=.5;const r=qaPerception.observe();qaPerception.frame();return {first:{direct:first.direct,confidence:first.confidence},direct:r.direct,focus:r.focus,confidence:r.confidence,pixels:r.pixels,expected:'reaction-delayed-direct-recognition',pass:first.direct===null&&r.direct===qaPerception.enemy.id&&r.confidence>=AFAwareness.RECOGNIZABLE_CONFIDENCE}});
- const mid=await capture('mid',()=>{qaPerception.reset();qaPerception.move(qaPerception.base.z+70);let first=qaPerception.observe();qaPerception.G.time+=.5;let second=qaPerception.observe();qaPerception.frame();return {first:{direct:first.direct,confidence:first.confidence,pixels:first.pixels},second:{direct:second.direct,confidence:second.confidence,pixels:second.pixels},expected:'delayed-recognition',pass:first.direct===null&&second.direct===qaPerception.enemy.id}});
+ const mid=await capture('mid',()=>{qaPerception.reset();qaPerception.move(qaPerception.base.z+70);let first=qaPerception.observe();let second;for(let i=0;i<5;i++){qaPerception.G.time+=.4;second=qaPerception.observe();}qaPerception.frame();return {first:{direct:first.direct,confidence:first.confidence,pixels:first.pixels},second:{direct:second.direct,confidence:second.confidence,pixels:second.pixels},expected:'delayed-recognition',pass:first.direct===null&&second.direct===qaPerception.enemy.id}});
  const invisible=await capture('invisible',()=>{qaPerception.reset();qaPerception.move(qaPerception.base.z+130);const r=qaPerception.observe();qaPerception.frame();return {...r,expected:'outside-108m-vision-range',pass:r.direct===null&&r.memory===false}});
  const wall=await capture('wall',()=>{qaPerception.reset();qaPerception.move(qaPerception.base.z+52);const y=ground(qaPerception.base.x,qaPerception.base.z)+1.5;qaPerception.wall=AFPhysics.createStaticBox('qa-perception-wall',[qaPerception.base.x,y,qaPerception.base.z+26],[2,1.5,.3],0,{kind:'qa-wall'});AFPhysics.step();const r=qaPerception.observe();qaPerception.frame();return {...r,expected:'rapier-wall-occlusion',pass:r.direct===null&&r.memory===false}});
  await page.evaluate(()=>{AFPhysics.remove('qa-perception-wall');qaPerception.wall=null});
- const lost=await capture('lost',()=>{qaPerception.reset();qaPerception.move(qaPerception.base.z+52);const first=qaPerception.observe();qaPerception.G.time+=.5;const seen=qaPerception.observe();qaPerception.move(qaPerception.base.z-35);qaPerception.G.time+=.4;const lostNow=qaPerception.observe();const snapshot=lostNow.focus?.z;qaPerception.G.time+=AFAwareness.MEMORY_SPAN+.2;const expired=qaPerception.observe();qaPerception.frame();return {seen:{direct:seen.direct,focus:seen.focus},afterMove:{direct:lostNow.direct,focus:lostNow.focus},expired:{direct:expired.direct,focus:expired.focus},expected:'last-known-snapshot-then-expiry',pass:seen.direct===qaPerception.enemy.id&&lostNow.direct===null&&Math.abs((snapshot??0)-(qaPerception.base.z+52))<.01&&expired.focus===null}});
+ const lost=await capture('lost',()=>{qaPerception.reset();qaPerception.move(qaPerception.base.z+52);const first=qaPerception.observe();let seen;for(let i=0;i<5;i++){qaPerception.G.time+=.4;seen=qaPerception.observe();}qaPerception.move(qaPerception.base.z-35);qaPerception.G.time+=.4;const lostNow=qaPerception.observe();const snapshot=lostNow.focus?.z;qaPerception.G.time+=AFAwareness.MEMORY_SPAN+.2;const expired=qaPerception.observe();qaPerception.frame();return {seen:{direct:seen.direct,focus:seen.focus},afterMove:{direct:lostNow.direct,focus:lostNow.focus},expired:{direct:expired.direct,focus:expired.focus},expected:'last-known-snapshot-then-expiry',pass:seen.direct===qaPerception.enemy.id&&lostNow.direct===null&&Math.abs((snapshot??0)-(qaPerception.base.z+52))<.01&&expired.focus===null}});
  report.renderer=await page.evaluate(()=>({webgl2:!!document.querySelector('canvas')?.getContext('webgl2'),ready:AFGame.ready,entityCount:AFGame.entities.length,visionRange:AFAwareness.VISION_RANGE,soundErrorBound:AFAwareness.SOUND_ERROR_BOUND}));
  report.pass=report.cases.every(c=>c.pass)&&!errors.length;
 }catch(e){report.exception=e.stack;report.pass=false}
