@@ -3,6 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
 const awarenessSource = await readFile(new URL('../dist/awareness.js', import.meta.url), 'utf8');
+const policySource = await readFile(new URL('../dist/crew-reservations.js', import.meta.url), 'utf8');
 const source = await readFile(new URL('../dist/vehicle-ai.js', import.meta.url), 'utf8');
 
 function scenario() {
@@ -32,6 +33,7 @@ function scenario() {
     globalThis: null
   };
   sandbox.globalThis = sandbox;
+  vm.runInNewContext(policySource, sandbox, { filename: 'dist/crew-reservations.js' });
   vm.runInNewContext(awarenessSource, sandbox, { filename: 'dist/awareness.js' });
   vm.runInNewContext(source, sandbox, { filename: 'dist/vehicle-ai.js' });
   sandbox.AFVehicleAI.init(G);

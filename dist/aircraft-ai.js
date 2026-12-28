@@ -22,6 +22,7 @@
   };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const add = (a, b, scale = 1) => [a[0] + b[0] * scale, a[1] + b[1] * scale, a[2] + b[2] * scale];
+  const crew = root.AFCrewReservations;
 
   const CFG = {
     minAltitude: 115,
@@ -259,7 +260,7 @@
   }
 
   function pilotEligible(v, e, G) {
-    if (!e || e.type !== 'soldier' || !e.alive || e.player || e.vehicle || e.vehicleAssignment || e.team !== v.team) return false;
+    if (!crew.aircraftEligible(e, v)) return false;
     if (e.aircraftSlotId !== v.id) return false;
     return e.spawnedAt === G.time || canBoard(v, e, G);
   }
@@ -270,18 +271,15 @@
     // Match setup is the only point where a new aircraft slot may recruit an
     // existing infantry roster member. Every later handoff uses the recorded
     // slot owner, so an active ground soldier cannot be teleported into flight.
-    if (!pilot && !v.aircraftPilotId && G.time === 0) {
-      pilot = (G.entities || []).find(e => e.type === 'soldier' && e.alive && !e.player && !e.vehicle && !e.vehicleAssignment && !e.aircraft && e.team === v.team);
-      if (pilot) { v.aircraftPilotId = pilot.id; pilot.aircraftSlotId = v.id; }
+    if (!pilot && (!v.aircraftPilotId || designated?.vehicle || designated?.vehicleAssignment) && G.time === 0) {
+      pilot = (G.entities || []).find(e => crew.aircraftEligible(e, v) && !e.aircraft);
+      if (pilot && crew.reserveAircraft(pilot, v)) v.aircraftPilotId = pilot.id;
     }
     if (!pilot) return null;
+    if (!crew.boardAircraft(pilot, v)) return null;
     v.occupant = pilot;
     v.pilot = pilot;
-    pilot.vehicle = v;
-    pilot.aircraft = true;
     pilot.roster = true;
-    pilot.availability = 'assigned';
-    pilot.aircraftSlotId = v.id;
     root.AFPhysics?.setEnabled?.(pilot.id, false);
     const pilots = G.aircraftPilots || (G.aircraftPilots = []);
     if (!pilots.includes(pilot)) pilots.push(pilot);
@@ -332,27 +330,20 @@
 
   function reattach(v, G) {
     const fresh = v.aiRespawnPending || !v.alive;
-    // A destroyed aircraft's pilot is respawned by the normal soldier roster.
-    // Release that live, vehicle-less roster slot before selecting a replacement;
-    // otherwise the generic respawn path leaves an aircraft permanently empty.
-    for (const p of G.aircraftPilots || []) {
-      if (p.alive && !p.vehicle && p.aircraft && p.roster && !p.vehicleAssignment) {
-        p.aircraft = false;
-        p.availability = 'reserve';
-      }
-    }
-    if (v.pilot && !v.pilot.vehicle && !v.pilot.vehicleAssignment) {
-      v.pilot.aircraft = false;
-      v.pilot.availability = 'reserve';
-    }
-    if (!v.pilot?.alive || v.pilot.vehicle !== v) {
+    // A pilot deliberately handed to another vehicle keeps its own ground
+    // links and slot record; this airframe may select a replacement at setup.
+    if (v.pilot && ((v.pilot.vehicle && v.pilot.vehicle !== v) || v.pilot.vehicleAssignment)) {
       v.pilot = null;
+      v.occupant = null;
+    }
+    if (!v.pilot) {
       v.occupant = null;
       if (!createPilot(v, G)) return false;
     }
+    if (!v.pilot.alive) return false;
+    if (!v.pilot.vehicle && !pilotEligible(v, v.pilot, G)) return false;
+    if (!crew.boardAircraft(v.pilot, v)) return false;
     v.occupant = v.pilot;
-    v.pilot.vehicle = v;
-    v.pilot.availability = 'assigned';
     v.ai = { patrolPhase: (v.ai?.patrolPhase || 0) + .37, target: null, seenAt: 0, lastSeen: 0, nextMissile: G.time + 1.5, ammo: 4 };
     if (fresh) {
     v.speed = 155; v.throttle = .78; v.pitch = 0; v.roll = 0; v.burn = false;
@@ -367,7 +358,10 @@
   }
 
   function updateOne(v, dt, G) {
-    if (v.type !== 'jet' || v === G.vehicle || !v.aiControlled) return;
+    if (v.type !== 'jet' || !v.aiControlled) return;
+    if (v === G.vehicle) {
+      return;
+    }
     if (!v.alive) {
       v.aiRespawnPending = true;
       if(!v.aiDeathCounted){stats.destroyed++;v.aiDeathCounted=true;}

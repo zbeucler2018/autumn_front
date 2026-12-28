@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 
+const policy = readFileSync(new URL('../dist/crew-reservations.js', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../dist/aircraft-ai.js', import.meta.url), 'utf8');
 
 function harness({ ground = () => 0, raycast = () => null, launch = null } = {}) {
@@ -22,6 +23,7 @@ function harness({ ground = () => 0, raycast = () => null, launch = null } = {})
   c.AFPhysics = { createVehicle() {}, setPosition() {}, sweepSphere() { return null; }, raycast };
   if (launch) c.AFWeapons = { launchMissile: launch };
   vm.createContext(c);
+  vm.runInContext(policy, c);
   vm.runInContext(source, c);
   return c;
 }
