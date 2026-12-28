@@ -10,6 +10,8 @@ import { chromium } from 'playwright';
 
 const url = process.env.AF_URL || 'http://127.0.0.1:8796';
 const media = 'dist/media';
+const natural=process.env.AF_NATURAL==='1';
+const prefix=natural?'autonomous-dogfight-natural':'autonomous-dogfight';
 const work = 'artifacts/overnight/spectator-capture';
 await mkdir(media, { recursive: true });
 await mkdir(work, { recursive: true });
@@ -27,12 +29,12 @@ const errors = [];
 page.on('pageerror', e => errors.push(e.stack || String(e)));
 await page.goto(url, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => window.AFGame?.ready, { timeout: 90000 });
-await page.evaluate(() => { AFGame.gameMode = 'conquest'; setupMatch(32); deploy(); });
+await page.evaluate(natural => { AFGame.gameMode = 'conquest'; setupMatch(natural?64:32); deploy();if(natural)openDeployment(true); },natural);
 await page.waitForTimeout(1200);
 
 // This is the sole arranged fixture: opposing AI aircraft start 360m apart,
 // within the existing sensor/lock envelope. There are no later state writes.
-await page.evaluate(() => {
+if(!natural)await page.evaluate(() => {
   const jets = AFGame.vehicles.filter(v => v.aiControlled && v.id.startsWith('aircraft-') && v.alive);
   const a = jets.find(v => v.team === 0), b = jets.find(v => v.team === 1);
   for (const [v, x, heading] of [[a, -180, Math.PI / 2], [b, 180, -Math.PI / 2]]) {
@@ -43,10 +45,10 @@ await page.evaluate(() => {
 
 // Camera-only spectator override. The overlay makes the override explicit in
 // the footage. Flight and combat continue through the normal animation loop.
-await page.evaluate(() => {
+await page.evaluate(natural => {
   const label = document.createElement('div');
   label.id = 'aircraftSpectatorLabel';
-  label.textContent = 'AUTONOMOUS DOGFIGHT  •  SPECTATOR CAMERA';
+  label.textContent = natural?'NATURAL CONQUEST AIRCRAFT  •  SPECTATOR CAMERA':'AUTONOMOUS DOGFIGHT  •  SPECTATOR CAMERA';
   Object.assign(label.style, {
     position: 'fixed', left: '24px', top: '20px', zIndex: 20, color: '#ffe7a3',
     background: '#111a', border: '1px solid #ffe7a388', padding: '8px 12px',
@@ -54,7 +56,7 @@ await page.evaluate(() => {
   });
   document.body.append(label);
   const note = document.createElement('div');note.id='aircraftSpectatorNote';
-  note.textContent = 'CAMERA ONLY  •  FLIGHT / TARGETS / MISSILES UNMODIFIED';
+  note.textContent = natural?'CAMERA ONLY • NO ARRANGED TARGETS OR AIRCRAFT POSITIONS':'CAMERA ONLY  •  FLIGHT / TARGETS / MISSILES UNMODIFIED';
   Object.assign(note.style, {
     position: 'fixed', left: '24px', top: '54px', zIndex: 20, color: '#d5e2ef',
     background: '#111a', padding: '5px 9px', font: '11px system-ui, sans-serif'
@@ -78,15 +80,16 @@ await page.evaluate(() => {
     window.__aircraftObserverCamera = { id: v.id, eye: eye.slice(), focus: focus.slice() };
   }
   draw = function spectatorDraw() { setObserverCamera(); renderer.draw(s,cam,fx);ctx.clearRect(0,0,glass.width,glass.height); };
-});
+},natural);
 
+if(natural)await page.waitForFunction(()=>AFAircraftAI.stats.launches>0,null,{timeout:60000});
 await page.waitForTimeout(1000);
-await page.screenshot({ path: `${media}/autonomous-dogfight-launch.png` });
+await page.screenshot({ path: `${media}/${prefix}-launch.png` });
 await page.waitForTimeout(1200);
-await page.screenshot({ path: `${media}/autonomous-dogfight-missile.png` });
+await page.screenshot({ path: `${media}/${prefix}-missile.png` });
 await page.waitForTimeout(2200);
-await page.screenshot({ path: `${media}/autonomous-dogfight-chase.png` });
-await page.waitForTimeout(1600);
+await page.screenshot({ path: `${media}/${prefix}-chase.png` });
+await page.waitForTimeout(natural?16000:1600);
 const dogfight = await page.evaluate(() => ({
   time: AFGame.time,
   stats: { ...AFAircraftAI.stats },
@@ -95,7 +98,7 @@ const dogfight = await page.evaluate(() => ({
   observerCamera: window.__aircraftObserverCamera || null,
   camera: cam.o.slice()
 }));
-await page.screenshot({ path: `${media}/autonomous-dogfight-spectator.png` });
+await page.screenshot({ path: `${media}/${prefix}-spectator.png` });
 assert.ok(dogfight.stats.launches > 0, 'spectator course must show autonomous launches');
 assert.ok(dogfight.stats.hits > 0, 'spectator course must show a real missile hit');
 
@@ -107,11 +110,11 @@ const joined = await page.evaluate(() => ({ mode: AFGame.mode, vehicle: AFGame.v
 assert.equal(joined.mode, 'play');
 assert.equal(joined.type, 'jet');
 assert.deepEqual(errors, []);
-await writeFile(`${work}/spectator-evidence.json`, JSON.stringify({ dogfight, joined, errors }, null, 2));
+await writeFile(`${work}/${natural?'natural':'spectator'}-evidence.json`, JSON.stringify({ method:natural?'Natural 64-slot Conquest; camera-only spectator override, no actor setup':'Arranged opposing pair; camera-only spectator override',dogfight, joined, errors }, null, 2));
 
 await context.close();
 const videoPath=await page.video().path();
 assert.ok(videoPath, 'Playwright must produce a WebM capture');
-await cp(videoPath, `${media}/autonomous-dogfight-spectator.webm`);
+await cp(videoPath, `${media}/${prefix}-spectator.webm`);
 await browser.close();
-console.log(JSON.stringify({ dogfight, joined, video: `${media}/autonomous-dogfight-spectator.webm`, errors }));
+console.log(JSON.stringify({ dogfight, joined, video: `${media}/${prefix}-spectator.webm`, errors }));
