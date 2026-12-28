@@ -106,16 +106,26 @@ assert.equal(restored.player, false, 'AI reattach must not steal the player vehi
 
 // Once the same designated pilot is physically beside a grounded airframe,
 // normal boarding-radius handoff is allowed.
-const grounded = await page.evaluate(id => {
-  const ai = AFGame.vehicles.find(v => v.id === id);
+const grounded = await page.evaluate(() => {
+  // Independent fresh-match boarding fixture: no incoming missile from the
+  // preceding live dogfight may destroy the test airframe during setup.
+  setupMatch(32);deploy();
+  const ai = AFGame.vehicles.find(v => v.id.startsWith('aircraft-') && v.alive);
+  AFGame.player.x=ai.x;AFGame.player.y=ai.y;AFGame.player.z=ai.z;
+  AFPhysics.setPosition(AFGame.player.id,[ai.x,ai.y,ai.z]);
+  if(!enterVehicle(ai))throw Error('Grounded handoff fixture takeover failed');
+  exitVehicle();
   const pilot = AFGame.aircraftPilots.find(p => p.id === ai.aircraftPilotId);
-  ai.y = ground(ai.x, ai.z) + 2.2;ai.speed=0;ai.throttle=0;ai.pitch=0;ai.roll=0;
+  // Move this isolated boarding fixture onto the known dry west airfield.
+  // The preceding dogfight may finish above deep water; its seabed is not a runway.
+  ai.x=-560;ai.z=-275;ai.y = ground(ai.x, ai.z) + 2.2;ai.speed=0;ai.throttle=0;ai.pitch=0;ai.roll=0;
+  if(ground(ai.x,ai.z)<1)throw Error('Grounded boarding fixture requires dry land');
   pilot.x = ai.x + 4; pilot.y = ai.y; pilot.z = ai.z;
   AFPhysics.setPosition(ai.id, [ai.x, ai.y, ai.z]);
   AFPhysics.setPosition(pilot.id, [pilot.x, pilot.y, pilot.z]);
   return { id: ai.id, pilot: pilot.id };
-}, takeover.ai);
-await page.waitForFunction(id=>{const v=AFGame.vehicles.find(v=>v.id===id);return v?.occupant?.id===v?.aircraftPilotId;},grounded.id,{timeout:2000});
+});
+try{await page.waitForFunction(id=>{const v=AFGame.vehicles.find(v=>v.id===id);return v?.occupant?.id===v?.aircraftPilotId;},grounded.id,{timeout:2000});}catch(error){console.error(await page.evaluate(id=>{const v=AFGame.vehicles.find(v=>v.id===id),p=AFGame.entities.find(e=>e.id===v.aircraftPilotId);return {vehicle:{alive:v.alive,x:v.x,y:v.y,z:v.z,ground:ground(v.x,v.z),pilot:v.pilot?.id},pilot:{alive:p.alive,x:p.x,y:p.y,z:p.z,vehicle:p.vehicle?.id,assignment:p.vehicleAssignment,slot:p.aircraftSlotId},time:AFGame.time};},grounded.id));throw error;}
 const groundedRestored = await page.evaluate(id => {
   const ai = AFGame.vehicles.find(v => v.id === id);
   return { occupant: ai?.occupant?.id || null, pilot: ai?.pilot?.id || null, designated: ai?.aircraftPilotId || null };
@@ -125,6 +135,6 @@ assert.equal(groundedRestored.designated, grounded.pilot);
 assert.deepEqual(errors, []);
 
 mkdirSync('artifacts/overnight', { recursive: true });
-writeFileSync('artifacts/overnight/autonomous-dogfight-evidence.json', JSON.stringify({ natural, samples, joinedBefore, joined, takeover, restored, errors }, null, 2));
+writeFileSync('artifacts/overnight/autonomous-dogfight-evidence.json', JSON.stringify({ natural, samples, joinedBefore, joined, takeover, restored, grounded, groundedRestored, errors }, null, 2));
 await browser.close();
 console.log(JSON.stringify({ natural, joinedBefore, joined, errors }));

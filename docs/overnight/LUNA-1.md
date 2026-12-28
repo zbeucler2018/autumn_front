@@ -52,8 +52,12 @@ The menu is labeled Suspension Diagnostics. It shows native wheel/chassis state,
 permits explicit recovery, and supports controller focus/back/resume. The prior
 Run Course button only applied timed inputs at the current location and could
 not run while paused; it has been removed. An authored interactive proving map
-is not delivered. Controlled native Rapier fixtures cover bumps/grade/wall contact;
+was not delivered by this workstream. Controlled native Rapier fixtures cover bumps/grade/wall contact;
 these must not be described as an authored in-game proving ground.
+
+The subsequent Luna7 workstream adds a separate interactive five-checkpoint
+course with physical bumps, ramp and obstacles, integrated and driven by root.
+See LUNA-7.md and the consolidated report for that evidence.
 
 ## Root independent expansion
 

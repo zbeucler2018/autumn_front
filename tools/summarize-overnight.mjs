@@ -4,7 +4,7 @@ const read=async name=>JSON.parse(await readFile(`artifacts/overnight/${name}.js
 const matches=[];
 for(const name of ['integrated-ground-64','integrated-air-ground-64','integrated-patrol-64','integrated-final-64']){
  const r=await read(name),last=r.samples.at(-1);
- matches.push({name,commit:r.commit,method:r.method,pass:r.pass,ended:r.ended,slots:r.count,wallSeconds:r.wallSeconds,simulationSeconds:last.time,tickets:last.tickets,activeByTeam:r.active,reinforcements:last.respawns,eliminations:r.result.roster.reduce((n,e)=>n+e.kills,0),soldierDeaths:r.result.roster.reduce((n,e)=>n+e.deaths,0),ownershipChanges:r.result.changes,aircraft:r.result.aircraftAI,groundVehicles:r.result.vehicleAI,restart:r.restart,errors:r.errors});
+ matches.push({name,commit:r.commit,method:r.method,pass:r.pass,ended:r.ended,slots:r.count,wallSeconds:r.wallSeconds,simulationSeconds:last.time,tickets:last.tickets,activeByTeam:r.active,reinforcements:last.respawns,eliminations:r.result.roster.reduce((n,e)=>n+e.kills,0),soldierDeaths:r.result.roster.reduce((n,e)=>n+e.deaths,0),ownershipChanges:r.result.changes,aircraft:r.result.aircraftAI,groundVehicles:r.result.vehicleAI,restart:r.restart,remoteBoardings:r.result.remoteBoardings??null,ammoErrors:r.result.ammoErrors??null,errors:r.errors});
 }
 const performance=[];
 for(const build of ['approved','development']){
