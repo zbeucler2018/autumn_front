@@ -32,6 +32,21 @@ Every Luna worked in an independent Git worktree with a dedicated branch and sep
 
 Individual implementation/research notes are in `LUNA-1.md` through `LUNA-7.md` where delivered. The approved asset licenses remain in `CREDITS.md`; pinned runtime dependencies and source evaluations remain in `docs/webgl/DEPENDENCIES.md` and the workstream notes.
 
+## Issue acceptance status
+
+Issues remain open for review; this draft is not an approved release.
+
+| Issue | Delivered acceptance evidence | Remaining scope |
+| --- | --- | --- |
+| [#2 correctness](https://github.com/zbeucler2018/autumn_front/issues/2) | Seven reproduced source-contract failures corrected; public sandbox spawn/occlusion test; crew shot ownership, deaths and respawn state | Owner review. Vehicle acquisition timing was already corrected in the approved source and was retained/tested |
+| [#3 dynamics](https://github.com/zbeucler2018/autumn_front/issues/3) | Native chassis/suspension, grade/wall/vehicle contacts, differential tank steering and comparison footage | Track animation, extreme-terrain refinement and more driving playtests |
+| [#4 regression](https://github.com/zbeucler2018/autumn_front/issues/4) | Separate suites/aggregate runner, pinned build, license checks, CI, real-time matches, hardware profiling and platform matrix | Physical MCON/iPhone and mobile performance |
+| [#5 infantry](https://github.com/zbeucler2018/autumn_front/issues/5) | Handling/reload/ADS changes, functional optics hits, movement/combat footage and indoor course | Prone, vaulting and full animation/death overhaul |
+| [#6 intelligence](https://github.com/zbeucler2018/autumn_front/issues/6) | Snapshot memory, own-team reports, fair recognition, reserves and shared class equipment | More advanced cover, coordinated transport and route recovery |
+| [#7 Conquest](https://github.com/zbeucler2018/autumn_front/issues/7) | Consistent reinforcement attrition, independent full matches/restart, active vehicles/aircraft | Faction balance and broader tactical coordination |
+| [#8 sound](https://github.com/zbeucler2018/autumn_front/issues/8) | Bounded original positional sound, interior filtering, ground engines, synchronized recording | Further listening/playtest refinement; no commercial recorded-audio claim |
+| [#9 destruction](https://github.com/zbeucler2018/autumn_front/issues/9) | Walls/windows/doors/cover, physical rubble, traversable breach and rebuilt local navigation | Trees/full structural collapse; NPC breach traversal is not yet demonstrated end to end |
+
 ## Evidence and test interpretation
 
 - **Vehicle comparison:** `dist/media/overnight-jeep-comparison.gif`, with separate approved/development WebM clips. Same normal driving sequence on the two builds, initial positioning explicitly arranged. Native fixtures separately measure suspension and collision; the GIF is not a performance measurement.
