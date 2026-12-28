@@ -22,6 +22,7 @@ page.on('console', (message) => { if (message.type() === 'error') errors.push(me
 
 const sample = async (label) => {
   const state = await page.evaluate((name) => {
+    AFVehicleCourse.update();
     const v = AFGame.vehicle;
     return {
       label: name,
@@ -32,6 +33,7 @@ const sample = async (label) => {
       speed: v?.speed,
       checkpoint: AFVehicleCourse.state.checkpoint,
       elapsed: AFVehicleCourse.state.elapsed,
+      finished: AFVehicleCourse.state.finished,
       grounded: v?.grounded,
     };
   }, label);
@@ -55,22 +57,26 @@ let report;
 try {
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => globalThis.AFGame?.ready, { timeout: 90000 });
-  if (!await page.evaluate(() => !!globalThis.AFVehicleCourse)) await page.addScriptTag({ path: resolve('dist/vehicle-course.js') });
+  if (!await page.evaluate(() => !!document.querySelector('#vehicleCourseStart'))) await page.addScriptTag({ path: resolve('dist/vehicle-course.js') });
   await page.selectOption('#gameMode', 'sandbox');
   await page.click('button[data-vehicle="jeep"]');
   await page.waitForFunction(() => AFGame.mode === 'play' && AFGame.vehicle?.type === 'jeep', { timeout: 10000 });
 
-  const opened = await page.evaluate(() => AFVehicleCourse.open());
-  if (!opened) throw new Error('vehicle course did not open in sandbox');
+  await page.locator('#menuButton').evaluate((button) => button.click());
+  await page.waitForFunction(() => AFGame.mode === 'paused');
+  await page.click('button[data-vehicle-course]');
+  await page.waitForFunction(() => AFGame.mode === 'play' && AFVehicleCourse.state.active && AFVehicleCourse.state.started);
   const mounted = await page.evaluate(() => ({
     active: AFVehicleCourse.state.active,
     colliders: AFVehicleCourse.state.physicsIds.length,
     pieces: AFVehicleCourse.pieces.length,
+    hud: !!document.querySelector('#vehicleCourseHud'),
+    panel: !!document.querySelector('#vehicleCoursePanel'),
   }));
-  if (!mounted.active || mounted.colliders !== mounted.pieces) throw new Error('course collision mount incomplete');
+  if (!mounted.active || mounted.colliders !== mounted.pieces || !mounted.hud || mounted.panel) throw new Error('course menu start incomplete');
 
-  const start = await page.evaluate(() => AFVehicleCourse.visibleStart());
-  if (!start) throw new Error('visible start could not reset the jeep');
+  const start = await page.evaluate(() => ({ ok: AFVehicleCourse.state.started, x: AFGame.vehicle?.x, z: AFGame.vehicle?.z, expectedX: AFVehicleCourse.start.x, expectedZ: AFVehicleCourse.start.z }));
+  if (!start.ok || start.x !== start.expectedX || start.z !== start.expectedZ) throw new Error('pause menu start did not reset the jeep');
   await sample('visible-start');
   await page.screenshot({ path: `${outDir}/start.png` });
 
@@ -97,10 +103,15 @@ try {
     return Math.max(max, Math.hypot(point.x - samples[i - 1].x, point.z - samples[i - 1].z));
   }, 0);
 
-  const cleanup = await page.evaluate(() => {
-    AFVehicleCourse.deactivate();
-    return { active: AFVehicleCourse.state.active, colliders: AFVehicleCourse.state.physicsIds.length, panel: !!document.querySelector('#vehicleCoursePanel') };
-  });
+  await page.locator('#menuButton').evaluate((button) => button.click());
+  await page.waitForFunction(() => AFGame.mode === 'paused');
+  await page.click('button[data-vehicle-course-stop]');
+  const cleanup = await page.evaluate(() => ({
+    active: AFVehicleCourse.state.active,
+    colliders: AFVehicleCourse.state.physicsIds.length,
+    hud: document.querySelector('#vehicleCourseHud')?.style.display || '',
+    panel: !!document.querySelector('#vehicleCoursePanel'),
+  }));
   report = {
     url: URL,
     sandboxOnly: true,
@@ -113,7 +124,7 @@ try {
     samples,
     cleanup,
     errors,
-    pass: finish.checkpoint === 5 && pathDistance > 80 && maxSampleStep < 30 && !cleanup.active && cleanup.colliders === 0 && !cleanup.panel && !errors.length,
+    pass: finish.checkpoint === 5 && finish.finished && pathDistance > 80 && maxSampleStep < 30 && !cleanup.active && cleanup.colliders === 0 && cleanup.hud === 'none' && !cleanup.panel && !errors.length,
   };
 } catch (error) {
   report = { url: URL, samples, errors, exception: error.stack || String(error), pass: false };

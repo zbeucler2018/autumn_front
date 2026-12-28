@@ -38,20 +38,17 @@
     checkpoint: 0,
     startedAt: 0,
     elapsed: 0,
+    finished: false,
     lastDistance: 0,
     lastGameTime: 0,
     best: null,
     physicsIds: [],
-    panel: null,
+    hud: null,
     renderInstalled: false,
-    resetInstalled: false,
-    renderPoll: null,
     previousDrawBattle: null
   };
 
   const color = {
-    asphalt: [.11, .15, .18],
-    edge: [.34, .39, .38],
     amber: [.94, .58, .19],
     cyan: [.22, .82, .78],
     green: [.34, .88, .48],
@@ -98,13 +95,13 @@
     return new Float32Array(out);
   }
 
-  function beaconMesh(tint) {
+  function beaconMesh(tint, highlightIndex = -1) {
     const helper = root.AFScene?.helpers?.box;
     if (!helper) return null;
     const out = [];
-    for (const cp of checkpoints) {
+    for (const [index, cp] of checkpoints.entries()) {
       const y = groundAt(cp.x, cp.z);
-      helper(out, cp.x, y + 5.5, cp.z, .55, 1.0, .55, tint);
+      helper(out, cp.x, y + 5.5, cp.z, .55, 1.0, .55, index === highlightIndex ? color.amber : tint);
     }
     return new Float32Array(out);
   }
@@ -114,23 +111,28 @@
   }
 
   function ensureRenderHook() {
-    if (state.renderInstalled || !root.Renderer?.prototype?.drawBattle) return;
-    state.previousDrawBattle = root.Renderer.prototype.drawBattle;
+    const RendererCtor = root.Renderer || (typeof Renderer !== 'undefined' ? Renderer : null);
+    if (state.renderInstalled || !RendererCtor?.prototype?.drawBattle) return;
+    state.previousDrawBattle = RendererCtor.prototype.drawBattle;
     const previous = state.previousDrawBattle;
     const pending = {
       route: null,
       active: null,
-      complete: null
+      complete: null,
+      checkpoint: -1
     };
-    root.Renderer.prototype.drawBattle = function (sceneState, camera, use) {
+    RendererCtor.prototype.drawBattle = function (sceneState, camera, use) {
       previous.call(this, sceneState, camera, use);
       if (!state.active || root.AFGame?.gameMode !== 'sandbox' || !this.battleP) return;
       if (!pending.route) {
         pending.route = staticVisual();
-        pending.active = beaconMesh(color.cyan);
         pending.complete = beaconMesh(color.green);
       }
       if (!pending.route) return;
+      if (pending.checkpoint !== state.checkpoint) {
+        pending.checkpoint = state.checkpoint;
+        pending.active = beaconMesh(color.cyan, state.checkpoint);
+      }
       use(this.battleP);
       this.object(pending.route, [0, 0, 0], ident(), [1, 1, 1]);
       this.object(state.checkpoint >= checkpoints.length ? pending.complete : pending.active, [0, 0, 0], ident(), [1, 1, 1]);
@@ -154,39 +156,39 @@
     }
   }
 
-  function setText() {
-    if (!state.panel) return;
+  function directionTo(v, cp) {
+    if (!v || !cp) return '—';
+    const angle = Math.atan2(cp.x - v.x, -(cp.z - v.z));
+    const headings = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return headings[Math.round((angle + Math.PI) / (Math.PI / 4)) % headings.length];
+  }
+
+  function ensureHud() {
+    if (state.hud || typeof document === 'undefined') return state.hud;
+    const hud = document.createElement('div');
+    hud.id = 'vehicleCourseHud';
+    hud.setAttribute('aria-live', 'polite');
+    hud.style.cssText = 'position:fixed;left:18px;top:18px;z-index:7;pointer-events:none;width:min(340px,calc(100vw - 36px));min-width:0;padding:10px 14px;background:#172534dd;color:#f7dfaa;font:clamp(10px,2.4vw,12px) monospace;line-height:1.45;box-shadow:0 8px 28px #07111dcc;display:none';
+    hud.innerHTML = '<b>GROUND VEHICLE COURSE</b><div data-course-status style="margin-top:5px;color:#78e1d5"></div><div data-course-direction style="margin-top:3px"></div><div data-course-telemetry style="margin-top:3px"></div>';
+    (document.querySelector('#hud') || document.body).append(hud);
+    state.hud = hud;
+    return hud;
+  }
+
+  function setHud() {
+    const hud = ensureHud();
+    if (!hud) return;
     const v = vehicle();
     const current = checkpoints[state.checkpoint];
     const speed = Math.round(Math.abs(v?.speed || 0) * 3.6);
     const progress = state.checkpoint >= checkpoints.length ? 'COURSE COMPLETE' : `${state.checkpoint}/${checkpoints.length} · NEXT ${current.label}`;
-    const status = state.started ? progress : 'READY · press VISIBLE START';
+    const status = state.started ? progress : '';
+    const distanceText = current && v ? `${Math.round(distance(v, current))} M TO ${current.label} · ${directionTo(v, current)}` : '';
     const telemetry = v ? `${speed} KM/H  ${v.grounded ? 'CONTACT' : 'AIRBORNE'}  PITCH ${((v.pitch || 0) * 180 / Math.PI).toFixed(1)}°  ROLL ${((v.roll || 0) * 180 / Math.PI).toFixed(1)}°` : 'ENTER A JEEP OR TANK';
-    state.panel.querySelector('[data-course-status]').textContent = status;
-    state.panel.querySelector('[data-course-telemetry]').textContent = telemetry;
-    state.panel.querySelector('[data-course-time]').textContent = state.started ? `${state.elapsed.toFixed(1)} S` : '—';
-  }
-
-  function closePanel() {
-    state.panel?.remove();
-    state.panel = null;
-  }
-
-  function openPanel() {
-    if (!state.active && !activate()) return false;
-    if (!state.panel) {
-      const panel = document.createElement('section');
-      panel.id = 'vehicleCoursePanel';
-      panel.className = 'panel';
-      panel.style.cssText = 'position:fixed;left:18px;top:18px;transform:none;z-index:110;min-width:310px;width:auto;max-height:90vh;overflow:auto;padding:14px 16px;background:#172534ee;color:#f7dfaa;font:12px monospace;box-shadow:0 8px 28px #07111dcc';
-      panel.innerHTML = '<b>GROUND VEHICLE COURSE</b><div data-course-status style="margin-top:8px;color:#78e1d5"></div><div data-course-telemetry style="margin-top:6px"></div><div style="margin-top:6px">TIME <span data-course-time>—</span> · 5 CHECKPOINTS · NORMAL INPUTS</div><div style="display:flex;gap:7px;margin-top:12px"><button data-course-start>VISIBLE START</button><button data-course-close>CLOSE</button></div>';
-      document.body.append(panel);
-      state.panel = panel;
-      panel.querySelector('[data-course-start]').onclick = () => visibleStart();
-      panel.querySelector('[data-course-close]').onclick = () => closePanel();
-    }
-    setText();
-    return true;
+    hud.querySelector('[data-course-status]').textContent = status;
+    hud.querySelector('[data-course-direction]').textContent = state.finished ? `TIME ${state.elapsed.toFixed(1)} S · 5 CHECKPOINTS · NORMAL INPUTS` : distanceText;
+    hud.querySelector('[data-course-telemetry]').textContent = state.finished ? `${telemetry} · TIME ${state.elapsed.toFixed(1)} S` : telemetry;
+    hud.style.display = state.active ? 'block' : 'none';
   }
 
   function visibleStart() {
@@ -204,9 +206,10 @@
     }
     state.checkpoint = 0;
     state.started = true;
+    state.finished = false;
     state.startedAt = root.AFGame?.time || performance.now() / 1000;
     state.elapsed = 0;
-    setText();
+    setHud();
     root.notice?.('COURSE START', 1.5);
     return true;
   }
@@ -217,20 +220,23 @@
     mountPhysics();
     state.active = true;
     state.started = false;
+    state.finished = false;
     state.checkpoint = 0;
     state.elapsed = 0;
     state.lastGameTime = root.AFGame?.time || 0;
-    return openPanel();
+    setHud();
+    return true;
   }
 
   function deactivate() {
     removePhysics();
     state.active = false;
     state.started = false;
+    state.finished = false;
     state.checkpoint = 0;
     state.elapsed = 0;
     state.lastGameTime = 0;
-    closePanel();
+    if (state.hud) state.hud.style.display = 'none';
   }
 
   function update() {
@@ -240,76 +246,57 @@
     const gameTime = root.AFGame?.time || 0;
     if (!v || gameTime + .5 < state.lastGameTime) { deactivate(); return; }
     state.lastGameTime = gameTime;
-    if (state.started && v) {
+    if (state.started && !state.finished && v) {
       state.elapsed = Math.max(0, (root.AFGame?.time || performance.now() / 1000) - state.startedAt);
       const cp = checkpoints[state.checkpoint];
       if (cp && distance(v, cp) <= cp.radius) {
         state.checkpoint++;
         root.notice?.(state.checkpoint >= checkpoints.length ? 'COURSE COMPLETE' : `${cp.label} CLEAR`, 1.2);
         if (state.checkpoint >= checkpoints.length) {
+          state.finished = true;
           if (!state.best || state.elapsed < state.best) state.best = state.elapsed;
         }
       }
     }
-    setText();
+    setHud();
   }
 
   function installMenuButton() {
     const tools = document.querySelector('#sandboxTools');
-    if (!tools || tools.querySelector('[data-vehicle-course]')) return false;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.vehicleCourse = 'true';
-    button.textContent = 'GROUND VEHICLE COURSE';
-    button.onclick = () => { if (root.AFGame?.mode === 'paused') root.pause?.(); openPanel(); };
-    tools.append(button);
-    return true;
-  }
-
-  function installResetHook() {
-    if (state.resetInstalled) return;
-    const patch = () => {
-      const debug = root.AFDebug;
-      if (!debug?.setupMatch || debug.setupMatch.__vehicleCourse) return false;
-      const original = debug.setupMatch;
-      const wrapped = function (...args) { deactivate(); return original.apply(this, args); };
-      wrapped.__vehicleCourse = true;
-      debug.setupMatch = wrapped;
-      state.resetInstalled = true;
-      return true;
-    };
-    if (!patch()) {
-      const timer = setInterval(() => { if (patch()) clearInterval(timer); }, 250);
-      setTimeout(() => clearInterval(timer), 30000);
+    if (!tools) return false;
+    {
+      const button = tools.querySelector('[data-vehicle-course]') || document.createElement('button');
+      button.type = 'button';
+      button.id = 'vehicleCourseStart';
+      button.dataset.vehicleCourse = 'true';
+      button.textContent = 'GROUND VEHICLE COURSE';
+      button.onclick = () => {
+        if (root.AFGame?.mode !== 'paused') return;
+        if (!activate() || !visibleStart()) { deactivate(); return; }
+        const resume = root.pause || (typeof pause !== 'undefined' ? pause : null);
+        if (typeof resume === 'function') resume();
+      };
+      if (!button.parentNode) tools.append(button);
     }
+    {
+      const stop = tools.querySelector('[data-vehicle-course-stop]') || document.createElement('button');
+      stop.type = 'button';
+      stop.id = 'vehicleCourseStop';
+      stop.dataset.vehicleCourseStop = 'true';
+      stop.textContent = 'STOP VEHICLE COURSE';
+      stop.onclick = () => { if (state.active) deactivate(); };
+      if (!stop.parentNode) tools.append(stop);
+    }
+    return true;
   }
 
   function install() {
     ensureRenderHook();
-    // The root integration may load this module before battle-render.js. Keep
-    // trying briefly so a late renderer still gets the sandbox-only hook.
-    if (!state.renderInstalled && !state.renderPoll) {
-      state.renderPoll = setInterval(() => {
-        ensureRenderHook();
-        if (state.renderInstalled) {
-          clearInterval(state.renderPoll);
-          state.renderPoll = null;
-        }
-      }, 250);
-      setTimeout(() => {
-        if (state.renderPoll) {
-          clearInterval(state.renderPoll);
-          state.renderPoll = null;
-        }
-      }, 30000);
-    }
     installMenuButton();
-    installResetHook();
-    if (!state.updateTimer) state.updateTimer = setInterval(update, 50);
     return api;
   }
 
-  const api = { courseId, start, checkpoints, pieces, state, activate, deactivate, open: openPanel, close: closePanel, visibleStart, update, install, installMenuButton, mountPhysics, removePhysics };
+  const api = { courseId, start, checkpoints, pieces, state, activate, deactivate, open: activate, close: deactivate, visibleStart, update, install, installMenuButton, mountPhysics, removePhysics };
   root.AFVehicleCourse = api;
   install();
 })(globalThis);
