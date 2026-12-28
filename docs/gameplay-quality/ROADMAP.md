@@ -16,3 +16,10 @@ Separate worktrees and branches under preservation/gameplay-quality. Ordinary vi
 ## Release gates
 
 Review diffs and evidence before integration. Run full existing suites plus new production tests, seven golden trajectories, real browser gameplay, controller/touch emulation, WebKit, seeded and natural matches. Record real audio/video and exclusive RTX frame-time distributions. Document failures and unsupported features. Helicopter work remains isolated/deferred until higher priorities meet quality gates. Automated success is not owner approval.
+
+## Review outcomes so far
+
+- Initial optic scale assumption rejected after tracing Renderer.object: its fourth argument is a color multiplier. Preserve original geometry; correct the measured mounting gap instead.
+- Initial vehicle tuning rejected for world-axis steering, airborne tire damping and excessive brake impulses. Require production transform/contact and stopping tests.
+- Initial infantry tests expanded to cover jump state lifecycle and actual Rapier movement. Integration adds switch timing, dry-fire bounds and stance camera smoothing. Landing and recoil remain grounded in the existing presentation pipeline.
+- Testing menu scenarios exercise production systems and explicitly reset the match. They are development fixtures, not a new map or evidence of natural Conquest balance.
