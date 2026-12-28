@@ -49,6 +49,7 @@
     launches: 0,
     hits: 0,
     destroyed: 0,
+    crashes: 0,
     respawned: 0,
     missingMissileHook: 0
   };
@@ -324,6 +325,7 @@
     v.slots = [0, 0, 0, 0]; v.ammo = 4;
     stats.respawned++;
     v.aiRespawnPending = false;
+    v.aiDeathCounted = false;
     root.AFPhysics?.setPosition?.(v.id, [v.x, v.y, v.z]);
     }
     return true;
@@ -333,6 +335,7 @@
     if (v.type !== 'jet' || v === G.vehicle || !v.aiControlled) return;
     if (!v.alive) {
       v.aiRespawnPending = true;
+      if(!v.aiDeathCounted){stats.destroyed++;v.aiDeathCounted=true;}
       if (G.time >= (v.respawnAt || Infinity)) reattach(v, G);
       return;
     }
@@ -354,7 +357,7 @@
     }
     if (!a.target) { a.mode = 'patrol'; a.patrolPhase += dt * .055; stats.patrol++; }
     const moved = move(v, dt, G);
-    if (!moved) { stats.destroyed++; return; }
+    if (!moved) { stats.crashes++; if(!v.aiDeathCounted){stats.destroyed++;v.aiDeathCounted=true;} return; }
     const pilot = v.pilot;
     if (pilot?.alive) {
       pilot.x = v.x; pilot.y = v.y + (v.seat || 0); pilot.z = v.z;
