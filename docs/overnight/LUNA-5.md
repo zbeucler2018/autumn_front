@@ -77,14 +77,19 @@ Static checks:
 `tests/battle-audio.mjs` launches the actual game at `AF_URL`, enables the
 actual runtime `BattleSound`, connects its master to a
 `MediaStreamDestination`, and records the generated Web Audio with
-`MediaRecorder`. The latest run produced 10,922 bytes of
+`MediaRecorder`. The latest run produced 35,072 bytes of
 `audio/webm;codecs=opus`, had no page errors, and left three short voices in
-the bounded graph after capture. The capture fixture exercised close rifle,
-distant LMG, explosion, vehicle disablement and metal impact events. The
-distant route measured 362.2m versus 4.5m for the close route and was marked
-occluded by the real runtime raycast. The JSON evidence is generated under
-`artifacts/overnight/battle-audio.json` during the test and is intentionally
-not a release asset.
+the bounded graph after decay. The sequential capture exercises a production
+close rifle shot, distant LMG report, indoor report after teleporting the live
+listener into an authored building, and production vehicle destruction. It
+also records the browser gameplay view. The committed review media is
+[`overnight-battle-audio.webm`](../../dist/media/overnight-battle-audio.webm)
+and [`overnight-battle-audio-video.webm`](../../dist/media/overnight-battle-audio-video.webm);
+the JSON evidence is generated under `artifacts/overnight/battle-audio.json`.
+The distant route measured 362.2m versus 4.5m for the close route and was
+marked occluded by the real runtime raycast; the indoor route reports the
+building acoustic state. The capture also observes a peak of 36 voices,
+decay to three, and a zero-volume mute setting.
 
 These are browser and controlled event captures. They demonstrate the actual
 runtime graph and routing behavior; they are not a claim of physical-speaker
