@@ -21,7 +21,7 @@ The server binds only loopback and the machine's existing Tailscale address. It 
 
 ## Combined-arms update
 
-An authored Quaternius tank replaces the rejected model, with one shared turret/barrel/muzzle transform, shared tank/jeep four-point ground fitting and a magnified gunner view. Rifle attachments provide real ADS magnification. Four classes bring healing, repair/rockets, ammunition and observation; choices persist between sessions. Four-person squads receive advance/hold orders. NPC awareness combines field of view, visibility, recognition delay, remembered contacts and approximate sounds. Two furnished buildings connect directly to the battlefield.
+An authored Quaternius tank replaces the rejected model, with one shared turret/barrel/muzzle transform, native Rapier dynamic tank/jeep suspension in this development branch and a magnified gunner view. Rifle attachments provide real ADS magnification. Four classes bring healing, repair/rockets, ammunition and observation; choices persist between sessions. Four-person squads receive advance/hold orders. NPC awareness combines field of view, visibility, recognition delay, remembered contacts and approximate sounds. Two furnished buildings connect directly to the battlefield.
 
 Choose **Observe battle** to watch the live match, then deploy when ready. New release evidence and limitations are in the field report and [combined-arms validation](docs/release/COMBINED-ARMS-VALIDATION.md).
 
@@ -31,7 +31,7 @@ The approved Mint soldier now uses a fitted 22-bone skeleton, retargeted UAL loc
 
 ## Match
 
-Default battles contain 32 active combatants (you plus 31 bots), split 16 versus 16. The deployment selector also offers 32 versus 32 (64 active combatants). Both teams start with 360 tickets. Capture by standing within a sector without hostile opposition. Holding more sectors drains enemy tickets; each respawn also consumes one ticket. The battle ends at zero tickets or after twelve minutes. Friendly sectors replenish reserve ammunition. Health regenerates after six seconds without damage. Death opens live tactical deployment while the battle continues. Select HQ, an uncontested friendly sector, or an eligible safe squadmate; unsafe selections fall back to HQ.
+Default battles contain 32 active combatants (you plus 31 bots), split 16 versus 16. The deployment selector also offers 24 slots and 32 versus 32 (64 combatant slots). Conquest assigns four existing NPC roster slots to autonomous fighters; it does not add decorative pilot counts. Both teams start with 360 tickets. Capture by standing within a sector without hostile opposition. Holding more sectors drains enemy tickets; each respawn also consumes one ticket. The battle ends at zero tickets or after twelve minutes. Friendly sectors replenish reserve ammunition. Health regenerates after six seconds without damage. Death opens live tactical deployment while the battle continues. Select HQ, an uncontested friendly sector, or an eligible safe squadmate; unsafe selections fall back to HQ.
 
 Choose Assault, Engineer, Support or Recon, select a compatible optic, then deploy on foot or directly into an available friendly vehicle. The fighter deployment starts airborne. Nearby unoccupied vehicles can be entered; friendly AI crews relinquish their vehicle when you take over. Destroyed vehicles leave wreckage and respawn after a delay. The same existing soldiers crew AI vehicles: crews are not extra decorative combatants.
 

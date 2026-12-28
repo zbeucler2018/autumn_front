@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1-dev.20261228 — Overnight development (unmerged)
+
+- Native Rapier dynamic jeep and tank chassis, spring/damper suspension, differential traction, physical contact and explicit rollover recovery.
+- Pre-fractured walls, windows, doors and cover with bounded physical rubble and local navigation rebuilds.
+- Refined weapon sway, recoil, sprint/ADS and reload presentation; functional optic alignment retained.
+- Fair remembered contacts, squad defense reserves, shared class equipment and deduplicated reinforcement ticket charges.
+- Four autonomous Kestrels use roster pilots, the approved flight equations and shared missile collision/effects.
+- Positional combat reports, indoor filtering, distinct weapon/ground-engine layers and bounded procedural audio.
+- Expanded isolated component/browser/flight/controls/WebKit tests, software-WebGL CI and separate private development launch scripts.
+
+This branch does not replace the approved v0.3.0 tag, main branch, or port8787 service. See the overnight report for evidence and unfinished work.
+
 ## 0.3.0 — Combined Arms
 
 The existing local `autumn-front-webgl-v0.2.0` tag belongs to the prior infantry release and is preserved. This release advances the version rather than moving that historical tag.
