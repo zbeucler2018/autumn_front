@@ -13,6 +13,34 @@ function result(hit,origin,direction,distance){if(!hit)return null;const info=ta
 function quatAxes(q){const x=q.x||0,y=q.y||0,z=q.z||0,w=q.w??1;return {forward:{x:2*(x*z+w*y),y:2*(y*z-w*x),z:1-2*(x*x+y*y)},right:{x:1-2*(y*y+z*z),y:2*(x*y+w*z),z:2*(x*z-w*y)},up:{x:2*(x*y-w*z),y:1-2*(x*x+z*z),z:2*(y*z+w*x)}};}
 function vehiclePose(a){const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q),f=b.forward,r=b.right,u=b.up,grounded=a.vehicle?[0,1,2,3].some(i=>a.vehicle.wheelIsInContact(i)):false;const root={x:p.x-u.x*a.halfExtents.y,y:p.y-u.y*a.halfExtents.y,z:p.z-u.z*a.halfExtents.y};return {x:root.x,y:root.y,z:root.z,heading:Math.atan2(f.x,f.z),pitch:Math.atan2(f.y,Math.hypot(f.x,f.z)),roll:Math.atan2(-r.y,u.y),bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),grounded:grounded||Math.abs(root.y-groundFn(root.x,root.z))<.5,wheels:a.vehicle?[0,1,2,3].map(i=>{const length=a.vehicle.wheelSuspensionLength(i);return {contact:a.vehicle.wheelIsInContact(i),compression:Math.max(0,a.rest-length),length,force:a.vehicle.wheelSuspensionForce(i)};}):[]};}
 function syncVehicle(a){const p=vehiclePose(a);a.lastHeading=p.heading;if(a.entity){a.entity.x=p.x;a.entity.y=p.y;a.entity.z=p.z;a.entity.heading=p.heading;a.entity.pitch=p.pitch;a.entity.roll=p.roll;a.entity.groundSpeed=Math.hypot(p.linvel.x,p.linvel.z);a.entity.speed=p.linvel.x*Math.sin(p.heading)+p.linvel.z*Math.cos(p.heading);a.entity.vx=p.linvel.x;a.entity.vz=p.linvel.z;a.entity.grounded=p.grounded;a.entity.suspension=p.wheels;}return p;}
+function dynamicHazards(a,dt){
+ const e=a.entity;if(!e||!a.body||!a.dynamic)return;
+ a.hazardClock=(a.hazardClock||0)+dt;
+ const p=a.body.translation(),water=typeof groundFn==='function'&&groundFn(p.x,p.z)<-.7;
+ if(!water){a.lastSafe={x:p.x,y:p.y,z:p.z,rotation:a.body.rotation()};e.waterDisabled=false;}
+ else if(a.lastSafe){
+  a.body.setTranslation(a.lastSafe,true);a.body.setRotation(a.lastSafe.rotation,true);
+  a.body.setLinvel({x:0,y:0,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);
+  Object.assign(a.controls,{throttle:0,steer:0,brake:1});e.waterDisabled=true;
+ }
+ // A contact is an impact only when a moving chassis first touches a solid
+ // collider. Terrain and continuous suspension contact are deliberately out.
+ const speed=Math.hypot(a.preStepVelocity?.x||0,a.preStepVelocity?.z||0);
+ const threshold=e.type==='tank'?8:10,seen=new Set();
+ if(speed>threshold&&typeof world.contactPairsWith==='function') world.contactPairsWith(a.collider,other=>{
+  const info=tags.get(other.handle);if(!info||info.kind==='terrain'||info.kind==='character')return;
+  seen.add(other.handle);const key=`${a.id}:${other.handle}`;
+  if(a.impactContacts?.has(key))return;
+  a.impactContacts??=new Set();a.impactContacts.add(key);
+  const damage=typeof root.damageEntity==='function'?root.damageEntity:root.AFDebug?.damageEntity;
+  if(typeof damage==='function'&&e.alive&&(a.hazardClock-(a.lastImpactAt??-Infinity))>=.35){
+   const amount=Math.min(e.maxHealth*.35,(speed-threshold)*(e.type==='tank'?12:7));
+   if(amount>0){damage(e,amount,e);a.lastImpactAt=a.hazardClock;}
+  }
+ });
+ if(a.impactContacts)for(const key of a.impactContacts)if(![...seen].some(h=>key.endsWith(`:${h}`)))a.impactContacts.delete(key);
+ if(water)syncVehicle(a);
+}
 const api={
  async init(options={}){
   if(world)world.free(); actors.clear();tags.clear();vehicleControllers.clear();
@@ -112,7 +140,7 @@ const api={
  setEnabled(id,on){actors.get(id)?.collider.setEnabled(on);},
  position(id){return actors.get(id)?.collider.translation();},
  remove(id){const a=actors.get(id);if(a){tags.delete(a.collider.handle);if(a.vehicle){vehicleControllers.delete(id);world.removeVehicleController(a.vehicle);}if(a.body)world.removeRigidBody(a.body);else world.removeCollider(a.collider,true);actors.delete(id);}},
- step(dt=1/60){world.timestep=Math.min(.05,Math.max(.001,dt));for(const a of actors.values())if(a.dynamic&&a.vehicle){if(a.entity&&a.lastHeading!=null){let d=(a.entity.heading??a.lastHeading)-a.lastHeading;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.05)api.setHeading(a.id,a.entity.heading);}if(a.entity&&(!a.entity.alive||a.entity.occupant==null)){Object.assign(a.controls,{throttle:0,steer:0,brake:1});}api.applyVehicleControls(a);a.vehicle.updateVehicle(world.timestep,R.QueryFilterFlags?.EXCLUDE_SENSORS??undefined,undefined,c=>c.handle!==a.collider.handle);}world.step();for(const a of actors.values())if(a.dynamic&&a.vehicle){if(a.entity?.type==='tank'&&Math.abs(a.controls.throttle||0)<.8&&[0,1,2,3].filter(i=>a.vehicle.wheelIsInContact(i)).length>=2){const inertia=a.mass*(a.halfExtents.x*a.halfExtents.x+a.halfExtents.z*a.halfExtents.z)/3,target=(a.controls.steer||0)*1.8,current=a.body.angvel().y;a.body.applyTorqueImpulse({x:0,y:(target-current)*inertia*1,z:0},true);}syncVehicle(a);}},
+  step(dt=1/60){world.timestep=Math.min(.05,Math.max(.001,dt));for(const a of actors.values())if(a.dynamic&&a.vehicle){a.preStepVelocity=a.body.linvel();if(a.entity&&a.lastHeading!=null){let d=(a.entity.heading??a.lastHeading)-a.lastHeading;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.05)api.setHeading(a.id,a.entity.heading);}if(a.entity&&(!a.entity.alive||a.entity.occupant==null)){Object.assign(a.controls,{throttle:0,steer:0,brake:1});}api.applyVehicleControls(a);a.vehicle.updateVehicle(world.timestep,R.QueryFilterFlags?.EXCLUDE_SENSORS??undefined,undefined,c=>c.handle!==a.collider.handle);}world.step();for(const a of actors.values())if(a.dynamic&&a.vehicle){if(a.entity?.type==='tank'&&Math.abs(a.controls.throttle||0)<.8&&[0,1,2,3].filter(i=>a.vehicle.wheelIsInContact(i)).length>=2){const inertia=a.mass*(a.halfExtents.x*a.halfExtents.x+a.halfExtents.z*a.halfExtents.z)/3,target=(a.controls.steer||0)*1.8,current=a.body.angvel().y;a.body.applyTorqueImpulse({x:0,y:(target-current)*inertia*1,z:0},true);}syncVehicle(a);dynamicHazards(a,dt);}},
  raycast(origin,direction,max=1000,exclude){
   const p=vec(origin),d=vec(direction),len=Math.hypot(d.x,d.y,d.z);if(len<1e-9)return null;d.x/=len;d.y/=len;d.z/=len;
   const hit=world.castRayAndGetNormal(new R.Ray(p,d),max,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c));return result(hit,p,d,hit?.timeOfImpact);
@@ -136,6 +164,6 @@ const api={
  body(id){return actors.get(id)?.body||null;},
  sleep(id){actors.get(id)?.body?.sleep();},
  dynamicSnapshot(id){const a=actors.get(id);if(!a?.body)return null;if(a.dynamicBody){const p=a.body.translation(),q=a.body.rotation();return {id:a.id,x:p.x,y:p.y,z:p.z,bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),sleeping:a.body.isSleeping?.()??false,kind:a.kind};}return vehiclePose(a);},
- recoverVehicle(id){const a=actors.get(id);if(!a?.body)return null;const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q);if(b.up.y>.35)return vehiclePose(a);const yaw=Math.atan2(b.forward.x,b.forward.z),h=groundFn(p.x,p.z)+a.halfExtents.y+.18;a.body.setTranslation({x:p.x,y:h,z:p.z},true);a.body.setRotation({x:0,y:Math.sin(yaw/2),z:0,w:Math.cos(yaw/2)},true);a.body.setLinvel({x:0,y:1.5,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);a.body.wakeUp();return vehiclePose(a);}
+ recoverVehicle(id){const a=actors.get(id);if(!a?.body)return null;const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q);if(b.up.y>.35)return vehiclePose(a);const yaw=Math.atan2(b.forward.x,b.forward.z),h=groundFn(p.x,p.z)+a.halfExtents.y+.18;a.body.setTranslation({x:p.x,y:h,z:p.z},true);a.body.setRotation({x:0,y:Math.sin(yaw/2),z:0,w:Math.cos(yaw/2)},true);a.body.setLinvel({x:0,y:1.5,z:0},true);a.body.setAngvel({x:0,y:0,z:0},true);a.body.wakeUp();a.lastSafe={x:p.x,y:h,z:p.z,rotation:a.body.rotation()};if(a.entity)a.entity.waterDisabled=false;return vehiclePose(a);}
 };root.AFPhysics=api;
 })(globalThis);
