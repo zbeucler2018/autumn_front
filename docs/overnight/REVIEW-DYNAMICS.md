@@ -1,18 +1,7 @@
-# PR14 dynamic ground vehicle review
+# PR14 dynamic ground hazards
 
-The dynamic Rapier path now applies the ground vehicle policy after every
-physics step. Jeeps and tanks that immerse their lower hull below the lake
-surface lose propulsion and take bounded flooding damage until they reach dry
-terrain or wreck; airborne bodies over a lake are not treated as immersed.
-Vehicle contact uses relative closing speed along the geometric contact normal,
-has separate jeep/tank thresholds, and is debounced per actual contact so
-suspension contact with terrain and tangential/co-moving contact never damages
-a vehicle. The rule uses the vehicle entity rather than player state, so AI and
-player chassis share it. `recoverVehicle` is an explicit dry-terrain action.
+Both player and AI jeep/tank chassis share the post-Rapier hazard path. A submerged intake (root +0.65m jeep / +0.9m tank) disables propulsion and applies 6% maximum-health flooding damage per second after a 0.5-second grace period. The actual hull must be below the water surface over submerged terrain. Bridges and airborne vehicles do not flood merely because lake terrain lies below them. Leaving immersion clears the disable; underwater recovery cannot teleport to shore. Dry rollover recovery remains available.
 
-Validation is CPU-only and uses real Rapier 0.21: `node
-tests/dynamic-hazards.mjs` runs each scenario in a fresh world and covers both
-jeep/tank lake entry on a sloped shore, low/high wall impacts (including AI
-vehicles), flat suspension contact, and rollover recovery; `node
-tests/dynamics-contract.mjs` preserves the existing slope, wall stop, and
-vehicle collision contract.
+Impact damage uses Rapier solver-contact manifold normals and both bodies' pre-solver velocities. Closing speeds above 10m/s jeep or 8m/s tank cause capped damage. Continuous contacts are tracked and a 0.35-second cooldown prevents impact spam. Terrain suspension, tangential scraping and co-moving chassis are harmless. Production damage creates the existing persistent wreck and crew death; production vehicle respawn restores health after 35 seconds and resets hazard state. No flight equations or renderer changes.
+
+The initial agent fixtures were rejected: their ground callback differed from the physical heightfield, and objects overlapped across scenarios. Root replaced them with fresh real Rapier worlds, matching sampled shores/lakebeds and actual production damage/respawn functions. `tests/dynamic-hazards.mjs` drives both types into the lake without position overrides, verifies physical terrain agreement, flooding, propulsion disable, occupant death, wreck collision, respawn timing and reset. Low/high wall impacts for both types verify actual wall contact, thresholds and sustained-contact debounce. Additional checks cover suspension, dry rollover recovery, tangential scraping, co-moving vehicles and a physical bridge above a lakebed. These are controlled physics regressions, not natural-match or performance claims.

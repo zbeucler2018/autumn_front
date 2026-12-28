@@ -16,33 +16,37 @@ function syncVehicle(a){const p=vehiclePose(a);a.lastHeading=p.heading;if(a.enti
 function dynamicHazards(a,dt){
  const e=a.entity;if(!e||!a.body||!a.dynamic)return;
  a.hazardClock=(a.hazardClock||0)+dt;
- const p=a.body.translation(),terrain=groundFn(p.x,p.z),rootY=p.y-a.halfExtents.y;
- // Terrain depth alone is not immersion: a chassis can cross a lake over a
- // bridge or fly above it. Require the body to cross the water surface too.
- const immersed=terrain<-.7&&rootY<waterLevel+.25;
- if(!immersed&&terrain>=-.7){e.waterDisabled=false;a.flooding=0;}
+ const p=a.body.translation(),terrain=groundFn(p.x,p.z),rootY=vehiclePose(a).y;
+ // Water is at sea level. The intake must actually be submerged; the lakebed
+ // beneath a bridge or an airborne chassis alone is not a reason to disable it.
+ const immersed=terrain<waterLevel-.7&&rootY+(e.type==='tank'?.9:.65)<waterLevel;
+ e.waterDisabled=immersed;
  if(immersed){
-  Object.assign(a.controls,{throttle:0,steer:0,brake:1});e.waterDisabled=true;
+  Object.assign(a.controls,{throttle:0,steer:0,brake:1});
   a.flooding=(a.flooding||0)+dt;
-  const damage=typeof root.damageEntity==='function'?root.damageEntity:root.AFDebug?.damageEntity;
-  if(typeof damage==='function'&&e.alive){const rate=e.maxHealth*.06*dt; if(rate>0)damage(e,rate,e);}
- }
- // A contact is an impact only when the relative velocity closes along the
- // contact normal. Terrain and continuous suspension contact are excluded;
- // every solid contact is still tracked so sustained contact is debounced.
+  if(e.alive&&a.flooding>.5&&Number.isFinite(e.maxHealth))root.damageEntity?.(e,e.maxHealth*.06*dt,null);
+ }else a.flooding=0;
+ // Rapier's actual contact manifolds, not collider centres, define the impact
+ // direction. Both chassis velocities are sampled BEFORE the solver responds.
  const threshold=e.type==='tank'?8:10,seen=new Set();
- if(typeof world.contactPairsWith==='function')world.contactPairsWith(a.collider,other=>{
+ world.contactPairsWith(a.collider,other=>{
   const info=tags.get(other.handle);if(!info||info.kind==='terrain'||info.kind==='character')return;
-  const key=`${a.id}:${other.handle}`;seen.add(other.handle);a.impactContacts??=new Set();
-  if(a.impactContacts.has(key))return;a.impactContacts.add(key);
-  const op=other.translation(),ap=a.body.translation(),dx=op.x-ap.x,dy=op.y-ap.y,dz=op.z-ap.z,len=Math.hypot(dx,dy,dz)||1;
-  const normal={x:dx/len,y:dy/len,z:dz/len};
-  const b=actors.get(info.id),av=a.preStepVelocity||a.body.linvel(),bv=b?.body?.linvel?.()||{x:0,y:0,z:0};
-  const rel={x:av.x-bv.x,y:av.y-bv.y,z:av.z-bv.z},closing=Math.abs(rel.x*normal.x+rel.y*normal.y+rel.z*normal.z);
-  const damage=typeof root.damageEntity==='function'?root.damageEntity:root.AFDebug?.damageEntity;
-  if(typeof damage==='function'&&e.alive&&closing>threshold&&(a.hazardClock-(a.lastImpactAt??-Infinity))>=.35){const amount=Math.min(e.maxHealth*.35,(closing-threshold)*(e.type==='tank'?12:7));if(amount>0){damage(e,amount,e);a.lastImpactAt=a.hazardClock;}}
+  let touching=false,closing=0;
+  const otherActor=actors.get(info.id),av=a.preStepVelocity||a.body.linvel(),bv=otherActor?.preStepVelocity||otherActor?.body?.linvel()||{x:0,y:0,z:0};
+  world.contactPair(a.collider,other,(manifold,flipped)=>{
+   if(!manifold.numSolverContacts())return;
+   touching=true;const n=manifold.normal(),sign=flipped?-1:1;
+   closing=Math.max(closing,sign*((av.x-bv.x)*n.x+(av.y-bv.y)*n.y+(av.z-bv.z)*n.z));
+  });
+  if(!touching)return;
+  seen.add(other.handle);
+  if(a.impactContacts?.has(other.handle))return;
+  if(e.alive&&closing>threshold&&a.hazardClock-(a.lastImpactAt??-Infinity)>=.35&&Number.isFinite(e.maxHealth)){
+   const amount=Math.min(e.maxHealth*.35,(closing-threshold)*(e.type==='tank'?12:7));
+   root.damageEntity?.(e,amount,null);a.lastImpactAt=a.hazardClock;
+  }
  });
- if(a.impactContacts)for(const key of a.impactContacts)if(![...seen].some(h=>key.endsWith(`:${h}`)))a.impactContacts.delete(key);
+ a.impactContacts=seen;
 }
 const api={
  async init(options={}){
@@ -143,7 +147,7 @@ const api={
  setEnabled(id,on){actors.get(id)?.collider.setEnabled(on);},
  position(id){return actors.get(id)?.collider.translation();},
  remove(id){const a=actors.get(id);if(a){tags.delete(a.collider.handle);if(a.vehicle){vehicleControllers.delete(id);world.removeVehicleController(a.vehicle);}if(a.body)world.removeRigidBody(a.body);else world.removeCollider(a.collider,true);actors.delete(id);}},
-  step(dt=1/60){world.timestep=Math.min(.05,Math.max(.001,dt));for(const a of actors.values())if(a.dynamic&&a.vehicle){a.preStepVelocity=a.body.linvel();if(a.entity&&a.lastHeading!=null){let d=(a.entity.heading??a.lastHeading)-a.lastHeading;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.05)api.setHeading(a.id,a.entity.heading);}if(a.entity&&(!a.entity.alive||a.entity.occupant==null)){Object.assign(a.controls,{throttle:0,steer:0,brake:1});}api.applyVehicleControls(a);a.vehicle.updateVehicle(world.timestep,R.QueryFilterFlags?.EXCLUDE_SENSORS??undefined,undefined,c=>c.handle!==a.collider.handle);}world.step();for(const a of actors.values())if(a.dynamic&&a.vehicle){if(a.entity?.type==='tank'&&Math.abs(a.controls.throttle||0)<.8&&[0,1,2,3].filter(i=>a.vehicle.wheelIsInContact(i)).length>=2){const inertia=a.mass*(a.halfExtents.x*a.halfExtents.x+a.halfExtents.z*a.halfExtents.z)/3,target=(a.controls.steer||0)*1.8,current=a.body.angvel().y;a.body.applyTorqueImpulse({x:0,y:(target-current)*inertia*1,z:0},true);}syncVehicle(a);dynamicHazards(a,dt);}},
+  step(dt=1/60){world.timestep=Math.min(.05,Math.max(.001,dt));for(const a of actors.values())if(a.dynamic&&a.vehicle){a.preStepVelocity=a.body.linvel();if(a.entity&&a.lastHeading!=null){let d=(a.entity.heading??a.lastHeading)-a.lastHeading;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.05)api.setHeading(a.id,a.entity.heading);}if(a.entity&&(!a.entity.alive||a.entity.occupant==null)){Object.assign(a.controls,{throttle:0,steer:0,brake:1});}api.applyVehicleControls(a);a.vehicle.updateVehicle(world.timestep,R.QueryFilterFlags?.EXCLUDE_SENSORS??undefined,undefined,c=>c.handle!==a.collider.handle);}world.step();for(const a of actors.values())if(a.dynamic&&a.vehicle){if(a.entity?.type==='tank'&&Math.abs(a.controls.throttle||0)<.8&&[0,1,2,3].filter(i=>a.vehicle.wheelIsInContact(i)).length>=2){const inertia=a.mass*(a.halfExtents.x*a.halfExtents.x+a.halfExtents.z*a.halfExtents.z)/3,target=(a.controls.steer||0)*1.8,current=a.body.angvel().y;a.body.applyTorqueImpulse({x:0,y:(target-current)*inertia*1,z:0},true);}syncVehicle(a);dynamicHazards(a,world.timestep);}},
  raycast(origin,direction,max=1000,exclude){
   const p=vec(origin),d=vec(direction),len=Math.hypot(d.x,d.y,d.z);if(len<1e-9)return null;d.x/=len;d.y/=len;d.z/=len;
   const hit=world.castRayAndGetNormal(new R.Ray(p,d),max,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c));return result(hit,p,d,hit?.timeOfImpact);
@@ -164,6 +168,7 @@ const api={
  createDynamicBody(id,position,shape,entity,options={}){api.remove(id);const p=vec(position),e=vec(shape),d=R.RigidBodyDesc.dynamic().setTranslation(p.x,p.y,p.z).setAdditionalMass(options.mass??10).setCcdEnabled(!!options.ccd);if(options.rotation)d.setRotation(options.rotation);if(options.linearDamping!=null)d.setLinearDamping(options.linearDamping);if(options.angularDamping!=null)d.setAngularDamping(options.angularDamping);const body=world.createRigidBody(d);if(options.linvel)body.setLinvel(vec(options.linvel),true);if(options.angvel)body.setAngvel(vec(options.angvel),true);const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setFriction(options.friction??.6).setRestitution(options.restitution??.05),body);const a={id,body,collider,entity,halfExtents:e,kind:options.kind||'debris',dynamicBody:true,center:true};actors.set(id,a);tag(collider,id,entity,a.kind);return a;},
  createDynamicDebris(id,position,shape,entity,options={}){return api.createDynamicBody(id,position,shape,entity,{...options,kind:options.kind||'debris'});},
  removeDynamicBody(id){api.remove(id);},
+ resetVehicleHazards(id){const a=actors.get(id);if(!a?.dynamic)return;a.flooding=0;a.impactContacts=new Set();a.lastImpactAt=-Infinity;a.preStepVelocity={x:0,y:0,z:0};Object.assign(a.controls,{throttle:0,steer:0,brake:1});if(a.entity)a.entity.waterDisabled=false;},
  body(id){return actors.get(id)?.body||null;},
  sleep(id){actors.get(id)?.body?.sleep();},
  dynamicSnapshot(id){const a=actors.get(id);if(!a?.body)return null;if(a.dynamicBody){const p=a.body.translation(),q=a.body.rotation();return {id:a.id,x:p.x,y:p.y,z:p.z,bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),sleeping:a.body.isSleeping?.()??false,kind:a.kind};}return vehiclePose(a);},
