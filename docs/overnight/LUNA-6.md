@@ -44,7 +44,9 @@ AFWeapons.launchMissile({
 
 The shared implementation in `fx.js` owns projectile movement, terrain/entity
 collision, FX/audio and the normal `damageEntity(target, damage,
-request.source)` call.
+request.source)` call. The request includes a valid missile mount slot so the
+existing fighter renderer can draw both player and AI rounds. Existing player
+practice targets keep their proximity impact behavior.
 `request.source` is already a combat snapshot, so a pilot keeps credit when a
 missile is in flight or the aircraft later respawns. If the hook is absent the
 controller records `missingMissileHook` and does not claim a launch or hit.
@@ -54,19 +56,25 @@ controller records `missingMissileHook` and does not claim a launch or hit.
 ```sh
 node --check dist/aircraft-ai.js
 node tests/aircraft-ai.mjs
+node tests/flight-regression.mjs
 ```
 
 The headless checks cover roster and pilot availability, a ridge climb,
 blocked-line-of-sight acquisition, the actual damage callback contract and
-respawn. They are deterministic controller checks rather than a substitute for
-headed gameplay footage. A full browser dogfight needs the root projectile
-hook and the two root call sites above.
+respawn. A headed Playwright run on `http://127.0.0.1:8796` captured the
+runtime course in `artifacts/overnight/`: four roster pilots were assigned,
+three missiles launched, two real missile hits reduced aircraft health to
+zero, both destroyed aircraft respawned with their roster pilots, and the
+player joined the existing jet while all four AI pilots remained assigned.
+The evidence JSON records `hits: 2`, `respawned: 2`, `missingMissileHook: 0`,
+and no browser errors; the WebM and PNG are ignored runtime artifacts.
 
 ## Limits and review notes
 
-This branch intentionally does not edit `vehicles.js`, `game.js`, `fx.js`, the
-map, or the approved fighter model/equations. The Kestrel roster uses the
-existing vehicle shape and render path. Missile visuals, sound and damage
-remain shared integration work. The controller also does not infer targets from
+The only shared edits are the optional `flyVehicle` controls parameter, the
+minimal `game.js` call sites, and the `fx.js` missile entry point already
+described above; the approved player flight equations remain unchanged. The
+Kestrel roster uses the existing vehicle shape and render path. The controller
+also does not infer targets from
 the global player position; aircraft must pass the range, FOV and physics LOS
 checks. No music or new external assets are included.
