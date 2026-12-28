@@ -52,6 +52,7 @@ function dynamicHazards(a,dt){
  a.impactContacts=seen;
 }
 const api={
+ groundVehicleRotation:vehicleRotation,
  async init(options={}){
   if(world)world.free(); actors.clear();tags.clear();vehicleControllers.clear();
   R=options.RAPIER||(await import(options.moduleURL||'/vendor/rapier.mjs')).default;await R.init();waterLevel=options.waterLevel??0;
@@ -99,8 +100,10 @@ const api={
   for(const [x,z] of [[-wx,wz],[wx,wz],[-wx,-wz],[wx,-wz]])vc.addWheel({x,y:wy,z},{x:0,y:-1,z:0},{x:-1,y:0,z:0},rest,radius);
   for(let i=0;i<vc.numWheels();i++){
    vc.setWheelSuspensionStiffness(i,entity?.type==='tank'?285:215);
-   vc.setWheelSuspensionCompression(i,entity?.type==='tank'?30:24);
-   vc.setWheelSuspensionRelaxation(i,entity?.type==='tank'?36:30);
+   // Rapier multiplies each wheel's damper by the full chassis mass.
+   // These coefficients avoid alternating zero-force/contact frames at 60 Hz.
+   vc.setWheelSuspensionCompression(i,entity?.type==='tank'?10:9);
+   vc.setWheelSuspensionRelaxation(i,entity?.type==='tank'?14:12);
    vc.setWheelMaxSuspensionForce?.(i,mass*9.81*.78);
    vc.setWheelFrictionSlip(i,entity?.type==='tank'?2.45:2.05);
    vc.setWheelSideFrictionStiffness(i,entity?.type==='tank'?1.7:1.9);
@@ -112,18 +115,23 @@ const api={
   // Rapier accepts a maximum braking impulse, not a force. Convert the
   // requested deceleration to mass * acceleration * dt per wheel. Production
   // uses the existing 60 Hz simulation; other rates are diagnostic only.
-  const desiredBrakeDecel=a.entity?.type==='tank'?7.5:8.5;
+  const basis=quatAxes(a.body.rotation()),velocity=a.body.linvel(),forwardSpeed=velocity.x*basis.forward.x+velocity.y*basis.forward.y+velocity.z*basis.forward.z;
+  const maxSpeed=a.entity?.maxSpeed||(a.entity?.type==='tank'?17:32);
+  // Fade motor torque near the authored top speed; keep momentum, downhill
+  // overspeed and full opposing torque when the driver asks to reverse.
+  const driveScale=throttle*forwardSpeed>0?clamp((maxSpeed-Math.abs(forwardSpeed))/(maxSpeed*.25),0,1):1;
+  const desiredBrakeDecel=a.entity?.type==='tank'?4.5:5.5;
   const brake=c.brake?a.mass*desiredBrakeDecel*(world?.timestep||1/60)/4:0;
   if(a.entity?.type==='tank'){
    // Tracked vehicles turn by differential traction. Keeping all four rays
    // driven makes a pivot turn possible without inventing a heading teleport.
-   const trackForce=a.mass*2.25;
+   const trackForce=a.mass*1.1;
    // Differential traction: a gentle arc at speed, but enough counter-force
    // at zero throttle to pivot without rotating the body by hand.
-   const differential=steer*(Math.abs(throttle)*.72+.92),left=trackForce*(throttle-differential),right=trackForce*(throttle+differential);
+   const differential=steer*(Math.abs(throttle)*.72+.92),left=trackForce*(throttle*driveScale-differential),right=trackForce*(throttle*driveScale+differential);
    for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,i%2?right:left);vc.setWheelBrake(i,brake);vc.setWheelSteering(i,0);}
   }else {
-   const engine=throttle*a.mass*3.0;
+   const engine=throttle*a.mass*3.0*driveScale;
    const chassis=quatAxes(a.body.rotation()),forwardSpeed=Math.abs(a.body.linvel().x*chassis.forward.x+a.body.linvel().y*chassis.forward.y+a.body.linvel().z*chassis.forward.z);
    a.steeringAngle=steer*.58*(1-Math.min(1,forwardSpeed/34)*.38);
    for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,engine*(i<2?.46:.54));vc.setWheelBrake(i,brake);vc.setWheelSteering(i,i<2?a.steeringAngle:0);}
