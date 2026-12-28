@@ -1,0 +1,23 @@
+{
+  "scene": "interior",
+  "state": {
+    "alive": true,
+    "health": 100,
+    "kills": 1,
+    "position": [
+      -337.02585039077235,
+      18.47966076114244,
+      168.04061513286388
+    ],
+    "buildings": [],
+    "destroyedParts": 1
+  },
+  "recording": {
+    "frames": 654,
+    "peak": 0.3531365394592285,
+    "rms": 0.018140971653171228,
+    "audioTracks": 1,
+    "method": "Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs"
+  },
+  "errors": []
+}

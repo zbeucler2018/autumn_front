@@ -1,0 +1,11 @@
+{
+  "scene": "red",
+  "recording": {
+    "frames": 470,
+    "peak": 0.4970824122428894,
+    "rms": 0.019899379492283473,
+    "audioTracks": 1,
+    "method": "Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs"
+  },
+  "errors": []
+}

@@ -23,8 +23,7 @@ seat anchors, road material and optic attachment owner untouched.
 `tests/infantry-movement-live.mjs` passed against a local WebGL server using
 production 60 Hz `updatePlayer`, Rapier collision and the normal rendered
 viewmodel path. It verified analog movement, wall blocking, jump/landing,
-ADS settle, death/respawn and vehicle entry/exit. The captured run produced
-the three local gameplay recordings in `dist/media/overnight-infantry-*.webm`.
+ADS settle, death/respawn and vehicle entry/exit. Those historical overnight recordings predate this candidate and are not new evidence. Current captures with actual game audio are in `dist/evidence/gameplay-quality/recordings/`.
 
 The new `infantry-quality` unit test verifies the weapon handling contract.
 No physical controller, iPhone Safari or GPU benchmark was claimed from this
@@ -34,12 +33,10 @@ worktree.
 edge-jump coyote acceptance and expiry, buffered landing jumps, double-jump
 rejection, forward-versus-backward sprint behavior, and stale jump-state reset
 on vehicle transitions and respawn. It also captures live gameplay evidence at
-`dist/evidence/gameplay-quality/infantry/sprint-live.png` and
-`dist/evidence/gameplay-quality/infantry/landing-live.png`.
+`artifacts/gameplay-quality/infantry/sprint-live.png` and
+`artifacts/gameplay-quality/infantry/landing-live.png`. The second screenshot samples the jump arc; landing contact is verified by the runtime assertions, not that still.
 
 ## Remaining scope
 
 The authored optic socket fix, ground vehicle dynamics, AI, destruction and
-audio work are owned by separate candidate worktrees. Landing impulse is
-currently a published state for the viewmodel/animation layer; it does not
-alter aircraft camera behavior.
+audio work are owned by separate candidate worktrees. Integration consumes landing impulse in the existing ground camera and viewmodel layer. Aircraft camera behavior is unchanged.

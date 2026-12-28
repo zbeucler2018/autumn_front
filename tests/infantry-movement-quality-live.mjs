@@ -42,13 +42,18 @@ try {
     out.expired = { jumped: p.jumpedAt != null, coyote: p._afMove?.coyote }
     q.reset(); AFInput.pressed.add('Space'); q.tick(1); const firstJump = p.jumpedAt; AFInput.pressed.add('Space'); q.tick(1)
     out.doubleJump = { firstJump, jumpedAt: p.jumpedAt, vy: p.vy }
-    q.reset(); AFInput.pressed.add('Space'); q.tick(1); const bufferedFirst = p.jumpedAt; let buffered = false
-    for (let i = 0; i < 60; i++) {
-      if (p.vy < -3 && p.y - start < .8) AFInput.pressed.add('Space')
+    q.reset(); AFInput.pressed.add('Space'); q.tick(1); const bufferedFirst = p.jumpedAt
+    let buffered = false, press = null
+    for (let i = 0; i < 90; i++) {
+      const clearance = p.y - ground(p.x, p.z) - .935
+      if (!press && !p.grounded && p.vy < -1 && clearance > 0 && clearance < .3) {
+        press = { time: AFGame.time, clearance, grounded: p.grounded }
+        AFInput.pressed.add('Space')
+      }
       q.tick(1)
       if (p.jumpedAt != null && p.jumpedAt > bufferedFirst) { buffered = true; break }
     }
-    out.bufferedLanding = { buffered, firstJump: bufferedFirst, jumpedAt: p.jumpedAt }
+    out.bufferedLanding = { buffered, press, firstJump: bufferedFirst, jumpedAt: p.jumpedAt }
     p._afMove = { coyote: .1, jumpBuffer: .14, landingImpulse: .9, vehicle: true, alive: true }; p.vehicle = false; p.grounded = true; q.tick(1)
     out.vehicleTransitionReset = { coyote: p._afMove.coyote, jumpBuffer: p._afMove.jumpBuffer, landingImpulse: p._afMove.landingImpulse }
     p._afMove.jumpBuffer = .14; p.alive = false; spawnSoldier(p); out.respawnReset = { jumpBuffer: p._afMove?.jumpBuffer ?? 0, alive: p.alive }
@@ -59,7 +64,8 @@ try {
   assert(result.coyote.jumped && result.coyote.rise > 0, 'edge jump must be accepted during coyote time')
   assert(!result.expired.jumped, 'jump after coyote expiry must be rejected')
   assert.equal(result.doubleJump.firstJump, result.doubleJump.jumpedAt, 'airborne jump must not reset jump origin')
-  assert(result.bufferedLanding.buffered, 'jump buffered before landing must trigger on contact')
+  assert(result.bufferedLanding.buffered && result.bufferedLanding.press?.grounded === false, 'one airborne press before landing must trigger on contact')
+  assert(result.bufferedLanding.jumpedAt - result.bufferedLanding.press.time < .15, 'buffer must fire within the authored window')
   assert.equal(result.vehicleTransitionReset.jumpBuffer, 0, 'vehicle transition must clear stale jump input')
   assert.equal(result.respawnReset.jumpBuffer, 0, 'respawn must clear stale jump input')
   assert.deepEqual(errors, [])

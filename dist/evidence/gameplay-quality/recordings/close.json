@@ -1,9 +1,9 @@
 {
   "scene": "close",
   "recording": {
-    "frames": 487,
-    "peak": 0.3818305730819702,
-    "rms": 0.020315197715928893,
+    "frames": 482,
+    "peak": 0.37000012397766113,
+    "rms": 0.016704177586265315,
     "audioTracks": 1,
     "method": "Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs"
   },
