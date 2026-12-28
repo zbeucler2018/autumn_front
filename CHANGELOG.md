@@ -1,5 +1,12 @@
 # Changelog
 
+## Road and occupant playtest corrections — development only
+
+- Replace raised road/runway ribbons with full-width terrain material coverage, rounded joins, shoulders and junction-aware paint; preserve terrain geometry, Rapier collision and navigation.
+- Add reusable full-attitude vehicle seat anchors, actual skinned seated limb fitting, and continuous player/NPC entry/exit poses without hiding limbs.
+- Cover 2,961 road/terrain samples, all 41 driving animation frames, draw transforms and rapid transition reversals with regressions.
+- Publish actual before/after road and occupant footage in `road-seat-report.html`; keep approved flight handling, main and port 8787 unchanged.
+
 ## Conquest integration cycle — owner playtest pending
 
 - Proportional analog movement, collision-derived velocity feedback and smoothed movement presentation; reset first-person presentation on respawn and vehicle transitions.

@@ -1,0 +1,147 @@
+{
+  "samples": 2961,
+  "roads": [
+    {
+      "name": "coast road",
+      "samples": 966,
+      "maxError": 1.5258789058947286e-05,
+      "worst": {
+        "road": "coast road",
+        "segment": 6,
+        "band": "edgeRight",
+        "x": 358.4151185985684,
+        "z": -103.45270080763517,
+        "rendered": 14.34016996739037,
+        "physical": 14.340185226179429,
+        "error": 1.5258789058947286e-05
+      }
+    },
+    {
+      "name": "north lane",
+      "samples": 679,
+      "maxError": 1.5258789066052714e-05,
+      "worst": {
+        "road": "north lane",
+        "segment": 0,
+        "band": "quarterRight",
+        "x": -246.69987514456423,
+        "z": 387.7144531915486,
+        "rendered": 16.42380122357822,
+        "physical": 16.423816482367286,
+        "error": 1.5258789066052714e-05
+      }
+    },
+    {
+      "name": "orchard lane",
+      "samples": 322,
+      "maxError": 7.629394538355427e-06,
+      "worst": {
+        "road": "orchard lane",
+        "segment": 2,
+        "band": "shoulderLeft",
+        "x": -522.5768447089732,
+        "z": 217.30821476069116,
+        "rendered": 17.760048222741396,
+        "physical": 17.760055852135935,
+        "error": 7.629394538355427e-06
+      }
+    },
+    {
+      "name": "quay lane",
+      "samples": 161,
+      "maxError": 7.629394538355427e-06,
+      "worst": {
+        "road": "quay lane",
+        "segment": 1,
+        "band": "edgeRight",
+        "x": 288.9177640682049,
+        "z": 95.42927525376092,
+        "rendered": 20.088206274291984,
+        "physical": 20.088213903686523,
+        "error": 7.629394538355427e-06
+      }
+    },
+    {
+      "name": "airstrip road",
+      "samples": 399,
+      "maxError": 1.5258789066052714e-05,
+      "worst": {
+        "road": "airstrip road",
+        "segment": 2,
+        "band": "edgeRight",
+        "x": -313.1218396604509,
+        "z": -32.29114409270835,
+        "rendered": 15.82651180210431,
+        "physical": 15.826496543315244,
+        "error": 1.5258789066052714e-05
+      }
+    },
+    {
+      "name": "east depot causeway",
+      "samples": 231,
+      "maxError": 1.5258789069605427e-05,
+      "worst": {
+        "road": "east depot causeway",
+        "segment": 0,
+        "band": "quarterRight",
+        "x": 361.2,
+        "z": -105.9,
+        "rendered": 14.663140682876097,
+        "physical": 14.663155941665167,
+        "error": 1.5258789069605427e-05
+      }
+    },
+    {
+      "name": "airstrip",
+      "samples": 203,
+      "maxError": 1.5258789069605427e-05,
+      "worst": {
+        "road": "airstrip",
+        "segment": 0,
+        "band": "shoulderRight",
+        "x": -521.8096577361325,
+        "z": -295.314130904084,
+        "rendered": 16.01183301170129,
+        "physical": 16.01184827049036,
+        "error": 1.5258789069605427e-05
+      }
+    }
+  ],
+  "maxError": 1.5258789069605427e-05,
+  "worst": {
+    "road": "airstrip",
+    "segment": 0,
+    "band": "shoulderRight",
+    "x": -521.8096577361325,
+    "z": -295.314130904084,
+    "rendered": 16.01183301170129,
+    "physical": 16.01184827049036,
+    "error": 1.5258789069605427e-05
+  },
+  "nearGridTriangles": 18432,
+  "terrainColliders": 1,
+  "staticMapColliders": 5064,
+  "expectedMapColliders": 5064,
+  "sceneKinds": {
+    "building": 10,
+    "sandbags": 4,
+    "tree": 117,
+    "fence": 4,
+    "crate": 8,
+    "barrel": 5,
+    "lamp": 5,
+    "pole": 4,
+    "dock": 3,
+    "rock": 14,
+    "grass": 10,
+    "groundcover": 60
+  },
+  "roadActors": [],
+  "glError": 0,
+  "provenance": {
+    "commit": "64089eef3eb1e26b207a5ebf45cbdc5f46e3d38d"
+  },
+  "errors": [],
+  "method": "Real boot scene and Rapier heightfield. GPU-readback terrain VBO/EBO determines near-grid triangles; H supplies their integer-grid vertex heights. Down-rays filter only the existing heightfield so buildings/vehicles do not hide the terrain. Each sample assumes camera-local 16m grid, away from LOD seam; no claim about coarse terrain versus physics. Scene wrapper only records actual boot object kinds.",
+  "pass": true
+}
