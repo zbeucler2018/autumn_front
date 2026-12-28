@@ -16,8 +16,8 @@
       if (s.vehicle !== !!p.vehicle) { s.speed = 0; s.acceleration = 0; s.momentum = 0; s.swayX = s.swayY = s.swayRoll = 0; s.vehicle = !!p.vehicle; s.transitionAt = now; }
       s.previousAlive = p.alive !== false;
       const speed = Number(p.speed) || 0;
-      // Physics owns the actual character velocity. This critically damped
-      // presentation filter gives the first-person rig a readable lead/settle
+      // Physics owns the actual character velocity. This presentation
+      // filter gives the first-person rig a readable lead/settle
       // without changing collision, locomotion speed, or aim rays.
       const speedRate = exp(speed > s.speed ? 14 : 20, dt);
       const previousSpeed = s.speed;
