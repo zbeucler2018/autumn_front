@@ -299,7 +299,7 @@
     // Release that live, vehicle-less roster slot before selecting a replacement;
     // otherwise the generic respawn path leaves an aircraft permanently empty.
     for (const p of G.aircraftPilots || []) {
-      if (p.alive && !p.vehicle) {
+      if (p.alive && !p.vehicle && p.aircraft && p.roster && !p.vehicleAssignment) {
         p.aircraft = false;
         p.availability = 'reserve';
       }
@@ -350,6 +350,12 @@
     if (!a.target) { a.mode = 'patrol'; a.patrolPhase += dt * .055; stats.patrol++; }
     const moved = move(v, dt, G);
     if (!moved) { stats.destroyed++; return; }
+    const pilot = v.pilot;
+    if (pilot?.alive) {
+      pilot.x = v.x; pilot.y = v.y + (v.seat || 0); pilot.z = v.z;
+      pilot.heading = v.heading; pilot.pitch = v.pitch; pilot.speed = v.speed;
+      pilot.vehicle = v; pilot.aircraft = true;
+    }
     if (a.currentVisible && a.target && G.time - a.seenAt >= CFG.lockTime && flat(v, a.target) <= CFG.lockRange && launchMissile(v, a.target, G)) {
       a.seenAt = G.time + .35;
     }
