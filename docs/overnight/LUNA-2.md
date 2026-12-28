@@ -2,28 +2,41 @@
 
 This branch adds authored, bounded destruction for the existing enterable `inn`
 and `farmhouse`. Each building has split dividing-wall sections per floor,
-glazing panes, and a waist-high cover crate. `AFDestruction.destroy(building,
-destructionId)` marks a piece destroyed, removes its Rapier box, and renders
-four pre-fractured rubble boxes. `AFBuildings.mesh()` omits the piece, while
+glazing panes, doors, and a waist-high cover crate. `AFDestruction.damage()`
+accepts only the registered Rapier hit entity/part, applies material health
+(glazing 35, cover 65, doors 70, masonry 100), removes the matching collider at
+zero health, and renders four pre-fractured rubble boxes at the breach
+shoulders. `AFBuildings.mesh()` omits the piece, while
 `AFNavigation.rebuildBuilding()` regenerates local Recast from remaining
 pieces. `AFDestruction.reset()` restores render, collision, navigation, and
 rubble state.
 
 The renderer filters enterable buildings out of immutable static cells and
-draws their current mesh each frame. Rubble is capped at 32 active boxes and
-has explicit sleep and distance cleanup APIs. There is one Rapier world and no
-runtime fracture solver. Cleanup removes only rubble; the opened structure
-remains destroyed until reset.
+uses the cached authored mesh until a damage/reset revision. Rubble is capped
+at 32 active boxes, event history is capped at 128 records, and distance
+cleanup removes only rubble. The opened structure remains destroyed until
+reset. There is one Rapier world and no runtime fracture solver.
+
+When Luna 1's dynamic adapter is present, rubble is created through
+`AFPhysics.createDynamicBody(id, position, halfExtents, entity, options)` and
+updated through `dynamicSnapshot`, then put to sleep with `sleep` after its
+velocity settles. The bounded static-box path remains a deterministic fallback
+for this isolated branch; it is not presented as the final dynamic-debris
+implementation.
 
 ## Provenance and reuse
 
 The implementation reuses the repository's existing Rapier 0.21 and Recast
 0.44 modules, existing `AFScene.helpers.box` geometry, and the battle renderer.
-Their existing vendor license files remain authoritative. No new assets or
-fracture/runtime dependency was introduced. The approach is authored pieces
-plus bounded rigid boxes, rather than a generic framework.
+The enterable building mesh and furniture are existing authored repository
+geometry; no new external art or fracture/runtime dependency was introduced.
+The approach is authored pieces plus bounded rigid boxes, rather than a
+reusable generic destruction framework. Existing vendor license files remain
+authoritative.
 
 ## Executable checks and course
+
+Start the isolated server and run the direct state/collider check:
 
 ```sh
 AF_LOCAL_ONLY=1 PORT=8792 node tools/serve-web.mjs
@@ -32,29 +45,44 @@ AF_URL=http://127.0.0.1:8792 \
   node tests/destruction.mjs
 ```
 
-The browser course verifies visible wall/glazing changes, removed Rapier
-actors, capped rubble, a Recast rebuild, and reset restoration. The curated
-close interior view is `artifacts/destruction/breach-close.png`; `course.json`
-records the target and rubble count.
+The live-input course uses the production mouse fire path and production WASD
+movement. Teleporting only places the inspection player at the authored wall;
+no destruction call is made by the course. It verifies rifle attribution,
+health depletion, ammunition use, player survival, and crossing the new
+passage. `LIVE_CAPTURE=1` also writes the four browser frames and
+`artifacts/destruction/destruction-live.gif`.
 
-The approved weapon-loop integration is intentionally small:
-
-```js
-AFDestruction.damage({ entity: hit.entity, point: hit.point }, weapon.damage, 'rifle');
+```sh
+AF_URL=http://127.0.0.1:8792 \
+  PLAYWRIGHT_BROWSERS_PATH=/home/service/repos/autumn-front/.cache/playwright \
+  QA_HEADLESS=1 LIVE_CAPTURE=1 node tests/destruction-live.mjs
+python3 - <<'PY'
+from PIL import Image
+from pathlib import Path
+frames = [Image.open(p).convert('RGB') for p in sorted(Path('artifacts/destruction').glob('live-*.png'))]
+frames[0].save('artifacts/destruction/destruction-live.gif', save_all=True,
+               append_images=frames[1:], duration=260, loop=0)
+PY
 ```
 
-Call it only for a ray hit on a registered piece (or for an explosion target),
-then call `AFDestruction.update(dt)` from the simulation loop. After that hook,
-the headed course is: fire at `wall-lower-a`, walk through the cleared opening
-with normal WASD input, and continue to the stairs. This branch does not rewrite
-`game.js` or `weapons.js`; Astra owns that hook and the final GIF capture.
+The captured evidence reports page URL `http://127.0.0.1:8792/`, build
+`0.3.0`, no page errors, four rifle-attributed hits, wall health `-16`, and
+local player Z `5.14` after crossing from `-2.2` through `wall-lower-a`.
+The GIF and JSON report are under `artifacts/destruction/`.
+
+The production integration is deliberately small: `weapons.js` sends each
+hitscan result to `AFDestruction.damage`, `vehicles.js` sends cannon splash to
+`explode`, `equipment.js` sends rocket splash to `explode`, and `game.js`
+updates/reset the bounded system. Explosion damage uses range falloff and a
+Rapier ray occlusion check. No nearest-piece fallback is used for hitscan, so a
+bullet striking ordinary ground or furniture cannot destroy a nearby wall.
 
 ## Limits
 
-Wall, glazing, cover, and door removal are supported, including persistent
-render/collision state and local Recast rebuild. Fallback rubble is static until
-Luna 1 supplies its tagged dynamic-debris create/remove/sleep API. Trees and
-full structural collapse are not enabled. NPC route adaptation depends on the
-async local Recast rebuild completing before the next route query; no live AI
-route claim is made here. A final damage-and-entry GIF still needs the Astra
-weapon hook and reserved headed-window capture.
+Wall, glazing, cover, and door removal support persistent render/collision
+state and local Recast rebuild. NPC route adaptation depends on the async local
+Recast rebuild completing before its next route query; this branch does not
+claim a dedicated NPC-route demonstration. Trees and full structural collapse
+are not enabled. Dynamic rubble requires Luna 1's tagged adapter when the
+branches are combined; until then the local fallback is static but capped,
+sleep-safe, and traversability-tested.

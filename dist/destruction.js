@@ -8,8 +8,7 @@
  */
 (function(root){
  'use strict';
- const D=root.AFDestruction={limit:24,debrisCap:32,active:[],events:[],ready:false};
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const D=root.AFDestruction={limit:24,debrisCap:32,active:[],events:[],ready:false,eventCap:128,navPending:new Map()};
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
  const worldPart=(b,p)=>AFBuildings.point(b,[p.x,p.y,p.z]);
  const physicsId=(p)=>{
@@ -26,23 +25,33 @@
   const room=Math.max(0,D.debrisCap-D.active.length),count=Math.min(4,room);if(!count)return;
   const shades=[.68,.82,.58,1.02];
   for(let i=0;i<count;i++){
-   const f=.5+i*.19, sx=p.w*.42, sy=p.h*.24, sz=p.d*.42;
-   const local={x:p.x+(i%2?.24:-.24)*p.w,y:p.y+sy,z:p.z+(i<2?.22:-.22)*p.d};
+   const f=.72+i*.10, sx=Math.max(.16,p.w*.22), sy=Math.min(.34,Math.max(.12,p.h*.12)), sz=Math.max(.14,p.d*.72);
+   // Keep the four settled fragments at the breach shoulders. The centerline
+   // remains wide enough for the player capsule to pass through immediately.
+   const local={x:p.x+(i%2?.64:-.64)*p.w,y:p.y+sy,z:p.z+(i<2?.55:-.55)*Math.max(p.d,.7)};
    const q=worldPart(b,local), id=`debris-${b.id}-${p.destructionId}-${D.events.length}-${i}`;
-   const half={x:Math.max(.06,sx*f),y:Math.max(.06,sy),z:Math.max(.06,sz*f)};
-   AFPhysics.createStaticBox(id,[q[0],q[1]+half.y,q[2]],half,b.heading,{kind:'rubble',building:b.id,part:p});
-   D.active.push({id,b,p,mesh:boxMesh({w:half.x*2,h:half.y*2,d:half.z*2},p.color),origin:[q[0],q[1]+half.y,q[2]],heading:b.heading,age:0,sleeping:true});
+   const half={x:Math.max(.06,sx*f),y:Math.max(.06,sy),z:Math.max(.06,sz*f)},entity={kind:'rubble',building:b.id,part:p};
+   const dynamic=typeof AFPhysics.createDynamicBody==='function' ? AFPhysics.createDynamicBody(id,[q[0],q[1]+half.y,q[2]],half,entity,{kind:'rubble',mass:Math.max(2,half.x*half.y*half.z*40),ccd:true}) : null;
+   if(!dynamic)AFPhysics.createStaticBox(id,[q[0],q[1]+half.y,q[2]],half,b.heading,entity);
+   else dynamic.body?.setLinvel?.({x:(i%2?.7:-.7),y:1.6+i*.25,z:(i<2?.35:-.35)},true);
+   D.active.push({id,b,p,mesh:boxMesh({w:half.x*2,h:half.y*2,d:half.z*2},p.color),origin:[q[0],q[1]+half.y,q[2]],heading:b.heading,half,dynamic:!!dynamic,age:0,sleeping:!dynamic});
   }
  }
  function rebuildNav(b){
+  if(!b)return Promise.resolve(null);
+  if(D.navPending.has(b.id))return D.navPending.get(b.id);
   if(root.AFNavigation?.rebuildBuilding){
-   const r=root.AFNavigation.rebuildBuilding(b);if(r?.catch)r.catch(e=>console.warn('destruction nav rebuild',e));
+   const r=Promise.resolve(root.AFNavigation.rebuildBuilding(b)).catch(e=>{console.warn('destruction nav rebuild',e);return false;}).finally(()=>D.navPending.delete(b.id));D.navPending.set(b.id,r);return r;
   } else if(root.AFNavigation) root.AFNavigation.stats.destructionDirty=true;
+  return Promise.resolve(null);
  }
- function destroyPart(b,p,reason='impact'){
+ function event(e){D.events.push(e);if(D.events.length>D.eventCap)D.events.splice(0,D.events.length-D.eventCap);}
+ function healthFor(p){return p.destructionKind==='glazing'?35:p.destructionKind==='cover'?65:p.destructionKind==='door'?70:100;}
+ function destroyPart(b,p,reason='impact',amount=Infinity){
   if(!p||p.destroyed)return false;
+  p.health=(p.health??healthFor(p))-amount;if(p.health>0){event({type:'hit',building:b.id,part:p.destructionId,kind:p.destructionKind,reason,health:p.health,time:performance.now()});return false;}
   p.destroyed=true;removePartCollider(p);spawnRubble(b,p);rebuildNav(b);
-  D.events.push({type:'destroy',building:b.id,part:p.destructionId,kind:p.destructionKind,reason,time:performance.now()});
+  b._meshRevision=(b._meshRevision||0)+1;event({type:'destroy',building:b.id,part:p.destructionId,kind:p.destructionKind,reason,time:performance.now()});
   return true;
  }
  D.init=function(){
@@ -58,25 +67,26 @@
   return best;
  };
  D.damage=function(point,amount=100,reason='impact'){
-  const entityPart=point?.entity?.part;
+  const entityPart=point?.entity?.part?.destructible?point.entity.part:null;
   const entityBuilding=entityPart&&((AFBuildings.buildings||[]).find(b=>(b.destructibles||[]).includes(entityPart)));
   const hit=point?.part||point?.door?point:(entityPart?{part:entityPart,building:entityBuilding}: {part:null});
   const target=hit.part||hit.door?hit:null;
-  const raw=point?.point??point;
-  const found=target||(point?.building&&point?.part?point:D.nearest(raw,Math.max(2.2,Math.min(6,amount*.025))));
+  const found=target||(point?.building&&point?.part?point:null);
   if(!found)return false;
-  if(found.door){found.door.destroyed=true;AFPhysics.remove(found.door.id);D.events.push({type:'destroy',building:found.door.b.id,part:found.door.id,kind:'door',reason,time:performance.now()});rebuildNav(found.door.b);return true;}
-  return destroyPart(found.building,found.part,reason);
+  if(found.door){found.door.health=(found.door.health??70)-amount;if(found.door.health>0){event({type:'hit',building:found.door.b.id,part:found.door.id,kind:'door',reason,health:found.door.health,time:performance.now()});return false;}found.door.destroyed=true;AFPhysics.remove(found.door.id);event({type:'destroy',building:found.door.b.id,part:found.door.id,kind:'door',reason,time:performance.now()});rebuildNav(found.door.b);return true;}
+  return destroyPart(found.building,found.part,reason,amount);
  };
+ D.explode=function(point,radius,amount,source){const q=Array.isArray(point)?{x:point[0],y:point[1],z:point[2]}:point;let count=0;for(const b of AFBuildings.buildings||[])for(const p of b.destructibles||[])if(!p.destroyed){const w=worldPart(b,{x:p.x,y:p.y+p.h*.5,z:p.z}),d=dist(q,{x:w[0],y:w[1],z:w[2]});if(d>radius)continue;const ray=[w[0]-q.x,w[1]-q.y,w[2]-q.z],h=AFPhysics.raycast(q,ray,d,source?.id);if(h&&h.entity?.part!==p)continue;if(D.damage({entity:p.obstacle,point:w},amount*(1-d/radius),'explosion'))count++;}return count;};
  D.destroy=function(building,destructionId,reason='script'){const b=typeof building==='string'?(AFBuildings.buildings||[]).find(x=>x.id===building):building;const p=b?.destructibles?.find(x=>x.destructionId===destructionId);return b&&p?destroyPart(b,p,reason):false;};
  D.reset=function(){
   for(const r of D.active.splice(0)){AFPhysics.remove(r.id);}
   for(const b of AFBuildings.buildings||[]){for(const p of b.destructibles||[])if(p.destroyed){p.destroyed=false;p._physicsId=p._physicsId||`destruction-${b.id}-${p.destructionId}`;const q=worldPart(b,p);AFPhysics.createStaticBox(p._physicsId,[q[0],q[1]+p.h*.5,q[2]],[p.w*.5,p.h*.5,p.d*.5],b.heading,p.obstacle);}
-   for(const d of AFBuildings.doors||[])if(d.b===b&&d.destroyed){d.destroyed=false;const q=AFBuildings.doorPose(d);AFPhysics.createStaticBox(d.id,q.p,[d.w/2,d.h/2,.07],q.h,{kind:'wood-door',door:d});}}
-  for(const b of AFBuildings.buildings||[])rebuildNav(b);
-  D.events.push({type:'reset',time:performance.now()});return true;
+   for(const d of AFBuildings.doors||[])if(d.b===b&&d.destroyed){d.destroyed=false;d.health=70;const q=AFBuildings.doorPose(d);AFPhysics.createStaticBox(d.id,q.p,[d.w/2,d.h/2,.07],q.h,{kind:'wood-door',door:d});}}
+  for(const b of AFBuildings.buildings||[]){for(const p of b.destructibles||[])p.health=healthFor(p);b._meshRevision=(b._meshRevision||0)+1;rebuildNav(b);}
+  event({type:'reset',time:performance.now()});return true;
  };
- D.update=function(dt){for(const r of D.active){r.age+=dt;if(!r.sleeping&&r.age>2)r.sleeping=true;}return D.active.length;};
+ D.awaitNav=()=>Promise.all([...D.navPending.values()]);
+ D.update=function(dt){for(const r of D.active){r.age+=dt;if(r.dynamic){const s=AFPhysics.dynamicSnapshot?.(r.id);if(s){r.origin=[s.x,s.y+r.half.y,s.z];r.heading=s.heading;if(!r.sleeping&&r.age>.8&&Math.hypot(s.linvel?.x||0,s.linvel?.y||0,s.linvel?.z||0)<.5){AFPhysics.sleep?.(r.id);r.sleeping=true;}}}}return D.active.length;};
  D.cleanup=function(options={}){
   const camera=options.camera,maxDistance=options.maxDistance||900;let removed=0;
   if(!camera)return 0;
