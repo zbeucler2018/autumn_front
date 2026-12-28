@@ -58,7 +58,7 @@ Renderer.prototype.renderFX=function(s,cam,fx,use){
  let t=e.t,p=e.p,sc=e.scale||1
  if(e.water){
  if(t<4)for(let i=0;i<3;i++)ring(p,Math.max(1,(98*Math.sqrt(t)-i*14)*sc),(5-i)*sc,0xe3fffc,.87*(1-t/4))
- }else{
+ }else if(!e.airborne){
  if(t<1.4)ring(p,136*t*sc,4*sc,0xffdea8,.84-t*.58,true)
  if(t<14)for(let i=1;i<6;i++)ring(p,i*6*sc,7*sc,0x332335,.79-t*.054,true)
  }
@@ -126,11 +126,11 @@ class Effects{
  if(this.dust.length<(c===0xffe8d1?620:1120))this.dust.push({p,vel,r,t:0,life,c,grow,alpha,gravity,stretch})
  }
  target(x,z){this.targets.push({o:[x,Math.max(0,ground(x,z))+3,z],dead:false})}
- impact(x,z,scale=1){
+ impact(x,z,scale=1,height){
  const firstDust=this.dust.length;
- let y=ground(x,z),water=y<0,p=[x,Math.max(y,0)+1,z],R=Math.random
+ let y=ground(x,z),surface=Math.max(y,0),airborne=Number.isFinite(height)&&height>surface+3,water=y<0&&!airborne,p=[x,Math.max(surface+1,Number.isFinite(height)?height:surface+1),z],R=Math.random
  sound.effect(water?'water':'land',Math.hypot(x-s.x,z-s.z,s.y-p[1]))
- this.blast.push({p,t:0,water,scale})
+ this.blast.push({p,t:0,water,scale,airborne})
  if(this.blast.length>9)this.blast.shift()
  if(water)for(let i=0;i<55;i++){
  let a=R()*6.28,v=R()*95+20
@@ -193,7 +193,7 @@ class Effects{
  let query=globalThis.AFGame&&AFPhysics.ready?AFPhysics.sweepSphere(old,add(m.p,old,-1),.22,[m.source?.id,m.source?.creditActor?.id]):null;
  if(query){x=query.point.x;y=query.point.y;z=query.point.z;m.p=[x,y,z];}
  if(query||y<=Math.max(0,ground(x,z))+1||m.target&&Math.hypot(...add(m.p,m.target.o,-1))<12){
- this.impact(x,z,m.source);this.shots.splice(i,1)
+ this.impact(x,z,m.source,y);this.shots.splice(i,1)
  }else if(m.t>14)this.shots.splice(i,1)
  }
  }
