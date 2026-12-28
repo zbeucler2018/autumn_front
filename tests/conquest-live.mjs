@@ -19,7 +19,7 @@ try{
  let ended=false;
  while(Date.now()-started<1000*1000){
   await page.waitForTimeout(15000);
-  const sample=await page.evaluate(()=>({mode:AFGame.mode,time:AFGame.elapsed,tickets:AFGame.tickets.slice(),owners:AFGame.objectives.map(o=>o.owner),contested:AFGame.objectives.map(o=>o.contested),alive:AFGame.entities.filter(e=>e.alive).length,respawns:AFGame.respawns,vehicles:AFGame.vehicles.filter(v=>v.alive&&v.occupant).map(v=>({type:v.type,team:v.team})),squads:Object.values(AFGame.squadPlans).map(s=>({id:s.id,order:s.order,objective:s.objective?.id})),resolution:world.height}));samples.push(sample);
+  const sample=await page.evaluate(()=>({mode:AFGame.mode,time:AFGame.elapsed,tickets:AFGame.tickets.slice(),owners:AFGame.objectives.map(o=>o.owner),contested:AFGame.objectives.map(o=>o.contested),alive:AFGame.entities.filter(e=>e.alive).length,respawns:AFGame.respawns,vehicles:AFGame.vehicles.filter(v=>v.alive&&v.occupant).map(v=>({id:v.id,type:v.type,team:v.team,x:v.x,y:v.y,z:v.z,speed:v.speed,goal:v.ai?.goal?.id,stuck:v.ai?.stuck,health:v.health})),squads:Object.values(AFGame.squadPlans).map(s=>({id:s.id,order:s.order,objective:s.objective?.id})),resolution:world.height}));samples.push(sample);
   console.log(JSON.stringify({time:Math.round(sample.time),tickets:sample.tickets,owners:sample.owners,alive:sample.alive}));
   if(samples.length===1||samples.length%8===0||sample.mode==='ended')await page.screenshot({path:`artifacts/overnight/live-${count}-${samples.length}.png`});
   if(sample.mode==='ended'){ended=true;break;}

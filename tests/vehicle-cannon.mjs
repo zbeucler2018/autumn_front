@@ -43,7 +43,7 @@ try {
       v.aiPitch = Math.atan2(localAim[1], Math.hypot(localAim[0], localAim[2]));
       AFGame.shells = [];
       AFVehicleAI.update(1 / 60, AFGame);
-      const shell = AFGame.shells.find(item => item.owner === v);
+      const shell = AFGame.shells.find(item => item.owner?.id === v.id);
       const recoil = v.recoil;
       v.recoil = 0;
       const frame = AFVehicleView.transforms(v, null);

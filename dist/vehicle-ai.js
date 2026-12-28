@@ -24,7 +24,16 @@ if(v.type==='boat'){target={x:470+Math.cos(a.patrol)*125,z:160+Math.sin(a.patrol
 else{if(G.time>a.repath||!a.path.length){const candidates=G.objectives.slice().sort((x,y)=>(distance(v,x)+(x.owner===v.team?500:0))-(distance(v,y)+(y.owner===v.team?500:0)));const goal=candidates[0];if(!a.path.length||a.goal?.id!==goal.id){a.goal=goal;a.path=route(v,a.goal);a.waypoint=0;}a.repath=G.time+12;}target=a.path[Math.min(a.waypoint,a.path.length-1)];if(distance(v,target)<8&&a.waypoint<a.path.length-1)target=a.path[++a.waypoint];}
 if(!target)return;const error=angle(Math.atan2(target.x-v.x,target.z-v.z)-v.heading),reverse=a.reverse>G.time;
 let desired=(v.type==='tank'?10:v.type==='boat'?12:16)*Math.max(.12,1-Math.abs(error)/2.3);if(a.goal&&distance(v,a.goal)<22)desired=0;if(reverse)desired=-4;
-if((v.type==='jeep'||v.type==='tank')&&AFPhysics.actors.get(v.id)?.dynamic){AFPhysics.driveVehicle(v.id,{throttle:Math.max(-1,Math.min(1,desired/(v.type==='tank'?17:32))),steer:Math.max(-1,Math.min(1,error*1.35)),brake:Math.abs(desired)<.5},dt);a.stuck=0;return;}
+if((v.type==='jeep'||v.type==='tank')&&AFPhysics.actors.get(v.id)?.dynamic){
+ const travel=a.lastDrive?distance(v,a.lastDrive):0;a.lastDrive={x:v.x,z:v.z};
+ a.stuck=Math.abs(desired)>1&&travel<dt*.25?a.stuck+dt:0;
+ const ahead=ground(v.x+Math.sin(v.heading)*7,v.z+Math.cos(v.heading)*7);
+ if(!reverse&&(a.stuck>2.5||ahead<-.7)){a.reverse=G.time+2;a.stuck=0;a.escapeSide=(a.escapeSide||1)*-1;stats.blocked++;}
+ const escaping=a.reverse>G.time;if(escaping)desired=-4;
+ const speed=Number(v.speed)||0,steering=escaping?(a.escapeSide||1)*.8:Math.max(-1,Math.min(1,error*1.35));
+ const throttle=Math.abs(desired)<.5?0:Math.max(-1,Math.min(1,(desired-speed)*.35+Math.sign(desired)*.16));
+ AFPhysics.driveVehicle(v.id,{throttle,steer:steering,brake:Math.abs(desired)<.5},dt);v.throttle=Math.abs(throttle);return;}
+
 v.heading+=Math.max(-1,Math.min(1,error))*dt*(v.type==='tank'?.8:1.25)*(reverse?-.7:1);
 v.speed+=(desired-v.speed)*(1-Math.exp(-dt*2));v.throttle=Math.abs(v.speed)/(v.type==='tank'?17:32);
 let nx=v.x+Math.sin(v.heading)*v.speed*dt,nz=v.z+Math.cos(v.heading)*v.speed*dt,h=ground(nx,nz);
