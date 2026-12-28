@@ -29,6 +29,23 @@ try {
   AFPhysics.setPosition(bot.id,[bot.x,bot.y,bot.z]);AFPhysics.setPosition(target.id,[target.x,target.y,target.z]);AFPhysics.setEnabled(bot.id,true);AFPhysics.setEnabled(target.id,true);AFPhysics.step();
   const originalPath=AFNavigation.findPath;let calls=0;AFNavigation.findPath=(...args)=>{calls++;return originalPath(...args);};
   const valid=coverPoint(bot,target,G);const validCalls=calls;
+  // Production updateAI must use a recent copied report after actual LOS is
+  // lost, without following the hidden actor or firing at a memory. The report
+  // itself is an arranged fixture; Rapier, Recast and awareness remain live.
+  G.time=20;G.aiEvents=[];G.pendingShots=[];
+  const remembered={x:target.x,y:target.y,z:target.z,time:G.time,identified:true,targetId:target.id,visible:false};
+  target.x+=400;target.z+=400;AFPhysics.setPosition(target.id,[target.x,target.y,target.z]);
+  Object.assign(bot,{target:null,contact:null,awareness:null,thinkAt:0,cover:null,coverUntil:0,coverSearchAt:0,lastHit:G.time});
+  AFSquads.shareContact(bot,G,remembered);updateAI(1/60);
+  const memoryCover=bot.cover&&{...bot.cover},memoryContact=bot.contact&&{...bot.contact};
+  const noLiveTarget=bot.target===null,shotsAtMemory=G.pendingShots.length;
+  target.x+=300;target.z-=200;AFPhysics.setPosition(target.id,[target.x,target.y,target.z]);
+  G.time+=.6;bot.thinkAt=0;updateAI(1/60);
+  const stableMemory=bot.contact?.x===remembered.x&&bot.contact?.z===remembered.z;
+  G.time+=6;bot.thinkAt=0;bot.cover=null;bot.coverUntil=0;bot.coverSearchAt=0;updateAI(1/60);
+  const expiredCover=bot.cover,expiredShots=G.pendingShots.length;
+  Object.assign(target,{x:remembered.x,y:remembered.y,z:remembered.z});AFPhysics.setPosition(target.id,[target.x,target.y,target.z]);
+  Object.assign(bot,{x:bx,y:by,z:bz,health:60,cover:null,coverUntil:0,coverSearchAt:0});AFPhysics.setPosition(bot.id,[bx,by,bz]);AFPhysics.step();
   // Six viable candidates make an unbounded search fail this contract.
   AFMap.obstacles=Array.from({length:6},()=>({...wall}));bot.coverSearchAt=0;calls=0;
   const budgetPoint=coverPoint(bot,target,G),budgetCalls=calls;
@@ -50,11 +67,16 @@ try {
   G.entities=G.entities.filter(e=>e!==actor);AFPhysics.remove(actor.id);AFPhysics.step();
   const saved=AFNavigation.findPath;bot.coverSearchAt=0;bot.coverUntil=0;bot.cover=null;AFNavigation.findPath=()=>{calls++;return [];};calls=0;const unreachable=coverPoint(bot,target,G);const unreachableCalls=calls;AFNavigation.findPath=saved;
   const memorySource={id:'enemy-snapshot',x:10,y:1,z:12,time:4,identified:true};const memory={...memorySource};memorySource.x=900;
-  return {budgetPoint,budgetCalls,cooldownPoint,cooldownCalls,partialRoute,occupied,occupiedCalls,valid,validCalls,validDistance,actorBlocked,actorCalls,unreachable,unreachableCalls,memoryStable:memory.x===10,errors:[]};
+  return {memoryCover,memoryContact,noLiveTarget,shotsAtMemory,stableMemory,expiredCover,expiredShots,budgetPoint,budgetCalls,cooldownPoint,cooldownCalls,partialRoute,occupied,occupiedCalls,valid,validCalls,validDistance,actorBlocked,actorCalls,unreachable,unreachableCalls,memoryStable:memory.x===10,errors:[]};
  });
  result.errors=errors;await writeFile('artifacts/combined-arms/tactics-live.json',JSON.stringify(result,null,2));
  assert.equal(result.errors.length,0,`browser errors: ${result.errors.join('; ')}`);
  assert(result.valid,'real Rapier/Recast wall must yield a cover point');
+ assert(result.memoryCover,'recent copied report must allow production AI to seek real reachable cover after LOS loss');
+ assert(result.noLiveTarget&&result.stableMemory,'hidden actor movement must not change the copied report or grant a live target');
+ assert.equal(result.shotsAtMemory,0,'a remembered report cannot authorize firing');
+ assert.equal(result.expiredShots,0);
+ assert.equal(result.expiredCover,null,'expired contact cannot start a new cover search');
  assert(result.budgetPoint,'viable cover still selected under budget');
  assert.equal(result.budgetCalls,3,'six viable candidates are limited to three path queries');
  assert.equal(result.cooldownCalls,0,'cooldown prevents repeated path queries');
