@@ -60,6 +60,14 @@ assert.equal(flank.members[0].squadPoint.x,holdPoint.x,'manual hold x remains st
 assert.equal(flank.members[0].squadPoint.y,holdPoint.y,'manual hold floor y remains stable');
 assert.equal(flank.members[0].squadPoint.z,holdPoint.z,'manual hold z remains stable');
 
+// Vehicle occupants remain in their squad for deployment, but must not steer
+// the ground squad's objective from a stale vehicle position.
+for(const o of G.objectives)o.owner=1;
+flank.members[0].vehicle={alive:true};flank.members[0].x=9999;flank.members[1].x=280;
+flank.manualUntil=-Infinity;flank.point=null;flank.objective=null;flank.objectiveSignature='';flank.nextDecision=0;
+advanceTo(52);
+assert.equal(flank.objective.id,'harbour','ground member position drives a squad plan when its leader is mounted');
+
 const report={pass:true,initial,twoOwned,retargeted,manual:{order:flank.order,manualUntil:flank.manualUntil,point:flank.members[0].squadPoint}};
 await writeFile('artifacts/combined-arms/squad-allocation.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
