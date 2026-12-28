@@ -77,8 +77,9 @@
       face(out,p(a,r,z+depth),p(b,r,z+depth),p(b,r-wall,z+depth),p(a,r-wall,z+depth),color);
     }
   }
+  const OPTIC_SIGHT_HEIGHT={red:.382,holo:.391,scope:.397};
   function makeOptic(kind){
-    const a=[],dark=[.12,.15,.17],edge=[.26,.29,.28],metal=[.38,.40,.36],height={red:.382,holo:.391,scope:.397}[kind];
+    const a=[],dark=[.12,.15,.17],edge=[.26,.29,.28],metal=[.38,.40,.36],height=OPTIC_SIGHT_HEIGHT[kind];
     box(a,0,.326,-.035,.057,.018,.16,dark);box(a,0,.343,-.035,.038,.022,.11,edge);
     for(const x of [-.031,.031])for(const z of [-.085,.025])cylinder(a,[x,.331,z],[x*1.12,.331,z],.007,metal,8);
     if(kind==='red'){
@@ -104,6 +105,43 @@
     return mesh(a);
   }
   const opticMeshes={red:makeOptic('red'),holo:makeOptic('holo'),scope:makeOptic('scope')};
+  // The rifle and the procedural optics use the same game-local axes, but the
+  // rail is not at the optic's old hard-coded y=.326 origin.  Measure the
+  // authored receiver that is actually shipped, then mount every attachment
+  // from the measured rail plane.  This keeps the correction tied to the
+  // approved asset rather than hiding a mismatch with a universal camera
+  // offset.
+  function bounds(raw,filter){
+    const b=[Infinity,-Infinity,Infinity,-Infinity,Infinity,-Infinity];
+    if(!raw)return b;
+    for(let i=0;i<raw.length;i+=9)for(let k=0;k<3;k++){
+      const p=[raw[i+k*9],raw[i+1+k*9],raw[i+2+k*9]];
+      if(filter&&!filter(p))continue;
+      b[0]=Math.min(b[0],p[0]);b[1]=Math.max(b[1],p[0]);b[2]=Math.min(b[2],p[1]);b[3]=Math.max(b[3],p[1]);b[4]=Math.min(b[4],p[2]);b[5]=Math.max(b[5],p[2]);
+    }
+    return b;
+  }
+  function rifleRail(){
+    const raw=globalThis.AFViewAssets?.rifleBody;
+    // The continuous receiver rail spans x=±.02 and z=-.10..+.025.  The
+    // narrower rear sight at z<-.10 is deliberately excluded from the mount
+    // plane, so the socket describes the actual flat attachment surface.
+    const b=bounds(raw,p=>Math.abs(p[0])<=.0225&&p[2]>=-.102&&p[2]<=.026&&p[1]>.255);
+    if(!Number.isFinite(b[3]))return{top:.273,center:[0,-.038]};
+    return{top:b[3],center:[(b[0]+b[1])*.5,(b[4]+b[5])*.5],bounds:b};
+  }
+  function opticBase(raw){
+    const b=bounds(raw,p=>p[1]<=.36);
+    return{bottom:b[2],center:[(b[0]+b[1])*.5,(b[4]+b[5])*.5],bounds:b};
+  }
+  const rail=rifleRail(),opticBases=Object.fromEntries(Object.entries(opticMeshes).map(([id,raw])=>[id,opticBase(raw)]));
+  const attachmentSockets=Object.fromEntries(Object.entries(opticBases).map(([id,base])=>{
+    const dz=rail.center[1]-base.center[1];
+    // z alignment is measured from the rail/optic footprints.  It is tiny for
+    // the current authored assets but remains explicit for future attachments.
+    const dy=rail.top-base.bottom;
+    return[id,{id,position:[rail.center[0]-base.center[0],dy,dz],railTop:rail.top,baseBottom:base.bottom,railCenter:rail.center,baseCenter:base.center,sightHeight:OPTIC_SIGHT_HEIGHT[id]+dy}];
+  }));
   const reloadKeys=[[0,'hip',[0,0,0]],[.17,'reach',[0,0,0]],[.34,'extract',[0,-.22,0]],[.51,'low',[-.055,-.30,-.04]],[.65,'extract',[0,-.22,0]],[.80,'reach',[0,0,0]],[1,'hip',[0,0,0]]];
   function reloadPose(progress){
     for(let i=1;i<reloadKeys.length;i++){const a=reloadKeys[i-1],b=reloadKeys[i];if(progress<=b[0]){let t=clamp((progress-a[0])/(b[0]-a[0]));t=t*t*(3-2*t);return{a:a[1],b:b[1],t,mag:a[2].map((v,j)=>mix(v,b[2][j],t))};}}
@@ -138,13 +176,18 @@
     const changing=Math.exp(-Math.max(0,G.time-vs.changedAt)*16),recoil=Number(G.recoil)||0,bobX=Math.sin(phase)*.008*momentum*(1-ads*.8),bobY=Math.abs(Math.cos(phase))*.008*momentum*(1-ads*.8);
     // The authored rear sight (~.297m) and front post (.319m) share the
     // camera sightline with a small fixed weapon pitch, without floating sights.
-    const off=[mix(.18,0,ads)+bobX-reload*.03+sway[0],mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:mounted?-optic.height:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22+sway[1]-Number(feel.recoilKick||0)*.025,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
+    const socket=mounted?attachmentSockets[opticId]:null;
+    const sightHeight=socket?.sightHeight||optic?.height||.305;
+    const off=[mix(.18,0,ads)+bobX-reload*.03+sway[0],mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:mounted?-sightHeight:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22+sway[1]-Number(feel.recoilKick||0)*.025,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
     const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*(mounted?0:.05)-Number(feel.recoilKick||0)*.045,roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12+sway[2]+Number(feel.recoilYaw||0),mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
     const muzzle=local(root,mat,[0,weapon.model==='pistol'?.15:.25,weapon.model==='pistol'?.14:.46]),md=add(muzzle,camera.o,-1),mz=dot(md,camera.m[2]);G.weaponMuzzleScreen=[glass.width/2+dot(md,camera.m[0])*.77*glass.height/mz,glass.height/2-dot(md,camera.m[1])*.77*glass.height/mz];
     const authored=globalThis.AFViewAssets,authoredRifle=authored?.rifle&&(!weapon.model||weapon.model==='rifle');
     const gun=authoredRifle?cached(this,'authoredRifleBody',authored.rifleBody||authored.rifle):(this.modelBank?.[weapon.model]||this.modelBank?.rifle);
     if(gun)this.object(gun,root,mat,[1.08,1.04,1.01]);
-    if(authoredRifle&&mounted&&opticMeshes[opticId])this.object(cached(this,'optic-'+opticId,opticMeshes[opticId]),root,mat,[1,1,1]);
+    if(authoredRifle&&mounted&&opticMeshes[opticId]){
+      const mount=socket?.position||[0,0,0];
+      this.object(cached(this,'optic-'+opticId,opticMeshes[opticId]),local(root,mat,mount),mat,[1,1,1]);
+    }
     if(authoredRifle&&authored?.arms){
       const pose=rem>0?reloadPose(progress):{a:'hip',b:'ads',t:ads,mag:[0,0,0]};
       for(const side of ['left','right']){
@@ -163,6 +206,7 @@
 
   }
   if(typeof Renderer!=='undefined')Renderer.prototype.drawWeapon=drawVM;
-  globalThis.AFViewmodel={drawWeapon:drawVM,reloadPose,opticMeshes};
+  globalThis.AFViewmodel={drawWeapon:drawVM,reloadPose,opticMeshes,attachmentSockets,
+    weaponAttachmentReport(){return{rail,opticBases,sockets:attachmentSockets,method:'Measured AFViewAssets.rifleBody receiver rail against each optic base; all values in rifle-local metres'}}};
   if(typeof module!=='undefined')module.exports=globalThis.AFViewmodel;
 })();

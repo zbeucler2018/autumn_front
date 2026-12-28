@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const CLASSES={assault:{name:'Assault',primary:'rifle',gadget:'Field dressing',description:'Deploy a medical station. Nearby allies recover health.',cooldown:24},engineer:{name:'Engineer',primary:'rifle',gadget:'Repair tool',description:'Repair friendly vehicles. Secondary equipment launches an anti-armor rocket.',cooldown:5},support:{name:'Support',primary:'lmg',gadget:'Supply cache',description:'Resupply nearby infantry with ammunition and rockets.',cooldown:30},recon:{name:'Recon',primary:'rifle',gadget:'Observation pulse',description:'Mark visible enemies for the squad for twelve seconds.',cooldown:12}};
-const OPTICS={iron:{name:'Iron sights',magnification:1.6,height:.305,description:'Unobstructed mechanical sights'},red:{name:'R-1 reflex',magnification:1.15,height:.382,description:'Fast acquisition · red point'},holo:{name:'H-2 holographic',magnification:1.25,height:.391,description:'Wide window · circle and dot'},scope:{name:'S-4 combat optic',magnification:4,height:.397,description:'4× magnification · ranging crosshair'}};
+const OPTICS={iron:{name:'Iron sights',magnification:1.6,height:.305,description:'Unobstructed mechanical sights'},red:{name:'R-1 reflex',magnification:1.15,height:.382,mount:'rifleReceiverRail',description:'Fast acquisition · red point'},holo:{name:'H-2 holographic',magnification:1.25,height:.391,mount:'rifleReceiverRail',description:'Wide window · circle and dot'},scope:{name:'S-4 combat optic',magnification:4,height:.397,mount:'rifleReceiverRail',description:'4× magnification · ranging crosshair'}};
 let state={classId:'assault',optic:'red'},initialized=false;
 const BOT_CLASSES=['assault','engineer','support','recon'];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
