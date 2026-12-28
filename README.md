@@ -1,3 +1,5 @@
+> Overnight development branch: the approved v0.3.0 release remains unchanged. See [development report](docs/overnight/REPORT.md) and [validation commands](docs/overnight/TESTING.md). Use `launch-dev.sh` for the separate development service.
+
 # Autumn Front — Meridian Coast
 
 A playable, offline combined-arms conquest game built on the actual **Amber Skies WebGL2 renderer**. Infantry, patrol jeeps, light tanks, combat boats and the Kestrel fighter share one continuous autumn battlefield. Capture and hold sectors with Raven Company against the Ember Guard.
