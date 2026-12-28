@@ -1,0 +1,29 @@
+/* Test-only full-simulation probe. No production damage/tickets/AI overrides. */
+(function(root){
+ root.AFMatchProbe={setup({seed=101,swapped=false,centreZ=null}={}){
+  const G=AFGame;if(Number.isFinite(centreZ))AFMap.objectives[1].z=centreZ;let state=seed>>>0||1;const random=()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return(state>>>0)/4294967296;};
+  const withSeed=fn=>{const previous=Math.random;Math.random=random;try{return fn();}finally{Math.random=previous;}};
+  const originalSpawn=spawnSoldier,originalStep=simStep;
+  let ownedSet=null;
+  if(swapped){[AFMap.spawns[0],AFMap.spawns[1]]=[AFMap.spawns[1],AFMap.spawns[0]];for(const q of AFMap.vehicleSpawns)q.team=1-q.team;}
+  spawnSoldier=function(e,choice){
+   if(swapped&&ownedSet!==G.objectives){ownedSet=G.objectives;for(const o of G.objectives)if(o.owner>=0){o.owner=1-o.owner;o.progress=-o.progress;}}
+   const result=originalSpawn(e,choice);if(result&&swapped)e.heading=e.team===0?-Math.PI/2:Math.PI/2;return result;
+  };
+  const q=root.matchProbe={seed,swapped,centreZ,samples:[],travel:{},shots:{},previous:{},stationUses:[{},{},],healed:[0,0],personalHealScore:0,stalledSeconds:[0,0],firstArrival:[null,null],initial:[],nextSample:0};
+  withSeed(()=>{G.gameMode='conquest';setupMatch(64);deploy();openDeployment(true);});
+  // Only the initial airframe deployment is exchanged. Each pilot keeps its
+  // own faction, slot, weapons and controller; later flight remains untouched.
+  if(swapped){const jets=G.vehicles.filter(v=>v.aiControlled&&v.type==='jet'),positions=jets.map(v=>({id:v.id,team:v.team,x:v.x,y:v.y,z:v.z,heading:v.heading,spawn:{...v.spawn}}));for(const v of jets){const ordinal=v.id.split('-').at(-1),other=positions.find(p=>p.team!==v.team&&p.id.endsWith('-'+ordinal));Object.assign(v,{x:other.x,y:other.y,z:other.z,heading:other.heading});Object.assign(v.spawn,{x:other.spawn.x,y:other.spawn.y,z:other.spawn.z,heading:other.spawn.heading});AFPhysics.setPosition(v.id,[v.x,v.y,v.z]);if(v.pilot)Object.assign(v.pilot,{x:v.x,y:v.y+v.seat,z:v.z,heading:v.heading});}}
+  const centre=G.objectives[1];
+  for(const e of G.entities){const path=AFNavigation.findPath({x:e.x,y:e.y-.935,z:e.z},{x:centre.x,y:ground(centre.x,centre.z),z:centre.z});q.initial.push({id:e.id,team:e.team,player:e.player,classId:e.classId,weapon:e.weapon,vehicle:e.vehicle?.type,x:e.x,z:e.z,pathLength:path.reduce((s,p,i)=>s+(i?Math.hypot(p.x-path[i-1].x,p.z-path[i-1].z):0),0),pathPoints:path.length});}
+  const botUse=AFEquipment.botUse;AFEquipment.botUse=function(e,g){const used=botUse.call(this,e,g);if(used)q.stationUses[e.team][e.classId]=(q.stationUses[e.team][e.classId]||0)+1;return used;};
+  const equipment=AFEquipment.update;AFEquipment.update=function(dt,g){const before=g.entities.map(e=>e.health),score=g.score;equipment.call(this,dt,g);for(let i=0;i<g.entities.length;i++)q.healed[g.entities[i].team]+=Math.max(0,g.entities[i].health-before[i]);q.personalHealScore+=g.score-score;};
+  const navInitial={...AFNavigation.stats};q.navInitial=navInitial;
+  q.sample=()=>{q.samples.push({time:G.elapsed,tickets:G.tickets.slice(),objectives:G.objectives.map(o=>({id:o.id,owner:o.owner,contested:o.contested,progress:o.progress,near:[0,1].map(t=>G.entities.filter(e=>e.alive&&e.team===t&&(!e.vehicle||e.vehicle.type!=='jet')&&Math.hypot(e.x-o.x,e.z-o.z)<o.radius).length)})),teams:[0,1].map(t=>{const es=G.entities.filter(e=>!e.player&&e.alive&&e.team===t&&!e.vehicle);return {team:t,count:es.length,targets:es.filter(e=>e.target).length,contacts:es.filter(e=>e.contact).length,cover:es.filter(e=>e.coverUntil>G.time).length,stuck:es.filter(e=>e.stuck>.5).length,pathless:es.filter(e=>!e.path?.length).length,medianCentreDistance:es.map(e=>Math.hypot(e.x-centre.x,e.z-centre.z)).sort((a,b)=>a-b)[Math.floor(es.length/2)],goals:Object.fromEntries(G.objectives.map(o=>[o.id,es.filter(e=>e.goal?.id===o.id).length]))};}),squads:Object.values(G.squadPlans).map(p=>({id:p.id,order:p.order,objective:p.objective?.id,guard:p.guard,members:p.members.filter(e=>e.alive&&!e.vehicle).map(e=>({id:e.id,x:e.x,z:e.z,health:e.health,speed:e.speed,target:!!e.target,contact:!!e.contact}))})),vehicles:G.vehicles.filter(v=>v.type!=='jet').map(v=>({id:v.id,team:v.team,type:v.type,x:v.x,z:v.z,speed:v.speed,occupant:v.occupant?.id,alive:v.alive,goal:v.ai?.goal?.id,blocked:v.ai?.stuck})),nav:{paths:AFNavigation.stats.paths-navInitial.paths,failed:AFNavigation.stats.failed-navInitial.failed}});};
+  q.sample();q.nextSample=15;
+  simStep=function(dt){withSeed(()=>originalStep(dt));for(const e of G.entities){const old=q.previous[e.id];if(old&&old.alive&&e.alive&&old.spawnedAt===e.spawnedAt){const d=Math.hypot(e.x-old.x,e.z-old.z);if(d<20)q.travel[e.id]=(q.travel[e.id]||0)+d;if((e.lastShot??-1)>(old.shot??-1))q.shots[e.id]=(q.shots[e.id]||0)+1;}q.previous[e.id]={x:e.x,z:e.z,alive:e.alive,spawnedAt:e.spawnedAt,shot:e.lastShot};if(!e.player&&e.alive&&!e.vehicle){if(e.stuck>.5)q.stalledSeconds[e.team]+=dt;if(q.firstArrival[e.team]===null&&Math.hypot(e.x-centre.x,e.z-centre.z)<centre.radius)q.firstArrival[e.team]=G.elapsed;}}if(G.elapsed>=q.nextSample||G.mode==='ended'){q.sample();q.nextSample=G.elapsed+15;}};
+  q.result=()=>({seed,swapped,centreZ,ended:G.mode==='ended',duration:G.elapsed,tickets:G.tickets.slice(),winner:AFEconomy.winner(G),changes:G.matchLog.slice(),reinforcements:G.respawns,initial:q.initial,firstArrival:q.firstArrival,travel:q.travel,shots:q.shots,stalledSeconds:q.stalledSeconds,equipmentUses:q.stationUses,healed:q.healed,personalHealScore:q.personalHealScore,samples:q.samples,roster:G.entities.map(e=>({id:e.id,team:e.team,player:e.player,kills:e.kills||0,deaths:e.deaths||0,vehicle:e.vehicle?.id})),vehicleAI:{...AFVehicleAI.stats},aircraftAI:{...AFAircraftAI.stats},nav:{paths:AFNavigation.stats.paths-navInitial.paths,failed:AFNavigation.stats.failed-navInitial.failed}});
+  return {seed,swapped,initial:q.initial};
+ }};
+})(globalThis);

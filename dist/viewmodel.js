@@ -117,22 +117,29 @@
   }
   function cached(r,key,raw){r._afViewMeshes??={};return r._afViewMeshes[key]||(r._afViewMeshes[key]=r.meshOf(raw))}
   function drawVM(G,camera){
-    if(!this.battleP||!G?.player?.alive||G.vehicle||G.mode==='menu')return;
+    if(!this.battleP||!G?.player)return;
+    // This cache belongs to one life/seat, even when the weapon was not drawn
+    // while dead or aboard. Exit transitions also cover skipped vehicle draws.
+    const actor=G.player,old=this._afViewState;
+    if(!old||old.player!==actor||old.spawnedAt!==actor.spawnedAt||old.vehicle!==G.vehicle||old.transitionAt!==actor.transitionAt)
+      this._afViewState={player:actor,spawnedAt:actor.spawnedAt,vehicle:G.vehicle,transitionAt:actor.transitionAt,weapon:G.weapon?.model,changedAt:-100,sprint:0,lastTime:G.time};
+    if(!actor.alive||G.vehicle||G.mode==='menu')return;
     const gl=this.gl,p=this.battleP;gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(p.id);
     gl.uniform3fv(p.eye,camera.o);gl.uniformMatrix3fv(p.view,false,camera.m.flat());gl.uniform2f(p.screen,gl.canvas.width,gl.canvas.height);gl.uniform1f(p.F,.77*gl.canvas.height);gl.uniform3fv(p.jet,[0,-10000,0]);
     const player=G.player,weapon=G.weapon||{},duration=Math.max(.001,Number(weapon.reloadTime)||1),rem=Math.max(0,Number(player.reload)||0),progress=rem>0?clamp(1-rem/duration):0,reload=rem>0?Math.sin(Math.PI*progress):0;
     const opticId=weapon.model==='rifle'?(G.optic||'iron'):'iron',optic=globalThis.AFEquipment?.optics[opticId],mounted=optic&&opticId!=='iron';
-    const ads=clamp(Number(G.ads)||0)*(1-reload),speed=Math.min(1,(Number(player.speed)||0)/4),phase=Number(player.walk)||0;
+    const feel=G.afInfantry||{},sway=feel.sway||[0,0,0],ads=clamp(Number(G.ads)||0)*(1-reload),momentum=clamp(feel.momentum??Math.min(1,(Number(player.speed)||0)/6.4)),phase=Number(player.walk)||0;
     // At eye relief the scope's optical image fills its circular eyepiece;
     // do not render the physical tube a second time inside that image.
     if(opticId==='scope'&&ads>.94)return;
     const vs=this._afViewState??={weapon:weapon.model,changedAt:-100,sprint:0};if(vs.weapon!==weapon.model){vs.weapon=weapon.model;vs.changedAt=G.time;}
-    vs.sprint=mix(vs.sprint,player.speed>5&&rem===0?1:0,.14);
-    const changing=Math.exp(-Math.max(0,G.time-vs.changedAt)*16),recoil=Number(G.recoil)||0,bobX=Math.sin(phase)*.008*speed*(1-ads*.8),bobY=Math.abs(Math.cos(phase))*.008*speed*(1-ads*.8);
+    const frameDt=Math.max(0,Math.min(.1,Number(G.time)-Number(vs.lastTime??G.time)));vs.lastTime=Number(G.time);
+    vs.sprint=mix(vs.sprint,momentum>.78&&rem===0?1:0,1-Math.exp(-10*frameDt));
+    const changing=Math.exp(-Math.max(0,G.time-vs.changedAt)*16),recoil=Number(G.recoil)||0,bobX=Math.sin(phase)*.008*momentum*(1-ads*.8),bobY=Math.abs(Math.cos(phase))*.008*momentum*(1-ads*.8);
     // The authored rear sight (~.297m) and front post (.319m) share the
     // camera sightline with a small fixed weapon pitch, without floating sights.
-    const off=[mix(.18,0,ads)+bobX-reload*.03,mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:mounted?-optic.height:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
-    const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*(mounted?0:.05),roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12,mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
+    const off=[mix(.18,0,ads)+bobX-reload*.03+sway[0],mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:mounted?-optic.height:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22+sway[1]-Number(feel.recoilKick||0)*.025,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
+    const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*(mounted?0:.05)-Number(feel.recoilKick||0)*.045,roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12+sway[2]+Number(feel.recoilYaw||0),mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
     const muzzle=local(root,mat,[0,weapon.model==='pistol'?.15:.25,weapon.model==='pistol'?.14:.46]),md=add(muzzle,camera.o,-1),mz=dot(md,camera.m[2]);G.weaponMuzzleScreen=[glass.width/2+dot(md,camera.m[0])*.77*glass.height/mz,glass.height/2-dot(md,camera.m[1])*.77*glass.height/mz];
     const authored=globalThis.AFViewAssets,authoredRifle=authored?.rifle&&(!weapon.model||weapon.model==='rifle');
     const gun=authoredRifle?cached(this,'authoredRifleBody',authored.rifleBody||authored.rifle):(this.modelBank?.[weapon.model]||this.modelBank?.rifle);
@@ -144,7 +151,8 @@
         const arm=morphArm(this,side,authored.arms[pose.a][side],authored.arms[pose.b][side],pose.t);
         this.object(arm,root,mat,[1,1,1]);
       }
-      if(authored.rifleMagazine)this.object(cached(this,'authoredMagazine',authored.rifleMagazine),local(root,mat,pose.mag),mat,[1.08,1.04,1.01]);
+      const magVisible=rem<=0||progress<.34||progress>.66;
+      if(authored.rifleMagazine&&magVisible)this.object(cached(this,'authoredMagazine',authored.rifleMagazine),local(root,mat,pose.mag),mat,[1.08,1.04,1.01]);
     }else{
       const draw=(raw,key,d)=>{const o=local(root,mat,d);this.object(cached(this,key,raw),o,mat,[1,1,1])};
       draw(sleeveL,'sleeveL',[.025-reload*.045,.19-reload*.10,.12]);

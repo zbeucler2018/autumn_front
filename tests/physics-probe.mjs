@@ -10,7 +10,7 @@ assert.equal(P.raycast({x:0,y:3,z:0},{x:1,y:0,z:0},20)?.kind,'obstacle');
 assert.equal(P.raycast({x:0,y:.95,z:0},{x:1,y:0,z:0},20)?.id,'player');
 assert.equal(P.raycast({x:0,y:.95,z:0},{x:1,y:0,z:0},20,'player')?.kind,'obstacle');
 assert(P.sweepSphere({x:0,y:3,z:0},{x:10,y:0,z:0},.5).fraction<.31);
-P.createVehicle('jeep',{x:0,y:1,z:8},{x:1,y:.8,z:2},{type:'jeep'});P.step();
+P.createVehicle('jeep',{x:0,y:1,z:8},{x:1,y:.8,z:2},{type:'kinematic-query-fixture'});P.step();
 let v=P.moveVehicle('jeep',{x:5,y:-.2,z:0},0);assert.equal(v.x,5);assert(v.grounded);
 P.setEnabled('player',false);P.step();assert.equal(P.raycast({x:0,y:.95,z:0},{x:1,y:0,z:0},20)?.kind,'obstacle');
 const n=8,heights=Float32Array.from({length:n*n},(_,i)=>(i%n)*2+Math.floor(i/n)*3);
@@ -19,7 +19,7 @@ for(const [x,z,y] of [[-48,-32,8],[-16,0,18],[0,-16,17]]){const hit=P.raycast({x
 const slope=(x,z)=>10+x*.25;
 const sn=32,sh=Float32Array.from({length:sn*sn},(_,i)=>slope((i%sn-sn/2)*4,0));
 await P.init({RAPIER:R,heights:sh,size:sn,spacing:4,ground:slope,map:{obstacles:[{x:20,z:0,w:4,d:15,h:5}]}});
-P.createVehicle('car',{x:-20,y:slope(-20,0)+.8,z:0},{x:1,y:.8,z:2},{type:'jeep'});P.step();
+P.createVehicle('car',{x:-20,y:slope(-20,0)+.8,z:0},{x:1,y:.8,z:2},{type:'kinematic-query-fixture'});P.step();
 for(let i=0;i<200;i++){const p=P.position('car');v=P.moveVehicle('car',{x:.5,y:slope(p.x+.5,0)+.8-p.y,z:0});P.step();}
 assert(v.x>16 && v.x<17,'ground vehicle must climb slope and stop before building');
 assert(v.hit?.kind==='obstacle');
@@ -36,4 +36,4 @@ let crouch=P.setCrouch('crouch',true);assert(crouch.crouched);assert(Math.abs(cr
 const ceiling=P.world.createCollider(R.ColliderDesc.cuboid(2,.15,2).setTranslation(0,1.5,0));P.step();
 let stand=P.setCrouch('crouch',false);assert(stand.blocked&&stand.crouched,'low ceiling prevents standing');
 P.world.removeCollider(ceiling,true);P.step();stand=P.setCrouch('crouch',false);assert(!stand.crouched&&Math.abs(stand.y-.94)<.001);
-console.log('PASS: wall slide, grounded capsule, ray attribution/exclusion, sphere sweep, vehicle slope driving/building/actor collision, aircraft terrain sweep, disabled actor, asymmetric heightfield indexing.');
+console.log('PASS: wall slide, grounded capsule, ray attribution/exclusion, sphere sweep, legacy kinematic sweep slope/building/actor collision, aircraft terrain sweep, disabled actor, asymmetric heightfield indexing.');

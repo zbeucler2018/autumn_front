@@ -6,7 +6,7 @@ const VISION_RANGE=108, HALF_FOV_COS=Math.cos(Math.PI/3), MEMORY_SPAN=3.6, HEARI
 // The estimate is deterministic so replays/tests remain stable, and its error is bounded.
 const SOUND_ERROR_BOUND=12, SOUND_GRID=4;
 // Heights measured from the approved CPU-skinned mesh, not the capsule.
-// Pixel size assumes the standard 340px world framebuffer, never sniper zoom.
+// Recognition follows the active world framebuffer, never sniper zoom.
 const STANDING_HEIGHT=1.765, CROUCH_HEIGHT=1.118, PIXEL_FOCAL=340*.67;
 const PROJECTED_HEIGHT=PIXEL_FOCAL*STANDING_HEIGHT, RECOGNIZABLE_PIXELS=5.5, RECOGNIZABLE_CONFIDENCE=.55, REACTION_DELAY=.42;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const distance=(a,b)=>Math.hypot((a.x||0)-(b.x||0),(a.z||0)-(b.z||0));
@@ -19,7 +19,7 @@ function exposure(e,t,G){
  const d=Math.max(1,Math.hypot(t.x-e.x,t.y-e.y,t.z-e.z));
  const infantry=t.type==='soldier'||!t.type;
  const height=infantry?(t.crouch?CROUCH_HEIGHT:STANDING_HEIGHT):Math.max(1.8,2*(t.half?.[1]||1));
- const pixels=PIXEL_FOCAL*height/d;
+ const pixels=clamp(G?.renderHeight||340,120,680)*.67*height/d;
  const eligible=pixels>=RECOGNIZABLE_PIXELS;
  const score=eligible?clamp((pixels-RECOGNIZABLE_PIXELS)/(10-RECOGNIZABLE_PIXELS),0,1):0;
  // Motion and a visible muzzle report help interpret a silhouette, but cannot
@@ -45,7 +45,7 @@ function remember(e,t,G,heard=false){
  const a=e.awareness||(e.awareness={memory:new Map(),heard:null,lastContactAt:-Infinity});
  if(!a.memorySystem&&globalThis.AFYukaMemory){a.memorySystem=new AFYukaMemory.MemorySystem(e);a.memorySystem.memorySpan=MEMORY_SPAN;}
  let r=a.memorySystem?.getRecord(t)||a.memory?.get(t.id);
- if(!r){r={id:t.id,entity:t,lastSeenTime:-Infinity,lastSensedPosition:{x:t.x,y:t.y,z:t.z},visible:false,confidence:0};if(a.memorySystem){a.memorySystem.createRecord(t);r=a.memorySystem.getRecord(t);r.id=t.id;r.confidence=0;}else a.memory.set(t.id,r);}
+ if(!r){r={id:t.id,entity:t,entityId:t.id,entityType:t.type,team:t.team,lastSeenTime:-Infinity,lastSensedPosition:{x:t.x,y:t.y,z:t.z},visible:false,confidence:0};if(a.memorySystem){a.memorySystem.createRecord(t);r=a.memorySystem.getRecord(t);r.id=t.id;r.entityId=t.id;r.entityType=t.type;r.team=t.team;r.confidence=0;}else a.memory.set(t.id,r);}
  const metric=exposure(e,t,G), previous=r.lastSeenTime??-Infinity;
  const staleVision=G.time-previous>.8||!r.visible;
  if(staleVision){r.firstVisibleAt=G.time;r.exposureTime=0;}
@@ -53,21 +53,25 @@ function remember(e,t,G,heard=false){
  // bot can accumulate only the continuously visible interval since its last scan.
  const elapsed=staleVision?0:clamp(G.time-previous,0,.8);
  r.exposureTime=metric.eligible?(r.exposureTime||0)+elapsed/metric.delay:0;
- r.entity=t;r.lastSensedPosition={x:t.x,y:t.y,z:t.z};r.lastSensedHeading=t.heading||0;r.lastSensedHealth=t.health;r.visible=!heard;r.lastSeenTime=G.time;r.timeLastSensed=G.time;
+ // Keep the live entity only as an internal lookup key. Anything published to
+ // a squad is copied from this value snapshot, so a later move or respawn
+ // cannot rewrite a contact that was already shared.
+ r.entity=t;r.entityId=t.id;r.entityType=t.type;r.team=t.team;r.lastSensedPosition={x:t.x,y:t.y,z:t.z};r.lastSensedHeading=t.heading||0;r.lastSensedHealth=t.health;r.visible=!heard;r.lastSeenTime=G.time;r.timeLastSensed=G.time;
  r.pixels=metric.pixels;r.recognitionScore=metric.score;r.recognitionDelay=metric.delay;
  r.confidence=heard?.18:clamp(r.exposureTime*RECOGNIZABLE_CONFIDENCE,0,1);
- r.recognizable=!heard&&metric.eligible&&r.exposureTime>=1;r.source=heard?'sound':'vision';a.lastContactAt=G.time;return r;
+ r.recognizable=!heard&&metric.eligible&&r.exposureTime>=1;r.source=heard?'sound':'vision';if(r.recognizable){r.identified=true;r.identifiedAt=G.time;r.identifiedPosition={x:t.x,y:t.y,z:t.z};a.lastContactAt=G.time;}return r;
 }
 function purge(e,G){const a=e.awareness;if(!a)return;if(a.memorySystem){for(const r of [...a.memorySystem.records])if(G.time-(r.lastSeenTime??r.timeLastSensed)>MEMORY_SPAN)a.memorySystem.deleteRecord(r.entity);}else for(const [id,r] of a.memory)if(G.time-r.lastSeenTime>MEMORY_SPAN)a.memory.delete(id);if(a.heard&&G.time-a.heard.time>HEARING_SPAN)a.heard=null;}
 function records(a){return a.memorySystem?.records||[...a.memory.values()];}
+function snapshotContact(c){if(!c||!Number.isFinite(c.x)||!Number.isFinite(c.z))return null;return {x:c.x,y:Number.isFinite(c.y)?c.y:0,z:c.z,time:Number.isFinite(c.time)?c.time:-Infinity,targetId:c.identified===true?c.targetId:undefined,identified:c.identified===true,approximate:c.approximate===true,visible:c.visible===true,confidence:Number.isFinite(c.confidence)?c.confidence:0};}
 function canFire(e,t,G=AFGame){const r=e.awareness&&records(e.awareness).find(x=>x.entity===t);return !!t?.alive&&!!r?.recognizable&&exposure(e,t,G).eligible&&headingDot(e,t)>=HALF_FOV_COS&&hasLOS(e,t,VISION_RANGE)&&G.time-(r.lastSeenTime??-Infinity)<=.6;}
 function stepBot(e,G=AFGame){init(G);const a=e.awareness||(e.awareness={memory:new Map(),heard:null,lastContactAt:-Infinity});purge(e,G);const scanned=new Set();const targets=e.classId==='engineer'&&e.rocketAmmo>0?[...G.entities,...(G.vehicles||[]).filter(v=>v.occupant)]:G.entities;const candidates=targets.filter(t=>t.alive&&t.team!==e.team&&!t.vehicle&&t!==e&&distance(e,t)<=VISION_RANGE&&headingDot(e,t)>=HALF_FOV_COS).sort((x,y)=>distance(e,x)-distance(e,y));let visible=null;for(const t of candidates.slice(0,6)){if(!exposure(e,t,G).eligible||!hasLOS(e,t))continue;scanned.add(t);const r=remember(e,t,G,false);if(r.recognizable){visible=t;break;}}
  for(const r of records(a))if(!scanned.has(r.entity)){r.visible=false;r.recognizable=false;r.exposureTime=0;}
  if(!visible){const t=G.entities.find(t=>t.alive&&t.team!==e.team&&t.spottedBy===e.team&&t.spottedPosition&&G.time-t.spottedPosition.time<=HEARING_SPAN&&distance(e,t.spottedPosition)<=VISION_RANGE);if(t)a.heard={...t.spottedPosition,kind:'spot'};}
  const recentNoise=(G.aiEvents||[]).filter(n=>n.sourceId!==e.id&&n.team!==e.team&&G.time-n.time<=HEARING_SPAN&&distance(e,n)<=n.radius).sort((x,y)=>y.time-x.time)[0];if(recentNoise)a.heard=soundEstimate(e,recentNoise);
- a.visible=visible;a.target=visible;a.focus=visible?{x:visible.x,y:visible.y,z:visible.z,entity:visible,visible:true,time:G.time}:null;
- if(!visible){const own=records(a).filter(r=>r.entity?.alive&&r.entity.team!==e.team&&G.time-(r.lastSeenTime??r.timeLastSensed)<=MEMORY_SPAN).sort((x,y)=>(y.lastSeenTime??y.timeLastSensed)-(x.lastSeenTime??x.timeLastSensed))[0];if(own)a.focus={x:own.lastSensedPosition.x,y:own.lastSensedPosition.y,z:own.lastSensedPosition.z,entity:own.entity,visible:false,time:own.lastSeenTime,confidence:own.confidence};else if(a.heard)a.focus={x:a.heard.x,y:a.heard.y,z:a.heard.z,entity:null,visible:false,time:a.heard.time,confidence:.18};}
+ a.visible=visible;a.target=visible;a.focus=visible?{x:visible.x,y:visible.y,z:visible.z,targetId:visible.id,identified:true,visible:true,time:G.time}:null;
+ if(!visible){const own=records(a).filter(r=>r.identified&&G.time-r.identifiedAt<=MEMORY_SPAN).sort((x,y)=>y.identifiedAt-x.identifiedAt)[0];if(own)a.focus={...own.identifiedPosition,targetId:own.id,identified:true,visible:false,time:own.identifiedAt,confidence:own.confidence};else if(a.heard)a.focus={x:a.heard.x,y:a.heard.y,z:a.heard.z,approximate:true,visible:false,time:a.heard.time,confidence:.18};}
  if(root.AFSquads?.shareContact)root.AFSquads.shareContact(e,G,a.focus);return visible;}
 function contact(e){return e.awareness?.focus||null;}
-root.AFAwareness={VISION_RANGE,HALF_FOV_COS,MEMORY_SPAN,HEARING_SPAN,REACTION_DELAY,SOUND_ERROR_BOUND,SOUND_GRID,PROJECTED_HEIGHT,STANDING_HEIGHT,CROUCH_HEIGHT,exposure,RECOGNIZABLE_PIXELS,RECOGNIZABLE_CONFIDENCE,init,recordShot,hasLOS,canFire,stepBot,contact};
+root.AFAwareness={VISION_RANGE,HALF_FOV_COS,MEMORY_SPAN,HEARING_SPAN,REACTION_DELAY,SOUND_ERROR_BOUND,SOUND_GRID,PROJECTED_HEIGHT,STANDING_HEIGHT,CROUCH_HEIGHT,exposure,RECOGNIZABLE_PIXELS,RECOGNIZABLE_CONFIDENCE,init,recordShot,hasLOS,canFire,stepBot,contact,snapshotContact};
 })(globalThis);

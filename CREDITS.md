@@ -45,3 +45,7 @@ Jeep and MilitaryBoat: Zsky, Low Poly Military Vehicles, CC BY 4.0. The retained
 **Furniture Kit 2.0** — Kenney, [original pack](https://kenney.nl/assets/furniture-kit), CC0 1.0. Seven furniture GLBs and the original license are retained under `assets/buildings-source`. They were retrieved from the laanlabs/openPlan3D mirror pinned to `afd4f46c721e5ba97bf6ec88c4e8b61c5c9fd17e`; [provenance manifest](assets/buildings-source/provenance.json) records every file hash. [Building and bake documentation](docs/webgl/BUILDINGS.md).
 
 Building structural geometry, removable reflex/holographic/4× optic meshes, field-equipment visuals and gameplay are original project work. The optics preserve the existing CC0 rifle and WRAD hands; no commercial optic model or branded design was extracted. [Equipment documentation](docs/webgl/EQUIPMENT.md).
+
+## Overnight development build
+
+The suspension adapter, pre-fractured building pieces, infantry handling layers, training routes, squad/economy changes, aircraft controller and procedural combat sounds are original Autumn Front code/art. Existing approved soldier, weapon, tank, jeep, boat, animation and Amber Skies assets retain the provenance and licenses above. No new downloaded vehicle, weapon, music or commercial recording is used in this iteration. Gameplay media labeled `overnight-*` is captured from the running game; test arrangements and camera overrides are disclosed in the development report.

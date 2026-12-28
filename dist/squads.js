@@ -9,8 +9,9 @@ function assign(G){const groups=[0,0],plans={};for(const e of G.entities||[]){if
  for(const p of Object.values(plans))p.nextDecision=(hash(p.id)%5)*.22;G.squadPlans=plans;G.squadBoards=[{team:0,contact:null,order:'advance',point:null,objective:null},{team:1,contact:null,order:'advance',point:null,objective:null}];}
 function init(G=AFGame){if(G.squadsReady&&G.squadEntitySet===G.entities)return G;G.squadsReady=true;G.squadEntitySet=G.entities;assign(G);return G;}
 function ensure(G){init(G);for(const e of G.entities||[])if(e.type==='soldier'&&!G.squadPlans[e.squadId]){assign(G);break;}}
+function groundMembers(plan){return plan.members.filter(e=>e.alive&&e.type==='soldier'&&!e.vehicle);}
 function objectiveFor(plan,G){
- const leader=plan.members.find(e=>e.squadRole==='leader')||plan.members[0];if(!leader)return G.objectives[0];
+ const active=groundMembers(plan),leader=active.find(e=>e.squadRole==='leader')||active[0]||plan.members[0];if(!leader)return G.objectives[0];
  const teamPlans=Object.values(G.squadPlans).filter(p=>p!==plan&&p.team===plan.team&&p.objective);
  const load=new Map();for(const p of teamPlans)load.set(p.objective.id,(load.get(p.objective.id)||0)+1);
  const owned=G.objectives.filter(o=>o.owner===plan.team),neutral=G.objectives.filter(o=>o.owner==null||o.owner<0),enemy=G.objectives.filter(o=>o.owner!=null&&o.owner>=0&&o.owner!==plan.team);
@@ -19,7 +20,18 @@ function objectiveFor(plan,G){
  // sector was owned, so three squads could never join the attack. Assignment
  // is deterministic and symmetric: the first N plans guard the N owned
  // sectors, while every remaining plan advances toward neutral or enemy land.
- const defenders=owned.slice().sort((a,b)=>(b.contested?1:0)-(a.contested?1:0)||a.id.localeCompare(b.id));
+ // Strategic planning may only use objective contest state and contacts that
+ // another squad has already published. Reading every hostile entity here
+ // would turn the planner into an omniscient map-wide sensor.
+ const reported=Object.values(G.squadPlans).filter(p=>p.team===plan.team&&p.contact&&G.time-(p.contact.time??-Infinity)<=4.5).map(p=>p.contact);
+ const threatScore=o=>(o.contested?100:0)+reported.reduce((n,c)=>n+(dist(c,o)<Math.max(o.radius||42,80)?1:0),0);
+ // Keep a local reserve for home sectors, but cap the reserve so a successful
+ // push still leaves enough squads to take the next sector. With four squads,
+ // three owned sectors therefore leave two attackers; with eight squads, at
+ // least three remain mobile. Contested or recently threatened sectors win the
+ // deterministic guard slots first.
+ const reserve=Math.min(owned.length,Math.max(1,Object.keys(G.squadPlans).filter(id=>G.squadPlans[id].team===plan.team).length-Math.max(2,Math.ceil(Object.keys(G.squadPlans).filter(id=>G.squadPlans[id].team===plan.team).length*.4))));
+ const defenders=owned.slice().sort((a,b)=>threatScore(b)-threatScore(a)||(b.contested?1:0)-(a.contested?1:0)||a.id.localeCompare(b.id)).slice(0,reserve);
  const defending=plan.slot<defenders.length;
  plan.guard=defending;
  let pool=defending?[defenders[plan.slot]]:(neutral.length?neutral:enemy.length?enemy:owned);
@@ -48,14 +60,23 @@ function approachFor(plan,target,G){
  const first=snap(.28),second=snap(ratio);
  return first&&second?{...first,next:second,reached:false}:null;
 }
-function decide(plan,G){const members=plan.members.filter(e=>e.alive&&e.type==='soldier');const contact=members.map(e=>e.awareness?.focus).filter(c=>c&&G.time-(c.time||-Infinity)<3.8).sort((a,b)=>(b.time||0)-(a.time||0))[0];if(contact)plan.contact=contact;else if(plan.contact&&G.time-(plan.contact.time||-Infinity)>4.5)plan.contact=null;
+function decide(plan,G){const members=groundMembers(plan);const contact=members.map(e=>e.awareness?.focus).filter(c=>c&&G.time-(c.time??-Infinity)<3.8).sort((a,b)=>(b.time||0)-(a.time||0))[0];if(contact)plan.contact=contact;else if(plan.contact&&G.time-(plan.contact.time??-Infinity)>4.5)plan.contact=null;
  if(plan.approach&&!plan.approach.reached){const close=members.filter(e=>dist(e,plan.approach)<28).length;if(close>=Math.max(1,Math.ceil(members.length*.5))){if(plan.approach.next){Object.assign(plan.approach,plan.approach.next);plan.approach.next=null;}else plan.approach.reached=true;}}
  if(G.time>=plan.nextDecision){if(!plan.manualUntil||G.time>=plan.manualUntil){if(plan.manualUntil!==-Infinity){plan.manualUntil=-Infinity;plan.point=null;}const previous=plan.objective;const signature=G.objectives.map(o=>`${o.id}:${o.owner}`).join('|');if(!plan.objective||plan.objective.owner===plan.team||plan.objectiveSignature!==signature){plan.objective=objectiveFor(plan,G);plan.objectiveSignature=signature;if(plan.objective!==previous)plan.approach=approachFor(plan,plan.objective,G);}if(plan.objective?.owner===plan.team)plan.approach=null;if(plan.contact)plan.order='engage';else if(plan.objective?.owner===plan.team)plan.order=plan.guard?'defend':'reinforce';else plan.order=plan.guard?'advance':'reinforce';}plan.nextDecision=G.time+1.05+(hash(plan.id)%4)*.2;plan.updated=G.time;}
  const routePoint=plan.point||(plan.approach&&!plan.approach.reached?plan.approach:plan.objective&&{x:plan.objective.x,y:plan.objective.y,z:plan.objective.z});for(const e of plan.members){e.squadOrder=plan.order;e.squadPoint=routePoint;e.squadObjective=plan.objective;e.squadApproach=plan.approach&&!plan.approach.reached?plan.approach:null;e.squadContact=plan.contact;}}
 function update(G=AFGame,dt=1/60){ensure(G);for(const plan of Object.values(G.squadPlans||{}))if(G.time>=plan.nextDecision)decide(plan,G);G.squadAt=(G.squadAt||0)+dt;}
-function shareContact(e,G,contact){if(!contact||!e.squadId)return;ensure(G);const p=G.squadPlans[e.squadId];if(p&&(!p.contact||contact.time>=p.contact.time))p.contact={x:contact.x,y:contact.y,z:contact.z,time:contact.time,entity:contact.entity,visible:contact.visible};}
+function shareContact(e,G,contact){if(!contact||!e.squadId||!Number.isFinite(contact.x)||!Number.isFinite(contact.z))return;ensure(G);const p=G.squadPlans[e.squadId];if(p&&(!p.contact||contact.time>=p.contact.time))p.contact={x:contact.x,y:contact.y,z:contact.z,time:contact.time,targetId:contact.identified===true?contact.targetId:undefined,identified:contact.identified===true,approximate:contact.approximate===true,visible:false};}
 function order(G,team,kind,point=null){ensure(G);const player=G.player?.team===team?G.player:null;const p=G.squadPlans[player?.squadId]||Object.values(G.squadPlans).find(x=>x.team===team);if(!p)return null;p.order=kind==='attack'?'advance':kind;p.point=point&&{x:point.x,y:point.y,z:point.z};p.approach=null;p.manualUntil=Infinity;p.updated=G.time;for(const e of p.members){e.squadOrder=p.order;e.squadPoint=p.point;e.squadApproach=null;e.goal=null;e.goalAt=-Infinity;e.thinkAt=-Infinity;e.pathAt=-Infinity;}return p;}
 function board(G,team){ensure(G);const p=Object.values(G.squadPlans).find(x=>x.team===team);return G.squadBoards[team]||p;}
-function contactFor(e,G){ensure(G);return e.awareness?.focus||G.squadPlans[e.squadId]?.contact||null;}
+function contactFor(e,G){
+ ensure(G);
+ const own=e.awareness?.focus, shared=G.squadPlans[e.squadId]?.contact;
+ // A squad report is a snapshot. Prefer whichever report is newer so one
+ // member's expired memory cannot hide a fresh contact another member just
+ // observed. Neither branch exposes the hostile entity object.
+ if(!own)return shared||null;
+ if(!shared)return own;
+ return (shared.time??-Infinity)>(own.time??-Infinity)?shared:own;
+}
 root.AFSquads={SQUAD_SIZE,init,update,shareContact,order,contactFor,board};
 })(globalThis);

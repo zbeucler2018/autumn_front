@@ -15,6 +15,7 @@ Renderer.prototype.setupFX=function(program,buffer){
  this.pool=new Float32Array(9*6*5200)
  this.fxVA=buffer(this.pool,[3,2,4]);this.stream=gl.getParameter(gl.ARRAY_BUFFER_BINDING)
 }
+globalThis.AFWeaponProjectiles={launchMissile(request){return globalThis.AFEffects?.launchMissile(request)??false}}
 Renderer.prototype.renderFX=function(s,cam,fx,use){
  let gl=this.gl,V=this.pool,k=0
  gl.bindVertexArray(this.fxVA.id);gl.bindBuffer(gl.ARRAY_BUFFER,this.stream)
@@ -58,7 +59,7 @@ Renderer.prototype.renderFX=function(s,cam,fx,use){
  let t=e.t,p=e.p,sc=e.scale||1
  if(e.water){
  if(t<4)for(let i=0;i<3;i++)ring(p,Math.max(1,(98*Math.sqrt(t)-i*14)*sc),(5-i)*sc,0xe3fffc,.87*(1-t/4))
- }else{
+ }else if(!e.airborne){
  if(t<1.4)ring(p,136*t*sc,4*sc,0xffdea8,.84-t*.58,true)
  if(t<14)for(let i=1;i<6;i++)ring(p,i*6*sc,7*sc,0x332335,.79-t*.054,true)
  }
@@ -121,16 +122,17 @@ Renderer.prototype.renderFX=function(s,cam,fx,use){
 class Effects{
  constructor(){
  this.shots=[];this.dust=[];this.trails=[[],[]];this.blast=[];this.targets=[];this.last=-10
+ globalThis.AFEffects=this
  }
  puff(p,vel,r,life,c,grow=1,alpha=1,gravity=0,stretch=1){
  if(this.dust.length<(c===0xffe8d1?620:1120))this.dust.push({p,vel,r,t:0,life,c,grow,alpha,gravity,stretch})
  }
  target(x,z){this.targets.push({o:[x,Math.max(0,ground(x,z))+3,z],dead:false})}
- impact(x,z,scale=1){
+ impact(x,z,scale=1,height){
  const firstDust=this.dust.length;
- let y=ground(x,z),water=y<0,p=[x,Math.max(y,0)+1,z],R=Math.random
+ let y=ground(x,z),surface=Math.max(y,0),airborne=Number.isFinite(height)&&height>surface+3,water=y<0&&!airborne,p=[x,Math.max(surface+1,Number.isFinite(height)?height:surface+1),z],R=Math.random
  sound.effect(water?'water':'land',Math.hypot(x-s.x,z-s.z,s.y-p[1]))
- this.blast.push({p,t:0,water,scale})
+ this.blast.push({p,t:0,water,scale,airborne})
  if(this.blast.length>9)this.blast.shift()
  if(water)for(let i=0;i<55;i++){
  let a=R()*6.28,v=R()*95+20
@@ -158,7 +160,12 @@ class Effects{
  if(i<0||s.time-this.last<.31)return
  this.last=s.time;s.slots[i]=5.5;s.ammo--
  let p=local(s.o,s.m,aircraft.mounts[i]),d=s.m[2].slice(),target=lockOn()
- this.shots.push({p,dir:d,t:0,target,slot:i,bank:s.roll,initial:s.speed});sound.effect('launch')
+ this.shots.push({p,dir:d,t:0,target,slot:i,bank:s.roll,initial:s.speed,source:globalThis.AFGame?combatSource(AFGame.vehicle||AFGame.player):null});sound.effect('launch')
+ }
+ launchMissile(request){
+  if(!request?.target?.alive||!Array.isArray(request.origin)||!Array.isArray(request.direction))return false
+  this.shots.push({p:request.origin.slice(),dir:unit(request.direction),t:0,target:request.target,slot:Number.isInteger(request.slot)&&request.slot>=0?request.slot:0,bank:0,initial:request.speed||520,source:request.source||null,damage:request.damage||0,blastRadius:request.blastRadius||0,ttl:request.ttl||14,team:request.team,aircraft:true})
+  sound.effect('launch',0,request.origin);return true
  }
  update(dt){
  let t=s.time
@@ -181,7 +188,7 @@ class Effects{
  for(let i=this.shots.length-1;i>=0;i--){
  let m=this.shots[i];m.t+=dt
  if(m.t<.14){m.dir[1]-=.4*dt;m.dir=unit(m.dir)}
- else if(m.target){m.dir=unit(vMix(m.dir,unit(add(m.target.o,m.p,-1)),1-Math.exp(-6*dt)))}
+ else if(m.target){let q=m.target.o||[m.target.x,m.target.y,m.target.z];m.dir=unit(vMix(m.dir,unit(add(q,m.p,-1)),1-Math.exp(-6*dt)))}
  else {m.dir[1]-=(.28+Math.max(0,m.dir[1]))*dt;m.dir=unit(m.dir)}
  let v=Math.min(590,m.initial+6+600*Math.max(0,m.t-.1)),old=m.p
  m.p=add(m.p,m.dir,v*dt)
@@ -190,11 +197,20 @@ class Effects{
  for(let j=0;j<Math.ceil(dt*v/step);j++)this.puff(add(old,m.dir,j*step-3),[2,2,0],.72+Math.random()*.45,1.02,0xffe8d1,2.95,.58)
  }
  let [x,y,z]=m.p
- let query=globalThis.AFGame&&AFPhysics.ready?AFPhysics.sweepSphere(old,add(m.p,old,-1),.22,[AFGame.vehicle?.id,AFGame.player?.id]):null;
+ let query=globalThis.AFGame&&AFPhysics.ready?AFPhysics.sweepSphere(old,add(m.p,old,-1),.22,[m.source?.id,m.source?.creditActor?.id]):null;
  if(query){x=query.point.x;y=query.point.y;z=query.point.z;m.p=[x,y,z];}
- if(query||y<=Math.max(0,ground(x,z))+1||m.target&&Math.hypot(...add(m.p,m.target.o,-1))<12){
- this.impact(x,z);this.shots.splice(i,1)
- }else if(m.t>14)this.shots.splice(i,1)
+ let targetPoint=m.target?.o||[m.target?.x,m.target?.y,m.target?.z],targetHit=!!(m.damage&&m.target?.alive&&targetPoint&&Math.hypot(...add(m.p,targetPoint,-1))<12)
+ // Practice rounds have a visual target point but no damage/alive contract.
+ // Keep their established proximity impact while AI rounds use damageable targets.
+ let practiceHit=!!(m.target&&!m.damage&&targetPoint&&Math.hypot(...add(m.p,targetPoint,-1))<12)
+ if(query?.entity===m.target)targetHit=true
+ if(query||y<=Math.max(0,ground(x,z))+1||targetHit||practiceHit){
+ if(targetHit){
+  if(m.aircraft&&globalThis.AFAircraftAI?.stats)globalThis.AFAircraftAI.stats.hits++;
+  if(m.damage>0&&typeof damageEntity==='function')damageEntity(m.target,m.damage,m.source)
+ }
+ this.impact(x,z,m.source,y);this.shots.splice(i,1)
+ }else if(m.t>(m.ttl||14))this.shots.splice(i,1)
  }
  }
 }

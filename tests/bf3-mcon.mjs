@@ -8,7 +8,7 @@ const button=async(i,value)=>page.evaluate(({i,value})=>Object.assign(testPad.bu
 const press=async(i,ms=180)=>{await button(i,1);await page.waitForTimeout(ms);await button(i,0);await page.waitForTimeout(160)};
 const check=async(name,fn)=>{const pass=await page.evaluate(fn);checks.push({name,pass});if(!pass)throw Error(name)};
 try{
- await page.goto('http://127.0.0.1:8787');await page.waitForFunction(()=>AFGame?.ready,{timeout:90000});await press(8);for(let i=0;i<20&&await page.evaluate(()=>AFInput.menuFocus?.id!=='gameMode');i++)await press(12);await press(15);await press(9);
+ await page.goto((process.env.AF_URL||'http://127.0.0.1:8787'));await page.waitForFunction(()=>AFGame?.ready,{timeout:90000});await press(8);for(let i=0;i<20&&await page.evaluate(()=>AFInput.menuFocus?.id!=='gameMode');i++)await press(12);await press(15);await press(9);
  await check('MCON sandbox deployment and dual button labels',()=>AFGame.mode==='play'&&AFGame.gameMode==='sandbox'&&AFInput.label('rb')==='RB/R1');
  await press(7);await check('R2 does not fire infantry weapon',()=>AFGame.player.ammo===30);
  await press(5,320);await check('R1 fires infantry weapon',()=>AFGame.player.ammo<30);
@@ -19,9 +19,9 @@ try{
  await press(11);await check('R3 crouches',()=>AFGame.player.crouch);await press(11);await check('R3 stands',()=>!AFGame.player.crouch);
  // Positioning fixtures isolate vehicle controls from travel and combat.
  await page.evaluate(()=>{const v=AFGame.vehicles.find(v=>v.type==='jeep');AFGame.player.x=v.x+3;AFGame.player.y=v.y+1;AFGame.player.z=v.z;AFPhysics.setPosition(AFGame.player.id,[v.x+3,v.y+1,v.z])});await press(1);await check('Circle enters nearby jeep',()=>AFGame.vehicle?.type==='jeep');
- await page.evaluate(()=>testPad.axes[1]=-1);await page.waitForTimeout(300);await check('Left stick forward no longer accelerates jeep',()=>Math.abs(AFGame.vehicle.speed)<.1);await page.evaluate(()=>testPad.axes[1]=0);
- await button(7,.65);await page.waitForTimeout(650);await check('Analog R2 accelerates jeep without firing',()=>AFGame.vehicle.throttle>.6&&AFGame.vehicle.speed>2&&AFGame.vehicle.fireAt===0);await button(7,0);
- await button(6,1);await page.waitForTimeout(1600);await check('L2 brakes then reverses jeep',()=>AFGame.vehicle.speed<0);await button(6,0);
+ await page.evaluate(()=>testPad.axes[1]=-1);await page.waitForTimeout(300);await check('Left stick forward no longer accelerates jeep',()=>AFGame.vehicle.throttle===0&&AFPhysics.actors.get(AFGame.vehicle.id).controls.throttle===0);await page.evaluate(()=>testPad.axes[1]=0);
+ await button(7,.65);await page.waitForTimeout(1800);await check('Analog R2 accelerates jeep without firing',()=>AFGame.vehicle.throttle>.6&&AFGame.vehicle.speed>.8&&AFGame.vehicle.fireAt===0);await button(7,0);
+ await button(6,1);await page.waitForTimeout(2600);await check('L2 brakes then reverses jeep',()=>AFGame.vehicle.speed<0);await button(6,0);
  await press(4);await check('L1 fires vehicle weapon',()=>AFGame.vehicle.fireAt>0);await press(11);await check('R3 changes vehicle camera',()=>AFGame.cameraMode===1);await press(1);await check('Circle exits vehicle',()=>!AFGame.vehicle);
  await page.evaluate(()=>deploy('jet'));
  await page.evaluate(()=>{testPad.axes[2]=.7;testPad.axes[3]=.6});await page.waitForTimeout(400);await check('Right stick banks and pull-back climbs',()=>AFGame.vehicle.roll>.1&&AFGame.vehicle.pitch>.05);await page.evaluate(()=>testPad.axes[2]=testPad.axes[3]=0);

@@ -5,7 +5,7 @@ import {chromium,webkit} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-const URL=process.env.QA_URL||'http://127.0.0.1:8787';
+const URL=process.env.QA_URL||(process.env.AF_URL||'http://127.0.0.1:8787');
 const protection=process.env.QA_PROTECTION===undefined?Infinity:Number(process.env.QA_PROTECTION);
 const measured=process.argv.includes('--performance'),mobile=process.argv.includes('--mobile'),headless=process.argv.includes('--headless'),stress=process.argv.includes('--stress');
 const stamp=()=>({commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),status:execFileSync('git',['status','--short'],{encoding:'utf8'}).trim(),trackedDiffSHA256:createHash('sha256').update(execFileSync('git',['diff','HEAD'])).digest('hex')});

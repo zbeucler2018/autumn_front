@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { mkdir } from 'node:fs/promises';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const URL = process.env.AF_URL || 'http://127.0.0.1:8787';
+const URL = process.env.AF_URL || (process.env.AF_URL||'http://127.0.0.1:8787');
 const media = resolve(ROOT, 'dist/media');
 await mkdir(media, { recursive: true });
 

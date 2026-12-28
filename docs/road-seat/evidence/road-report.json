@@ -1,0 +1,51 @@
+{
+  "mask": [
+    2048,
+    1440
+  ],
+  "uniforms": {
+    "mask": 5,
+    "bounds": [
+      -624,
+      -370.20050048828125,
+      1184,
+      832.2005004882812
+    ]
+  },
+  "raster": {
+    "intersection": [
+      255,
+      255,
+      0,
+      255
+    ],
+    "shoulder": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "asphalt": [
+      255,
+      255,
+      0,
+      255
+    ],
+    "dash": [
+      255,
+      255,
+      127,
+      255
+    ],
+    "outside": [
+      0,
+      0,
+      0,
+      255
+    ]
+  },
+  "glError": 0,
+  "pass": true,
+  "errors": [],
+  "method": "Production renderer at 340 internal vertical pixels; positioned camera fixtures, no performance measurement. Raster assertions inspect actual Canvas mask. LOD boundary screenshots are visual evidence, not a pixel-equivalence assertion."
+}

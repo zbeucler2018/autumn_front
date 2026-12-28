@@ -7,7 +7,7 @@ const page=await browser.newPage({viewport:{width:1200,height:760}}),errors=[];p
 const state=()=>page.evaluate(()=>({roll:AFGame.vehicle?.roll,alive:AFGame.vehicle?.alive,camera:AFGame.cameraMode,ammo:AFGame.vehicle?.ammo,throttle:AFGame.vehicle?.throttle,x:AFGame.vehicle?.x,y:AFGame.vehicle?.y,z:AFGame.vehicle?.z,mode:AFGame.mode}));
 let initial,banked,final;
 try{
-await page.goto('http://127.0.0.1:8787');await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
+await page.goto((process.env.AF_URL||'http://127.0.0.1:8787'));await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
 await page.selectOption('#gameMode','sandbox');await page.locator('#deploy [data-vehicle="jet"]').click();await page.waitForTimeout(100);initial=await state();
 await page.keyboard.press('c');await page.keyboard.down('t');await page.keyboard.down('d');await page.waitForTimeout(320);banked=await state();
 await page.screenshot({path:'dist/media/combined-fighter-banked.png'});

@@ -50,3 +50,11 @@ assets/third_party/.tmp/
 
 # Intermediate frames; curated GIF/video is retained
 dist/media/.tank-destruction-*.png
+
+# Shared runtime links in isolated development worktrees
+/node_modules
+/.cache
+/.tools
+
+# Rebuilt local deployment metadata
+/dist/build.json

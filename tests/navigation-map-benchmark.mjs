@@ -3,7 +3,7 @@ import {writeFile} from 'node:fs/promises';
 const browser=await chromium.launch({headless:false,args:['--no-sandbox','--use-gl=angle','--use-angle=gl']});
 const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));let report;
 try {
- await page.goto('http://127.0.0.1:8787');await page.waitForFunction(()=>AFGame.ready,{timeout:90000});
+ await page.goto((process.env.AF_URL||'http://127.0.0.1:8787'));await page.waitForFunction(()=>AFGame.ready,{timeout:90000});
  report=await page.evaluate(()=>{
   const obs=AFMap.obstacles,points=[];let state=987654321;const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
   for(let i=0;i<12000;i++)points.push([-850+rand()*1700,-650+rand()*1300]);

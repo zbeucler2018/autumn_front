@@ -2,7 +2,7 @@
 // Positioned stationary tank fixture; other combatants disabled to isolate AT rules.
 import {chromium} from 'playwright';import {mkdir,writeFile} from 'node:fs/promises';
 await mkdir('artifacts/combined-arms',{recursive:true});
-const b=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});const p=await b.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:8787');await p.waitForFunction(()=>AFGame?.ready,{timeout:90000});const cases=[];
+const b=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']});const p=await b.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto((process.env.AF_URL||'http://127.0.0.1:8787'));await p.waitForFunction(()=>AFGame?.ready,{timeout:90000});const cases=[];
 for(const spec of [{team:0,wall:false},{team:1,wall:false},{team:0,wall:true},{team:0,wall:false,wallAfter:1.2}])cases.push(await p.evaluate(spec=>{
  setupMatch(64);const G=AFGame;G.mode='paused';G.time=3;const e=G.entities.find(e=>!e.player&&e.team===spec.team&&e.classId==='engineer'&&!e.vehicle),v=G.vehicles.find(v=>v.team!==spec.team&&v.type==='tank'),crew=v.occupant;
  for(const q of G.entities)if(q!==e&&q!==crew){q.alive=false;q.deadAt=Infinity;AFPhysics.setEnabled(q.id,false)}for(const q of G.vehicles)if(q!==v){q.alive=false;AFPhysics.setEnabled(q.id,false)}

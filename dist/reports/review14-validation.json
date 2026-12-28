@@ -1,0 +1,3701 @@
+{
+  "testedCommit": "842c66cc941fdb3210f399ea1677c976a26f6f70",
+  "suiteResults": {
+    "unit": {
+      "date": "2026-12-28T14:38:13.936Z",
+      "suite": "unit",
+      "results": [
+        {
+          "name": "dynamic-hazards",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.44
+        },
+        {
+          "name": "crew-reservations",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "respawn-authorization",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "equipment-review",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "audio-lifecycle",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "aircraft-patrol-geometry",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.72
+        },
+        {
+          "name": "audio-routing",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "server-media",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.12
+        },
+        {
+          "name": "aircraft-ai",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.05
+        },
+        {
+          "name": "dynamics-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.44
+        },
+        {
+          "name": "destruction-transforms",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "infantry-feel",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "effect-anchors",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "flight-regression",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.06
+        },
+        {
+          "name": "profile-contract",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "combat-correctness",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "physics-probe",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.43
+        },
+        {
+          "name": "infantry-physics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.43
+        },
+        {
+          "name": "ai-awareness",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.41
+        },
+        {
+          "name": "recognition",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.44
+        },
+        {
+          "name": "vehicle-perception",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "squad-allocation",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.04
+        },
+        {
+          "name": "conquest-ai",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.03
+        },
+        {
+          "name": "conquest-economy",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.02
+        },
+        {
+          "name": "equipment",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.42
+        },
+        {
+          "name": "infantry-assets",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.28
+        },
+        {
+          "name": "viewmodel-assets",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 0.05
+        }
+      ]
+    },
+    "browser": {
+      "date": "2026-12-28T14:40:23.103Z",
+      "suite": "browser",
+      "results": [
+        {
+          "name": "sandbox-memory",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.12
+        },
+        {
+          "name": "gameplay",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 125.97
+        }
+      ]
+    },
+    "controls": {
+      "date": "2026-12-28T14:41:44.670Z",
+      "suite": "controls",
+      "results": [
+        {
+          "name": "controller-native",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 23.49
+        },
+        {
+          "name": "bf3-mcon",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 22.03
+        },
+        {
+          "name": "deployment-browser",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.32
+        },
+        {
+          "name": "input-layout",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 31.65
+        }
+      ]
+    },
+    "integration": {
+      "date": "2026-12-28T14:42:28.480Z",
+      "suite": "integration",
+      "results": [
+        {
+          "name": "review14-browser",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 2.87
+        },
+        {
+          "name": "destruction-navigation",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 2.86
+        },
+        {
+          "name": "destruction-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 5.82
+        },
+        {
+          "name": "infantry-optics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 11.11
+        },
+        {
+          "name": "infantry-course-live",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 10.26
+        },
+        {
+          "name": "vehicle-ai-dynamics",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 4.1
+        },
+        {
+          "name": "vehicle-cannon",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 2.94
+        },
+        {
+          "name": "aerial-impact",
+          "pass": true,
+          "code": 0,
+          "signal": null,
+          "seconds": 3.78
+        }
+      ]
+    }
+  },
+  "reviewBrowser": {
+    "checks": [
+      {
+        "name": "both faction class primaries match definitions",
+        "pass": true
+      },
+      {
+        "name": "atomic 0 tickets player first",
+        "pass": true
+      },
+      {
+        "name": "collider state 0/true/0",
+        "pass": true
+      },
+      {
+        "name": "unchanged rejected actor 0/true/0",
+        "pass": true
+      },
+      {
+        "name": "collider state 0/true/1",
+        "pass": true
+      },
+      {
+        "name": "unchanged rejected actor 0/true/1",
+        "pass": true
+      },
+      {
+        "name": "atomic 1 tickets player first",
+        "pass": true
+      },
+      {
+        "name": "collider state 1/true/0",
+        "pass": true
+      },
+      {
+        "name": "collider state 1/true/1",
+        "pass": true
+      },
+      {
+        "name": "unchanged rejected actor 1/true/1",
+        "pass": true
+      },
+      {
+        "name": "atomic 0 tickets bot first",
+        "pass": true
+      },
+      {
+        "name": "collider state 0/false/0",
+        "pass": true
+      },
+      {
+        "name": "unchanged rejected actor 0/false/0",
+        "pass": true
+      },
+      {
+        "name": "collider state 0/false/1",
+        "pass": true
+      },
+      {
+        "name": "unchanged rejected actor 0/false/1",
+        "pass": true
+      },
+      {
+        "name": "atomic 1 tickets bot first",
+        "pass": true
+      },
+      {
+        "name": "collider state 1/false/0",
+        "pass": true
+      },
+      {
+        "name": "collider state 1/false/1",
+        "pass": true
+      },
+      {
+        "name": "unchanged rejected actor 1/false/1",
+        "pass": true
+      },
+      {
+        "name": "AI due respawn cannot bypass zero tickets",
+        "pass": true
+      },
+      {
+        "name": "observer activates real NPC medical station",
+        "pass": true
+      },
+      {
+        "name": "observer medical pulse heals actor",
+        "pass": true
+      },
+      {
+        "name": "NPC medical pulse grants no personal score",
+        "pass": true
+      },
+      {
+        "name": "mode switch preserves support cooldown",
+        "pass": true
+      },
+      {
+        "name": "existing support continues after observer to play switch",
+        "pass": true
+      }
+    ],
+    "errors": []
+  },
+  "dynamicHazards": {
+    "pass": true,
+    "results": [
+      {
+        "case": "lake jeep",
+        "atEntry": {
+          "z": 14.150861036503429,
+          "y": -0.6763755802603255
+        },
+        "deathTime": 23.416666666666618,
+        "respawn": true,
+        "damageEvents": 1001
+      },
+      {
+        "case": "lake tank",
+        "atEntry": {
+          "z": 15.006369238108393,
+          "y": -0.9422717479156419
+        },
+        "deathTime": 23.88333333333326,
+        "respawn": true,
+        "damageEvents": 1001
+      },
+      {
+        "case": "wall jeep",
+        "speed": 4,
+        "health": 260,
+        "hits": 0
+      },
+      {
+        "case": "wall jeep",
+        "speed": 22,
+        "health": 184.9552516937256,
+        "hits": 1
+      },
+      {
+        "case": "wall tank",
+        "speed": 4,
+        "health": 800,
+        "hits": 0
+      },
+      {
+        "case": "wall tank",
+        "speed": 22,
+        "health": 645.1072845456257,
+        "hits": 1
+      },
+      {
+        "case": "suspension/recovery jeep",
+        "health": 260
+      },
+      {
+        "case": "suspension/recovery tank",
+        "health": 800
+      }
+    ]
+  },
+  "aircraft": {
+    "natural": {
+      "time": 1.2333333333333338,
+      "pilots": 4,
+      "aircraft": 4,
+      "stats": {
+        "spawned": 4,
+        "assigned": 4,
+        "patrol": 0,
+        "pursuits": 192,
+        "disengages": 0,
+        "terrainAvoidance": 12,
+        "acquisitions": 6,
+        "launches": 1,
+        "hits": 0,
+        "destroyed": 0,
+        "crashes": 0,
+        "respawned": 0,
+        "missingMissileHook": 0
+      }
+    },
+    "samples": [
+      {
+        "time": 1.4999999999999996,
+        "stats": {
+          "spawned": 4,
+          "assigned": 4,
+          "patrol": 0,
+          "pursuits": 256,
+          "disengages": 0,
+          "terrainAvoidance": 28,
+          "acquisitions": 8,
+          "launches": 2,
+          "hits": 0,
+          "destroyed": 0,
+          "crashes": 0,
+          "respawned": 0,
+          "missingMissileHook": 0
+        },
+        "aircraft": [
+          {
+            "id": "aircraft-0-0",
+            "alive": true,
+            "health": 330,
+            "pilot": "s2",
+            "aircraftPilotId": "s2",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -138.21771505784199,
+            "y": 360,
+            "z": -160.69103309244173,
+            "respawnAt": 0,
+            "pilotX": -138.21771505784199,
+            "pilotY": 361.47,
+            "pilotZ": -160.69103309244173
+          },
+          {
+            "id": "aircraft-1-0",
+            "alive": true,
+            "health": 330,
+            "pilot": "s1",
+            "aircraftPilotId": "s1",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              5.250000000000001,
+              0,
+              0,
+              0
+            ],
+            "x": 138.21770463509733,
+            "y": 360,
+            "z": -159.30943580717476,
+            "respawnAt": 0,
+            "pilotX": 138.21770463509733,
+            "pilotY": 361.47,
+            "pilotZ": -159.30943580717476
+          },
+          {
+            "id": "aircraft-0-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s4",
+            "aircraftPilotId": "s4",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -288.42260339406016,
+            "y": 242.35648295952726,
+            "z": -103.7139347777339,
+            "respawnAt": 0,
+            "pilotX": -288.42260339406016,
+            "pilotY": 243.82648295952725,
+            "pilotZ": -103.7139347777339
+          },
+          {
+            "id": "aircraft-1-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s3",
+            "aircraftPilotId": "s3",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              4.850000000000002,
+              0,
+              0,
+              0
+            ],
+            "x": 274.98014271604836,
+            "y": 230.01130474302016,
+            "z": -432.2856621634846,
+            "respawnAt": 0,
+            "pilotX": 274.98014271604836,
+            "pilotY": 231.48130474302016,
+            "pilotZ": -432.2856621634846
+          }
+        ]
+      },
+      {
+        "time": 9.033333333333362,
+        "stats": {
+          "spawned": 4,
+          "assigned": 4,
+          "patrol": 603,
+          "pursuits": 466,
+          "disengages": 2,
+          "terrainAvoidance": 211,
+          "acquisitions": 9,
+          "launches": 3,
+          "hits": 2,
+          "destroyed": 2,
+          "crashes": 0,
+          "respawned": 0,
+          "missingMissileHook": 0
+        },
+        "aircraft": [
+          {
+            "id": "aircraft-0-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s2",
+            "aircraftPilotId": "s2",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -103.66583826416706,
+            "y": 360,
+            "z": -161.80437947840701,
+            "respawnAt": 36.71666666666667,
+            "pilotX": -103.66583826416706,
+            "pilotY": 361.47,
+            "pilotZ": -161.80437947840701
+          },
+          {
+            "id": "aircraft-1-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s1",
+            "aircraftPilotId": "s1",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              4.283333333333338,
+              0,
+              0,
+              0
+            ],
+            "x": -18.101282063557754,
+            "y": 339.5202449412199,
+            "z": -149.7507626935047,
+            "respawnAt": 37.46666666666666,
+            "pilotX": -18.101282063557754,
+            "pilotY": 340.99024494121994,
+            "pilotZ": -149.7507626935047
+          },
+          {
+            "id": "aircraft-0-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s4",
+            "aircraftPilotId": "s4",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": 1087.296118616588,
+            "y": 351.18606439905136,
+            "z": 70.17085891817797,
+            "respawnAt": 0,
+            "pilotX": 1087.296118616588,
+            "pilotY": 352.6560643990514,
+            "pilotZ": 70.17085891817797
+          },
+          {
+            "id": "aircraft-1-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s3",
+            "aircraftPilotId": "s3",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -1132.6225873881488,
+            "y": 278.5006750824854,
+            "z": -603.7017968180373,
+            "respawnAt": 0,
+            "pilotX": -1132.6225873881488,
+            "pilotY": 279.9706750824854,
+            "pilotZ": -603.7017968180373
+          }
+        ]
+      },
+      {
+        "time": 16.616666666667005,
+        "stats": {
+          "spawned": 4,
+          "assigned": 4,
+          "patrol": 1513,
+          "pursuits": 466,
+          "disengages": 2,
+          "terrainAvoidance": 223,
+          "acquisitions": 9,
+          "launches": 3,
+          "hits": 2,
+          "destroyed": 2,
+          "crashes": 0,
+          "respawned": 0,
+          "missingMissileHook": 0
+        },
+        "aircraft": [
+          {
+            "id": "aircraft-0-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s2",
+            "aircraftPilotId": "s2",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -103.66583826416706,
+            "y": 360,
+            "z": -161.80437947840701,
+            "respawnAt": 36.71666666666667,
+            "pilotX": -103.66583826416706,
+            "pilotY": 361.47,
+            "pilotZ": -161.80437947840701
+          },
+          {
+            "id": "aircraft-1-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s1",
+            "aircraftPilotId": "s1",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              4.283333333333338,
+              0,
+              0,
+              0
+            ],
+            "x": -18.101282063557754,
+            "y": 339.5202449412199,
+            "z": -149.7507626935047,
+            "respawnAt": 37.46666666666666,
+            "pilotX": -18.101282063557754,
+            "pilotY": 340.99024494121994,
+            "pilotZ": -149.7507626935047
+          },
+          {
+            "id": "aircraft-0-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s4",
+            "aircraftPilotId": "s4",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": 2240.153972254879,
+            "y": 344.76683186676297,
+            "z": -1020.5546058959154,
+            "respawnAt": 0,
+            "pilotX": 2240.153972254879,
+            "pilotY": 346.236831866763,
+            "pilotZ": -1020.5546058959154
+          },
+          {
+            "id": "aircraft-1-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s3",
+            "aircraftPilotId": "s3",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -2273.165306213804,
+            "y": 331.015991490782,
+            "z": 488.3557643228463,
+            "respawnAt": 0,
+            "pilotX": -2273.165306213804,
+            "pilotY": 332.48599149078206,
+            "pilotZ": 488.3557643228463
+          }
+        ]
+      },
+      {
+        "time": 24.18333333333324,
+        "stats": {
+          "spawned": 4,
+          "assigned": 4,
+          "patrol": 2421,
+          "pursuits": 466,
+          "disengages": 2,
+          "terrainAvoidance": 581,
+          "acquisitions": 9,
+          "launches": 3,
+          "hits": 2,
+          "destroyed": 2,
+          "crashes": 0,
+          "respawned": 0,
+          "missingMissileHook": 0
+        },
+        "aircraft": [
+          {
+            "id": "aircraft-0-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s2",
+            "aircraftPilotId": "s2",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -103.66583826416706,
+            "y": 360,
+            "z": -161.80437947840701,
+            "respawnAt": 36.71666666666667,
+            "pilotX": -103.66583826416706,
+            "pilotY": 361.47,
+            "pilotZ": -161.80437947840701
+          },
+          {
+            "id": "aircraft-1-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s1",
+            "aircraftPilotId": "s1",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              4.283333333333338,
+              0,
+              0,
+              0
+            ],
+            "x": -18.101282063557754,
+            "y": 339.5202449412199,
+            "z": -149.7507626935047,
+            "respawnAt": 37.46666666666666,
+            "pilotX": -18.101282063557754,
+            "pilotY": 340.99024494121994,
+            "pilotZ": -149.7507626935047
+          },
+          {
+            "id": "aircraft-0-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s4",
+            "aircraftPilotId": "s4",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": 2190.8522533762894,
+            "y": 503.557762865167,
+            "z": -2583.998364808971,
+            "respawnAt": 0,
+            "pilotX": 2190.8522533762894,
+            "pilotY": 505.027762865167,
+            "pilotZ": -2583.998364808971
+          },
+          {
+            "id": "aircraft-1-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s3",
+            "aircraftPilotId": "s3",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -2190.034668428319,
+            "y": 442.41714428576864,
+            "z": 2063.213555061721,
+            "respawnAt": 0,
+            "pilotX": -2190.034668428319,
+            "pilotY": 443.88714428576867,
+            "pilotZ": 2063.213555061721
+          }
+        ]
+      },
+      {
+        "time": 31.733333333332812,
+        "stats": {
+          "spawned": 4,
+          "assigned": 4,
+          "patrol": 3327,
+          "pursuits": 466,
+          "disengages": 2,
+          "terrainAvoidance": 581,
+          "acquisitions": 9,
+          "launches": 3,
+          "hits": 2,
+          "destroyed": 2,
+          "crashes": 0,
+          "respawned": 0,
+          "missingMissileHook": 0
+        },
+        "aircraft": [
+          {
+            "id": "aircraft-0-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s2",
+            "aircraftPilotId": "s2",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -103.66583826416706,
+            "y": 360,
+            "z": -161.80437947840701,
+            "respawnAt": 36.71666666666667,
+            "pilotX": -103.66583826416706,
+            "pilotY": 361.47,
+            "pilotZ": -161.80437947840701
+          },
+          {
+            "id": "aircraft-1-0",
+            "alive": false,
+            "health": 0,
+            "pilot": "s1",
+            "aircraftPilotId": "s1",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              4.283333333333338,
+              0,
+              0,
+              0
+            ],
+            "x": -18.101282063557754,
+            "y": 339.5202449412199,
+            "z": -149.7507626935047,
+            "respawnAt": 37.46666666666666,
+            "pilotX": -18.101282063557754,
+            "pilotY": 340.99024494121994,
+            "pilotZ": -149.7507626935047
+          },
+          {
+            "id": "aircraft-0-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s4",
+            "aircraftPilotId": "s4",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": 933.7933540667684,
+            "y": 384.08103415035777,
+            "z": -3616.945721663986,
+            "respawnAt": 0,
+            "pilotX": 933.7933540667684,
+            "pilotY": 385.5510341503578,
+            "pilotZ": -3616.945721663986
+          },
+          {
+            "id": "aircraft-1-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s3",
+            "aircraftPilotId": "s3",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -921.570146397798,
+            "y": 412.5169832691989,
+            "z": 3085.357323152495,
+            "respawnAt": 0,
+            "pilotX": -921.570146397798,
+            "pilotY": 413.9869832691989,
+            "pilotZ": 3085.357323152495
+          }
+        ]
+      },
+      {
+        "time": 39.29999999999905,
+        "stats": {
+          "spawned": 4,
+          "assigned": 6,
+          "patrol": 4323,
+          "pursuits": 481,
+          "disengages": 4,
+          "terrainAvoidance": 581,
+          "acquisitions": 11,
+          "launches": 3,
+          "hits": 2,
+          "destroyed": 2,
+          "crashes": 0,
+          "respawned": 2,
+          "missingMissileHook": 0
+        },
+        "aircraft": [
+          {
+            "id": "aircraft-0-0",
+            "alive": true,
+            "health": 330,
+            "pilot": "s2",
+            "aircraftPilotId": "s2",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -104.24677382931331,
+            "y": 260.20066972161044,
+            "z": -79.00727887733163,
+            "respawnAt": 36.71666666666667,
+            "pilotX": -104.24677382931331,
+            "pilotY": 261.67066972161047,
+            "pilotZ": -79.00727887733163
+          },
+          {
+            "id": "aircraft-1-0",
+            "alive": true,
+            "health": 330,
+            "pilot": "s1",
+            "aircraftPilotId": "s1",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": 201.32198369498022,
+            "y": 255.1171652408268,
+            "z": -545.8600034655825,
+            "respawnAt": 37.46666666666666,
+            "pilotX": 201.32198369498022,
+            "pilotY": 256.58716524082683,
+            "pilotZ": -545.8600034655825
+          },
+          {
+            "id": "aircraft-0-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s4",
+            "aircraftPilotId": "s4",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -697.1374367232058,
+            "y": 318.33921407577037,
+            "z": -3385.9255924842123,
+            "respawnAt": 0,
+            "pilotX": -697.1374367232058,
+            "pilotY": 319.8092140757704,
+            "pilotZ": -3385.9255924842123
+          },
+          {
+            "id": "aircraft-1-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s3",
+            "aircraftPilotId": "s3",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": 694.7746460250461,
+            "y": 407.2940836414874,
+            "z": 2831.3048215763297,
+            "respawnAt": 0,
+            "pilotX": 694.7746460250461,
+            "pilotY": 408.76408364148745,
+            "pilotZ": 2831.3048215763297
+          }
+        ]
+      },
+      {
+        "time": 46.6166666666653,
+        "stats": {
+          "spawned": 4,
+          "assigned": 6,
+          "patrol": 5585,
+          "pursuits": 975,
+          "disengages": 4,
+          "terrainAvoidance": 581,
+          "acquisitions": 14,
+          "launches": 5,
+          "hits": 2,
+          "destroyed": 2,
+          "crashes": 0,
+          "respawned": 2,
+          "missingMissileHook": 0
+        },
+        "aircraft": [
+          {
+            "id": "aircraft-0-0",
+            "alive": true,
+            "health": 330,
+            "pilot": "s2",
+            "aircraftPilotId": "s2",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              5.45,
+              0,
+              0,
+              0
+            ],
+            "x": 1088.2018021627441,
+            "y": 377.9246604469853,
+            "z": 772.9732190262437,
+            "respawnAt": 36.71666666666667,
+            "pilotX": 1088.2018021627441,
+            "pilotY": 379.3946604469853,
+            "pilotZ": 772.9732190262437
+          },
+          {
+            "id": "aircraft-1-0",
+            "alive": true,
+            "health": 330,
+            "pilot": "s1",
+            "aircraftPilotId": "s1",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -575.0663668233046,
+            "y": 258.89499992632017,
+            "z": -1738.5393257610474,
+            "respawnAt": 37.46666666666666,
+            "pilotX": -575.0663668233046,
+            "pilotY": 260.3649999263202,
+            "pilotZ": -1738.5393257610474
+          },
+          {
+            "id": "aircraft-0-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s4",
+            "aircraftPilotId": "s4",
+            "ammo": 4,
+            "aiAmmo": 4,
+            "slots": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "x": -1615.1964008721163,
+            "y": 278.7369800584486,
+            "z": -2083.265680358165,
+            "respawnAt": 0,
+            "pilotX": -1615.1964008721163,
+            "pilotY": 280.2069800584486,
+            "pilotZ": -2083.265680358165
+          },
+          {
+            "id": "aircraft-1-1",
+            "alive": true,
+            "health": 330,
+            "pilot": "s3",
+            "aircraftPilotId": "s3",
+            "ammo": 3,
+            "aiAmmo": 3,
+            "slots": [
+              5.433333333333334,
+              0,
+              0,
+              0
+            ],
+            "x": 1580.1854174888072,
+            "y": 389.7723236871296,
+            "z": 1517.4410741392678,
+            "respawnAt": 0,
+            "pilotX": 1580.1854174888072,
+            "pilotY": 391.2423236871296,
+            "pilotZ": 1517.4410741392678
+          }
+        ]
+      }
+    ],
+    "joinedBefore": {
+      "mode": "play",
+      "vehicle": null,
+      "stats": {
+        "spawned": 4,
+        "assigned": 6,
+        "patrol": 5585,
+        "pursuits": 975,
+        "disengages": 4,
+        "terrainAvoidance": 581,
+        "acquisitions": 14,
+        "launches": 5,
+        "hits": 2,
+        "destroyed": 2,
+        "crashes": 0,
+        "respawned": 2,
+        "missingMissileHook": 0
+      },
+      "pilots": [
+        {
+          "id": "s2",
+          "alive": true,
+          "vehicle": "aircraft-0-0",
+          "availability": "assigned"
+        },
+        {
+          "id": "s1",
+          "alive": true,
+          "vehicle": "aircraft-1-0",
+          "availability": "assigned"
+        },
+        {
+          "id": "s4",
+          "alive": true,
+          "vehicle": "aircraft-0-1",
+          "availability": "assigned"
+        },
+        {
+          "id": "s3",
+          "alive": true,
+          "vehicle": "aircraft-1-1",
+          "availability": "assigned"
+        }
+      ]
+    },
+    "joined": {
+      "mode": "play",
+      "vehicle": "v2",
+      "vehicleType": "jet",
+      "aiPilots": [
+        {
+          "id": "s2",
+          "vehicle": "aircraft-0-0",
+          "alive": true
+        },
+        {
+          "id": "s1",
+          "vehicle": "aircraft-1-0",
+          "alive": true
+        },
+        {
+          "id": "s4",
+          "vehicle": "aircraft-0-1",
+          "alive": true
+        },
+        {
+          "id": "s3",
+          "vehicle": "aircraft-1-1",
+          "alive": true
+        }
+      ]
+    },
+    "takeover": {
+      "entered": true,
+      "ai": "aircraft-0-0",
+      "designated": "s2",
+      "occupantAfterExit": null,
+      "altitude": 488.2020440790342
+    },
+    "restored": {
+      "occupant": null,
+      "pilot": null,
+      "designated": "s2",
+      "player": false
+    },
+    "grounded": {
+      "id": "aircraft-0-0",
+      "pilot": "s2"
+    },
+    "groundedRestored": {
+      "occupant": "s2",
+      "pilot": "s2",
+      "designated": "s2"
+    },
+    "errors": [],
+    "samplingNote": "Controlled aircraft fixture: first, every 30th and final telemetry sample retained; full 180-sample local QA remains in artifacts/overnight/autonomous-dogfight-evidence.json."
+  },
+  "webkit": {
+    "method": "Desktop WebKit with mobile touch context; stick uses browser pointer emulation; no physical device",
+    "checks": [
+      {
+        "name": "touch ADS uses genuine magnified FOV",
+        "pass": true
+      },
+      {
+        "name": "on-screen stick pointer path moves soldier",
+        "pass": true
+      },
+      {
+        "name": "touch pause menu opens",
+        "pass": true
+      },
+      {
+        "name": "touch sandbox enemy spawn",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "state": {
+      "resolution": [
+        736,
+        340
+      ],
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
+      "webgl": "WebGL 2.0",
+      "mode": "play"
+    }
+  },
+  "vehicleCourse": {
+    "url": "http://127.0.0.1:8788",
+    "sandboxOnly": true,
+    "mounted": {
+      "active": true,
+      "colliders": 7,
+      "pieces": 7,
+      "hud": true,
+      "panel": false
+    },
+    "start": {
+      "ok": true,
+      "x": -530,
+      "z": -410,
+      "expectedX": -530,
+      "expectedZ": -410
+    },
+    "finish": {
+      "label": "finish",
+      "x": -607.8985211299962,
+      "y": 11.022774736629296,
+      "z": -366.1382301313188,
+      "heading": -0.5475535061696022,
+      "speed": 8.620704293655258,
+      "checkpoint": 5,
+      "elapsed": 16.316666666667018,
+      "finished": true,
+      "grounded": true
+    },
+    "checkpointCount": 5,
+    "pathDistance": 168.34937711607316,
+    "maxSampleStep": 6.985342063856747,
+    "cleanup": {
+      "active": false,
+      "colliders": 0,
+      "hud": "none",
+      "panel": false
+    },
+    "errors": [],
+    "pass": true,
+    "video": "artifacts/vehicles/course/vehicle-course-live.webm"
+  },
+  "naturalMatches": [
+    {
+      "commit": "842c66cc941fdb3210f399ea1677c976a26f6f70",
+      "method": "Normal RAF simulation, player spectates without contributing. Concurrent functional development; no performance claim. Travel excludes respawn relocation.",
+      "count": 64,
+      "pass": false,
+      "ended": true,
+      "duration": 437.84999999993045,
+      "wallSeconds": 453.399,
+      "tickets": [
+        237,
+        0
+      ],
+      "activeByFaction": [
+        31,
+        32
+      ],
+      "captures": [
+        {
+          "time": 70.16666666666397,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "supportUses": [
+        {
+          "assault": 24,
+          "recon": 24
+        },
+        {
+          "recon": 26,
+          "assault": 26
+        }
+      ],
+      "medicalHealth": [
+        595.4,
+        826.1999999999999
+      ],
+      "medicalPlayerPoints": 0,
+      "eliminationsByFaction": [
+        126,
+        133
+      ],
+      "deathsByFaction": [
+        123,
+        123
+      ],
+      "respawns": 244,
+      "aircraft": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 69457,
+        "pursuits": 10608,
+        "disengages": 24,
+        "terrainAvoidance": 7871,
+        "acquisitions": 35,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "groundVehicles": {
+        "assigned": 4,
+        "shots": 8,
+        "hits": 8,
+        "routes": 4,
+        "blocked": 29
+      },
+      "remoteBoardings": [],
+      "ammoErrors": [],
+      "restart": {
+        "mode": "play",
+        "tickets": [
+          360,
+          360
+        ],
+        "elapsed": 0,
+        "count": 64
+      },
+      "errors": [],
+      "timeline": [
+        {
+          "time": 15.016666666666993,
+          "tickets": [
+            360,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 0
+        },
+        {
+          "time": 30.116666666666237,
+          "tickets": [
+            360,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 0
+        },
+        {
+          "time": 45.11666666666539,
+          "tickets": [
+            359,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 63,
+          "respawns": 1
+        },
+        {
+          "time": 60.1333333333312,
+          "tickets": [
+            359,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 1
+        },
+        {
+          "time": 75.13333333333036,
+          "tickets": [
+            358,
+            354.7608333333363
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            true,
+            false
+          ],
+          "alive": 55,
+          "respawns": 4
+        },
+        {
+          "time": 90.14999999999617,
+          "tickets": [
+            350,
+            341.0000000000118
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            true,
+            false
+          ],
+          "alive": 50,
+          "respawns": 16
+        },
+        {
+          "time": 105.14999999999532,
+          "tickets": [
+            335,
+            316.2500000000207
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 46
+        },
+        {
+          "time": 120.14999999999446,
+          "tickets": [
+            335,
+            304.50000000002956
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 48
+        },
+        {
+          "time": 135.2333333333331,
+          "tickets": [
+            333,
+            294.6958333333718
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 50
+        },
+        {
+          "time": 150.23333333334503,
+          "tickets": [
+            331,
+            282.9458333333807
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 54
+        },
+        {
+          "time": 165.23333333335697,
+          "tickets": [
+            328,
+            269.19583333338954
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 61
+        },
+        {
+          "time": 180.25000000003558,
+          "tickets": [
+            324,
+            253.4350000000651
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 56,
+          "respawns": 71
+        },
+        {
+          "time": 195.25000000004752,
+          "tickets": [
+            316,
+            234.68500000007396
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 56,
+          "respawns": 88
+        },
+        {
+          "time": 210.26666666672614,
+          "tickets": [
+            308,
+            220.9241666667495
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 100
+        },
+        {
+          "time": 225.26666666673808,
+          "tickets": [
+            303,
+            204.17416666675837
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 112
+        },
+        {
+          "time": 240.26666666675,
+          "tickets": [
+            297,
+            187.42416666676723
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 58,
+          "respawns": 125
+        },
+        {
+          "time": 255.36666666676203,
+          "tickets": [
+            293,
+            174.60916666677616
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 132
+        },
+        {
+          "time": 270.36666666674944,
+          "tickets": [
+            288,
+            160.85916666678503
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 141
+        },
+        {
+          "time": 285.38333333340245,
+          "tickets": [
+            284,
+            148.09833333346057
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 148
+        },
+        {
+          "time": 300.3833333333888,
+          "tickets": [
+            281,
+            134.34833333346944
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 58,
+          "respawns": 155
+        },
+        {
+          "time": 315.38333333337516,
+          "tickets": [
+            273,
+            116.59833333346991
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 171
+        },
+        {
+          "time": 330.4000000000282,
+          "tickets": [
+            267,
+            104.83750000013265
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 60,
+          "respawns": 179
+        },
+        {
+          "time": 345.3833333333479,
+          "tickets": [
+            265,
+            89.09833333346207
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 60,
+          "respawns": 187
+        },
+        {
+          "time": 360.38333333333424,
+          "tickets": [
+            259,
+            76.34833333345814
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 196
+        },
+        {
+          "time": 375.4833333333205,
+          "tickets": [
+            256,
+            64.5333333334542
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 201
+        },
+        {
+          "time": 390.48333333330686,
+          "tickets": [
+            250,
+            47.78333333345632
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 214
+        },
+        {
+          "time": 405.49999999995987,
+          "tickets": [
+            245,
+            33.02250000012546
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 224
+        },
+        {
+          "time": 420.4999999999462,
+          "tickets": [
+            240,
+            17.27250000012507
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 60,
+          "respawns": 235
+        },
+        {
+          "time": 435.51666666659924,
+          "tickets": [
+            238,
+            1.5116666667913208
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 243
+        },
+        {
+          "time": 437.84999999993045,
+          "tickets": [
+            237,
+            0
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 244
+        }
+      ]
+    },
+    {
+      "commit": "842c66cc941fdb3210f399ea1677c976a26f6f70",
+      "method": "Normal RAF simulation, player spectates without contributing. Concurrent functional development; no performance claim. Travel excludes respawn relocation.",
+      "count": 64,
+      "pass": false,
+      "ended": true,
+      "duration": 437.88333333326375,
+      "wallSeconds": 453.428,
+      "tickets": [
+        244,
+        0
+      ],
+      "activeByFaction": [
+        31,
+        31
+      ],
+      "captures": [
+        {
+          "time": 68.66666666666406,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "supportUses": [
+        {
+          "assault": 22,
+          "recon": 31,
+          "engineer": 1
+        },
+        {
+          "recon": 30,
+          "assault": 26
+        }
+      ],
+      "medicalHealth": [
+        502,
+        1178.8000000000002
+      ],
+      "medicalPlayerPoints": 0,
+      "eliminationsByFaction": [
+        127,
+        129
+      ],
+      "deathsByFaction": [
+        118,
+        124
+      ],
+      "respawns": 236,
+      "aircraft": {
+        "spawned": 4,
+        "assigned": 14,
+        "patrol": 69461,
+        "pursuits": 10610,
+        "disengages": 24,
+        "terrainAvoidance": 7871,
+        "acquisitions": 35,
+        "launches": 17,
+        "hits": 15,
+        "destroyed": 11,
+        "crashes": 2,
+        "respawned": 10,
+        "missingMissileHook": 0
+      },
+      "groundVehicles": {
+        "assigned": 4,
+        "shots": 16,
+        "hits": 14,
+        "routes": 4,
+        "blocked": 67
+      },
+      "remoteBoardings": [],
+      "ammoErrors": [],
+      "restart": {
+        "mode": "play",
+        "tickets": [
+          360,
+          360
+        ],
+        "elapsed": 0,
+        "count": 64
+      },
+      "errors": [],
+      "timeline": [
+        {
+          "time": 15.03333333333366,
+          "tickets": [
+            360,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 0
+        },
+        {
+          "time": 30.09999999999957,
+          "tickets": [
+            360,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 0
+        },
+        {
+          "time": 45.11666666666539,
+          "tickets": [
+            359,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 63,
+          "respawns": 1
+        },
+        {
+          "time": 60.116666666664536,
+          "tickets": [
+            359,
+            360
+          ],
+          "owners": [
+            0,
+            -1,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 61,
+          "respawns": 1
+        },
+        {
+          "time": 75.13333333333036,
+          "tickets": [
+            357,
+            353.78583333333717
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            true,
+            false
+          ],
+          "alive": 56,
+          "respawns": 5
+        },
+        {
+          "time": 90.1333333333295,
+          "tickets": [
+            348,
+            340.03583333334603
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            true,
+            false
+          ],
+          "alive": 51,
+          "respawns": 18
+        },
+        {
+          "time": 105.14999999999532,
+          "tickets": [
+            335,
+            315.2750000000216
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 46
+        },
+        {
+          "time": 120.14999999999446,
+          "tickets": [
+            334,
+            303.52500000003045
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 49
+        },
+        {
+          "time": 135.24999999999977,
+          "tickets": [
+            334,
+            293.7100000000394
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 60,
+          "respawns": 49
+        },
+        {
+          "time": 150.2666666666784,
+          "tickets": [
+            332,
+            282.9491666667149
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 62,
+          "respawns": 52
+        },
+        {
+          "time": 165.26666666669033,
+          "tickets": [
+            330,
+            271.1991666667238
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 58,
+          "respawns": 56
+        },
+        {
+          "time": 180.28333333336894,
+          "tickets": [
+            322,
+            252.43833333339933
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 73
+        },
+        {
+          "time": 195.28333333338088,
+          "tickets": [
+            318,
+            231.6883333334082
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 88
+        },
+        {
+          "time": 210.3000000000595,
+          "tickets": [
+            312,
+            217.92750000008374
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 98
+        },
+        {
+          "time": 225.30000000007144,
+          "tickets": [
+            307,
+            204.1775000000926
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 58,
+          "respawns": 107
+        },
+        {
+          "time": 240.31666666675005,
+          "tickets": [
+            300,
+            190.41666666676815
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 53,
+          "respawns": 118
+        },
+        {
+          "time": 255.4000000000954,
+          "tickets": [
+            294,
+            172.6125000001104
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 132
+        },
+        {
+          "time": 270.40000000008274,
+          "tickets": [
+            292,
+            156.86250000011927
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 60,
+          "respawns": 140
+        },
+        {
+          "time": 285.41666666673575,
+          "tickets": [
+            289,
+            144.1016666667948
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 146
+        },
+        {
+          "time": 300.4166666667221,
+          "tickets": [
+            286,
+            127.35166666680283
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 156
+        },
+        {
+          "time": 315.4333333333751,
+          "tickets": [
+            281,
+            113.59083333346557
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 165
+        },
+        {
+          "time": 330.4333333333615,
+          "tickets": [
+            278,
+            98.84083333346165
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 58,
+          "respawns": 173
+        },
+        {
+          "time": 345.4500000000145,
+          "tickets": [
+            269,
+            88.08000000012439
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 183
+        },
+        {
+          "time": 360.45000000000084,
+          "tickets": [
+            263,
+            73.33000000012046
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 58,
+          "respawns": 194
+        },
+        {
+          "time": 375.5499999999871,
+          "tickets": [
+            260,
+            57.51500000011894
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 60,
+          "respawns": 203
+        },
+        {
+          "time": 390.5666666666401,
+          "tickets": [
+            255,
+            44.75416666678808
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 60,
+          "respawns": 211
+        },
+        {
+          "time": 405.5666666666265,
+          "tickets": [
+            252,
+            29.004166666789896
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 220
+        },
+        {
+          "time": 420.56666666661283,
+          "tickets": [
+            248,
+            15.254166666789171
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 59,
+          "respawns": 228
+        },
+        {
+          "time": 435.58333333326584,
+          "tickets": [
+            245,
+            1.4933333334554435
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 235
+        },
+        {
+          "time": 437.88333333326375,
+          "tickets": [
+            244,
+            0
+          ],
+          "owners": [
+            0,
+            0,
+            1
+          ],
+          "contested": [
+            false,
+            false,
+            false
+          ],
+          "alive": 57,
+          "respawns": 236
+        }
+      ]
+    }
+  ],
+  "performance": {
+    "testedLabel": "842c66cc941fdb3210f399ea1677c976a26f6f70",
+    "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+    "viewport": [
+      1280,
+      800
+    ],
+    "method": "Exclusive headed Chromium real-time RAF. Identical profiler response supplied to both test pages; approved files unchanged. Audio enabled. Ninety-second Conquest warmup (ten seconds for flight), then55-second sample per scenario. Conquest spectator and normal player jet. AF_GROUND_VIEW selects a separate64-slot camera-only observer at infantry eye height beside the central objective, without moving or protecting actors. No simulation acceleration. CPU timings are inclusive; draw is submission CPU, not GPU execution. Active/resolution/heap sampled each second. No physical mobile/controller benchmark.",
+    "errors": [],
+    "results": [
+      {
+        "name": "ground-frontline-64",
+        "count": 64,
+        "groundView": true,
+        "frames": 3301,
+        "mean": 16.66601029990912,
+        "p50": 16.69999999999709,
+        "p95": 16.70000000001164,
+        "p99": 16.80000000000291,
+        "max": 16.800000000017462,
+        "over20ms": 0,
+        "over33ms": 0,
+        "over50ms": 0,
+        "cpu": {
+          "AFEquipment.update": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 12.09999966621399,
+            "mean": 0.0036655557910372583,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0.10000014305114746,
+            "max": 0.7000000476837158
+          },
+          "AFBuildings.update": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 39.299999952316284,
+            "mean": 0.011905483172467823,
+            "p50": 0,
+            "p95": 0.09999990463256836,
+            "p99": 0.10000014305114746,
+            "max": 0.10000014305114746
+          },
+          "AFDestruction.update": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 1.9000000953674316,
+            "mean": 0.0005755831855096733,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0.10000014305114746
+          },
+          "AFPhysics.moveCharacter": {
+            "count": 173214,
+            "sampled": 3600,
+            "total": 3551.800020456314,
+            "mean": 0.020505271054627884,
+            "p50": 0,
+            "p95": 0.10000014305114746,
+            "p99": 0.10000014305114746,
+            "max": 0.2999999523162842
+          },
+          "AFAwareness.stepBot": {
+            "count": 6685,
+            "sampled": 3600,
+            "total": 61.599995136260986,
+            "mean": 0.009214658958303812,
+            "p50": 0,
+            "p95": 0.09999990463256836,
+            "p99": 0.10000014305114746,
+            "max": 0.20000004768371582
+          },
+          "AFPhysics.raycast": {
+            "count": 14306,
+            "sampled": 3600,
+            "total": 42.699997663497925,
+            "mean": 0.0029847614751501417,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0.09999990463256836,
+            "max": 0.19999980926513672
+          },
+          "updateAI": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 3946.8000049591064,
+            "mean": 1.1956376870521377,
+            "p50": 1.2000000476837158,
+            "p95": 1.4000000953674316,
+            "p99": 2,
+            "max": 6
+          },
+          "updateVehicles": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 17.09999918937683,
+            "mean": 0.005180248164003887,
+            "p50": 0,
+            "p95": 0.09999990463256836,
+            "p99": 0.10000014305114746,
+            "max": 0.2999999523162842
+          },
+          "AFVehicleAI.update": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 71.20000123977661,
+            "mean": 0.021569221823622118,
+            "p50": 0,
+            "p95": 0.10000014305114746,
+            "p99": 0.10000014305114746,
+            "max": 0.5
+          },
+          "AFPhysics.sweepSphere": {
+            "count": 9231,
+            "sampled": 3600,
+            "total": 58.19999694824219,
+            "mean": 0.006304842048341695,
+            "p50": 0,
+            "p95": 0.09999990463256836,
+            "p99": 0.10000014305114746,
+            "max": 0.20000004768371582
+          },
+          "AFAircraftAI.update": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 124.39999389648438,
+            "mean": 0.037685547984393934,
+            "p50": 0,
+            "p95": 0.10000014305114746,
+            "p99": 0.20000004768371582,
+            "max": 0.2999999523162842
+          },
+          "AFPhysics.step": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 1430.10000538826,
+            "mean": 0.43323235546448347,
+            "p50": 0.40000009536743164,
+            "p95": 0.5,
+            "p99": 0.7000000476837158,
+            "max": 1.5
+          },
+          "effects.update": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 27.399998903274536,
+            "mean": 0.008300514663215552,
+            "p50": 0,
+            "p95": 0.09999990463256836,
+            "p99": 0.10000014305114746,
+            "max": 0.5999999046325684
+          },
+          "updateObjectives": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 46.09999871253967,
+            "mean": 0.013965464620581543,
+            "p50": 0,
+            "p95": 0.10000014305114746,
+            "p99": 0.10000014305114746,
+            "max": 0.20000004768371582
+          },
+          "simStep": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 5766.799998521805,
+            "mean": 1.746985761442534,
+            "p50": 1.7000000476837158,
+            "p95": 2,
+            "p99": 2.799999952316284,
+            "max": 8.099999904632568
+          },
+          "audio.update": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 41.49999809265137,
+            "mean": 0.01257194731676806,
+            "p50": 0,
+            "p95": 0.09999990463256836,
+            "p99": 0.10000014305114746,
+            "max": 0.20000004768371582
+          },
+          "draw": {
+            "count": 3301,
+            "sampled": 3301,
+            "total": 2227.300001859665,
+            "mean": 0.6747349293728158,
+            "p50": 0.6999998092651367,
+            "p95": 0.9000000953674316,
+            "p99": 1.3999998569488525,
+            "max": 2.3000001907348633
+          },
+          "AFNavigation.findPath": {
+            "count": 999,
+            "sampled": 999,
+            "total": 48.10000038146973,
+            "mean": 0.048148148529999726,
+            "p50": 0,
+            "p95": 0.10000014305114746,
+            "p99": 0.20000004768371582,
+            "max": 0.2999999523162842
+          },
+          "AFNavigation.nearest": {
+            "count": 4,
+            "sampled": 4,
+            "total": 0.10000014305114746,
+            "mean": 0.025000035762786865,
+            "p50": 0,
+            "p95": 0.10000014305114746,
+            "p99": 0.10000014305114746,
+            "max": 0.10000014305114746
+          }
+        },
+        "samples": [
+          {
+            "time": 91.04999999999612,
+            "alive": 50,
+            "activeNPCs": 50,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 164566557,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 92.04999999999606,
+            "alive": 51,
+            "activeNPCs": 51,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 176561049,
+            "audioVoices": 27,
+            "audioState": "running"
+          },
+          {
+            "time": 93.049999999996,
+            "alive": 49,
+            "activeNPCs": 49,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 185311473,
+            "audioVoices": 4,
+            "audioState": "running"
+          },
+          {
+            "time": 94.04999999999595,
+            "alive": 51,
+            "activeNPCs": 51,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 167282237,
+            "audioVoices": 11,
+            "audioState": "running"
+          },
+          {
+            "time": 95.04999999999589,
+            "alive": 51,
+            "activeNPCs": 51,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 174866553,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 96.04999999999583,
+            "alive": 51,
+            "activeNPCs": 51,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 184319349,
+            "audioVoices": 11,
+            "audioState": "running"
+          },
+          {
+            "time": 97.04999999999578,
+            "alive": 50,
+            "activeNPCs": 50,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 162959757,
+            "audioVoices": 1,
+            "audioState": "running"
+          },
+          {
+            "time": 98.04999999999572,
+            "alive": 51,
+            "activeNPCs": 51,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 167362589,
+            "audioVoices": 12,
+            "audioState": "running"
+          },
+          {
+            "time": 99.04999999999566,
+            "alive": 53,
+            "activeNPCs": 53,
+            "vehicles": 5,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 171624645,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 100.0499999999956,
+            "alive": 54,
+            "activeNPCs": 54,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 176028189,
+            "audioVoices": 1,
+            "audioState": "running"
+          },
+          {
+            "time": 101.04999999999555,
+            "alive": 55,
+            "activeNPCs": 55,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 180334842,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 102.04999999999549,
+            "alive": 57,
+            "activeNPCs": 57,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 184909386,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 103.04999999999544,
+            "alive": 59,
+            "activeNPCs": 59,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 180244372,
+            "audioVoices": 2,
+            "audioState": "running"
+          },
+          {
+            "time": 104.04999999999538,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 8,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 188730837,
+            "audioVoices": 2,
+            "audioState": "running"
+          },
+          {
+            "time": 105.04999999999532,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 8,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 172107515,
+            "audioVoices": 9,
+            "audioState": "running"
+          },
+          {
+            "time": 106.04999999999526,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 8,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 181374523,
+            "audioVoices": 4,
+            "audioState": "running"
+          },
+          {
+            "time": 107.04999999999521,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 8,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 172297623,
+            "audioVoices": 7,
+            "audioState": "running"
+          },
+          {
+            "time": 108.04999999999515,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 8,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 163684775,
+            "audioVoices": 6,
+            "audioState": "running"
+          },
+          {
+            "time": 109.0499999999951,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 178596928,
+            "audioVoices": 8,
+            "audioState": "running"
+          },
+          {
+            "time": 110.04999999999504,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 170686928,
+            "audioVoices": 6,
+            "audioState": "running"
+          },
+          {
+            "time": 111.04999999999498,
+            "alive": 59,
+            "activeNPCs": 59,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 189303156,
+            "audioVoices": 6,
+            "audioState": "running"
+          },
+          {
+            "time": 112.04999999999492,
+            "alive": 59,
+            "activeNPCs": 59,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 180833376,
+            "audioVoices": 2,
+            "audioState": "running"
+          },
+          {
+            "time": 113.04999999999487,
+            "alive": 59,
+            "activeNPCs": 59,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 167494872,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 114.04999999999481,
+            "alive": 59,
+            "activeNPCs": 59,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 187245332,
+            "audioVoices": 8,
+            "audioState": "running"
+          },
+          {
+            "time": 115.04999999999475,
+            "alive": 59,
+            "activeNPCs": 59,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 179913968,
+            "audioVoices": 5,
+            "audioState": "running"
+          },
+          {
+            "time": 116.0499999999947,
+            "alive": 59,
+            "activeNPCs": 59,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 187594675,
+            "audioVoices": 1,
+            "audioState": "running"
+          },
+          {
+            "time": 117.04999999999464,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 180171530,
+            "audioVoices": 6,
+            "audioState": "running"
+          },
+          {
+            "time": 118.04999999999458,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 172992190,
+            "audioVoices": 4,
+            "audioState": "running"
+          },
+          {
+            "time": 119.04999999999453,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 189659418,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 120.04999999999447,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 176380938,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 121.04999999999441,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 163089666,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 122.06666666666102,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 179207102,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 123.0499999999943,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 164744850,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 124.04999999999424,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 174183122,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 125.04999999999418,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 183040790,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 126.04999999999413,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 164788422,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 127.06666666666074,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 175481482,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 128.04999999999404,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 180707294,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 129.04999999999484,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 185473754,
+            "audioVoices": 10,
+            "audioState": "running"
+          },
+          {
+            "time": 130.06666666666231,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 170794994,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 131.04999999999643,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 168972550,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 132.0666666666639,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 170526762,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 133.04999999999802,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 168997770,
+            "audioVoices": 5,
+            "audioState": "running"
+          },
+          {
+            "time": 134.04999999999882,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 169115734,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 135.0666666666663,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 173269910,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 136.0666666666671,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 169309090,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 137.06666666666789,
+            "alive": 61,
+            "activeNPCs": 61,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 165313206,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 138.050000000002,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 187810210,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 139.06666666666948,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 185103874,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 140.06666666667027,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 181297314,
+            "audioVoices": 2,
+            "audioState": "running"
+          },
+          {
+            "time": 141.06666666667107,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 177160774,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 142.06666666667186,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 173359818,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 143.06666666667266,
+            "alive": 60,
+            "activeNPCs": 60,
+            "vehicles": 6,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 169588258,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 144.06666666667346,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 165734570,
+            "audioVoices": 0,
+            "audioState": "running"
+          },
+          {
+            "time": 145.05000000000757,
+            "alive": 62,
+            "activeNPCs": 62,
+            "vehicles": 7,
+            "resolution": [
+              544,
+              340
+            ],
+            "heap": 188059742,
+            "audioVoices": 0,
+            "audioState": "running"
+          }
+        ],
+        "mode": "deployment",
+        "camera": {
+          "origin": [
+            -25,
+            20.76120079755783,
+            40
+          ],
+          "focal": 0.67
+        },
+        "nav": {
+          "ready": true,
+          "buildMs": 627.5,
+          "vertices": 138876,
+          "triangles": 206666,
+          "paths": 2692,
+          "failed": 0,
+          "destructionRebuilds": 4,
+          "interiors": 2,
+          "obstacleChecks": 362023,
+          "obstacleBuckets": 1324
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Browser emulation only; no physical controller or iPhone testing.",
+    "Concurrent full matches are functional evidence, not performance measurements.",
+    "Two matches do not establish faction balance; failed capture acceptance remains visible."
+  ]
+}

@@ -19,7 +19,7 @@ const report = {
 };
 
 try {
-  await page.goto('http://127.0.0.1:8787');
+  await page.goto((process.env.AF_URL||'http://127.0.0.1:8787'));
   await page.waitForFunction(() => AFGame.ready, { timeout: 90000 });
   await page.evaluate(() => {
     AFGame.gameMode = 'conquest';

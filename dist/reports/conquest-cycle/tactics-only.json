@@ -1,0 +1,120 @@
+{
+  "label": "7f27170-tactics",
+  "method": "Seeded whole simulation at fixed 1/60 in bounded batches, including all infantry, vehicles, weapons, physics and objectives. Outside simulation Math.random is unchanged. No ticket/health/damage/AI boosts. Swapped fixture exchanges initial objective ownership, HQ, vehicle park and aircraft positions; faction rules/roster unchanged. NOT real-time/FPS evidence.",
+  "limits": "Fixed 60 Hz accelerated whole-game simulation; no frame-rate claim. Four cases are a diagnostic sample, not a population win-rate estimate. 64 slots includes one inactive player observer. Capture totals exclude neutralization. Cover sample total is sampled actors, not distinct successful cover maneuvers. Infantry firing counts exclude vehicle weapons. RNG scoped to setup and full simulation only; changed effects may alter gameplay random sequence between builds.",
+  "cases": [
+    {
+      "seed": 101,
+      "swapped": false,
+      "ended": true,
+      "duration": 509.58333333319854,
+      "tickets": [
+        185.57166666668616,
+        0
+      ],
+      "winner": 0,
+      "westernWinner": true,
+      "captures": [
+        {
+          "time": 132.01666666666387,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 169.58333333336043,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "ownershipChanges": [
+        {
+          "time": 132.01666666666387,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 1
+        },
+        {
+          "time": 164.98333333335677,
+          "objective": "crossroads",
+          "from": 1,
+          "to": -1
+        },
+        {
+          "time": 169.58333333336043,
+          "objective": "crossroads",
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "firstInfantryArrival": [
+        64.2666666666643,
+        71.3666666666639
+      ],
+      "reinforcements": 292,
+      "teams": [
+        {
+          "team": 0,
+          "npcs": 31,
+          "activeOver20m": 31,
+          "infantryWhoFired": 27,
+          "kills": 142,
+          "deaths": 156,
+          "meanInitialRoute": 283.6007235937945,
+          "stalledActorSeconds": 52.5499999999983,
+          "coverSampleTotal": 0,
+          "equipmentUses": {
+            "assault": 29,
+            "recon": 34
+          },
+          "medicalHealth": 1078.6
+        },
+        {
+          "team": 1,
+          "npcs": 32,
+          "activeOver20m": 32,
+          "infantryWhoFired": 28,
+          "kills": 169,
+          "deaths": 139,
+          "meanInitialRoute": 312.2318910501272,
+          "stalledActorSeconds": 23.666666666666604,
+          "coverSampleTotal": 1,
+          "equipmentUses": {
+            "recon": 35,
+            "assault": 32,
+            "engineer": 1
+          },
+          "medicalHealth": 1270.4
+        }
+      ],
+      "vehicleAI": {
+        "assigned": 4,
+        "shots": 15,
+        "hits": 14,
+        "routes": 5,
+        "blocked": 142
+      },
+      "aircraftAI": {
+        "spawned": 4,
+        "assigned": 16,
+        "patrol": 82486,
+        "pursuits": 12129,
+        "disengages": 29,
+        "terrainAvoidance": 8734,
+        "acquisitions": 40,
+        "launches": 20,
+        "hits": 17,
+        "destroyed": 12,
+        "crashes": 2,
+        "respawned": 12,
+        "missingMissileHook": 0
+      },
+      "nav": {
+        "paths": 9471,
+        "failed": 0
+      }
+    }
+  ],
+  "errors": []
+}

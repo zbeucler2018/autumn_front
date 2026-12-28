@@ -1,5 +1,37 @@
 # Changelog
 
+## Road and occupant playtest corrections — development only
+
+- Replace raised road/runway ribbons with full-width terrain material coverage, rounded joins, shoulders and junction-aware paint; preserve terrain geometry, Rapier collision and navigation.
+- Add reusable full-attitude vehicle seat anchors, actual skinned seated limb fitting, and continuous player/NPC entry/exit poses without hiding limbs.
+- Cover 2,961 road/terrain samples, all 41 driving animation frames, draw transforms and rapid transition reversals with regressions.
+- Publish actual before/after road and occupant footage in `road-seat-report.html`; keep approved flight handling, main and port 8787 unchanged.
+
+## Conquest integration cycle — owner playtest pending
+
+- Proportional analog movement, collision-derived velocity feedback and smoothed movement presentation; reset first-person presentation on respawn and vehicle transitions.
+- Bounded, physically validated cover searches; recent-hit suppression, newer remembered contacts and on-foot squad leadership independent of mounted members.
+- Both factions use the same jeep/tank crew eligibility. Raised obstacle probes retain shoreline avoidance; objective-holding crews no longer reverse simply because cover is nearby.
+- Jeep and boat dashboards retain their canvas state across repeated frames; real raster checks cover all ground interiors and three sizes.
+- Recast now rasterizes physical thin solids missed between terrain samples. Real Rapier traversal tests cover off-grid and rotated obstacles.
+- Seeded whole-game starting-side comparisons and uninterrupted matches expose remaining balance and congestion limits without changing faction health, damage or ticket rules.
+- No change to approved flight equations, aircraft mesh, renderer or terrain art. No new dependency or asset license.
+
+## 0.3.1-dev.20261228 — Overnight development (unmerged)
+
+- Native Rapier dynamic jeep and tank chassis, spring/damper suspension, differential traction, physical contact and explicit rollover recovery.
+- Pre-fractured walls, windows, doors and cover with bounded physical rubble and local navigation rebuilds.
+- Refined weapon sway, recoil, sprint/ADS and reload presentation; functional optic alignment retained.
+- Fair remembered contacts, squad defense reserves, shared class equipment and deduplicated reinforcement ticket charges.
+- Four autonomous Kestrels use roster pilots, the approved flight equations and shared missile collision/effects.
+- Positional combat reports, indoor filtering, distinct weapon/ground-engine layers and bounded procedural audio.
+- Idempotent transient-audio cleanup prevents duplicate browser end events from corrupting the36-voice budget, without changing fighter sound envelopes.
+- Interactive sandbox infantry and vehicle courses, including controller menu start/stop.
+- Designated aircraft pilot slots with normal attrition/respawn and no remote recruitment of living infantry.
+- Expanded isolated component/browser/flight/controls/WebKit tests, software-WebGL CI and separate private development launch scripts.
+
+This branch does not replace the approved v0.3.0 tag, main branch, or port8787 service. See the overnight report for evidence and unfinished work.
+
 ## 0.3.0 — Combined Arms
 
 The existing local `autumn-front-webgl-v0.2.0` tag belongs to the prior infantry release and is preserved. This release advances the version rather than moving that historical tag.

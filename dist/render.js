@@ -100,6 +100,8 @@ void main(){
  gl_Position=project(pos);
 }`
 const terrainF=frag+`in vec3 pos,norm;
+uniform sampler2D roadMask;
+uniform vec4 roadBounds;
 void main(){
  vec2 p=pos.xz;
  vec3 normal=normalize(norm);
@@ -118,11 +120,19 @@ void main(){
  col=mix(col,rgb(164.,134.,129.)+floor(gr*5.)*.047,max(rock,smoothstep(470.,780.,h+gr*87.)));
  col=mix(col,rgb(255.,236.,209.),snow);
  col=mix(rgb(255.,211.,142.),col,smoothstep(3.,10.,h+gr*3.));
+ // Road coverage changes albedo only: geometry, normals and terrain LOD stay identical.
+ vec2 roadUV=(p-roadBounds.xy)/roadBounds.zw;
+ vec3 road=texture(roadMask,roadUV).rgb;
+ road*=step(0.,roadUV.x)*step(0.,roadUV.y)*step(roadUV.x,1.)*step(roadUV.y,1.);
+ float roadGrain=.93+floor(gr*5.)*.035;
+ col=mix(col,rgb(117.,103.,98.)*roadGrain,road.r);
+ col=mix(col,rgb(52.,53.,67.)*roadGrain,road.g);
+ col=mix(col,rgb(211.,191.,141.),road.b);
  vec3 shade=mix(col*vec3(.54,.5,.72),rgb(73.,68.,114.),.41);
  shade=mix(shade,rgb(195.,190.,228.),snow*.82);
  col=mix(shade,col*vec3(1.17,1.02,.89),a);
  col*=1.-b.y*.22*(1.-smoothstep(970.,1830.,distance(eye.xz,p)));
- if(h<7.)col=mix(rgb(217.,163.,127.),rgb(255.,223.,158.),a);
+ if(h<7.)col=mix(mix(rgb(217.,163.,127.),rgb(255.,223.,158.),a),col,road.r);
  outColor=vec4(stepColor(haze(col,pos)),1.);
 }`
 const waterV=`out vec3 pos;
@@ -368,6 +378,7 @@ class Renderer{
  texture(2,Uint8Array.from({length:256*256*4},()=>((seed=seed*16807%2147483647)%256)),256,gl.LINEAR)
  texture(3,makeAtlas(),0,gl.NEAREST)
  this.sky=program(skyV,skyF);this.land=program(terrainV,terrainF);this.water=program(waterV,waterF);this.trees=program(treeV,treeF);this.clouds=program(cloudV,cloudF);this.jet=program(jetV,jetF)
+ this.roadMaterial=AFRoads.install(gl,this.land,globalThis.AFMap);
  this.biome=biome
  this.vegetation=null
  this.groves=new Map()

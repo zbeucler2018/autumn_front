@@ -1,0 +1,95 @@
+{
+  "label": "after",
+  "method": "Initial actor/vehicle placement fixture; subsequent movement uses normal keyboard input and real-time RAF/Rapier. Camera-only observer follows chassis. No raised chassis, altered terrain, invulnerability or motion replacement.",
+  "clips": [
+    {
+      "name": "jeep-uphill",
+      "state": {
+        "x": -548.0034328894792,
+        "y": 15.249026445384555,
+        "z": 227.89552657929207,
+        "pitch": 0.18568443667045972,
+        "roll": -0.15869660587606196,
+        "health": 260
+      },
+      "errors": []
+    },
+    {
+      "name": "jeep-downhill",
+      "state": {
+        "x": -490.19759805800504,
+        "y": 18.743128598247296,
+        "z": 218.54806253049128,
+        "pitch": -0.0496420036537297,
+        "roll": 0.025515085489501998,
+        "health": 260
+      },
+      "errors": []
+    },
+    {
+      "name": "jeep-cross-road",
+      "state": {
+        "x": -368.56535259561014,
+        "y": 18.471061966733263,
+        "z": 136.643266707652,
+        "pitch": 0.015443973162380093,
+        "roll": 0.0057818749517256655,
+        "health": 260
+      },
+      "errors": []
+    },
+    {
+      "name": "tank-road",
+      "state": {
+        "player": {
+          "x": -370.27335718789567,
+          "y": 20.943987428736524,
+          "z": 134.2700601562077
+        },
+        "vehicle": {
+          "x": -370.27454986745937,
+          "y": 18.44723769484735,
+          "z": 134.43340904240662
+        }
+      },
+      "errors": []
+    },
+    {
+      "name": "infantry-road",
+      "state": {
+        "player": {
+          "x": -370.0554548441869,
+          "y": 18.934489157050848,
+          "z": 119.03457375988364
+        },
+        "vehicle": {
+          "x": -368.6646365221134,
+          "y": 17.202968288539456,
+          "z": 89.96922863126288
+        }
+      },
+      "errors": []
+    },
+    {
+      "name": "jeep-occupant",
+      "state": {
+        "playerInVehicle": true,
+        "occupant": "s0"
+      },
+      "errors": []
+    }
+  ],
+  "occupantRuntime": "8e6b7d4",
+  "npc": {
+    "label": "after",
+    "boarded": true,
+    "takeover": true,
+    "state": {
+      "npcInVehicle": false,
+      "npcCollider": true,
+      "playerInVehicle": true
+    },
+    "errors": [],
+    "method": "Initial friendly NPC beside jeep; actual AFVehicleAI recruitment and enterVehicle takeover/dismount. No custom occupant drawing or forced pose."
+  }
+}

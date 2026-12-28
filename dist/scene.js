@@ -194,25 +194,6 @@
     return mesh(a)
   }
 
-  function roadMesh(width, len, ground, cx = 0, cz = 0, heading = 0, baseY = 0) {
-    const a = [], samples = 8
-    const height = (u) => {
-      const x = cx + sin(heading) * u, z = cz + cos(heading) * u
-      return groundAt(ground, x, z) + .18 - baseY
-    }
-    const ribbon = (left, right, u0, u1, col, lift = 0) => {
-      const y0 = height(u0) + lift, y1 = height(u1) + lift
-      quad(a, pos(left, y0, u0), pos(left, y1, u1), pos(right, y1, u1), pos(right, y0, u0), col)
-    }
-    for (let i = 0; i < samples; i++) {
-      const u0 = -len / 2 + len * i / samples, u1 = -len / 2 + len * (i + 1) / samples
-      ribbon(-width / 2, width / 2, u0, u1, C.road)
-      ribbon(-width / 2, -width * .43, u0, u1, C.roadEdge, .025)
-      ribbon(width * .43, width / 2, u0, u1, C.roadEdge, .025)
-    }
-    for (let u = -len / 2 + 5; u < len / 2; u += 11) ribbon(-.17, .17, u, M.min(u + 4.8, len / 2), C.sand, .07)
-    return mesh(a)
-  }
   function groundCoverChunk(cx, cz, ground, seed) {
     const a = [], random = () => ((seed = (M.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296)
     for (let i = 0; i < 40; i++) {
@@ -322,21 +303,14 @@
 
   function build(ground, renderer) {
     const staticObjects = [], map = root.AFMap || { buildings: [], roads: [], obstacles: [] }
-    const add = (m, x, z, y = groundAt(ground, x, z), h = 0, r = 8, kind = 'prop', scale = 1) => staticObjects.push(object(m, x, y, z, h, r, kind, scale))
+    const add = (m, x, z, y = groundAt(ground, x, z), h = 0, r = 8, kind = 'prop', scale = 1) => { const item = object(m, x, y, z, h, r, kind, scale); staticObjects.push(item); return item }
     const buildingMeshes = new Map()
     for (const b of map.buildings) {
       const m = b.enterable ? root.AFBuildings.mesh(b) : (buildingMeshes.get(b.kind) || buildingMesh(b)); if(!b.enterable) buildingMeshes.set(b.kind, m)
-      add(m, b.x, b.z, b.baseY ?? M.max(0, groundAt(ground, b.x, b.z) + .1), b.heading, M.max(b.w, b.d) * .75, 'building')
+      const buildingObject = add(m, b.x, b.z, b.baseY ?? M.max(0, groundAt(ground, b.x, b.z) + .1), b.heading, M.max(b.w, b.d) * .75, 'building')
+      if (b.enterable) buildingObject.buildingId = b.id
     }
-    for (const road of map.roads) for (let i = 1; i < road.points.length; i++) {
-      const a = road.points[i - 1], b = road.points[i], dx = b[0] - a[0], dz = b[1] - a[1]
-      const len = M.hypot(dx, dz), heading = M.atan2(dx, dz), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2
-      const baseY = groundAt(ground, x, z)
-      add(roadMesh(road.width, len, ground, x, z, heading, baseY), x, z, baseY, heading, len * .55, 'road')
-    }
-    // Airstrip and its faded center dashes.
-    const runwayY = groundAt(ground, -520, -275)
-    add(roadMesh(26, 220, ground, -520, -275, .78, runwayY), -520, -275, runwayY, .78, 120, 'airstrip')
+    // Roads and the airstrip are shaded directly on the terrain by AFRoads.
     for (const b of map.buildings) if (b.kind === 'guard') add(sandbagWall(18), b.x, b.z - 15, groundAt(ground, b.x, b.z - 15) + .2, b.heading, 14, 'sandbags')
 
     // A deterministic ring of orchards and shoreline woodland.  Trees are
@@ -413,5 +387,5 @@
     }
   }
 
-  root.AFScene = { build, helpers: { buildingMesh, treeMesh, roadMesh, box, roof, mesh, C } }
+  root.AFScene = { build, helpers: { buildingMesh, treeMesh, box, roof, mesh, C } }
 })(typeof self !== 'undefined' ? self : globalThis)

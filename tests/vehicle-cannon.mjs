@@ -8,7 +8,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 try {
-  await page.goto('http://127.0.0.1:8787');
+  await page.goto((process.env.AF_URL||'http://127.0.0.1:8787'));
   await page.waitForFunction(() => AFGame.ready, { timeout: 90000 });
   const result = await page.evaluate(() => {
     const scenarios = [[372, -104, -.964, -.18], [365, -98, -.62, .24]];
@@ -43,7 +43,7 @@ try {
       v.aiPitch = Math.atan2(localAim[1], Math.hypot(localAim[0], localAim[2]));
       AFGame.shells = [];
       AFVehicleAI.update(1 / 60, AFGame);
-      const shell = AFGame.shells.find(item => item.owner === v);
+      const shell = AFGame.shells.find(item => item.owner?.id === v.id);
       const recoil = v.recoil;
       v.recoil = 0;
       const frame = AFVehicleView.transforms(v, null);

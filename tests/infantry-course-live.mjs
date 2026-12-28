@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';import {mkdir,writeFile}from'node:fs/promises';
+await mkdir('artifacts/infantry/course',{recursive:true});
+const b=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1280,height:800}}),errors=[],samples=[];
+p.on('pageerror',e=>errors.push(e.message));
+await p.goto(process.env.AF_URL||'http://127.0.0.1:8788');await p.waitForFunction(()=>AFGame?.ready,null,{timeout:90000});await p.selectOption('#gameMode','sandbox');await p.evaluate(()=>{AFInput.controller=true;});await p.click('#deployInfantry');
+await p.evaluate(()=>{const B=AFBuildings,b=B.buildings.find(b=>b.id==='farmhouse'),q=B.point(b,[0,0,-12]);AFDebug.teleport(q[0],q[2]);AFGame.player.heading=b.heading;AFGame.player.pitch=0;AFInput.mx=AFInput.my=0;AFInfantryCourse.start(AFGame);});
+for(let i=0;i<200;i++){
+ const state=await p.evaluate(()=>{const c=AFInfantryCourse,e=AFGame.player,t=c.route[c.index];if(!t||c.complete)return {done:true,status:c.status(AFGame)};const dx=t.x-e.x,dz=t.z-e.z;e.heading=Math.atan2(dx,dz);AFInput.keys.KeyW=true;const door=AFBuildings.nearest(e);if(door&&!door.open)AFInput.pressed.add('KeyF');AFInput.aim=t.requirement==='aim';return {index:c.index,x:e.x,y:e.y,z:e.z,target:t,grounded:e.grounded,invalid:c.invalid};});samples.push(state);if(state.done||state.invalid)break;await p.waitForTimeout(150);if(i%12===0)await p.screenshot({path:`artifacts/infantry/course/${String(i).padStart(3,'0')}.png`});
+}
+await p.evaluate(()=>AFInput.keys.KeyW=false);await p.screenshot({path:'artifacts/infantry/course/final.png'});const result=await p.evaluate(()=>({status:AFInfantryCourse.status(AFGame),player:{x:AFGame.player.x,y:AFGame.player.y,z:AFGame.player.z},building:AFBuildings.buildings.find(b=>b.id==='farmhouse').baseY}));await writeFile('artifacts/infantry/course/result.json',JSON.stringify({result,errors,samples},null,2));console.log({result,errors});await b.close();if(!result.status.complete||errors.length)process.exitCode=1;

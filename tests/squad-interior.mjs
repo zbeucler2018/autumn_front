@@ -12,7 +12,7 @@ const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 let result;
 try {
- await page.goto(process.env.AUTUMN_FRONT_URL||'http://127.0.0.1:8787');
+ await page.goto(process.env.AUTUMN_FRONT_URL||(process.env.AF_URL||'http://127.0.0.1:8787'));
  await page.waitForFunction(()=>globalThis.AFGame?.ready,{timeout:90000});
  result=await page.evaluate(()=>{
   const G=AFGame,dt=1/60,frames=1200;

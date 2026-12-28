@@ -1,0 +1,32 @@
+name: Game regression
+on: [push, pull_request]
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:licenses
+      - run: npm run build
+      - run: npm run test:unit
+      - run: npx playwright install --with-deps chromium
+      - name: Browser gameplay on software WebGL
+        env:
+          AF_URL: http://127.0.0.1:8788
+          QA_HEADLESS: '1'
+          QA_SKIP_STRESS: '1'
+          QA_SOFTWARE_RENDERING: '1'
+        run: |
+          AF_LOCAL_ONLY=1 PORT=8788 node tools/serve-web.mjs > /tmp/autumn-server.log 2>&1 &
+          npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-evidence
+          path: artifacts/
+          retention-days: 7
