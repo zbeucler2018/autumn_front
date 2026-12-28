@@ -127,15 +127,12 @@
       if (!pending.route) {
         pending.route = staticVisual();
         pending.complete = beaconMesh(color.green);
+        pending.active = checkpoints.map((_,i)=>beaconMesh(color.cyan,i));
       }
       if (!pending.route) return;
-      if (pending.checkpoint !== state.checkpoint) {
-        pending.checkpoint = state.checkpoint;
-        pending.active = beaconMesh(color.cyan, state.checkpoint);
-      }
       use(this.battleP);
       this.object(pending.route, [0, 0, 0], ident(), [1, 1, 1]);
-      this.object(state.checkpoint >= checkpoints.length ? pending.complete : pending.active, [0, 0, 0], ident(), [1, 1, 1]);
+      this.object(state.checkpoint >= checkpoints.length ? pending.complete : pending.active[state.checkpoint], [0, 0, 0], ident(), [1, 1, 1]);
     };
     state.renderInstalled = true;
   }
@@ -158,9 +155,9 @@
 
   function directionTo(v, cp) {
     if (!v || !cp) return '—';
-    const angle = Math.atan2(cp.x - v.x, -(cp.z - v.z));
+    const angle = Math.atan2(cp.x - v.x, cp.z - v.z);
     const headings = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-    return headings[Math.round((angle + Math.PI) / (Math.PI / 4)) % headings.length];
+    return headings[(Math.round(angle / (Math.PI / 4)) + headings.length) % headings.length];
   }
 
   function ensureHud() {
@@ -168,7 +165,7 @@
     const hud = document.createElement('div');
     hud.id = 'vehicleCourseHud';
     hud.setAttribute('aria-live', 'polite');
-    hud.style.cssText = 'position:fixed;left:18px;top:18px;z-index:7;pointer-events:none;width:min(340px,calc(100vw - 36px));min-width:0;padding:10px 14px;background:#172534dd;color:#f7dfaa;font:clamp(10px,2.4vw,12px) monospace;line-height:1.45;box-shadow:0 8px 28px #07111dcc;display:none';
+    hud.style.cssText = 'position:fixed;left:18px;top:86px;z-index:7;pointer-events:none;width:min(310px,calc(100vw - 36px));min-width:0;padding:10px 14px;background:#172534dd;color:#f7dfaa;font:clamp(10px,2.4vw,12px) monospace;line-height:1.45;box-shadow:0 8px 28px #07111dcc;display:none';
     hud.innerHTML = '<b>GROUND VEHICLE COURSE</b><div data-course-status style="margin-top:5px;color:#78e1d5"></div><div data-course-direction style="margin-top:3px"></div><div data-course-telemetry style="margin-top:3px"></div>';
     (document.querySelector('#hud') || document.body).append(hud);
     state.hud = hud;
@@ -187,7 +184,7 @@
     const telemetry = v ? `${speed} KM/H  ${v.grounded ? 'CONTACT' : 'AIRBORNE'}  PITCH ${((v.pitch || 0) * 180 / Math.PI).toFixed(1)}°  ROLL ${((v.roll || 0) * 180 / Math.PI).toFixed(1)}°` : 'ENTER A JEEP OR TANK';
     hud.querySelector('[data-course-status]').textContent = status;
     hud.querySelector('[data-course-direction]').textContent = state.finished ? `TIME ${state.elapsed.toFixed(1)} S · 5 CHECKPOINTS · NORMAL INPUTS` : distanceText;
-    hud.querySelector('[data-course-telemetry]').textContent = state.finished ? `${telemetry} · TIME ${state.elapsed.toFixed(1)} S` : telemetry;
+    hud.querySelector('[data-course-telemetry]').textContent = telemetry;
     hud.style.display = state.active ? 'block' : 'none';
   }
 
@@ -207,7 +204,7 @@
     state.checkpoint = 0;
     state.started = true;
     state.finished = false;
-    state.startedAt = root.AFGame?.time || performance.now() / 1000;
+    state.startedAt = root.AFGame?.time ?? performance.now() / 1000;
     state.elapsed = 0;
     setHud();
     root.notice?.('COURSE START', 1.5);
@@ -247,7 +244,7 @@
     if (!v || gameTime + .5 < state.lastGameTime) { deactivate(); return; }
     state.lastGameTime = gameTime;
     if (state.started && !state.finished && v) {
-      state.elapsed = Math.max(0, (root.AFGame?.time || performance.now() / 1000) - state.startedAt);
+      state.elapsed = Math.max(0, (root.AFGame?.time ?? performance.now() / 1000) - state.startedAt);
       const cp = checkpoints[state.checkpoint];
       if (cp && distance(v, cp) <= cp.radius) {
         state.checkpoint++;

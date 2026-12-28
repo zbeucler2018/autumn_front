@@ -22,3 +22,7 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/playwright node tests/vehicle-course-live.mjs
 ```
 
 The course is intentionally small and sandbox-only. Its obstacles are static Rapier boxes, and the bump run is a low stepped surface that the existing vehicle controller can cross. It does not claim full suspension articulation, deformable terrain, tank-specific timing, multiplayer behavior, or a new production battlefield. The existing aircraft and continuous renderer remain unchanged by this module; the root integration supplies the script hook/menu placement.
+
+## Integrated validation
+
+Root wires update after the normal Rapier step and deactivation into normal match reset, rather than relying on debug wrappers or a separate timer. The root live run completed all checkpoints at16.25 simulated seconds and continued driving to327.85m of sampled travel; its final timer stayed frozen. All seven course colliders were removed on stop. The pass used ordinary keyboard input, without calling the course update from the test. Root also corrected compass east/west, moved the HUD below match status and cached a fixed set of checkpoint meshes to avoid growing GPU buffers on repeated runs. `tests/controller-native.mjs` covers controller start/stop separately.

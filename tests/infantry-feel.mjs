@@ -35,4 +35,8 @@ for (const task of course.route) {
 }
 assert.equal(course.complete, true)
 assert.equal(course.teleports, 0)
+const finishTime=course.status(courseGame).elapsed
+assert.ok(finishTime>0, 'course started at zero still has elapsed time')
+courseGame.time+=10
+assert.equal(course.status(courseGame).elapsed,finishTime,'completed time is frozen')
 console.log(JSON.stringify({ pass: true, recoil: fired.recoilKick, course: course.status(courseGame) }))

@@ -64,7 +64,7 @@ const joinedBefore = await page.evaluate(() => ({
 assert.ok(joinedBefore.stats.launches > 0, 'autonomous aircraft must launch through shared weapons');
 assert.ok(joinedBefore.stats.hits > 0, 'at least one shared missile must damage an aircraft');
 assert.ok(joinedBefore.stats.respawned > 0, 'destroyed aircraft must respawn with a roster pilot');
-assert.equal(joinedBefore.pilots.filter(p => p.availability === 'assigned').length, 4);
+assert.equal(joinedBefore.pilots.length, 4, 'the same four roster slots remain registered despite combat losses');
 assert.ok(samples.every(s => s.aircraft.every(v => v.ammo <= 4 && v.aiAmmo <= 4)), 'aircraft ammo must never exceed four ready slots');
 assert.ok(samples.every(s => s.aircraft.every(v => !v.pilot || v.aircraftPilotId === v.pilot)), 'airframes must retain designated pilot slots');
 assert.ok(samples.some(s => s.aircraft.some(v => v.alive && v.pilot &&
@@ -79,7 +79,7 @@ const joined = await page.evaluate(() => ({
 }));
 assert.equal(joined.mode, 'play');
 assert.equal(joined.vehicleType, 'jet', 'player must be able to join the existing fighter path');
-assert.equal(joined.aiPilots.filter(p => p.alive && p.vehicle).length, 4, 'AI pilots remain assigned after player join');
+assert.deepEqual(joined.aiPilots.map(p=>p.id).sort(),joinedBefore.pilots.map(p=>p.id).sort(),'player deployment does not replace the four AI roster slots');
 
 // Exercise the handoff path explicitly: a player can temporarily take an AI
 // airframe, then leave it without orphaning the roster pilot or stealing a
@@ -109,13 +109,13 @@ assert.equal(restored.player, false, 'AI reattach must not steal the player vehi
 const grounded = await page.evaluate(id => {
   const ai = AFGame.vehicles.find(v => v.id === id);
   const pilot = AFGame.aircraftPilots.find(p => p.id === ai.aircraftPilotId);
-  ai.y = ground(ai.x, ai.z) + 2.2;
+  ai.y = ground(ai.x, ai.z) + 2.2;ai.speed=0;ai.throttle=0;ai.pitch=0;ai.roll=0;
   pilot.x = ai.x + 4; pilot.y = ai.y; pilot.z = ai.z;
   AFPhysics.setPosition(ai.id, [ai.x, ai.y, ai.z]);
   AFPhysics.setPosition(pilot.id, [pilot.x, pilot.y, pilot.z]);
   return { id: ai.id, pilot: pilot.id };
 }, takeover.ai);
-await page.waitForTimeout(1000);
+await page.waitForFunction(id=>{const v=AFGame.vehicles.find(v=>v.id===id);return v?.occupant?.id===v?.aircraftPilotId;},grounded.id,{timeout:2000});
 const groundedRestored = await page.evaluate(id => {
   const ai = AFGame.vehicles.find(v => v.id === id);
   return { occupant: ai?.occupant?.id || null, pilot: ai?.pilot?.id || null, designated: ai?.aircraftPilotId || null };

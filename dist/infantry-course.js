@@ -37,7 +37,7 @@
       if (valid) { this.index++; if (this.index >= this.route.length) { this.complete = true; this.finishedAt = Number(game.time) || 0; if (typeof root.notice === 'function') root.notice('INFANTRY COURSE COMPLETE', 3); } else if (typeof root.notice === 'function') root.notice('COURSE • ' + this.route[this.index].label, 2.2); }
       this._last = { x: p.x, z: p.z };
     },
-    status(game) { return { id: this.id, active: this.active, complete: this.complete, invalid: this.invalid, index: this.index, total: this.route.length, elapsed: this.startedAt ? (Number(game?.time) || 0) - this.startedAt : 0, teleports: this.teleports }; }
+    status(game) { return { id: this.id, active: this.active, complete: this.complete, invalid: this.invalid, index: this.index, total: this.route.length, elapsed: this.active ? Math.max(0, (this.complete ? this.finishedAt : Number(game?.time) || 0) - this.startedAt) : 0, teleports: this.teleports }; }
   };
   root.AFInfantryCourse = course;
   const install = () => {

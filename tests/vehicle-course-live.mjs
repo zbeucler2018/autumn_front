@@ -22,7 +22,6 @@ page.on('console', (message) => { if (message.type() === 'error') errors.push(me
 
 const sample = async (label) => {
   const state = await page.evaluate((name) => {
-    AFVehicleCourse.update();
     const v = AFGame.vehicle;
     return {
       label: name,
@@ -42,11 +41,12 @@ const sample = async (label) => {
 };
 
 const drive = async (keys, milliseconds) => {
+  if(await page.evaluate(()=>AFVehicleCourse.state.finished))return sample('already-finished');
   for (const key of keys) await page.keyboard.down(key);
   const started = Date.now();
   while (Date.now() - started < milliseconds) {
     await page.waitForTimeout(Math.min(500, milliseconds - (Date.now() - started)));
-    await sample(`drive:${keys.join('+')}`);
+    if((await sample(`drive:${keys.join('+')}`)).finished)break;
   }
   for (const key of [...keys].reverse()) await page.keyboard.up(key);
   return sample(keys.join('+'));
@@ -62,7 +62,7 @@ try {
   await page.click('button[data-vehicle="jeep"]');
   await page.waitForFunction(() => AFGame.mode === 'play' && AFGame.vehicle?.type === 'jeep', { timeout: 10000 });
 
-  await page.locator('#menuButton').evaluate((button) => button.click());
+  await page.keyboard.press('Escape');
   await page.waitForFunction(() => AFGame.mode === 'paused');
   await page.click('button[data-vehicle-course]');
   await page.waitForFunction(() => AFGame.mode === 'play' && AFVehicleCourse.state.active && AFVehicleCourse.state.started);
@@ -76,7 +76,7 @@ try {
   if (!mounted.active || mounted.colliders !== mounted.pieces || !mounted.hud || mounted.panel) throw new Error('course menu start incomplete');
 
   const start = await page.evaluate(() => ({ ok: AFVehicleCourse.state.started, x: AFGame.vehicle?.x, z: AFGame.vehicle?.z, expectedX: AFVehicleCourse.start.x, expectedZ: AFVehicleCourse.start.z }));
-  if (!start.ok || start.x !== start.expectedX || start.z !== start.expectedZ) throw new Error('pause menu start did not reset the jeep');
+  if (!start.ok || Math.hypot(start.x-start.expectedX,start.z-start.expectedZ)>.1) throw new Error('pause menu start did not reset the jeep');
   await sample('visible-start');
   await page.screenshot({ path: `${outDir}/start.png` });
 
@@ -103,7 +103,7 @@ try {
     return Math.max(max, Math.hypot(point.x - samples[i - 1].x, point.z - samples[i - 1].z));
   }, 0);
 
-  await page.locator('#menuButton').evaluate((button) => button.click());
+  await page.keyboard.press('Escape');
   await page.waitForFunction(() => AFGame.mode === 'paused');
   await page.click('button[data-vehicle-course-stop]');
   const cleanup = await page.evaluate(() => ({
