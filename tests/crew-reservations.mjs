@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const reservations = readFileSync(new URL('../dist/crew-reservations.js', import.meta.url), 'utf8');
 const aircraft = readFileSync(new URL('../dist/aircraft-ai.js', import.meta.url), 'utf8');
-const ground = readFileSync(new URL('../dist/vehicle-ai.js', import.meta.url), 'utf8');
+const ground = readFileSync(process.env.AF_GROUND_AI_SOURCE||new URL('../dist/vehicle-ai.js', import.meta.url), 'utf8');
 
 const c = { Math, console, AFMap: { roads: [{ points: [[0, 0], [100, 0]] }] }, ground: () => 0, AFPhysics: {
   createVehicle() {}, setEnabled() {}, setPosition() {}, remove() {}, moveVehicle() { return { x: 0, y: 0, z: 0, hit: null }; }, actors: new Map()
@@ -82,8 +82,7 @@ c.AFAircraftAI.update(1 / 60, G);
 assert.equal(jet.occupant, pilot, 'pilot respawns into designated airframe');
 assert.equal(jet.occupant, jet.pilot, 'airframe has no duplicate pilot links');
 
-// Player takeover deliberately releases the displaced pilot reservation. The
-// pilot then becomes eligible for a subsequent ground assignment when nearby.
+// Player takeover retains the displaced pilot reservation for later reboarding.
 pilot.vehicle = null;
 jet.occupant = player;
 G.vehicle = jet;
@@ -105,4 +104,16 @@ c.AFAircraftAI.update(1 / 60, G);
 assert.equal(jet.occupant, pilot, 'designated pilot returns to grounded empty airframe');
 assert.equal(jet.occupant, jet.pilot, 'grounded reboarding has one occupant');
 
-console.log('PASS crew reservations: ground/air exclusion, death/respawn retention, takeover release, and unique occupancy');
+console.log('PASS crew reservations: ground/air exclusion, death/respawn retention, takeover retention, and unique occupancy');
+
+// Reproduce the reported gap with a LIVING, ON-FOOT reserved pilot. An occupied
+// pilot was already excluded before this fix and would not exercise the bug.
+for(const [type,team] of [['tank',0],['jeep',1]]){
+ const reserved=soldier('reserved-'+type,team,1);reserved.aircraftSlotId='air-'+type;reserved.aircraft=false;reserved.vehicle=null;
+ const v={id:'vacant-'+type,type,team,alive:true,x:0,y:0,z:0,seat:1,speed:0,heading:0,half:[1,1,2],occupant:null};
+ const scene={time:40,gameMode:'conquest',entities:[reserved],vehicles:[v],player,objectives:[]};
+ c.AFVehicleAI.init(scene);assert.equal(v.occupant,null);assert.equal(v.boardingRequest,undefined);assert.equal(reserved.vehicle,null);
+ v.boardingRequest=reserved;reserved.vehicleAssignment=v;c.AFVehicleAI.update(1/60,scene);assert.equal(v.occupant,null);assert.equal(reserved.vehicle,null,'stale request cannot steal live foot pilot');assert.equal(reserved.vehicleAssignment,null,'stale ground request cannot block air reacquisition');
+ assert.equal(c.AFCrewReservations.boardGround(reserved,v),false);assert.equal(reserved.aircraftSlotId,'air-'+type);
+}
+console.log('PASS reported live foot-pilot reservation reproduction for friendly tank and enemy-faction jeep');

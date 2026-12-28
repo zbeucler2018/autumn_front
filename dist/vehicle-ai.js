@@ -8,7 +8,18 @@ let graph=[];const stats={assigned:0,shots:0,hits:0,routes:0,blocked:0};
 function buildGraph(){graph=[];for(const road of AFMap.roads){let last=-1;for(const p of road.points){let i=graph.findIndex(n=>Math.hypot(n.x-p[0],n.z-p[1])<2);if(i<0){i=graph.length;graph.push({x:p[0],z:p[1],edges:[]});}if(last>=0){if(!graph[last].edges.includes(i))graph[last].edges.push(i);if(!graph[i].edges.includes(last))graph[i].edges.push(last);}last=i;}}}
 function route(v,goal){const nearest=p=>graph.reduce((best,n,i)=>distance(n,p)<distance(graph[best],p)?i:best,0);let a=nearest(v),b=nearest(goal),cost=graph.map(()=>Infinity),prev=[],open=new Set(graph.map((_,i)=>i));cost[a]=0;while(open.size){let i=[...open].reduce((a,b)=>cost[a]<cost[b]?a:b);open.delete(i);if(i===b||!Number.isFinite(cost[i]))break;for(const j of graph[i].edges){let d=cost[i]+distance(graph[i],graph[j]);if(d<cost[j]){cost[j]=d;prev[j]=i;}}}let path=[];if(Number.isFinite(cost[b]))for(let i=b;i!==undefined;i=prev[i]){path.unshift({x:graph[i].x,z:graph[i].z});if(i===a)break;}if(!path.length)path=[{x:goal.x,z:goal.z}];if(distance(path.at(-1),goal)>12)path.push({x:goal.x,z:goal.z});stats.routes++;return path;}
 function eligible(v){return v.type!=='jet'&&(v.team===1||v.type==='tank');}
-function assign(v,G){if(!eligible(v)||!v.alive||v.occupant)return;const pending=v.boardingRequest?.alive&&!v.boardingRequest.vehicle&&crew.groundEligible(v.boardingRequest,v,{boarding:true})?v.boardingRequest:null;const nearby=G.entities.filter(e=>crew.groundEligible(e,v)&&e!==pending).sort((a,b)=>distance(a,v)-distance(b,v));const crewman=G.time<3?nearby[0]:nearby.find(e=>distance(e,v)<=12)??(pending&&distance(pending,v)<=12?pending:null);if(!crewman){if(!pending){const request=nearby[0];if(request&&crew.reserveGround(request,v))v.boardingRequest=request;}return;}if(!crew.boardGround(crewman,v))return;v.occupant=crewman;v.boardingRequest=null;AFPhysics.setEnabled(crewman.id,false);v.ai={think:G.time+.1*(stats.assigned%5),repath:0,fire:G.time+1,path:[],waypoint:0,target:null,stuck:0,reverse:0,patrol:Math.atan2((v.z-160)/70,(v.x-470)/125),seen:{}};v.aiControlled=true;stats.assigned++;sync(v);}
+function assign(v,G){
+ if(!eligible(v)||!v.alive||v.occupant)return;
+ let pending=v.boardingRequest||null;
+ if(pending&&!crew.groundEligible(pending,v,{boarding:true})){crew.releaseGround(pending,v);v.boardingRequest=null;pending=null;}
+ const nearby=G.entities.filter(e=>crew.groundEligible(e,v)&&e!==pending).sort((a,b)=>distance(a,v)-distance(b,v));
+ const crewman=G.time<3?nearby[0]:nearby.find(e=>distance(e,v)<=12)??(pending&&distance(pending,v)<=12?pending:null);
+ if(!crewman){if(!pending){const request=nearby[0];if(request&&crew.reserveGround(request,v))v.boardingRequest=request;}return;}
+ if(!crew.boardGround(crewman,v))return;
+ if(pending&&pending!==crewman)crew.releaseGround(pending,v);
+ v.occupant=crewman;v.boardingRequest=null;AFPhysics.setEnabled(crewman.id,false);
+ v.ai={think:G.time+.1*(stats.assigned%5),repath:0,fire:G.time+1,path:[],waypoint:0,target:null,stuck:0,reverse:0,patrol:Math.atan2((v.z-160)/70,(v.x-470)/125),seen:{}};v.aiControlled=true;stats.assigned++;sync(v);
+}
 function releaseCrew(v){if(v.boardingRequest){crew.releaseGround(v.boardingRequest,v);v.boardingRequest=null;}if(v.occupant&&!v.occupant.alive){crew.releaseGround(v.occupant,v);v.occupant.vehicle=null;v.occupant=null;}}
 function sync(v){const e=v.occupant;if(e){e.x=v.x;e.y=v.y+v.seat;e.z=v.z;e.heading=v.heading;e.speed=Math.abs(v.speed);e.vehicle=v;}v.o=[v.x,v.y,v.z];}
 function gunPivot(v){return v.weapon==='cannon'&&globalThis.AFVehicleView?AFVehicleView.transforms(v,null).muzzle:[v.x,v.y+v.seat+.3,v.z];}

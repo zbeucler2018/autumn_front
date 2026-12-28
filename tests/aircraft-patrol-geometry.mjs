@@ -37,6 +37,7 @@ function run(radius, duration = 180) {
   vm.runInContext(flyVehicle, c);
   let launches = 0;
   c.AFWeapons = { launchMissile() { launches++; return true; } };
+  vm.runInContext(readFileSync(new URL('../dist/crew-reservations.js', import.meta.url), 'utf8'), c);
   vm.runInContext(aircraftSource, c);
   c.AFAircraftAI.config.patrolRadius = radius;
 

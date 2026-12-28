@@ -22,9 +22,7 @@ boarding.
 Reservations are released only on an explicit lifecycle event. Ground requests
 are released when their vehicle is destroyed or the reserved crew dies.
 Aircraft reservations survive death and respawn so the designated pilot can
-return to the same airframe. A player takeover or an explicit ground handoff
-releases the aircraft pilot slot. No controller scans and clears unrelated
-pilots, which prevents orphaned airframes and accidental reassignment.
+return to the same airframe. Player takeover and ejection also retain the reservation; a grounded nearby designated pilot can reboard, and ordinary death/respawn rules still apply. Ground recruitment cannot implicitly release an aircraft slot. Stale ground requests are cleared without clearing the air reservation. The pre-existing aircraft reattachment flow is retained.
 
 ## Verification
 
@@ -33,7 +31,7 @@ pilots, which prevents orphaned airframes and accidental reassignment.
 - a pilot reserved for an aircraft beside a vacant tank;
 - nearby eligible infantry boarding the tank;
 - death and respawn retaining the designated air slot;
-- player takeover releasing the displaced pilot deliberately; and
+- player takeover retaining the displaced pilot reservation and later reboarding; and
 - unique airframe occupancy after each transition.
 
 Existing focused checks also pass:

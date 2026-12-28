@@ -5,14 +5,14 @@
   const reservation = e => e?.aircraftSlotId ? { kind: 'aircraft', vehicleId: e.aircraftSlotId } : (e?.vehicleAssignment ? { kind: 'ground', vehicleId: e.vehicleAssignment.id } : null);
 
   function groundEligible(e, vehicle, options = {}) {
-    if (!e || e.type !== 'soldier' || !e.alive || e.player || (e.vehicle && e.vehicle !== vehicle) || e.team !== vehicle.team) return false;
+    if (!vehicle || !vehicle.alive || !e || e.type !== 'soldier' || !e.alive || e.player || (e.vehicle && e.vehicle !== vehicle) || e.team !== vehicle.team) return false;
     if (e.vehicleAssignment && (!options.boarding || e.vehicleAssignment !== vehicle)) return false;
     if (e.aircraftSlotId || e.aircraft) return false;
     return e.availability !== 'assigned';
   }
 
   function aircraftEligible(e, vehicle) {
-    if (!e || e.type !== 'soldier' || !e.alive || e.player || e.vehicle || e.team !== vehicle.team) return false;
+    if (!vehicle || !e || e.type !== 'soldier' || !e.alive || e.player || e.vehicle || e.team !== vehicle.team) return false;
     if (e.vehicleAssignment) return false;
     return !e.aircraftSlotId || e.aircraftSlotId === vehicle.id;
   }
@@ -24,7 +24,7 @@
   }
 
   function boardGround(e, vehicle) {
-    if (!groundEligible(e, vehicle, { boarding: true })) return false;
+    if (!groundEligible(e, vehicle, { boarding: true }) || (vehicle.occupant && vehicle.occupant !== e)) return false;
     e.vehicle = vehicle;
     e.vehicleAssignment = null;
     return true;
@@ -37,7 +37,8 @@
   }
 
   function reserveAircraft(e, vehicle) {
-    if (!aircraftEligible(e, vehicle)) return false;
+    if (!aircraftEligible(e, vehicle) || (vehicle.aircraftPilotId && vehicle.aircraftPilotId !== e.id)) return false;
+    vehicle.aircraftPilotId = e.id;
     e.aircraftSlotId = vehicle.id;
     return true;
   }
@@ -51,14 +52,6 @@
     return true;
   }
 
-  function releaseAircraft(e, vehicle) {
-    if (!e || (vehicle && e.aircraftSlotId && e.aircraftSlotId !== vehicle.id)) return false;
-    if (!vehicle || e.aircraftSlotId === vehicle.id) e.aircraftSlotId = null;
-    e.aircraft = false;
-    if (!e.vehicle) e.availability = 'reserve';
-    return true;
-  }
-
   root.AFCrewReservations = {
     reservation,
     groundEligible,
@@ -67,7 +60,6 @@
     boardGround,
     releaseGround,
     reserveAircraft,
-    boardAircraft,
-    releaseAircraft
+    boardAircraft
   };
 })(globalThis);
