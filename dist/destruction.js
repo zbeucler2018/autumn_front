@@ -11,6 +11,8 @@
  const D=root.AFDestruction={limit:24,debrisCap:32,active:[],events:[],ready:false,eventCap:128,navPending:new Map()};
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
  const worldPart=(b,p)=>AFBuildings.point(b,[p.x,p.y,p.z]);
+ const quatY=h=>({x:0,y:Math.sin(h/2),z:0,w:Math.cos(h/2)});
+ const quatEuler=q=>{if(!q)return{heading:0,pitch:0,roll:0};const sinr=2*(q.w*q.x+q.y*q.z),cosr=1-2*(q.x*q.x+q.y*q.y),sinp=2*(q.w*q.y-q.z*q.x),siny=2*(q.w*q.z+q.x*q.y),cosy=1-2*(q.y*q.y+q.z*q.z);return{roll:Math.atan2(sinr,cosr),pitch:Math.abs(sinp)>=1?Math.sign(sinp)*Math.PI/2:Math.asin(sinp),heading:Math.atan2(siny,cosy)};};
  const physicsId=(p)=>{
   if(!p?.obstacle||!AFPhysics?.actors)return null;
   for(const [id,a] of AFPhysics.actors)if(a.entity===p.obstacle)return id;
@@ -31,17 +33,17 @@
    const local={x:p.x+(i%2?.64:-.64)*p.w,y:p.y+sy,z:p.z+(i<2?.55:-.55)*Math.max(p.d,.7)};
    const q=worldPart(b,local), id=`debris-${b.id}-${p.destructionId}-${D.events.length}-${i}`;
    const half={x:Math.max(.06,sx*f),y:Math.max(.06,sy),z:Math.max(.06,sz*f)},entity={kind:'rubble',building:b.id,part:p};
-   const dynamic=typeof AFPhysics.createDynamicBody==='function' ? AFPhysics.createDynamicBody(id,[q[0],q[1]+half.y,q[2]],half,entity,{kind:'rubble',mass:Math.max(2,half.x*half.y*half.z*40),ccd:true}) : null;
+   const dynamic=typeof AFPhysics.createDynamicBody==='function' ? AFPhysics.createDynamicBody(id,[q[0],q[1]+half.y,q[2]],half,entity,{kind:'rubble',mass:Math.max(2,half.x*half.y*half.z*40),ccd:true,rotation:quatY(b.heading)}) : null;
    if(!dynamic)AFPhysics.createStaticBox(id,[q[0],q[1]+half.y,q[2]],half,b.heading,entity);
    else dynamic.body?.setLinvel?.({x:(i%2?.7:-.7),y:1.6+i*.25,z:(i<2?.35:-.35)},true);
-   D.active.push({id,b,p,mesh:boxMesh({w:half.x*2,h:half.y*2,d:half.z*2},p.color),origin:[q[0],q[1]+half.y,q[2]],heading:b.heading,half,dynamic:!!dynamic,age:0,sleeping:!dynamic});
+   D.active.push({id,b,p,mesh:boxMesh({w:half.x*2,h:half.y*2,d:half.z*2},p.color),origin:[q[0],q[1]+half.y,q[2]],heading:b.heading,pitch:0,roll:0,half,dynamic:!!dynamic,age:0,sleeping:!dynamic});
   }
  }
  function rebuildNav(b){
   if(!b)return Promise.resolve(null);
-  if(D.navPending.has(b.id))return D.navPending.get(b.id);
+  const existing=D.navPending.get(b.id);if(existing){existing.version++;return existing.promise;}
   if(root.AFNavigation?.rebuildBuilding){
-   const r=Promise.resolve(root.AFNavigation.rebuildBuilding(b)).catch(e=>{console.warn('destruction nav rebuild',e);return false;}).finally(()=>D.navPending.delete(b.id));D.navPending.set(b.id,r);return r;
+   const record={version:1,promise:null};record.promise=(async()=>{try{await Promise.resolve();while(true){const version=record.version;await root.AFNavigation.rebuildBuilding(b);if(version===record.version)break;await Promise.resolve();}}catch(e){console.warn('destruction nav rebuild',e);return false;}finally{D.navPending.delete(b.id);}})();D.navPending.set(b.id,record);return record.promise;
   } else if(root.AFNavigation) root.AFNavigation.stats.destructionDirty=true;
   return Promise.resolve(null);
  }
@@ -68,25 +70,27 @@
  };
  D.damage=function(point,amount=100,reason='impact'){
   const entityPart=point?.entity?.part?.destructible?point.entity.part:null;
+  const entityDoor=point?.entity?.door||null;
   const entityBuilding=entityPart&&((AFBuildings.buildings||[]).find(b=>(b.destructibles||[]).includes(entityPart)));
-  const hit=point?.part||point?.door?point:(entityPart?{part:entityPart,building:entityBuilding}: {part:null});
+  const hit=point?.part||point?.door||entityDoor?{...point,door:point?.door||entityDoor}:(entityPart?{part:entityPart,building:entityBuilding}: {part:null});
   const target=hit.part||hit.door?hit:null;
   const found=target||(point?.building&&point?.part?point:null);
   if(!found)return false;
   if(found.door){found.door.health=(found.door.health??70)-amount;if(found.door.health>0){event({type:'hit',building:found.door.b.id,part:found.door.id,kind:'door',reason,health:found.door.health,time:performance.now()});return false;}found.door.destroyed=true;AFPhysics.remove(found.door.id);event({type:'destroy',building:found.door.b.id,part:found.door.id,kind:'door',reason,time:performance.now()});rebuildNav(found.door.b);return true;}
-  return destroyPart(found.building,found.part,reason,amount);
+  const effective=found.part?.destructionKind==='wall'&&['rifle','lmg','pistol'].includes(reason)?amount*.25:amount;
+  return destroyPart(found.building,found.part,reason,effective);
  };
- D.explode=function(point,radius,amount,source){const q=Array.isArray(point)?{x:point[0],y:point[1],z:point[2]}:point;let count=0;for(const b of AFBuildings.buildings||[])for(const p of b.destructibles||[])if(!p.destroyed){const w=worldPart(b,{x:p.x,y:p.y+p.h*.5,z:p.z}),d=dist(q,{x:w[0],y:w[1],z:w[2]});if(d>radius)continue;const ray=[w[0]-q.x,w[1]-q.y,w[2]-q.z],h=AFPhysics.raycast(q,ray,d,source?.id);if(h&&h.entity?.part!==p)continue;if(D.damage({entity:p.obstacle,point:w},amount*(1-d/radius),'explosion'))count++;}return count;};
+ D.explode=function(point,radius,amount,source){const q=Array.isArray(point)?{x:point[0],y:point[1],z:point[2]}:point;let count=0;for(const b of AFBuildings.buildings||[]){for(const p of b.destructibles||[])if(!p.destroyed){const w=worldPart(b,{x:p.x,y:p.y+p.h*.5,z:p.z}),d=dist(q,{x:w[0],y:w[1],z:w[2]});if(d>radius)continue;const ray=[w[0]-q.x,w[1]-q.y,w[2]-q.z],h=AFPhysics.raycast(q,ray,d,source?.id);if(h&&h.entity?.part!==p)continue;if(D.damage({entity:p.obstacle,point:w},amount*(1-d/radius),'explosion'))count++;}for(const door of AFBuildings.doors||[])if(door.b===b&&!door.destroyed){const w=AFBuildings.doorPose(door).p,d=dist(q,{x:w[0],y:w[1],z:w[2]});if(d>radius)continue;const ray=[w[0]-q.x,w[1]-q.y,w[2]-q.z],h=AFPhysics.raycast(q,ray,d,source?.id);if(h&&h.entity?.door!==door)continue;if(D.damage({entity:{door},point:w},amount*(1-d/radius),'explosion'))count++;}}return count;};
  D.destroy=function(building,destructionId,reason='script'){const b=typeof building==='string'?(AFBuildings.buildings||[]).find(x=>x.id===building):building;const p=b?.destructibles?.find(x=>x.destructionId===destructionId);return b&&p?destroyPart(b,p,reason):false;};
  D.reset=function(){
   for(const r of D.active.splice(0)){AFPhysics.remove(r.id);}
   for(const b of AFBuildings.buildings||[]){for(const p of b.destructibles||[])if(p.destroyed){p.destroyed=false;p._physicsId=p._physicsId||`destruction-${b.id}-${p.destructionId}`;const q=worldPart(b,p);AFPhysics.createStaticBox(p._physicsId,[q[0],q[1]+p.h*.5,q[2]],[p.w*.5,p.h*.5,p.d*.5],b.heading,p.obstacle);}
-   for(const d of AFBuildings.doors||[])if(d.b===b&&d.destroyed){d.destroyed=false;d.health=70;const q=AFBuildings.doorPose(d);AFPhysics.createStaticBox(d.id,q.p,[d.w/2,d.h/2,.07],q.h,{kind:'wood-door',door:d});}}
+   for(const d of AFBuildings.doors||[])if(d.b===b&&d.destroyed){d.destroyed=false;d.health=70;const q=AFBuildings.doorPose(d);AFPhysics.createStaticBox(d.id,q.p,[d.w/2,d.h/2,.07],q.h,d.obstacle||{kind:'wood-door',door:d});}}
   for(const b of AFBuildings.buildings||[]){for(const p of b.destructibles||[])p.health=healthFor(p);b._meshRevision=(b._meshRevision||0)+1;rebuildNav(b);}
   event({type:'reset',time:performance.now()});return true;
  };
- D.awaitNav=()=>Promise.all([...D.navPending.values()]);
- D.update=function(dt){for(const r of D.active){r.age+=dt;if(r.dynamic){const s=AFPhysics.dynamicSnapshot?.(r.id);if(s){r.origin=[s.x,s.y+r.half.y,s.z];r.heading=s.heading;if(!r.sleeping&&r.age>.8&&Math.hypot(s.linvel?.x||0,s.linvel?.y||0,s.linvel?.z||0)<.5){AFPhysics.sleep?.(r.id);r.sleeping=true;}}}}return D.active.length;};
+ D.awaitNav=()=>Promise.all([...D.navPending.values()].map(record=>record.promise));
+ D.update=function(dt){for(const r of D.active){r.age+=dt;if(r.dynamic){const s=AFPhysics.dynamicSnapshot?.(r.id);if(s){r.origin=[s.x,s.y+r.half.y,s.z];const e=quatEuler(s.rotation);r.heading=e.heading;r.pitch=e.pitch;r.roll=e.roll;if(!r.sleeping&&r.age>.8&&Math.hypot(s.linvel?.x||0,s.linvel?.y||0,s.linvel?.z||0)<.5){AFPhysics.sleep?.(r.id);r.sleeping=true;}}}}return D.active.length;};
  D.cleanup=function(options={}){
   const camera=options.camera,maxDistance=options.maxDistance||900;let removed=0;
   if(!camera)return 0;
@@ -97,7 +101,7 @@
   if(!renderer.battleP)return;for(const b of AFBuildings.buildings||[]){if(Math.hypot(b.x-camera.o[0],b.z-camera.o[2])>1550)continue;renderer.object(AFBuildings.mesh(b),[b.x,b.baseY,b.z],axes(b.heading,0,0));}
  }
  function drawRubble(renderer,camera){
-  if(!renderer.battleP)return;for(const r of D.active)if(Math.hypot(r.origin[0]-camera.o[0],r.origin[2]-camera.o[2])<450)renderer.object(r.mesh,r.origin,axes(r.heading,0,0));
+  if(!renderer.battleP)return;for(const r of D.active)if(Math.hypot(r.origin[0]-camera.o[0],r.origin[2]-camera.o[2])<450)renderer.object(r.mesh,r.origin,axes(r.heading,r.pitch,r.roll));
  }
  if(root.Renderer?.prototype?.setupBattle){
   const setup=root.Renderer.prototype.setupBattle;

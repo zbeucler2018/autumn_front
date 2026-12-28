@@ -28,7 +28,7 @@
      for(const xx of [side*(doorW/2+.3),side*(w/2-.3)])part(xx,level+.85,z,.6,1.45,.32);
     }
     part(0,level,z,doorW,2.8,.32);
-    const door={id:'door-'+b.id+'-'+z,b,x:-doorW/2,z,y:0,w:doorW,h:2.5,open:true,angle:Math.PI/2,goal:Math.PI/2,health:70};B.doors.push(door);
+    const door={id:'door-'+b.id+'-'+z,b,x:-doorW/2,z,y:0,w:doorW,h:2.5,open:true,angle:Math.PI/2,goal:Math.PI/2,health:70};door.obstacle={kind:'wood-door',door};B.doors.push(door);
     // Entry landing and broad shallow steps meet varying terrain.
     const p=transform(b,0,0,z+Math.sign(z)*3.2),drop=Math.max(.2,b.baseY-ground(p[0],p[2]));
     for(let i=0;i<8;i++)part(0,-drop,z+Math.sign(z)*(3.2-i*.4),3.6,(i+1)*drop/8,.45,C.stoneLight);
@@ -59,7 +59,7 @@
  B.mesh=function(b){const key=b._meshRevision||0;if(b._meshCache&&b._meshCacheKey===key)return b._meshCache;const {box,roof,C}=AFScene.helpers,a=[];for(const p of [...b.parts,...b.decor])if(!p.destroyed)box(a,p.x,p.y,p.z,p.w,p.h,p.d,p.color);roof(a,b.w+.7,b.d+.7,6.6,3,C.roof,C.roofLit);
   for(const [name,x,y,z,h,scale] of b.furniture){const m=AFFurniture[name],c=Math.cos(h),s=Math.sin(h);for(let i=0;i<m.length;i+=9)a.push(x+(m[i]*c+m[i+2]*s)*scale,y+m[i+1]*scale,z+(-m[i]*s+m[i+2]*c)*scale,m[i+3]*c+m[i+5]*s,m[i+4],-m[i+3]*s+m[i+5]*c,...m.slice(i+6,i+9));}return b._meshCache=new Float32Array(a),b._meshCacheKey=key,b._meshCache;};
  B.doorPose=function(d){const h=d.b.heading+d.angle,p=transform(d.b,d.x,d.y,d.z);return {p:[p[0]+Math.cos(h)*d.w/2,p[1]+d.h/2,p[2]-Math.sin(h)*d.w/2],h};};
- B.init=function(){const {box,C}=AFScene.helpers;for(const d of B.doors){let a=[];box(a,d.w/2,0,0,d.w,d.h,.14,C.wood);box(a,d.w*.85,1.2,-.11,.11,.1,.18,C.trim);for(const x of [.3,1.65])box(a,x,.3,-.08,1,.85,.025,C.woodLight);d.mesh=new Float32Array(a);const q=B.doorPose(d);AFPhysics.createStaticBox(d.id,q.p,[d.w/2,d.h/2,.07],q.h,{kind:'wood-door',door:d});}AFPhysics.step();};
+  B.init=function(){const {box,C}=AFScene.helpers;for(const d of B.doors){let a=[];box(a,d.w/2,0,0,d.w,d.h,.14,C.wood);box(a,d.w*.85,1.2,-.11,.11,.1,.18,C.trim);for(const x of [.3,1.65])box(a,x,.3,-.08,1,.85,.025,C.woodLight);d.mesh=new Float32Array(a);const q=B.doorPose(d);AFPhysics.createStaticBox(d.id,q.p,[d.w/2,d.h/2,.07],q.h,d.obstacle);}AFPhysics.step();};
  B.nearest=function(e,max=3){return B.doors.filter(d=>!d.destroyed&&(()=>{const q=B.doorPose(d);return Math.hypot(e.x-q.p[0],e.y-q.p[1],e.z-q.p[2])<max})()).sort((a,b)=>{const p=B.doorPose(a).p,q=B.doorPose(b).p;return Math.hypot(e.x-p[0],e.z-p[2])-Math.hypot(e.x-q[0],e.z-q[2])})[0];};
  B.interact=function(e){const d=B.nearest(e);if(!d)return false;d.open=!d.open;d.goal=d.open?Math.PI/2:0;notice((d.open?'OPENING':'CLOSING')+' DOOR',1);return true;};
  B.update=function(dt,G){for(const d of B.doors){if(d.destroyed)continue;if(!d.open&&G.entities.some(e=>!e.player&&e.alive&&!e.vehicle&&Math.hypot(e.x-d.b.x,e.z-d.b.z)<14&&Math.hypot(e.x-B.doorPose(d).p[0],e.z-B.doorPose(d).p[2])<3)){d.open=true;d.goal=Math.PI/2;}
