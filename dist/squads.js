@@ -22,7 +22,7 @@ function objectiveFor(plan,G){
  // Strategic planning may only use objective contest state and contacts that
  // another squad has already published. Reading every hostile entity here
  // would turn the planner into an omniscient map-wide sensor.
- const reported=Object.values(G.squadPlans).filter(p=>p.team!==plan.team&&p.contact&&G.time-(p.contact.time??-Infinity)<=4.5).map(p=>p.contact);
+ const reported=Object.values(G.squadPlans).filter(p=>p.team===plan.team&&p.contact&&G.time-(p.contact.time??-Infinity)<=4.5).map(p=>p.contact);
  const threatScore=o=>(o.contested?100:0)+reported.reduce((n,c)=>n+(dist(c,o)<Math.max(o.radius||42,80)?1:0),0);
  // Keep a local reserve for home sectors, but cap the reserve so a successful
  // push still leaves enough squads to take the next sector. With four squads,

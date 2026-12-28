@@ -23,6 +23,13 @@ assert.equal(plans.filter(p=>p.guard).map(p=>p.id).join(','),baselineGuards,'uns
 G.objectives[0].contested=true;G.time=22;context.AFSquads.update(G,1);
 assert.equal(plans.find(p=>p.guard)?.objective?.id,'west','explicit contest state may prioritize a guard sector');
 
+G.objectives[0].contested=false;
+for(const p of Object.values(G.squadPlans))p.contact=null;
+G.time=24;const hostile=Object.values(G.squadPlans).find(p=>p.team===1);hostile.contact={x:-280,y:6.25,z:80,time:24};context.AFSquads.update(G,1);
+assert.equal(plans.find(p=>p.guard)?.objective?.id,'east','enemy radio contacts cannot inform friendly strategic orders');
+G.time=26;plans.at(-1).contact={x:-280,y:6.25,z:80,time:26};context.AFSquads.update(G,1);
+assert.equal(plans.find(p=>p.guard)?.objective?.id,'west','friendly observed contact can reinforce the threatened sector');
+
 const copied=context.AFAwareness.snapshotContact({x:4,y:2,z:9,time:3,targetId:'enemy',identified:true,visible:true,confidence:.8});
 assert.deepEqual(JSON.parse(JSON.stringify(copied)),{x:4,y:2,z:9,time:3,targetId:'enemy',identified:true,approximate:false,visible:true,confidence:.8});
 const approximate=context.AFAwareness.snapshotContact({x:4,z:9,time:3,targetId:'enemy',identified:false,approximate:true});

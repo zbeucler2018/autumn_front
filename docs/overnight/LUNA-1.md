@@ -45,3 +45,12 @@ The proving capture test now records active chase-camera frames rather than a pa
 ## Grade traction tuning
 
 The 0.2-gradient heightfield exposed a force balance issue: the initial jeep momentum reached the incline, then the chassis rolled backward because the original `1.45 * mass` engine force was below the grade load. Jeep engine force is now `3.0 * mass` and tank force `2.1 * mass`; both remain wheel-controller forces. The 40-second jeep fixture reaches the wall lane at x=20.12 (wall center x=22 with 0.2 m half width), max pitch 0.237 rad, and remains within 0.019 m of the sampled surface. A tank run on the same grade retains four wheel contacts while climbing.
+
+## Integration scope correction
+
+The menu is labeled Suspension Diagnostics. It shows native wheel/chassis state,
+permits explicit recovery, and supports controller focus/back/resume. The prior
+Run Course button only applied timed inputs at the current location and could
+not run while paused; it has been removed. An authored interactive proving map
+is not delivered. Controlled native Rapier fixtures cover bumps/grade/wall contact;
+these must not be described as an authored in-game proving ground.

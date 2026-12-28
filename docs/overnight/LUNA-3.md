@@ -82,10 +82,13 @@ seven player rounds eliminate it and a real reload restores30rounds. Movement
 and crouch/ADS clips use ordinary mapped inputs. These short fixtures demonstrate
 handling, not an unscripted full battlefield play session. Initial standalone
 hip/reload still images are superseded by the clips and new screenshots.
-The normal-input course reached cover and entry but has not completed the
-upper-floor section. Existing Rapier autostep already exists; the initial claim
-that step-height support was absent was incorrect. Geometry/contact diagnosis
-remains in progress.
+The route now derives its checkpoints from the farmhouse transform and uses the
+actual upper floor elevation. The live traversal test starts outside, opens the
+closed door through normal interaction, walks upstairs and aims in the upper
+room. It completes all five checkpoints in7.17simulated seconds with zero
+post-start teleports and zero browser errors. Earlier waypoints were misplaced;
+Rapier autostep was already present and required no change. A persistent course
+label and waypoint make the route discoverable during play.
 
 ## Limits
 

@@ -6,6 +6,7 @@ const handling = globalThis.AFInfantryHandling
 const course = globalThis.AFInfantryCourse
 assert.equal(handling.version, 'infantry-feel-1')
 globalThis.ground = () => 0
+globalThis.AFBuildings={buildings:[{id:"farmhouse",w:16,baseY:10}],point:(b,p)=>[p[0],b.baseY+p[1],p[2]]}
 
 const input = { mx: 18, my: -9, aim: false, padAim: false, down: key => key === 'ShiftLeft' }
 const game = { mode: 'play', time: 0, ads: 0, muzzle: 0, weapon: { recoil: .7 }, player: { alive: true, grounded: true, crouch: false, speed: 6, walk: 1, reload: 0, x: 0, y: 1, z: 0 } }
@@ -28,7 +29,7 @@ for (const task of course.route) {
     courseGame.time += 1 / 60
     courseGame.player.x += dx / steps; courseGame.player.z += dz / steps
     courseGame.player.speed = 1
-    courseGame.player.y = task.requirement === 'stairs' ? (task.minRise > 2 ? 3 : 1) : 0
+    courseGame.player.y = task.minY ?? 11
     handling.frame(1 / 60, { ...input, aim: task.requirement === 'aim' }, courseGame)
   }
 }
