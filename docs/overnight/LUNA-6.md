@@ -5,7 +5,8 @@ Baseline: integration `8d21e8e`
 Owner: Luna 6
 
 `dist/aircraft-ai.js` adds an input-free controller for original K-19 Kestrel
-airframes. It maintains a small pilot roster, patrols at a safe altitude,
+airframes. It assigns pilots from the existing `AFGame.entities` soldier
+roster, patrols at a safe altitude,
 acquires enemy fighters only after a field-of-view and `AFPhysics.raycast`
 check, holds a short lock before firing, pursues and disengages targets, and
 reassigns a pilot after the existing vehicle respawn delay. Terrain samples
@@ -18,7 +19,7 @@ touches the approved player flight equations.
 The root workstream owns the shared call sites. The intended order is:
 
 ```js
-// after createVehicles() in setupMatch(), before the first simulation step
+// after AFVehicleAI.init(G) in setupMatch(), before the first simulation step
 AFAircraftAI.init(AFGame, { enabled: AFGame.gameMode === 'conquest', count: 4 });
 
 // in simStep(), after updateVehicles(dt) so the generic no-occupant jet path
@@ -26,8 +27,9 @@ AFAircraftAI.init(AFGame, { enabled: AFGame.gameMode === 'conquest', count: 4 })
 AFAircraftAI.update(dt, AFGame);
 ```
 
-The module creates four additional Kestrels in Conquest, split two per team.
-The existing player jet remains the player vehicle. Sandbox can opt into the
+The module creates up to four additional Kestrels in Conquest, split two per
+team, consuming four existing non-player soldier pilots when available. The
+existing player jet remains the player vehicle. Sandbox can opt into the
 same course explicitly with `{ enabled: true, count: 2 }`; it is disabled by
 default so the approved solo vehicle tests stay unchanged.
 
@@ -40,8 +42,9 @@ AFWeapons.launchMissile({
 }, AFGame) // -> boolean
 ```
 
-The shared implementation owns projectile movement, terrain/entity collision,
-FX/audio and the normal `damageEntity(target, damage, request.source)` call.
+The shared implementation in `fx.js` owns projectile movement, terrain/entity
+collision, FX/audio and the normal `damageEntity(target, damage,
+request.source)` call.
 `request.source` is already a combat snapshot, so a pilot keeps credit when a
 missile is in flight or the aircraft later respawns. If the hook is absent the
 controller records `missingMissileHook` and does not claim a launch or hit.

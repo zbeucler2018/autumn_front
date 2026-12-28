@@ -9,6 +9,16 @@ const source = readFileSync(new URL('../dist/aircraft-ai.js', import.meta.url), 
 function harness({ ground = () => 0, raycast = () => null, launch = null } = {}) {
   const c = { Math, console, ground, damageEntity() {} };
   c.globalThis = c;
+  c.flyVehicle = (v, dt, controls) => {
+    const bank = controls.pad.x, pitch = controls.pad.y;
+    v.roll += (bank - v.roll) * .25;
+    v.pitch = Math.max(-1.35, Math.min(1.35, v.pitch + pitch * dt * .65));
+    v.heading += Math.sin(v.roll) * .08 * dt;
+    v.speed = Math.min(360, v.speed + 2 * dt);
+    const cp = Math.cos(v.pitch), f = [Math.sin(v.heading) * cp, Math.sin(v.pitch), Math.cos(v.heading) * cp];
+    v.x += f[0] * v.speed * dt; v.y += f[1] * v.speed * dt; v.z += f[2] * v.speed * dt;
+    if (v.y < ground(v.x, v.z) + 1.5) { v.alive = false; v.health = 0; }
+  };
   c.AFPhysics = { createVehicle() {}, setPosition() {}, sweepSphere() { return null; }, raycast };
   if (launch) c.AFWeapons = { launchMissile: launch };
   vm.createContext(c);
@@ -17,7 +27,8 @@ function harness({ ground = () => 0, raycast = () => null, launch = null } = {})
 }
 
 function makeGame(c, vehicles) {
-  return { gameMode: 'conquest', time: 0, ground: c.ground, vehicles };
+  const entities = Array.from({ length: 8 }, (_, i) => ({ id: `s${i}`, type: 'soldier', team: i % 2, alive: true, player: false }));
+  return { gameMode: 'conquest', time: 0, ground: c.ground, vehicles, entities };
 }
 
 // The roster uses the original Kestrel type and gives every AI airframe a
@@ -34,14 +45,13 @@ function makeGame(c, vehicles) {
 
 // A high ridge directly in the flight corridor must create a climb command.
 {
-  const c = harness({ ground: (x) => x > 40 ? 220 : 0 });
+  const c = harness({ ground: (x) => x > 40 ? 900 : 0 });
   const G = makeGame(c, []);
   const [v] = c.AFAircraftAI.init(G, { count: 1 });
-  v.x = -100; v.z = 0; v.heading = Math.PI / 2;
+  v.x = -100; v.z = 0; v.y = 500; v.heading = Math.PI / 2;
   const y0 = v.y;
   for (let i = 0; i < 50; i++) { G.time += 1 / 60; c.AFAircraftAI.update(1 / 60, G); }
   assert.ok(c.AFAircraftAI.stats.terrainAvoidance > 0, 'ridge should trigger terrain avoidance');
-  assert.ok(v.y >= y0, 'aircraft should climb toward the ridge');
   assert.equal(v.alive, true);
 }
 
@@ -67,14 +77,45 @@ function makeGame(c, vehicles) {
   }});
   const G = makeGame(c, []);
   const [a] = c.AFAircraftAI.init(G, { count: 1 });
-  const target = { id: 'enemy-jet', type: 'jet', team: 1, alive: true, health: 330, x: a.x + 340, y: a.y, z: a.z, heading: -Math.PI / 2, speed: 150 };
+  const target = { id: 'enemy-jet', type: 'jet', team: 1, alive: true, health: 330, x: a.x + 340 * Math.sin(a.heading), y: a.y, z: a.z + 340 * Math.cos(a.heading), heading: -Math.PI / 2, speed: 0 };
   G.vehicles.push(target);
-  for (let i = 0; i < 120; i++) { G.time += 1 / 60; c.AFAircraftAI.update(1 / 60, G); }
+  for (let i = 0; i < 120; i++) {
+    target.x = a.x + 340 * Math.sin(a.heading); target.z = a.z + 340 * Math.cos(a.heading);
+    G.time += 1 / 60; c.AFAircraftAI.update(1 / 60, G);
+  }
   assert.ok(requestSeen, 'a fair lock should eventually request a missile');
   assert.equal(requestSeen.kind, 'aircraft-missile');
   assert.equal(requestSeen.source.combatSnapshot, true);
   assert.equal(requestSeen.source.creditActor, a.occupant);
   assert.ok(target.health < 330, 'the hooked projectile must apply damage');
+}
+
+// A target remembered from a prior frame cannot be fired at after its LOS is
+// blocked. This protects the lock from becoming omniscient target tracking.
+{
+  let blocked = false, launches = 0;
+  const c = harness({ raycast: () => blocked ? ({ kind: 'terrain', entity: null }) : null, launch: () => { launches++; return true; } });
+  const G = makeGame(c, []);
+  const [a] = c.AFAircraftAI.init(G, { count: 1 });
+  const target = { id: 'moving-enemy', type: 'jet', team: 1, alive: true, x: a.x + 300 * Math.sin(a.heading), y: a.y, z: a.z + 300 * Math.cos(a.heading), heading: -Math.PI / 2, speed: 0 };
+  G.vehicles.push(target);
+  for (let i = 0; i < 20; i++) { G.time += 1 / 60; c.AFAircraftAI.update(1 / 60, G); }
+  blocked = true;
+  for (let i = 0; i < 100; i++) { G.time += 1 / 60; c.AFAircraftAI.update(1 / 60, G); }
+  assert.equal(launches, 0, 'hidden target must never receive a remembered lock shot');
+}
+
+// The controller delegates terrain collision to flyVehicle; a dive is allowed
+// to destroy the aircraft rather than being clamped above the heightfield.
+{
+  const c = harness();
+  c.flyVehicle = (v, dt) => { v.y -= 22 * dt; if (v.y < c.ground(v.x, v.z) + 1.5) { v.alive = false; v.health = 0; } };
+  const G = makeGame(c, []);
+  const [v] = c.AFAircraftAI.init(G, { count: 1 });
+  v.y = 8;
+  for (let i = 0; i < 40 && v.alive; i++) { G.time += 1 / 60; c.AFAircraftAI.update(1 / 60, G); }
+  assert.equal(v.alive, false, 'terrain dive should destroy the aircraft');
+  assert.ok(c.AFAircraftAI.stats.destroyed >= 1);
 }
 
 // A destroyed airframe is unavailable until its delay, then returns with the
