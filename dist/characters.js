@@ -34,6 +34,9 @@ const AFCharacters={
    const blend=e.seatBlend??1;
    for(let j=0;j<this.count;j++){const k=j*7;for(let c=0;c<3;c++)cache.pose[k+c]=mix(cache.pose[k+c],driving[k+c],blend);quat.slerp(cache.pose.subarray(k+3,k+7),cache.pose.subarray(k+3,k+7),driving.subarray(k+3,k+7),blend);}
   }
+  // Blend the previous fully composed pose only after seat adaptation. This
+  // avoids both a limb snap and applying the seat blend twice on quick reversal.
+  if(e.transitionPose){const blend=clamp((t-e.transitionAt)/.16);for(let j=0;j<this.count;j++){const k=j*7;for(let c=0;c<3;c++)cache.pose[k+c]=mix(e.transitionPose[k+c],cache.pose[k+c],blend);quat.slerp(cache.pose.subarray(k+3,k+7),e.transitionPose.subarray(k+3,k+7),cache.pose.subarray(k+3,k+7),blend);}}
   for(let j=0;j<this.count;j++){let k=j*7;mat4.fromRotationTranslation(cache.world,cache.pose.subarray(k+3,k+7),cache.pose.subarray(k,k+3));mat4.multiply(cache.matrices.subarray(j*16,j*16+16),cache.world,this.inverse[j]);}
   const start=sampled.clip.offset/(this.count*7)*16;for(let k=0;k<16;k++)cache.socket[k]=mix(this.sockets[start+sampled.a*16+k],this.sockets[start+sampled.b*16+k],sampled.u);
   return cache;
