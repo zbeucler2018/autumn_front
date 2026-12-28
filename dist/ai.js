@@ -15,7 +15,7 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
   if(e.vehicleAssignment&&(!e.vehicleAssignment.alive||e.vehicleAssignment.occupant))e.vehicleAssignment=null;
   tickWeapon(e,dt);
   // A direct target is valid only for the short perception interval that produced it.
-  if(e.target&&e.awareness&&G.time-(e.awareness.lastContactAt??-99)>.55)e.target=null;
+  if(e.target&&globalThis.AFAwareness&&!AFAwareness.canFire(e,e.target,G))e.target=null;
   if(G.time>e.thinkAt){
    e.thinkAt=G.time+.35+(i%5)*.04;
    if(!e.goal||G.time>e.goalAt){e.goal=botGoal(e);e.goalAt=G.time+7+(i%6)*.4}
@@ -54,7 +54,7 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
    }else if(assaultMove){tx=assaultPoint.x;tz=assaultPoint.z;velocity=2.4;}
    else{tx=e.target.x;tz=e.target.z;velocity=3;}
    const fireReady=globalThis.AFAwareness?.canFire?AFAwareness.canFire(e,e.target,G):lineOfSight(e,e.target);if(e.combatMode==='aim'&&fireReady&&G.time>=(e.aimReadyAt||0)&&G.time>=e.fireAt)G.pendingShots.push([e,e.target]);
-  }else if(e.contact&&G.time-(e.contact.time||G.time)<4.6){
+  }else if(e.contact&&G.time-(e.contact.time??G.time)<4.6){
    // Assault squads keep advancing their strategic objective while contact is
    // stale; support can investigate the last known point without hijacking
    // the whole squad's route. A contact never grants firing authority by itself.
