@@ -27,3 +27,16 @@ The central nav source uses a4m grid and removes a cell only when one of its ver
 Correct the source geometry's footprint representation, rather than changing collider size, soldier stats, objective position or jumping. Candidate implementation: conservatively reject triangles/cells whose footprint intersects a padded solid, using the existing spatial index and an explicit overlap test; alternatively rasterize actual obstacle geometry. A global padding increase risks unnecessarily closing passages and is not proposed as an untested fix.
 
 Acceptance requires this exact replay to physically pass the trunk and continue toward the squad approach, with route segments clear of solids, plus existing building/door and narrow-passage regressions. The diagnostic has not implemented or validated a correction; integrated match validation remains necessary after any runtime change.
+
+## Bounded prototype (separate review branch)
+
+The subsequent prototype adds12 triangles per in-bounds non-interior solid to the central Recast input. Geometry uses the same dimensions, heading and base height as Rapier; existing terrain masking, obstacle index semantics and local interior generation remain unchanged. Recast now rasterizes solids between terrain samples, then applies its existing radius erosion. Visible trees and collision are unchanged.
+
+Validation:
+
+- `node tests/navigation-thin-obstacles.mjs`: four off-grid/edge/corner/rotated thin-solid fixtures generate detours that real Rapier bot capsules physically complete. A10m-wide corridor remains open. The existing coarse source mask already loses some narrower exterior passages; this prototype does not claim to repair that separate limitation.
+- `node tests/navigation-probe.mjs`: building detour and12,006-point equivalence against the old linear obstacle index pass.
+- `QA_EXPECT_CLEAR=1 AF_SECONDS=65 node tests/route-diagnostics.mjs`: asserts both s17/s19 physically travel beyond Z=-70 by60s; passes. A separate180s run has no browser exceptions or failed navigation queries. At60s s17 is(-213.0,-97.1), s19(-215.4,-101.1); by90s both have advanced toward the second flank. No soldier enters the former12m hotspot because the new route avoids it. This is functional simulation evidence, not FPS or a complete match.
+- Existing `tests/buildings.mjs` cannot serialize its circular diagnostic part/obstacle references. `tests/navigation-buildings.mjs` runs its assertions unchanged while omitting those fields from JSON. The test fails entry-path and has incomplete farmhouse routes on BOTH baseline626d8ab navigation and prototype, with exactly identical positions, waypoint counts and travel. Inn upper/lower bot routes complete on both. Thus building regression is not green, but these failures are demonstrably pre-existing. `QA_BASELINE_NAV=1` intercepts only navigation.js with baseline source for this comparison.
+
+All browser/server processes started by the completed harnesses are closed. Prototype requires review and complete integrated validation; no balance outcome or release-readiness claim.
