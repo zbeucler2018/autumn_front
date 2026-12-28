@@ -43,20 +43,30 @@
     for(const x of [126,874]){line(c,'#78949a',3,x,86,x+(x<500?35:-35),315);line(c,'#263c44',8,x+2,86,x+(x<500?37:-37),315);}
   }
   function tankPeriscope(c,state){
-    // Heavy split armor leaves a broad central aperture aligned with the
-    // magnified barrel ray. The terrain and targets remain visible through it.
-    poly(c,'#101820',0,0,246,0,322,424,0,455);
-    poly(c,'#101820',1000,0,754,0,678,424,1000,455);
-    line(c,'#756c61',3,246,0,322,424);line(c,'#756c61',3,754,0,678,424);
-    box(c,332,218,336,244,'rgba(7,12,16,.16)');
-    line(c,'#a08c72',5,332,218,668,218,668,462,332,462,332,218);
-    for(const [sx,sy] of [[350,236],[650,236],[350,444],[650,444],[382,258],[618,258]])screw(c,sx,sy,4);
+    // Split armor leaves a wide central aperture aligned with the magnified
+    // barrel ray. The old pillars consumed too much of the useful view and
+    // read as flat black wedges, so these retain the armored silhouette while
+    // adding restrained cool panel seams and fasteners.
+    poly(c,'#111b24',0,0,180,0,250,424,0,455);
+    poly(c,'#111b24',1000,0,820,0,750,424,1000,455);
+    line(c,'#756c61',3,180,0,250,424);line(c,'#756c61',3,820,0,750,424);
+    line(c,'#2f3b45',2,118,0,188,420);line(c,'#2f3b45',2,882,0,812,420);
+    line(c,'#3c4a52',2,45,112,163,94,224,350);line(c,'#3c4a52',2,955,112,837,94,776,350);
+    for(const [sx,sy] of [[78,92],[150,190],[212,292],[922,92],[850,190],[788,292]])screw(c,sx,sy,3);
+    box(c,286,214,428,202,'rgba(7,12,16,.16)');
+    // Recessed machined sight bezel: stepped rails and corner bolts frame the
+    // optic without covering the actual WebGL view or center reticle.
+    line(c,'#6f7d80',3,286,214,714,214,714,416,286,416,286,214);
+    line(c,'#b29b7d',4,298,226,702,226,702,404,298,404,298,226);
+    line(c,'#303e47',2,312,239,688,239,688,391,312,391,312,239);
+    line(c,'#89918a',2,312,239,312,391);line(c,'#89918a',2,688,239,688,391);
+    for(const [sx,sy] of [[306,222],[694,222],[306,408],[694,408],[326,247],[674,247]])screw(c,sx,sy,3);
     // Central optical reticle: its center is the canvas center, matching the
     // barrel basis returned by AFVehicleView.camera.
     line(c,'#8fe6bf',2,420,340,580,340);line(c,'#8fe6bf',2,500,260,500,420);circle(c,500,340,5,'#ffb24f');
     for(const dx of [-64,-44,-24,24,44,64])line(c,'#d8d7c5',1,500+dx,336,500+dx,344);
     for(const dy of [-64,-44,-24,24,44,64])line(c,'#d8d7c5',1,496,340+dy,504,340+dy);
-    text(c,'GUNNER OPTIC',500,426,10,amber);
+    text(c,'GUNNER OPTIC  //  CANNON',500,410,9,amber);
     const turretDeg=((Number(state.turretYaw)||Number(state.aiYaw)||0)*180/Math.PI);
     text(c,`TURRET ${turretDeg>=0?'+':''}${Math.round(turretDeg)}°`,500,176,10,mint);
   }
@@ -64,11 +74,22 @@
     const health=clamp(Number(state.health??1)),speed=Math.abs(Number(state.speed)||0)*3.6;
     poly(c,'#111923',0,440,112,414,888,414,1000,440,1000,680,0,680);
     line(c,'#78695e',4,0,440,112,414,888,414,1000,440);
+    line(c,'#394650',2,120,456,880,456);line(c,'#0a1118',2,120,654,880,654);
+    for(const [sx,sy] of [[118,447],[882,447],[118,650],[882,650]])screw(c,sx,sy,3);
     gauge(c,170,520,66,'KM/H',speed,0,80,mint);gauge(c,330,520,66,'HDG',((heading*180/Math.PI)%360+360)%360,0,360,amber);gauge(c,830,520,66,'HULL',health*100,0,100,health<.3?red:mint);
     box(c,430,460,140,115,'#29343d');box(c,440,470,120,96,'#10171e');
     text(c,'CANNON CHAMBER',500,486,10,amber);text(c,state.cooldown>0?'LOADING':'READY',500,522,25,state.cooldown>0?amber:'#8fe6bf');
     text(c,'UNLIMITED RESERVE',500,551,9,mint);
     text(c,`TRV ${(Number(state.turretYaw)||Number(state.aiYaw)||0)*180/Math.PI>=0?'+':''}${Math.round((Number(state.turretYaw)||Number(state.aiYaw)||0)*180/Math.PI)}°`,500,594,10,pale);
+    // Compact turret/hull orientation repeater and guarded warning lamps use
+    // the empty right console bay without narrowing the sight aperture.
+    box(c,592,470,170,104,'#18232c');line(c,'#66757a',2,592,470,762,470,762,574,592,574,592,470);
+    text(c,'TURRET / HULL',677,483,9,mint);text(c,'TRV',625,548,8,pale);text(c,'HDG',730,548,8,pale);
+    circle(c,677,523,23,'#0b121a');circle(c,677,523,18,'#26343d',1);
+    poly(c,'#52636b',665,516,689,516,693,526,687,539,667,539,661,526,665,516);
+    line(c,'#9eb1ad',1,677,514,677,536);
+    line(c,amber,2,677,523,677+Math.sin((Number(state.turretYaw)||Number(state.aiYaw)||0))*15,523-Math.cos((Number(state.turretYaw)||Number(state.aiYaw)||0))*15);circle(c,677,523,3,amber);
+    for(const [x,label,on,col] of [[612,'ARM',health>.3,mint],[650,'DAMAGE',health>.2,amber],[704,'READY',state.cooldown<=0,mint],[742,'WARN',health<.3,red]]){circle(c,x,559,5,on?col:'#343c40');text(c,label,x,568,6,pale)}
     for(const sx of [40,960])for(let sy=470;sy<635;sy+=35)screw(c,sx,sy,4);
     for(let sx=240;sx<760;sx+=72)screw(c,sx,640,3);
   }

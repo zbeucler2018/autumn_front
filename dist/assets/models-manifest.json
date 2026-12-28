@@ -18,83 +18,179 @@
       "bytes": 209736
     },
     "tank": {
-      "scale": 1.35,
-      "offset": [
-        0.0012020000000000364,
-        0.674084,
-        0.037680500000000006
-      ],
+      "triangles": 7220,
+      "vertices": 21660,
       "bounds": [
-        2.7759050999999997,
-        3.24148905,
-        6.22364715
+        4.2388505935668945,
+        1.7312381267547607,
+        6.205155849456787
       ],
-      "triangles": 3088,
-      "vertices": 9264,
-      "bytes": 333504
-    },
-    "tankHull": {
-      "triangles": 2875,
-      "vertices": 8625,
-      "scale": 1.35,
+      "scale": 1,
       "offset": [
-        0.0012020000000000364,
-        0.674084,
-        0.037680500000000006
-      ],
-      "bounds": [
-        2.7759050999999997,
-        3.24148905,
-        6.22364715
-      ],
-      "pivot": [
         0,
         0,
         0
       ],
-      "bytes": 310500
+      "pivot": [
+        0.0,
+        1.62,
+        1.19
+      ],
+      "muzzleLocal": [
+        0.0,
+        1.65,
+        4.33
+      ],
+      "bytes": 779760,
+      "source": "assets/infantry-source/models/tank-animated-3.glb",
+      "sourceTitle": "Quaternius Animated Tank 3",
+      "author": "Quaternius",
+      "sourcePage": "https://poly.pizza/m/FA5daiyZQq",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bakeScale": 0.42,
+      "axisTransform": "game=(source.y,source.z,-source.x)",
+      "pose": "rest",
+      "parts": [
+        "tankHull",
+        "tankTurret",
+        "tankBarrel"
+      ]
+    },
+    "tankHull": {
+      "triangles": 5856,
+      "vertices": 17568,
+      "bounds": [
+        4.2388505935668945,
+        1.7312381267547607,
+        6.205155849456787
+      ],
+      "min": [
+        -2.1194252967834473,
+        0.0,
+        -3.102694034576416
+      ],
+      "max": [
+        2.1194252967834473,
+        1.7312381267547607,
+        3.102461814880371
+      ],
+      "scale": 1,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0.0,
+        1.62,
+        1.19
+      ],
+      "muzzleLocal": [
+        0.0,
+        1.65,
+        4.33
+      ],
+      "bytes": 632448,
+      "source": "assets/infantry-source/models/tank-animated-3.glb",
+      "sourceTitle": "Quaternius Animated Tank 3",
+      "author": "Quaternius",
+      "sourcePage": "https://poly.pizza/m/FA5daiyZQq",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bakeScale": 0.42,
+      "axisTransform": "game=(source.y,source.z,-source.x)",
+      "pose": "rest"
     },
     "tankTurret": {
-      "triangles": 173,
-      "vertices": 519,
-      "scale": 1.35,
-      "offset": [
-        0.0012020000000000364,
-        0.674084,
-        0.037680500000000006
-      ],
+      "triangles": 1208,
+      "vertices": 3624,
       "bounds": [
-        2.2587619500000002,
-        1.4644881,
-        2.78309115
+        3.1572041511535645,
+        0.6777679920196533,
+        3.8111802339553833
+      ],
+      "min": [
+        -1.59098482131958,
+        1.2673043012619019,
+        -2.061713457107544
+      ],
+      "max": [
+        1.5662193298339844,
+        1.9450722932815552,
+        1.7494667768478394
+      ],
+      "scale": 1,
+      "offset": [
+        0,
+        0,
+        0
       ],
       "pivot": [
-        0,
-        1.95,
-        0.48
+        0.0,
+        1.62,
+        1.19
       ],
-      "bytes": 18684
+      "muzzleLocal": [
+        0.0,
+        1.65,
+        4.33
+      ],
+      "bytes": 130464,
+      "source": "assets/infantry-source/models/tank-animated-3.glb",
+      "sourceTitle": "Quaternius Animated Tank 3",
+      "author": "Quaternius",
+      "sourcePage": "https://poly.pizza/m/FA5daiyZQq",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bakeScale": 0.42,
+      "axisTransform": "game=(source.y,source.z,-source.x)",
+      "pose": "rest"
     },
     "tankBarrel": {
-      "triangles": 40,
-      "vertices": 120,
-      "scale": 1.35,
-      "offset": [
-        0.0012020000000000364,
-        0.674084,
-        0.037680500000000006
-      ],
+      "triangles": 156,
+      "vertices": 468,
       "bounds": [
-        0.17124480000000003,
-        0.4249651499999998,
-        2.3520402000000002
+        0.28848227858543396,
+        0.22806179523468018,
+        3.134867787361145
+      ],
+      "min": [
+        -0.1442403495311737,
+        1.5343164205551147,
+        1.193458914756775
+      ],
+      "max": [
+        0.14424192905426025,
+        1.762378215789795,
+        4.32832670211792
+      ],
+      "scale": 1,
+      "offset": [
+        0,
+        0,
+        0
       ],
       "pivot": [
-        0,
-        1.95,
-        0.48
+        0.0,
+        1.62,
+        1.19
       ],
-      "bytes": 4320
+      "muzzleLocal": [
+        0.0,
+        1.65,
+        4.33
+      ],
+      "bytes": 16848,
+      "source": "assets/infantry-source/models/tank-animated-3.glb",
+      "sourceTitle": "Quaternius Animated Tank 3",
+      "author": "Quaternius",
+      "sourcePage": "https://poly.pizza/m/FA5daiyZQq",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "bakeScale": 0.42,
+      "axisTransform": "game=(source.y,source.z,-source.x)",
+      "pose": "rest"
     },
     "boat": {
       "scale": 1,
@@ -115,7 +211,7 @@
     "rifle": {
       "scale": 1,
       "offset": [
-        -1.4815759587921695e-7,
+        -1.4815759587921695e-07,
         0.12978546135953278,
         -0.4042337772263739
       ],

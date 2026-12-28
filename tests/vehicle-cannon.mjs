@@ -61,7 +61,7 @@ try {
       }
       shots.push({ heading, rawPitch: pose.rawPitch, rawRoll: pose.rawRoll, origin, direction, originError, directionAgreement, initialHealth, finalHealth: target.health, shellResolved: !AFGame.shells.length });
     }
-    return { shots, pass: shots.every(s => s.originError < 1e-6 && s.directionAgreement > .99999 && s.finalHealth < s.initialHealth) };
+    return { shots, pass: shots.every(s => s.originError < 1e-6 && s.directionAgreement > .99999 && s.finalHealth < s.initialHealth && s.shellResolved) };
   });
   const output = { ...result, errors };
   await mkdir('artifacts/combined-arms', { recursive: true });

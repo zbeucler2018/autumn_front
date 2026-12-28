@@ -92,3 +92,39 @@ if '--apply' in sys.argv:
  text=text[:info_match.start()]+'const AF_MODEL_INFO = '+json.dumps(infos,separators=(',',':'))+';'+text[info_match.end():]
  model_path.write_text(text)
  print('applied tank payloads to',model_path)
+
+ # Keep the checked-in metadata in step with the active bank.  Only tank
+ # entries are replaced here: the general converter owns jeep/boat and other
+ # model metadata, so their existing provenance fields remain byte-for-byte
+ # intact across a tank rebake.
+ manifest_path=pathlib.Path(__file__).resolve().parent.parent/'dist/assets/models-manifest.json'
+ manifest=json.loads(manifest_path.read_text()) if manifest_path.exists() else {'coordinateSystem':'+Z forward, +Y up, ground at y=0','models':{}}
+ models=manifest.setdefault('models',{})
+ provenance={
+  'source':'assets/infantry-source/models/tank-animated-3.glb',
+  'sourceTitle':'Quaternius Animated Tank 3',
+  'author':'Quaternius',
+  'sourcePage':'https://poly.pizza/m/FA5daiyZQq',
+  'license':'CC0-1.0',
+  'licenseUrl':'https://creativecommons.org/publicdomain/zero/1.0/',
+  'bakeScale':scale,
+  'axisTransform':'game=(source.y,source.z,-source.x)',
+  'pose':'rest'
+ }
+ for name in names:
+  src={k:v for k,v in infos[name].items() if k not in ('payload','bytes')}
+  src['bytes']=src['vertices']*9*4
+  src.update(provenance)
+  src['pivot']=pivot
+  src['muzzleLocal']=muzzle
+  models[name]=src
+ combined={k:v for k,v in infos['tank'].items() if k not in ('payload','bytes')}
+ combined['bytes']=combined['vertices']*9*4
+ combined.update(provenance)
+ combined['parts']=names
+ combined['pivot']=pivot
+ combined['muzzleLocal']=muzzle
+ models['tank']=combined
+ manifest_path.parent.mkdir(parents=True,exist_ok=True)
+ manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')
+ print('updated tank metadata in',manifest_path)
