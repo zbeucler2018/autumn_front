@@ -15,7 +15,11 @@
     { name: 'north lane', width: 16, points: [[-250, 450], [-230, 280], [-150, 180], [0, 60], [115, 20], [180, -40]] },
     { name: 'orchard lane', width: 14, points: [[-280, 80], [-355, 165], [-460, 215], [-560, 230]] },
     { name: 'quay lane', width: 14, points: [[150, 10], [250, 70], [285, 100]] },
-    { name: 'airstrip road', width: 18, points: [[-505, -260], [-420, -185], [-350, -110], [-280, 80]] }
+    { name: 'airstrip road', width: 18, points: [[-505, -260], [-420, -185], [-350, -110], [-280, 80]] },
+    // A raised access road connects Ember's vehicle park across the shallow
+    // inlet margin. The shared heightfield, visible road and route graph all
+    // consume it; crews do not receive a special terrain/slope exemption.
+    { name: 'east depot causeway', width: 32, graded: true, points: [[360, -95], [420, -140], [500, -180], [540, -220]] }
   ]
 
   // Buildings are deliberately kept clear of road center lines.  The scene
@@ -81,13 +85,13 @@
     return Math.hypot(x - (ax + dx * t), z - (az + dz * t))
   }
   function roadDistance(x, z) {
-    let best = 1e9, width = 0
+    let best = 1e9, width = 0, graded = false
     for (const road of roads) for (let i = 1; i < road.points.length; i++) {
       const a = road.points[i - 1], b = road.points[i]
       const d = pointSegment(x, z, a[0], a[1], b[0], b[1])
-      if (d < best) { best = d; width = road.width }
+      if (d < best) { best = d; width = road.width; graded = !!road.graded }
     }
-    return { distance: best, width }
+    return { distance: best, width, graded }
   }
 
   // The original height field remains the source of the long range relief.
@@ -108,8 +112,14 @@
     if (waterMask > 0) h = h * (1 - waterMask) - 9 * waterMask
 
     const road = roadDistance(x, z)
-    if (road.distance < road.width * 0.72) {
-      const t = 1 - smooth(road.distance / (road.width * 0.72))
+    // The depot causeway needs a flat core wide enough for the 16m height
+    // samples, with graded shoulders; a narrow smooth mound traps vehicles
+    // on the inlet bank before they can reach the visible road centreline.
+    const gradeReach = road.width * (road.graded ? 1.5 : .72)
+    if (road.distance < gradeReach) {
+      const t = 1 - smooth(road.graded
+        ? (road.distance - road.width * .65) / (gradeReach - road.width * .65)
+        : road.distance / gradeReach)
       h = h * (1 - t) + (16.5 + 1.2 * Math.sin(x * 0.015 + z * 0.01)) * t
     }
     for (const b of buildings) {
