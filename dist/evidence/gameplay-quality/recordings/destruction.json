@@ -1,0 +1,11 @@
+{
+  "scene": "destruction",
+  "recording": {
+    "frames": 395,
+    "peak": 0.6611320376396179,
+    "rms": 0.04839963219049342,
+    "audioTracks": 1,
+    "method": "Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs"
+  },
+  "errors": []
+}

@@ -1,0 +1,24 @@
+// Real browser canvas/HUD video and the live Web Audio mix. No substituted media.
+import {chromium} from 'playwright';import {mkdir,writeFile,appendFile}from'node:fs/promises';
+const scene=process.argv[2]||'close',dir='dist/evidence/gameplay-quality/recordings';await mkdir(dir,{recursive:true});const output=`${dir}/${scene}.webm`;await writeFile(output,'');
+const browser=await chromium.launch({headless:false,args:['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']}),page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.exposeFunction('saveRecordingChunk',data=>appendFile(output,Buffer.from(data,'base64')));
+try{
+ await page.goto((process.env.AF_URL||'http://127.0.0.1:8789')+'/?testing='+scene);await page.waitForFunction(()=>AFGame?.ready,null,{timeout:90000});await page.evaluate(()=>AFInput.controller=true);await page.click('#startPlaytest');await page.waitForFunction(()=>!AFPlaytests.busy);await page.waitForTimeout(500);
+ if(scene==='destruction')await page.evaluate(()=>{const b=AFBuildings.buildings.find(b=>b.id==='farmhouse'),part=b.destructibles.find(p=>p.destructionId==='wall-lower-a'),q=AFBuildings.point(b,[part.x,1.05,-2.2]);AFDebug.teleport(q[0],q[2],q[1]);AFGame.player.heading=b.heading;AFGame.player.pitch=0;});
+ await page.evaluate(async()=>{
+  await sound.ctx.resume();const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=800;const ctx=canvas.getContext('2d'),stream=canvas.captureStream(30),dest=sound.ctx.createMediaStreamDestination(),limit=sound.ctx.createDynamicsCompressor();
+  // Mirror the existing master limiter settings for a post-mix recording tap.
+  Object.assign(limit.threshold,{value:-10});limit.knee.value=9;limit.ratio.value=7;limit.attack.value=.003;limit.release.value=.22;sound.master.connect(limit);limit.connect(dest);stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const analyser=sound.ctx.createAnalyser();analyser.fftSize=2048;limit.connect(analyser);const data=new Float32Array(analyser.fftSize);let frames=0,peak=0,energy=0,stopped=false;
+  const draw=()=>{if(stopped)return;ctx.imageSmoothingEnabled=false;ctx.drawImage(world,0,0,1280,800);ctx.drawImage(glass,0,0,1280,800);analyser.getFloatTimeDomainData(data);for(const n of data){peak=Math.max(peak,Math.abs(n));energy+=n*n;}frames++;requestAnimationFrame(draw);};draw();
+  const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:2500000,audioBitsPerSecond:128000}),writes=[];
+  recorder.ondataavailable=e=>{if(e.data.size)writes.push(e.data.arrayBuffer().then(bytes=>{let binary='';const a=new Uint8Array(bytes);for(let i=0;i<a.length;i+=32768)binary+=String.fromCharCode(...a.subarray(i,i+32768));return saveRecordingChunk(btoa(binary));}));};
+  window.stopGameRecording=()=>new Promise(resolve=>{recorder.onstop=async()=>{stopped=true;await Promise.all(writes);sound.master.disconnect(limit);limit.disconnect();analyser.disconnect();for(const track of stream.getTracks())track.stop();resolve({frames,peak,rms:Math.sqrt(energy/(frames*data.length)),audioTracks:1,method:'Actual world and HUD canvases + live synthesized game audio; fixture placement followed by normal inputs'});};recorder.stop();});recorder.start(1000);
+ });
+ await page.waitForTimeout(1200);
+ if(['jeep','tank'].includes(scene)){await page.keyboard.down('KeyW');await page.waitForTimeout(5000);await page.keyboard.down('KeyD');await page.waitForTimeout(1600);await page.keyboard.up('KeyD');await page.keyboard.up('KeyW');await page.keyboard.down('KeyS');await page.waitForTimeout(1400);await page.keyboard.up('KeyS');await page.keyboard.press('KeyC');await page.waitForTimeout(2300);}
+ else if(scene==='destruction'){await page.keyboard.press('KeyX');await page.waitForTimeout(1400);await page.keyboard.down('KeyW');await page.keyboard.press('Space');await page.waitForTimeout(1500);await page.keyboard.up('KeyW');await page.waitForTimeout(2600);}
+ else {await page.evaluate(()=>AFInput.aim=true);await page.waitForTimeout(800);await page.evaluate(()=>AFInput.fire=true);await page.waitForTimeout(1700);await page.evaluate(()=>AFInput.fire=false);await page.keyboard.press('KeyR');await page.waitForTimeout(2500);await page.evaluate(()=>AFInput.aim=false);await page.keyboard.down('KeyD');await page.waitForTimeout(700);await page.keyboard.up('KeyD');await page.keyboard.press('Digit3');await page.evaluate(()=>AFInput.fire=true);await page.waitForTimeout(1200);await page.evaluate(()=>AFInput.fire=false);}
+ const recording=await page.evaluate(()=>stopGameRecording());await page.screenshot({path:`${dir}/${scene}.png`});await writeFile(`${dir}/${scene}.json`,JSON.stringify({scene,recording,errors},null,2));console.log({output,recording,errors});if(errors.length||recording.peak<=.001)process.exitCode=1;
+}finally{await browser.close();}

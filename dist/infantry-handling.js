@@ -26,7 +26,8 @@
       s.speed = mix(s.speed, speed, speedRate);
       s.acceleration = dt > 0 ? (s.speed - previousSpeed) / dt : 0;
       s.momentum = clamp(s.speed / 6.4, 0, 1);
-      const sprinting = !!(input?.down?.('ShiftLeft') || input?.down?.('PadSprint')) && (Number(game.ads) || 0) < .2 && !p.crouch;
+      const forwardIntent=(+!!input?.down?.('KeyW'))-(+!!input?.down?.('KeyS'))+(Number(input?.pad?.y)||0)+(Number(input?.touch?.y)||0);
+      const sprinting = forwardIntent>.12 && !!(input?.down?.('ShiftLeft') || input?.down?.('PadSprint')) && (Number(game.ads) || 0) < .2 && !p.crouch;
       const locomotion = !p.alive ? 'death' : p.reload > 0 ? 'reload' : !p.grounded ? 'air' : p.crouch ? (speed > .15 ? 'crouchWalk' : 'crouchIdle') : sprinting ? 'sprint' : speed > 2.8 ? 'jog' : speed > .15 ? 'walk' : 'idle';
       const stance = p.crouch ? 'crouch' : 'stand';
       if (stance !== s.stance) { s.stance = stance; s.transitionAt = now; }

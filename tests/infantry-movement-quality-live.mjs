@@ -8,7 +8,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
 const errors = []
 page.on('pageerror', error => errors.push(error.message))
 try {
-  await mkdir('dist/evidence/gameplay-quality/infantry', { recursive: true })
+  await mkdir('artifacts/gameplay-quality/infantry', { recursive: true })
   await page.goto(url)
   await page.waitForFunction(() => globalThis.AFGame?.ready, { timeout: 90000 })
   await page.evaluate(() => {
@@ -67,9 +67,9 @@ try {
   // assertions above; this is not a synthetic render or a concept mockup.
   await page.evaluate(() => { deploy(); AFInput.pad.y = 1; AFInput.keys.PadSprint = true })
   await page.waitForTimeout(650)
-  await page.screenshot({ path: 'dist/evidence/gameplay-quality/infantry/sprint-live.png' })
+  await page.screenshot({ path: 'artifacts/gameplay-quality/infantry/sprint-live.png' })
   await page.evaluate(() => { AFInput.pad.y = 0; AFInput.keys.PadSprint = false; AFInput.pressed.add('Space') })
   await page.waitForTimeout(250)
-  await page.screenshot({ path: 'dist/evidence/gameplay-quality/infantry/landing-live.png' })
+  await page.screenshot({ path: 'artifacts/gameplay-quality/infantry/landing-live.png' })
   console.log(JSON.stringify({ pass: true, method: 'Production updatePlayer + Rapier character controller at 60 Hz', result, errors }))
 } finally { await browser.close() }
