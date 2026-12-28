@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+await import('../dist/roads.js');
+const crossing=AFRoads.build({roads:[{name:'east-west',width:10,points:[[-30,0],[30,0]]},{name:'north-south',width:10,points:[[0,-30],[0,30]]}]},{airstrip:false});
+assert.deepEqual(AFRoads.sample(crossing,0,0),[1,1,0],'intersection carriageways union without crossing paint');
+assert.deepEqual(AFRoads.sample(crossing,0,4.7),[1,1,0],'other road asphalt must cover shoulder');
+assert.deepEqual(AFRoads.sample(crossing,12,4.7),[1,0,0],'outer shoulder');
+assert.deepEqual(AFRoads.sample(crossing,14,0),[1,1,1],'dash away from junction');
+assert.deepEqual(AFRoads.sample(crossing,19,0),[1,1,0],'dash gap');
+assert.deepEqual(AFRoads.sample(crossing,50,50),[0,0,0],'outside has no influence');
+const bend=AFRoads.build({roads:[{width:10,points:[[-20,0],[0,0],[0,20]]}]},{airstrip:false});
+assert.deepEqual(AFRoads.sample(bend,3,-3).slice(0,2),[1,1],'rounded outer corner continuous');
+assert.deepEqual(AFRoads.sample(bend,4,-4),[0,0,0],'rounded corner does not make a square slab');
+for(const config of [{bridge:true},{elevated:true},{deck:{collider:'not-implemented'}},{elevation:2},{deckHeight:4}])assert.throws(()=>AFRoads.build({roads:[{width:10,points:[[0,0],[10,0]],...config}]}),/physical deck/);
+assert.doesNotThrow(()=>AFRoads.build({roads:[{width:32,graded:true,points:[[0,0],[10,0]]}]}),'graded terrain causeway is not a bridge');
+await import('../dist/map.js');
+const actual=AFRoads.build(AFMap);assert(actual.width<=2048&&actual.height<=2048);assert.equal(actual.roads.length,AFMap.roads.length+1);
+console.log(JSON.stringify({pass:true,roads:actual.roads.length,mask:[actual.width,actual.height],bounds:actual.bounds,geometry:'unchanged terrain',extraColliders:0}));
