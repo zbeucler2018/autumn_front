@@ -28,7 +28,8 @@ function spawnSandboxEnemy(){
 function clearSandboxEnemies(){if(AFGame.gameMode!=='sandbox')return;for(const e of AFGame.entities)if(!e.player)AFPhysics.remove(e.id);AFGame.entities=[AFGame.player];AFGame.corpses=[];AFGame.pendingShots=[];notice('ENEMIES CLEARED',2);refreshHUD();}
 function openDeployment(spectate=false){const G=AFGame;G.observing=spectate;$('returnDeployment').hidden=!spectate;if(spectate&&G.player.alive){if(G.vehicle)exitVehicle();G.player.spectating=true;G.player.alive=false;AFPhysics.setEnabled(G.player.id,false);}G.mode='deployment';document.exitPointerLock?.();AFInput.clear();$('deploy').hidden=spectate;$('pausePanel').hidden=true;document.body.dataset.mode=spectate?'observe':'menu';$('gameMode').disabled=$('battleSize').disabled=true;AFDeployment.update(G);}
 function pause(){const G=AFGame;if(G.mode==='deployment'&&G.observing){openDeployment(false);return;}if(G.mode==='play'){G.mode='paused';document.exitPointerLock?.();$('pausePanel').hidden=false;AFInput.clear()}else if(G.mode==='paused'){G.mode='play';$('pausePanel').hidden=true;AFInput.lock();previous=performance.now()}}
-function updatePlayer(dt){const G=AFGame,p=G.player,I=AFInput;tickWeapon(p,dt);if(G.mode==='deployment')return;if(!p.alive){if(G.time>G.respawnAt)openDeployment();return}
+function infantryMoveState(p,dt){const s=p._afMove||(p._afMove={coyote:0,jumpBuffer:0,wasGrounded:true,landingImpulse:0,stanceTime:0});if(p.grounded)s.coyote=.10;else s.coyote=Math.max(0,s.coyote-dt);s.jumpBuffer=Math.max(0,s.jumpBuffer-dt);s.landingImpulse=Math.max(0,s.landingImpulse-dt);return s}
+function updatePlayer(dt){const G=AFGame,p=G.player,I=AFInput;const moveState=infantryMoveState(p,dt);tickWeapon(p,dt);if(G.mode==='deployment')return;if(!p.alive){if(G.time>G.respawnAt)openDeployment();return}
  if(I.take('KeyN'))spawnSandboxEnemy();
  if(I.take('KeyF')){if(G.vehicle)exitVehicle();else if(!AFBuildings.interact(p))enterVehicle(nearestVehicle())}
  if(!G.vehicle){if(I.take('KeyV')){const o=G.objectives.reduce((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)<Math.hypot(p.x-b.x,p.z-b.z)?a:b);AFSquads.order(G,p.team,'attack',o);notice('SQUAD • ADVANCE TO '+o.label,2);}if(I.take('KeyB')){AFSquads.order(G,p.team,'hold',{x:p.x,y:p.y-.9,z:p.z});notice('SQUAD • HOLD THIS POSITION',2);}if(I.take('KeyQ'))AFEquipment.use(G);if(I.take('KeyX'))AFEquipment.use(G,'secondary');}
@@ -36,15 +37,26 @@ function updatePlayer(dt){const G=AFGame,p=G.player,I=AFInput;tickWeapon(p,dt);i
  if(I.take('KeyR'))reloadWeapon(p);for(let [key,weapon] of [['Digit1',G.loadout],['Digit2','lmg'],['Digit3','pistol']])if(I.take(key)){if(!p.inventory)p.inventory={};p.inventory[p.weapon]={ammo:p.ammo,reserve:p.reserve};equip(p,weapon);if(p.inventory[weapon])Object.assign(p,p.inventory[weapon]);sound.click()}
  let aimScale=.67/AFEquipment.focal(G),sensitivity=.0022*aimScale;p.heading+=I.mx*sensitivity+I.pad.lookX*dt*2.15*aimScale;p.pitch=clamp(p.pitch-I.my*sensitivity+I.pad.lookY*dt*1.7*aimScale,-1.45,1.45);I.mx=I.my=0;let wantsCrouch=I.down('ControlLeft')||I.down('KeyZ')||I.down('PadCrouch');const stance=AFPhysics.setCrouch(p.id,wantsCrouch);if(stance){p.y=stance.y;p.crouch=stance.crouched;}
  G.ads=mix(G.ads,I.aim||I.padAim?1:0,1-Math.exp(-dt*14));G.weapon=AFWeapons[p.weapon];
- let forward=(+I.down('KeyW'))-(+I.down('KeyS'))+I.pad.y+I.touch.y,right=(+I.down('KeyD'))-(+I.down('KeyA'))+I.pad.x+I.touch.x,len=Math.max(1,Math.hypot(forward,right)),sprint=(I.down('ShiftLeft')||I.down('PadSprint'))&&G.ads<.2&&!p.crouch;let speed=p.crouch?2.0:sprint?7.2:4.5;speed*=mix(1,.55,G.ads);if(p.parachute)speed=8;
- const inputMagnitude=Math.min(1,Math.hypot(forward,right)),desiredSpeed=inputMagnitude*speed,b=axes(p.heading,0,0),target=add(b[2].map(n=>n*forward/len*speed),b[0],right/len*speed);
+ let forward=(+I.down('KeyW'))-(+I.down('KeyS'))+I.pad.y+I.touch.y,right=(+I.down('KeyD'))-(+I.down('KeyA'))+I.pad.x+I.touch.x,len=Math.max(1,Math.hypot(forward,right));
+ const inputMagnitude=Math.min(1,Math.hypot(forward,right)),sprintInput=(I.down('ShiftLeft')||I.down('PadSprint'))&&G.ads<.2&&!p.crouch;
+ // Sprint is forward-biased: this keeps a full-speed backward strafe from
+ // feeling like a second sprint while preserving analog stick magnitude.
+ const sprint=sprintInput&&forward>.12&&inputMagnitude>.22;
+ let speed=p.crouch?2.0:sprint?7.2:4.5;speed*=mix(1,.55,G.ads);if(p.parachute)speed=8;
+ const desiredSpeed=inputMagnitude*speed,b=axes(p.heading,0,0),target=add(b[2].map(n=>n*forward/len*speed),b[0],right/len*speed);
  // Keep intent responsive while letting Rapier's character controller resolve
  // the resulting sweep against walls, stairs, and slopes. Acceleration is
  // measured in m/s² and scaled by dt; production physics stays fixed at 60 Hz.
  // Collision contact and discrete integration can differ at other step sizes.
- const grounded=p.grounded,acceleration=grounded?(desiredSpeed>.05?28:38):7,maxChange=acceleration*dt,dx=target[0]-(p.vx||0),dz=target[2]-(p.vz||0),diff=Math.hypot(dx,dz),factor=Math.min(1,maxChange/(diff||1));p.vx=(p.vx||0)+dx*factor;p.vz=(p.vz||0)+dz*factor;
+ const grounded=p.grounded,velocity=[p.vx||0,p.vz||0],currentSpeed=Math.hypot(...velocity),dotIntent=(target[0]*velocity[0]+target[2]*velocity[1])/(Math.max(.001,currentSpeed)*Math.max(.001,desiredSpeed));
+ // Give the player a deliberate settle when reversing or releasing the stick,
+ // while keeping aim and short corrections responsive. Air control is weaker.
+ const acceleration=grounded?(desiredSpeed>.05?(dotIntent<-.15?42:(sprint?24:30)):p.crouch?25:36):6;
+ const maxChange=acceleration*dt,dx=target[0]-velocity[0],dz=target[2]-velocity[1],diff=Math.hypot(dx,dz),factor=Math.min(1,maxChange/(diff||1));p.vx=velocity[0]+dx*factor;p.vz=velocity[1]+dz*factor;
  let delta=[p.vx*dt,0,p.vz*dt];const wasGrounded=p.grounded;
- if(I.take('Space')&&p.grounded&&!p.crouch){p.vy=6.2;p.grounded=false;p.jumpedAt=G.time}p.vy-=18*dt;if(p.parachute)p.vy=Math.max(-4,p.vy);delta[1]=p.vy*dt;const r=AFPhysics.moveCharacter(p.id,delta,dt);if(r){if(r.grounded&&p.vy<-13)damageEntity(p,(-p.vy-12)*8,null);const actualVx=(r.x-p.x)/dt,actualVz=(r.z-p.z)/dt,travelled=Math.hypot(r.x-p.x,r.z-p.z),attempted=Math.hypot(p.vx||0,p.vz||0)*dt;p.speed=travelled/dt;p.walk+=travelled*2.6;if(attempted>.001&&travelled<attempted*.75&&wasGrounded&&r.grounded){p.vx=actualVx;p.vz=actualVz;}if(!wasGrounded&&r.grounded)p.landedAt=G.time;Object.assign(p,r);if(r.hitCeiling&&p.vy>0)p.vy=0;if(r.grounded){p.vy=0;p.parachute=false}}
+ if(I.take('Space'))moveState.jumpBuffer=.14;
+ if(moveState.jumpBuffer>0&&moveState.coyote>0&&!p.crouch){p.vy=6.2;p.grounded=false;p.jumpedAt=G.time;moveState.jumpBuffer=0;moveState.coyote=0}
+ p.vy-=18*dt;if(p.parachute)p.vy=Math.max(-4,p.vy);delta[1]=p.vy*dt;const r=AFPhysics.moveCharacter(p.id,delta,dt);if(r){if(r.grounded&&p.vy<-13)damageEntity(p,(-p.vy-12)*8,null);const actualVx=(r.x-p.x)/dt,actualVz=(r.z-p.z)/dt,travelled=Math.hypot(r.x-p.x,r.z-p.z),attempted=Math.hypot(p.vx||0,p.vz||0)*dt;p.speed=travelled/dt;p.walk+=travelled*2.6;if(attempted>.001&&travelled<attempted*.75&&wasGrounded&&r.grounded){p.vx=actualVx;p.vz=actualVz;}if(!wasGrounded&&r.grounded){p.landedAt=G.time;moveState.landingImpulse=Math.min(1,Math.max(0,-p.vy-3)/7);}Object.assign(p,r);if(r.hitCeiling&&p.vy>0)p.vy=0;if(r.grounded){p.vy=0;p.parachute=false}}
  if(p.y<-.4)damageEntity(p,dt*20,null);if(G.time-p.lastHit>6)p.health=Math.min(100,p.health+dt*9);
 }
 function updateObjectives(dt){const G=AFGame;if(G.gameMode==='sandbox')return;for(let o of G.objectives){let count=[0,0];for(let e of G.entities)if(e.alive&&(!e.vehicle||e.vehicle.type!=='jet')&&Math.hypot(e.x-o.x,e.z-o.z)<o.radius)count[e.team]++;o.contested=count[0]>0&&count[1]>0;o.capturing=count[0]&&!count[1]?0:count[1]&&!count[0]?1:-1;
