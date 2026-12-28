@@ -9,16 +9,16 @@ async function fresh(ground=()=>2){
  const n=128,spacing=1,heights=Float32Array.from({length:n*n},(_,i)=>ground(i%n-n/2,Math.floor(i/n)-n/2));
  await P.init({RAPIER:R,ground,heights,size:n,spacing,map:{obstacles:[]}});
 }
-function car(type='jeep',z=0,player=false,id=type){const spec=vm.runInContext(`VEHICLE_SPEC.${type}`,c),v={...spec,id,type,team:0,x:0,y:c.ground(0,z)+.07,z,heading:0,alive:true,health:spec.maxHealth,spawn:{x:0,z,heading:0},slots:[0,0,0,0],ammo:4};const rider={id:id+'-crew',type:'soldier',team:0,alive:true,health:100,player,vehicle:v,x:0,y:v.y+2,z,spawnProtection:0};v.occupant=rider;c.AFGame.entities.push(rider);c.AFGame.vehicles.push(v);P.createCharacter(rider.id,[0,v.y+2,z],rider);P.setEnabled(rider.id,false);P.createVehicle(v.id,[0,v.y+v.half[1],z],v.half,v);return v;}
+function car(type='jeep',z=0,player=false,id=type,x=0){const spec=vm.runInContext(`VEHICLE_SPEC.${type}`,c),v={...spec,id,type,team:0,x,y:c.ground(x,z)+.07,z,heading:0,alive:true,health:spec.maxHealth,spawn:{x,z,heading:0},slots:[0,0,0,0],ammo:4};const rider={id:id+'-crew',type:'soldier',team:0,alive:true,health:100,player,vehicle:v,x,y:v.y+2,z,spawnProtection:0};v.occupant=rider;c.AFGame.entities.push(rider);c.AFGame.vehicles.push(v);P.createCharacter(rider.id,[x,v.y+2,z],rider);P.setEnabled(rider.id,false);P.createVehicle(v.id,[x,v.y+v.half[1],z],v.half,v);return v;}
 function step(v,controls={throttle:0,steer:0,brake:0},n=1){for(let i=0;i<n;i++){c.AFGame.time+=1/60;P.driveVehicle(v.id,controls);P.step();}}
 for(const type of ['jeep','tank']){
- const ground=(x,z)=>2-Math.max(0,Math.min(20,z-5))*.3;await fresh(ground);const v=car(type,-10,type==='jeep');step(v,undefined,120);
+ const ground=(x,z)=>2-Math.max(0,Math.min(20,z-5))*.3;await fresh(ground);const v=car(type,-10,type==='jeep',type,16);step(v,undefined,120);
  // Drive from dry ground down the actual heightfield. No position overrides.
  let entered=false;for(let i=0;i<2400&&v.alive;i++){step(v,{throttle:1,steer:0,brake:0});if(v.waterDisabled){entered=true;break;}}
- assert(entered,`${type} must disable propulsion after driving into deep water`);assert(v.z>10&&v.y<0,'physical hull must reach lake');assert(Math.abs(P.raycast([v.x,10,v.z],[0,-1,0],30,[v.id,v.occupant.id]).point.y-ground(v.x,v.z))<.05,'collision heightfield matches lake ground');
+ assert(entered,`${type} must disable propulsion after driving into deep water`);assert(v.z>10&&v.y<0,'physical hull must reach lake');const terrainRay=P.raycast([v.x,10,v.z],[0,-1,0],30,[v.id,v.occupant.id]);assert(terrainRay&&Math.abs(terrainRay.point.y-ground(v.x,v.z))<.05,'collision heightfield matches lake ground');
  const atEntry={z:v.z,y:v.y};step(v,{throttle:1,steer:1,brake:0},180);assert(v.health<v.maxHealth&&v.alive);assert.equal(P.actors.get(v.id).controls.throttle,0);assert.equal(P.recoverVehicle(v.id),null,'underwater recovery cannot teleport onto shore');
  while(v.alive)step(v,{throttle:1,steer:0,brake:0});assert.equal(v.health,0);assert(P.actors.get(v.id).collider.isEnabled(),'wreck collision persists');assert.equal(v.occupant,null);assert.equal(c.AFGame.entities[0].alive,false,'production death kills occupant');
- const deadAt=v.deadAt;c.AFGame.time=deadAt+34;c.updateVehicles(1/60);assert.equal(v.alive,false,'wreck remains until timer');c.AFGame.time=deadAt+35.01;c.updateVehicles(1/60);assert(v.alive&&v.health===v.maxHealth&&!v.waterDisabled&&v.occupant===null);assert(v.z===-10);assert.equal(P.actors.get(v.id).controls.throttle,0);assert.equal(P.actors.get(v.id).impactContacts.size,0);assert.equal(c.AFGame.score,0);
+ const deadAt=v.deadAt;c.AFGame.time=deadAt+34;c.updateVehicles(1/60);assert.equal(v.alive,false,'wreck remains until timer');c.AFGame.time=deadAt+35.01;c.updateVehicles(1/60);assert(v.alive&&v.health===v.maxHealth&&!v.waterDisabled&&v.occupant===null);assert(v.z===-10&&v.x===16);assert.equal(P.actors.get(v.id).controls.throttle,0);assert.equal(P.actors.get(v.id).impactContacts.size,0);assert.equal(c.AFGame.score,0);
  results.push({case:'lake '+type,atEntry,deathTime:deadAt,respawn:true,damageEvents:events.length});
 }
 for(const type of ['jeep','tank'])for(const speed of [4,22]){
