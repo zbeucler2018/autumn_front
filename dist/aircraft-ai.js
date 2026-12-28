@@ -218,7 +218,8 @@
     const desiredBank = clamp(headingError * 1.35, -.72, .72);
     let desiredPitch = clamp(Math.atan2(p.y - v.y, flatRange) * 1.4, -.42, .52);
     desiredPitch = avoidTerrain(v, desiredPitch, dt, G);
-    const boost = !!(v.ai.target && flat(v, v.ai.target) > 650 && Math.abs(headingError) < .4);
+    const observation = v.ai.observation;
+    const boost = !!(v.ai.currentVisible && observation && Math.hypot(observation.x - v.x, observation.z - v.z) > 650 && Math.abs(headingError) < .4);
     const targetThrottle = boost ? .92 : .75;
     const lift = clamp(((v.speed || 0) - 45) / 65, 0, 1);
     const pitchInput = clamp((desiredPitch - (v.pitch || 0)) / Math.max(dt * .65 * Math.max(.2, lift), .01), -1, 1);
