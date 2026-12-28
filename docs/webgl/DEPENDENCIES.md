@@ -1,3 +1,5 @@
+> Historical initial WebGL integration notes. For the current Mint soldier, WRAD arms, rifle and GPU skinning pipeline, see [INFANTRY-SOURCES.md](INFANTRY-SOURCES.md) and [INFANTRY-PIPELINE.md](INFANTRY-PIPELINE.md).
+
 # WebGL dependencies and asset review
 
 Research performed 2026-12-26 against official documentation and npm package metadata. No renderer or engine migration is required by any candidate.

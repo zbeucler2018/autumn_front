@@ -40,3 +40,10 @@ artifacts/webgl/controller-play/
 artifacts/infantry/*.png
 artifacts/infantry/*.log
 artifacts/infantry/*-frames/
+
+# Private QA, machine state, historical captures and recoverable backups
+artifacts/
+*.bundle
+*.log
+assets/third_party/.tmp/
+# Generated build timestamp

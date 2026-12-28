@@ -1,3 +1,5 @@
+> Historical initial WebGL integration notes. For the current Mint soldier, WRAD arms, rifle and GPU skinning pipeline, see [INFANTRY-SOURCES.md](INFANTRY-SOURCES.md) and [INFANTRY-PIPELINE.md](INFANTRY-PIPELINE.md).
+
 # Autumn Front WebGL assets
 
 `dist/models.js` exports `globalThis.AFModels`. `await AFModels.load()` returns

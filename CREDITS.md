@@ -7,7 +7,7 @@ This file records the sources and licenses for the current WebGL build. Detailed
 - **Mint Low Poly Soldier** — Mint, [model page](https://mint.gg/free-3d-models/low-poly-soldier), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The exact Mint mesh is the visible soldier source. It was rigged in Blender 4.3 with heat weights, manual cleanup, and 22 fitted bones, then exported as `assets/models/characters/infantry_soldier.glb`.
 - **Universal Animation Library** — Quaternius, [library page](https://quaternius.com/packs/universalanimationlibrary.html), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). UAL actions were retargeted to the Mint armature; the shipped animation set includes in-place locomotion/reactions and a custom two-handed rifle upper-body layer.
 - **WRAD FPS arms** — wriks, [repository](https://github.com/wwwriks/wrad-arms), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Authored first-person arms used by the infantry viewmodel.
-- **Assault Rifle** — Quaternius via [Poly Pizza](https://poly.pizza/m/Bgvuu4CUMV), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Selected rifle source, with current mesh/material refinement in progress.
+- **Assault Rifle** — Quaternius via [Poly Pizza](https://poly.pizza/m/Bgvuu4CUMV), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Selected authored rifle source, adapted for the approved first-person rig.
 - **Alternative Rifle** — Quaternius via [Poly Pizza](https://poly.pizza/m/neEjwx9bBJ), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Verified fallback source.
 
 The browser renders the Mint derivative with GPU skinning and three indexed LODs. Runtime quaternion blending uses the bundled `gl-matrix` 3.4.4 MIT library. Blender, Rigify, and the Retarget extension are build-time research or authoring references only; they are not runtime dependencies.
@@ -30,3 +30,7 @@ Sound effects and ambience are original procedural Web Audio synthesis extending
 - Recast Navigation JS 0.44.0: [MIT wrapper](dist/vendor/RECAST-JS-LICENSE), [WASM wrapper notice](dist/vendor/RECAST-WASM-LICENSE), and [upstream license](dist/vendor/RECAST-UPSTREAM-LICENSE).
 - gl-matrix 3.4.4: [MIT](dist/vendor/GL-MATRIX-LICENSE), runtime quaternion interpolation for skinned infantry.
 - Development: Playwright and esbuild. Runtime files are self-contained; no CDN requests.
+
+## Ground vehicles
+
+Jeep, Light Tank and MilitaryBoat: Zsky, Low Poly Military Vehicles, CC BY 4.0. Source and attribution: [asset notice](assets/third_party/zsky/ATTRIBUTION.md).
