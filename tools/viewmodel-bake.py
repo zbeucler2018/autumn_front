@@ -73,14 +73,29 @@ def arm_pose(arm, name):
         return a+direction*along+p*height
     # All coordinates share the rifle's origin. The wrist trajectory and the
     # separately extracted authored magazine use the same reload key times.
+    pistol=name.startswith('pistol-')
+    pose_name=name[7:] if pistol else name
     left=(0,.15,.12)
-    if name=='reach': left=(0,.035,-.025)
-    if name=='extract': left=(0,-.185,-.025)
-    if name=='low': left=(-.055,-.265,-.065)
-    tuck=.025 if name=='ads' else 0
-    targets={
-      'r':(src((.15-tuck,-.22,-.08)),src((0,.11,-.13)),src((.25-tuck,-.38,.05))),
-      'l':(src((-.16+tuck,-.19,-.12)),src(left),src((-.26+tuck,-.35,.01))) }
+    if pose_name=='reach': left=(0,.035,-.025)
+    if pose_name=='extract': left=(0,-.185,-.025)
+    if pose_name=='low': left=(-.055,-.265,-.065)
+    tuck=.025 if pose_name=='ads' else 0
+    if pistol:
+        # The pistol grip is centered near y=.06/z=-.04. Solve both WRAD
+        # hands against these weapon-specific contacts; rifle targets leave
+        # the support hand visibly floating beside the pistol frame.
+        grip=(.015-tuck,.065,-.045)
+        support=(-.055+tuck,.035,-.018)
+        if pose_name=='reach': support=(-.045+tuck,.025,-.035)
+        if pose_name=='extract': support=(-.10+tuck,.005,-.055)
+        if pose_name=='low': support=(-.075+tuck,-.035,-.07)
+        targets={
+          'r':(src((.12-tuck,-.20,-.06)),src(grip),src((.23-tuck,-.36,.03))),
+          'l':(src((-.14+tuck,-.18,-.10)),src(support),src((-.25+tuck,-.34,.0))) }
+    else:
+        targets={
+          'r':(src((.15-tuck,-.22,-.08)),src((0,.11,-.13)),src((.25-tuck,-.38,.05))),
+          'l':(src((-.16+tuck,-.19,-.12)),src(left),src((-.26+tuck,-.35,.01))) }
     for side in ('r','l'):
         shoulder,hand,pole=targets[side]
         # Targets describe palm contact; the authored wrist is 6cm behind it.
@@ -141,6 +156,27 @@ def bake_arms():
         result[name]={'left':left,'right':right}
     return result
 
+def bake_pistol_arms():
+    """Bake WRAD poses against the compact pistol's own grip contacts."""
+    reset(); imported(ARM_FILE)
+    arm=next(o for o in bpy.context.scene.objects if o.type=='ARMATURE')
+    obj=next(o for o in bpy.context.scene.objects if o.name=='arms_mesh')
+    result={}
+    for name in ('pistol-hip','pistol-ads','pistol-reach','pistol-extract','pistol-low'):
+        arm_pose(arm,name)
+        bpy.context.view_layer.update()
+        raw=mesh_data(obj,.1,lambda p:[p.x,p.z,-p.y], {0:[.24,.29,.25]})
+        left=[]; right=[]; rest_cx=[]
+        for poly in obj.data.polygons:
+            cx=sum(obj.data.vertices[v].co.x for v in poly.vertices)/len(poly.vertices)
+            rest_cx.extend([cx] * max(1,len(poly.loop_indices)//3))
+        for ti,i in enumerate(range(0,len(raw),27)):
+            tri=raw[i:i+27]
+            cx=rest_cx[ti] if ti<len(rest_cx) else (tri[0]+tri[9]+tri[18])/3
+            (left if cx<0 else right).extend(tri)
+        result[name]={'left':left,'right':right}
+    return result
+
 def bake_rifle():
     reset(); imported(RIFLE_FILE)
     obj=next(o for o in bpy.context.scene.objects if o.type=='MESH')
@@ -185,8 +221,13 @@ def split_magazine(raw):
     return ([x for i,t in enumerate(triangles) if i not in selected for x in t],
             [x for i,t in enumerate(triangles) if i in selected for x in t])
 
-arms=bake_arms(); rifle=bake_rifle(); body,mag=split_magazine(rifle)
-payload={'arms':{k:{side:encode(v) for side,v in sides.items()} for k,sides in arms.items()},'rifle':encode(rifle),'rifleBody':encode(body),'rifleMagazine':encode(mag)}
-meta={'arms':{k:{'triangles':(len(v['left'])+len(v['right']))//27,'scale':.1,'split':True,'basis':'x,z,-y','ik':'bicep/forearm/wrist'} for k,v in arms.items()},'rifle':{'triangles':len(rifle)//27,'bodyTriangles':len(body)//27,'magazineTriangles':len(mag)//27,'length':.92,'axis':'+Z','grip':[0,.11,-.13],'supportGrip':[0,.15,.12],'magazine':[0,.035,-.025],'frontSight':[0,.319,.28]}}
+arms=bake_arms(); pistol_arms=bake_pistol_arms(); rifle=bake_rifle(); body,mag=split_magazine(rifle)
+payload={'arms':{k:{side:encode(v) for side,v in sides.items()} for k,sides in arms.items()},'pistolArms':{k:{side:encode(v) for side,v in sides.items()} for k,sides in pistol_arms.items()},'rifle':encode(rifle),'rifleBody':encode(body),'rifleMagazine':encode(mag)}
+meta={'arms':{k:{'triangles':(len(v['left'])+len(v['right']))//27,'scale':.1,'split':True,'basis':'x,z,-y','ik':'bicep/forearm/wrist'} for k,v in arms.items()},'pistolArms':{k:{'triangles':(len(v['left'])+len(v['right']))//27,'scale':.1,'split':True,'basis':'x,z,-y','ik':'weapon-specific grip/support contacts','grip':[.015,.065,-.045],'supportGrip':[-.055,.035,-.018]} for k,v in pistol_arms.items()},'rifle':{'triangles':len(rifle)//27,'bodyTriangles':len(body)//27,'magazineTriangles':len(mag)//27,'length':.92,'axis':'+Z','grip':[0,.11,-.13],'supportGrip':[0,.15,.12],'magazine':[0,.035,-.025],'frontSight':[0,.319,.28]}}
 OUT.write_text("/* Generated by tools/viewmodel-bake.py; CC0 WRAD arms + Quaternius rifle. */\n'use strict';\nconst AF_VIEWMODEL_PAYLOADS="+json.dumps(payload,separators=(',',':'))+";\nconst AF_VIEWMODEL_INFO="+json.dumps(meta,separators=(',',':'))+";\nfunction afDecodeVM(s){const b=typeof atob==='function'?atob(s):Buffer.from(s,'base64').toString('binary'),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer)}\nconst AFViewAssets={arms:Object.fromEntries(Object.entries(AF_VIEWMODEL_PAYLOADS.arms).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,data])=>[side,afDecodeVM(data)]))])),rifle:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifle),rifleBody:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifleBody),rifleMagazine:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifleMagazine),info:AF_VIEWMODEL_INFO};\nglobalThis.AFViewAssets=AFViewAssets;if(typeof module!=='undefined')module.exports=AFViewAssets;\n")
+# Keep the generated asset's existing compact format, while adding a second
+# decoded arm bank for the pistol-specific pose solve above.
+generated=OUT.read_text()
+generated=generated.replace("rifle:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifle),", "pistolArms:Object.fromEntries(Object.entries(AF_VIEWMODEL_PAYLOADS.pistolArms).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,data])=>[side,afDecodeVM(data)]))])),rifle:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifle),")
+OUT.write_text(generated)
 print(json.dumps(meta))

@@ -183,20 +183,24 @@
     const off=[mix(.18,0,ads)+bobX-reload*.03+sway[0],mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:mounted?-sightHeight:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22+sway[1]-Number(feel.recoilKick||0)*.025,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
     const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*(mounted?0:.05)-Number(feel.recoilKick||0)*.045,roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12+sway[2]+Number(feel.recoilYaw||0),mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
     const muzzle=local(root,mat,[0,weapon.model==='pistol'?.15:.25,weapon.model==='pistol'?.14:.46]),md=add(muzzle,camera.o,-1),mz=dot(md,camera.m[2]);G.weaponMuzzleScreen=[glass.width/2+dot(md,camera.m[0])*.77*glass.height/mz,glass.height/2-dot(md,camera.m[1])*.77*glass.height/mz];
-    const authored=globalThis.AFViewAssets,authoredRifle=authored?.rifle&&(!weapon.model||weapon.model==='rifle');
+    const authored=globalThis.AFViewAssets,authoredRifle=authored?.rifle&&(!weapon.model||weapon.model==='rifle'),authoredPistol=authored?.pistolArms&&weapon.model==='pistol';
     const gun=authoredRifle?cached(this,'authoredRifleBody',authored.rifleBody||authored.rifle):(this.modelBank?.[weapon.model]||this.modelBank?.rifle);
     if(gun)this.object(gun,root,mat,[1.08,1.04,1.01]);
     if(authoredRifle&&mounted&&opticMeshes[opticId]){
       const mount=socket?.position||[0,0,0];
       this.object(cached(this,'optic-'+opticId,opticMeshes[opticId]),local(root,mat,mount),mat,[1,1,1]);
     }
-    if(authoredRifle&&authored?.arms){
+    const authoredArms=authoredRifle?authored.arms:(authoredPistol?authored.pistolArms:null);
+    if(authoredArms){
+      const pistolPrefix=authoredPistol?'pistol-':'';
       const pose=rem>0?reloadPose(progress):{a:'hip',b:'ads',t:ads,mag:[0,0,0]};
+      const poseA=authoredArms[pistolPrefix+pose.a]?pistolPrefix+pose.a:pose.a;
+      const poseB=authoredArms[pistolPrefix+pose.b]?pistolPrefix+pose.b:pose.b;
       for(const side of ['left','right']){
-        const arm=morphArm(this,side,authored.arms[pose.a][side],authored.arms[pose.b][side],pose.t);
+        const arm=morphArm(this,side,authoredArms[poseA][side],authoredArms[poseB][side],pose.t);
         this.object(arm,root,mat,[1,1,1]);
       }
-      const magVisible=rem<=0||progress<.34||progress>.66;
+      const magVisible=authoredRifle&&(rem<=0||progress<.34||progress>.66);
       if(authored.rifleMagazine&&magVisible)this.object(cached(this,'authoredMagazine',authored.rifleMagazine),local(root,mat,pose.mag),mat,[1.08,1.04,1.01]);
     }else{
       const draw=(raw,key,d)=>{const o=local(root,mat,d);this.object(cached(this,key,raw),o,mat,[1,1,1])};
