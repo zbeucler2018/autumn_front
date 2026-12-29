@@ -180,8 +180,11 @@
     // camera sightline with a small fixed weapon pitch, without floating sights.
     const socket=mounted?attachmentSockets[opticId]:null;
     const sightHeight=socket?.sightHeight||optic?.height||.305;
-    const off=[mix(.18,0,ads)+bobX-reload*.03+sway[0],mix(-.41,weapon.model==='pistol'?-.19:weapon.model==='lmg'?-.325:mounted?-sightHeight:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22+sway[1]-Number(feel.recoilKick||0)*.025,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
-    const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19-ads*(mounted?0:.05)-Number(feel.recoilKick||0)*.045,roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12+sway[2]+Number(feel.recoilYaw||0),mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
+    // Sidearm sightline measured from the shipped mesh's rear/front posts.
+    const sights=weapon.sights,sightPitch=sights?-Math.atan2(sights.front[1]-sights.rear[1],sights.front[2]-sights.rear[2]):.0;
+    const pistolEye=sights?-(sights.rear[1]*Math.cos(sightPitch)+sights.rear[2]*Math.sin(sightPitch)):-.19;
+    const off=[mix(.18,0,ads)+bobX-reload*.03+sway[0],mix(-.41,weapon.model==='pistol'?pistolEye:weapon.model==='lmg'?-.325:mounted?-sightHeight:-.305,ads)+bobY-recoil*.055+reload*.24-vs.sprint*.10-changing*.22+sway[1]-Number(feel.recoilKick||0)*.025,mix(.50,opticId==='scope'?.29:.58,ads)+reload*.12-recoil*.075];
+    const pitch=(Number(player.pitch)||0)-recoil*.10+reload*.18-vs.sprint*.19+ads*(sights?sightPitch:mounted?0:-.05)-Number(feel.recoilKick||0)*.045,roll=mix(-.085,0,ads)+reload*.52-vs.sprint*.12+sway[2]+Number(feel.recoilYaw||0),mat=axes((Number(player.heading)||0)-.10*(1-ads),pitch,roll),root=local(camera.o,camera.m,off);
     const muzzle=local(root,mat,[0,weapon.model==='pistol'?.15:.25,weapon.model==='pistol'?.14:.46]),md=add(muzzle,camera.o,-1),mz=dot(md,camera.m[2]);G.weaponMuzzleScreen=[glass.width/2+dot(md,camera.m[0])*.77*glass.height/mz,glass.height/2-dot(md,camera.m[1])*.77*glass.height/mz];
     const authored=globalThis.AFViewAssets,authoredRifle=authored?.rifle&&(!weapon.model||weapon.model==='rifle'),authoredPistol=authored?.pistolArms&&weapon.model==='pistol';
     const gun=authoredRifle?cached(this,'authoredRifleBody',authored.rifleBody||authored.rifle):(this.modelBank?.[weapon.model]||this.modelBank?.rifle);

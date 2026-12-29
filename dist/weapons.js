@@ -1,7 +1,7 @@
 const AFWeapons={
  rifle:{name:'AR-27 Kestrel',model:'rifle',mag:30,reserve:180,damage:29,interval:.098,reloadTime:2.1,spread:.011,adsSpread:.0017,recoil:.65,recovery:15,sway:1,range:620},
  lmg:{name:'MG-8 Harrier',model:'lmg',mag:70,reserve:210,damage:25,interval:.083,reloadTime:3.7,spread:.016,adsSpread:.003,recoil:.78,recovery:11,sway:1.28,range:700},
- pistol:{name:'P-9 Finch',model:'pistol',mag:14,reserve:84,damage:35,interval:.24,reloadTime:1.5,spread:.012,adsSpread:.002,recoil:.92,recovery:21,sway:.72,range:250}
+ pistol:{name:'P-9 Finch',model:'pistol',sights:{rear:[0,.1765359491,-.1011742949],front:[0,.1787597537,.1063755453]},mag:14,reserve:84,damage:35,interval:.24,reloadTime:1.5,spread:.012,adsSpread:.002,recoil:.92,recovery:21,sway:.72,range:250}
 };
 function equip(e,kind){e.weapon=kind;e.ammo=AFWeapons[kind].mag;e.reserve=AFWeapons[kind].reserve;e.reload=0;e.reloadStarted=0;e.fireAt=0;e.shotCount=0;e.tracerSequence=0;e.lastShot=-99;e.weaponHandling={model:kind,recovery:AFWeapons[kind].recovery,sway:AFWeapons[kind].sway}}
 function switchWeapon(e,kind){

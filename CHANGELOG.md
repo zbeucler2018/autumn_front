@@ -1,5 +1,14 @@
 # Changelog
 
+## Cost-controlled stabilization — candidate only
+
+- Correct blast exposure queries so soldiers and loose debris do not shield groups from tank splash; solid cover still attenuates damage. Add approximate explosion, near-miss and casualty reactions.
+- Raise the native-resolution recognition floor to 6.5 pixels without granting higher-resolution AI an advantage; separate repeated sandbox spawns and shorten intermittent infantry tracers.
+- Refit original WRAD pistol hands around the measured grip and align its measured iron-sight line. Preserve approved rifle geometry and verified optic sockets.
+- Articulate the original jeep wheel islands from native Rapier steering, rotation and compression; add a geometry-anchored mounted gun with shared player/NPC firing transforms.
+- Replace the disconnected stair handrail with joined posts and a sloped rail using matching render, navigation and collision geometry.
+- No new dependencies/assets, flight changes, map redesign or stable deployment changes. Driving retuning, tank material contrast and unreproduced road-shadow jitter remain for owner follow-up.
+
 ## Gameplay-quality candidate — owner approval pending
 
 - Mount rifle optics against the decoded receiver rail with shared weapon transforms; verify GPU-uploaded geometry through ADS, recoil, sprint and reload.

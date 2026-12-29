@@ -8,7 +8,7 @@ runtime described in the field brief.
 import base64, json, math, struct
 from pathlib import Path
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist' / 'viewmodel-assets.js'
@@ -47,6 +47,7 @@ def mesh_data(obj, scale=1.0, mapper=lambda p: p, colors=None):
     return out
 
 def arm_pose(arm, name):
+    pistol=name.startswith('pistol-')
     for b in arm.pose.bones:
         b.rotation_mode='XYZ'; b.rotation_euler=(0,0,0); b.location=(0,0,0)
     # WRAD ships articulated finger chains in the authored armature. Curl the
@@ -55,9 +56,10 @@ def arm_pose(arm, name):
         for finger in ('index','middle','ring','pinky'):
             for segment in (1,2,3):
                 curl=(.35 if finger=='index' and side=='r' else .62) if segment==1 else .78
-                arm.pose.bones[f'finger_{finger}{segment}.{side}'].rotation_euler=(0,0,curl*(1 if side=='r' else -1))
+                if pistol: curl=(.55 if finger=='index' and side=='r' else 1.20) if segment==1 else (1.20 if segment==2 else .80)
+                arm.pose.bones[f'finger_{finger}{segment}.{side}'].rotation_euler=(0,0,curl*(1 if side=='r' else -1)*(-1 if pistol else 1))
         for segment in (1,2,3):
-            arm.pose.bones[f'finger_thumb{segment}.{side}'].rotation_euler=(.10,0,.25*(1 if side=='r' else -1))
+            arm.pose.bones[f'finger_thumb{segment}.{side}'].rotation_euler=(.10,0,(-.8 if pistol else .25)*(1 if side=='r' else -1))
     # Fit the actual WRAD upperarm/forearm/wrist chain to the two rifle
     # sockets.  Coordinates here are game-local X-right/Y-up/Z-forward,
     # converted back to Blender's X/Y/Z-up source space in decimetres.
@@ -86,8 +88,8 @@ def arm_pose(arm, name):
         # frame center near z=-.105; rifle targets leave hands too far forward.
         # Tuck changes the shoulder/elbow pole only. These contacts are in
         # pistol-local space and must remain fixed during ADS and animation.
-        grip=(.005,.055,-.105)
-        support=(-.012,.045,-.105)
+        grip=(.040,.065,-.105)
+        support=(-.040,.060,-.105)
         if pose_name=='reach': support=(-.012,.035,-.105)
         if pose_name=='extract': support=(-.018,.025,-.105)
         if pose_name=='low': support=(-.015,.005,-.105)
@@ -101,7 +103,24 @@ def arm_pose(arm, name):
     for side in ('r','l'):
         shoulder,hand,pole=targets[side]
         # Targets describe palm contact; the authored wrist is 6cm behind it.
-        hand-=src((0,.012,.06))
+        wrist_rotation=None
+        if pistol:
+            # Orient the authored palm from its actual wrist/knuckle plane.
+            # A shortest-arc wrist aim leaves the rifle palm facing down;
+            # the pistol needs index above pinky and fingers wrapping its sides.
+            rb=arm.data.bones
+            forward=(rb[f'finger_middle1.{side}'].head_local-rb[f'wrist.{side}'].head_local).normalized()
+            across=rb[f'finger_index1.{side}'].head_local-rb[f'finger_pinky1.{side}'].head_local
+            across=(across-forward*across.dot(forward)).normalized()
+            tf=src((0,-.25,1)).normalized();ta=src((0,1,.25)).normalized()
+            source_basis=Matrix((forward,across,forward.cross(across))).transposed()
+            target_basis=Matrix((tf,ta,tf.cross(ta))).transposed()
+            rotation=target_basis @ source_basis.transposed()
+            wrist_rotation=rotation @ rb[f'wrist.{side}'].matrix_local.to_3x3()
+            palm=(rb[f'finger_middle1.{side}'].head_local-rb[f'wrist.{side}'].head_local)*.55
+            hand-=rotation @ palm
+        else:
+            hand-=src((0,.012,.06))
         upper=f'bicep.{side}';lower=f'forearm.{side}';wrist=f'wrist.{side}'
         l1=(arm.data.bones[lower].head_local-arm.data.bones[upper].head_local).length
         l2=(arm.data.bones[wrist].head_local-arm.data.bones[lower].head_local).length
@@ -114,6 +133,8 @@ def arm_pose(arm, name):
         posed[upper]=aim(arm.data.bones[upper],shoulder,e)
         posed[lower]=aim(arm.data.bones[lower],e,hand)
         posed[wrist]=aim(arm.data.bones[wrist],hand,hand+Vector((0,-.8,.15)))
+        if wrist_rotation is not None:
+            posed[wrist]=wrist_rotation.to_4x4();posed[wrist].translation=hand
         order=[]
         def visit(n):
             p=arm.data.bones[n].parent
@@ -224,9 +245,9 @@ def split_magazine(raw):
             [x for i,t in enumerate(triangles) if i in selected for x in t])
 
 arms=bake_arms(); pistol_arms=bake_pistol_arms(); rifle=bake_rifle(); body,mag=split_magazine(rifle)
-pistol_contacts={'pistol-hip':[-.012,.045,-.105],'pistol-ads':[-.012,.045,-.105],'pistol-reach':[-.012,.035,-.105],'pistol-extract':[-.018,.025,-.105],'pistol-low':[-.015,.005,-.105]}
+pistol_contacts={'pistol-hip':[-.040,.060,-.105],'pistol-ads':[-.040,.060,-.105],'pistol-reach':[-.012,.035,-.105],'pistol-extract':[-.018,.025,-.105],'pistol-low':[-.015,.005,-.105]}
 payload={'arms':{k:{side:encode(v) for side,v in sides.items()} for k,sides in arms.items()},'pistolArms':{k:{side:encode(v) for side,v in sides.items()} for k,sides in pistol_arms.items()},'rifle':encode(rifle),'rifleBody':encode(body),'rifleMagazine':encode(mag)}
-meta={'arms':{k:{'triangles':(len(v['left'])+len(v['right']))//27,'scale':.1,'split':True,'basis':'x,z,-y','ik':'bicep/forearm/wrist'} for k,v in arms.items()},'pistolArms':{k:{'triangles':(len(v['left'])+len(v['right']))//27,'scale':.1,'split':True,'basis':'x,z,-y','ik':'weapon-specific grip/support contacts','grip':[.005,.055,-.105],'supportGrip':pistol_contacts[k]} for k,v in pistol_arms.items()},'rifle':{'triangles':len(rifle)//27,'bodyTriangles':len(body)//27,'magazineTriangles':len(mag)//27,'length':.92,'axis':'+Z','grip':[0,.11,-.13],'supportGrip':[0,.15,.12],'magazine':[0,.035,-.025],'frontSight':[0,.319,.28]}}
+meta={'arms':{k:{'triangles':(len(v['left'])+len(v['right']))//27,'scale':.1,'split':True,'basis':'x,z,-y','ik':'bicep/forearm/wrist'} for k,v in arms.items()},'pistolArms':{k:{'triangles':(len(v['left'])+len(v['right']))//27,'scale':.1,'split':True,'basis':'x,z,-y','ik':'weapon-specific grip/support contacts','grip':[.040,.065,-.105],'supportGrip':pistol_contacts[k]} for k,v in pistol_arms.items()},'rifle':{'triangles':len(rifle)//27,'bodyTriangles':len(body)//27,'magazineTriangles':len(mag)//27,'length':.92,'axis':'+Z','grip':[0,.11,-.13],'supportGrip':[0,.15,.12],'magazine':[0,.035,-.025],'frontSight':[0,.319,.28]}}
 OUT.write_text("/* Generated by tools/viewmodel-bake.py; CC0 WRAD arms + Quaternius rifle. */\n'use strict';\nconst AF_VIEWMODEL_PAYLOADS="+json.dumps(payload,separators=(',',':'))+";\nconst AF_VIEWMODEL_INFO="+json.dumps(meta,separators=(',',':'))+";\nfunction afDecodeVM(s){const b=typeof atob==='function'?atob(s):Buffer.from(s,'base64').toString('binary'),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer)}\nconst AFViewAssets={arms:Object.fromEntries(Object.entries(AF_VIEWMODEL_PAYLOADS.arms).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,data])=>[side,afDecodeVM(data)]))])),rifle:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifle),rifleBody:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifleBody),rifleMagazine:afDecodeVM(AF_VIEWMODEL_PAYLOADS.rifleMagazine),info:AF_VIEWMODEL_INFO};\nglobalThis.AFViewAssets=AFViewAssets;if(typeof module!=='undefined')module.exports=AFViewAssets;\n")
 # Keep the generated asset's existing compact format, while adding a second
 # decoded arm bank for the pistol-specific pose solve above.

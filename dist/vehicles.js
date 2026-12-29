@@ -2,13 +2,15 @@
 /* Shared tank transform: every visible barrel and every shell muzzle uses this frame. */
 const AFVehicleView=globalThis.AFVehicleView??(()=>{
  const pivot=[0,1.62,1.19],muzzleLocal=[0,1.65,4.33];
- const jeepGunMount=[0,1.78,-.58]; let jeepGunMuzzle=[0,0,.49];
+ const jeepGunMount=[0,2.32,-.58]; let jeepGunMuzzle=[0,0,.49],jeepGunAnchor=[0,0,0];
  function configureJeepGun(mesh){
   if(!mesh?.length)return;
   let max=-Infinity,sx=0,sy=0,n=0;
   for(let i=0;i<mesh.length;i+=9){const z=mesh[i+2];if(z>max)max=z;}
   for(let i=0;i<mesh.length;i+=9)if(mesh[i+2]>max-.012){sx+=mesh[i];sy+=mesh[i+1];n++;}
   if(n)jeepGunMuzzle=[sx/n,sy/n,max+.018];
+  let bottom=Infinity;for(let i=0;i<mesh.length;i+=9)if(Math.abs(mesh[i])<.025&&Math.abs(mesh[i+2])<.06)bottom=Math.min(bottom,mesh[i+1]);
+  if(Number.isFinite(bottom))jeepGunAnchor=[0,bottom,0];
  }
  function transforms(v,aim){
   const basis=axes(v.heading,v.pitch||0,v.roll||0),root=[v.x,v.y,v.z];
@@ -29,10 +31,20 @@ const AFVehicleView=globalThis.AFVehicleView??(()=>{
   const yaw=localAim?Math.atan2(localAim[0],localAim[2]):(v.aiYaw||0);
   const pitch=localAim?Math.atan2(localAim[1],Math.hypot(localAim[0],localAim[2])):(v.aiPitch||0);
   const gunBasis=axes(yaw,pitch,0).map(a=>local([0,0,0],basis,a));
-  const origin=local(root,basis,jeepGunMount),muzzle=local(origin,gunBasis,jeepGunMuzzle);
-  return {origin,muzzle,dir:gunBasis[2],barrelDir:gunBasis[2],basis,gunBasis,yaw,pitch};
+  const pivotWorld=local(root,basis,jeepGunMount),origin=add(pivotWorld,local([0,0,0],gunBasis,jeepGunAnchor),-1),muzzle=local(origin,gunBasis,jeepGunMuzzle);
+  return {origin,muzzle,pivotWorld,dir:gunBasis[2],barrelDir:gunBasis[2],basis,gunBasis,yaw,pitch};
  }
- return {pivot,muzzleLocal,jeepGunMount,get jeepGunMuzzle(){return jeepGunMuzzle.slice()},configureJeepGun,transforms,jeepGun,camera(v,G){const a=transforms(v,axes(v.heading+G.lookYaw,G.lookPitch,0)[2]);const origin=local(a.turretOrigin,a.turretBasis,[0,1.91,.66]);return {origin,dir:a.barrelBasis[2],muzzle:a.muzzle,barrelDir:a.barrelBasis[2],transform:a}}};
+ function jeepWheels(v){
+  const body=axes(v.heading,v.pitch||0,v.roll||0),root=[v.x,v.y,v.z],rest=globalThis.AFPhysics?.actors?.get(v.id)?.rest??.48;
+  return ['FL','FR','RL','RR'].map((name,i)=>{
+   const key='jeepWheel'+name,center=globalThis.AFModels?.info[key]?.center;if(!center)return null;
+   const state=v.suspension?.[i],steering=state?.steering||0,rotation=state?.rotation||0;
+   const yaw=axes(steering,0,0).map(a=>local([0,0,0],body,a)),basis=axes(0,-rotation,0).map(a=>local([0,0,0],yaw,a));
+   const hub=local(root,body,[center[0],center[1]+rest-(state?.length??rest),center[2]]),origin=add(hub,local([0,0,0],basis,center),-1);
+   return {key,origin,basis,hub,steering,rotation};
+  }).filter(Boolean);
+ }
+ return {pivot,muzzleLocal,jeepGunMount,jeepWheels,get jeepGunAnchor(){return jeepGunAnchor.slice()},get jeepGunMuzzle(){return jeepGunMuzzle.slice()},configureJeepGun,transforms,jeepGun,camera(v,G){const a=transforms(v,axes(v.heading+G.lookYaw,G.lookPitch,0)[2]);const origin=local(a.turretOrigin,a.turretBasis,[0,1.91,.66]);return {origin,dir:a.barrelBasis[2],muzzle:a.muzzle,barrelDir:a.barrelBasis[2],transform:a}}};
 })();
 globalThis.AFVehicleView=AFVehicleView;
 function groundVehiclePose(type,x,z,heading,surface=ground){
