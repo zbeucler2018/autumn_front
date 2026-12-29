@@ -1,0 +1,1066 @@
+{
+  "testedLabel": "34f20725818d8a4b4ca7a60d74da3e1bdd87a55d",
+  "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+  "viewport": [
+    1280,
+    800
+  ],
+  "method": "Exclusive headed Chromium real-time RAF. Identical profiler response supplied to both test pages; approved files unchanged. Audio enabled. Ninety-second Conquest warmup (ten seconds for flight), then55-second sample per scenario. Conquest spectator and player jet initialized at1600 m, level pitch, then unmodified normal flight simulation with neutral controls; every flight sample asserts a live occupied fighter. AF_GROUND_VIEW selects a separate64-slot camera-only observer at infantry eye height beside the central objective, without moving or protecting actors. No simulation acceleration. CPU timings are inclusive; draw is submission CPU, not GPU execution. Active/resolution/heap sampled each second. No physical mobile/controller benchmark.",
+  "errors": [],
+  "results": [
+    {
+      "name": "ground-frontline-64",
+      "count": 64,
+      "groundView": true,
+      "frames": 3300,
+      "mean": 16.666,
+      "p50": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "p99": 16.80000000000291,
+      "max": 16.800000000017462,
+      "over20ms": 0,
+      "over33ms": 0,
+      "over50ms": 0,
+      "cpu": {
+        "AFEquipment.update": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 15.199998617172241,
+          "mean": 0.004606060187021891,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0.10000014305114746,
+          "max": 0.7000000476837158
+        },
+        "AFBuildings.update": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 39.59999990463257,
+          "mean": 0.011999999971100779,
+          "p50": 0,
+          "p95": 0.09999990463256836,
+          "p99": 0.10000014305114746,
+          "max": 0.20000004768371582
+        },
+        "AFDestruction.update": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 1.3000001907348633,
+          "mean": 0.00039393945173783735,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0.10000014305114746
+        },
+        "AFPhysics.moveCharacter": {
+          "count": 173703,
+          "sampled": 3600,
+          "total": 3581.100000858307,
+          "mean": 0.020616224249772927,
+          "p50": 0,
+          "p95": 0.10000014305114746,
+          "p99": 0.10000014305114746,
+          "max": 0.7000000476837158
+        },
+        "AFAwareness.stepBot": {
+          "count": 6815,
+          "sampled": 3600,
+          "total": 86.99999761581421,
+          "mean": 0.012765957096964667,
+          "p50": 0,
+          "p95": 0.09999990463256836,
+          "p99": 0.10000014305114746,
+          "max": 0.20000004768371582
+        },
+        "AFPhysics.raycast": {
+          "count": 17826,
+          "sampled": 3600,
+          "total": 64.99999690055847,
+          "mean": 0.003646359076660971,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0.10000014305114746,
+          "max": 0.10000014305114746
+        },
+        "updateAI": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 4079.600001811981,
+          "mean": 1.2362424247915094,
+          "p50": 1.2000000476837158,
+          "p95": 1.7000000476837158,
+          "p99": 2.5,
+          "max": 5.5
+        },
+        "updateVehicles": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 14.599998474121094,
+          "mean": 0.004424241961854877,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0.10000014305114746,
+          "max": 0.2999999523162842
+        },
+        "AFVehicleAI.update": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 129.50000381469727,
+          "mean": 0.03924242539839311,
+          "p50": 0,
+          "p95": 0.10000014305114746,
+          "p99": 0.20000004768371582,
+          "max": 0.5
+        },
+        "AFPhysics.sweepSphere": {
+          "count": 10049,
+          "sampled": 3600,
+          "total": 81.90000033378601,
+          "mean": 0.008150064716268883,
+          "p50": 0,
+          "p95": 0.09999990463256836,
+          "p99": 0.10000014305114746,
+          "max": 0.20000004768371582
+        },
+        "AFAircraftAI.update": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 136.3999969959259,
+          "mean": 0.04133333242300785,
+          "p50": 0,
+          "p95": 0.10000014305114746,
+          "p99": 0.20000004768371582,
+          "max": 0.3000001907348633
+        },
+        "AFPhysics.step": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 1451.2999997138977,
+          "mean": 0.43978787870118113,
+          "p50": 0.40000009536743164,
+          "p95": 0.6000001430511475,
+          "p99": 0.7999999523162842,
+          "max": 1.7999999523162842
+        },
+        "effects.update": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 37.50000071525574,
+          "mean": 0.011363636580380527,
+          "p50": 0,
+          "p95": 0.09999990463256836,
+          "p99": 0.10000014305114746,
+          "max": 0.6000001430511475
+        },
+        "updateObjectives": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 49.699997425079346,
+          "mean": 0.015060605280327075,
+          "p50": 0,
+          "p95": 0.10000014305114746,
+          "p99": 0.10000014305114746,
+          "max": 0.20000004768371582
+        },
+        "simStep": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 6010.699998617172,
+          "mean": 1.8214242420052038,
+          "p50": 1.7000000476837158,
+          "p95": 2.5,
+          "p99": 3.5,
+          "max": 7.299999952316284
+        },
+        "audio.update": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 58.30000352859497,
+          "mean": 0.01766666773593787,
+          "p50": 0,
+          "p95": 0.10000014305114746,
+          "p99": 0.10000014305114746,
+          "max": 0.20000004768371582
+        },
+        "draw": {
+          "count": 3300,
+          "sampled": 3300,
+          "total": 2516.5000009536743,
+          "mean": 0.7625757578647498,
+          "p50": 0.7000000476837158,
+          "p95": 1,
+          "p99": 1.5,
+          "max": 2.200000047683716
+        },
+        "AFNavigation.findPath": {
+          "count": 1071,
+          "sampled": 1071,
+          "total": 54.299997329711914,
+          "mean": 0.050700277618778634,
+          "p50": 0,
+          "p95": 0.10000014305114746,
+          "p99": 0.20000004768371582,
+          "max": 0.2999999523162842
+        },
+        "AFNavigation.nearest": {
+          "count": 2,
+          "sampled": 2,
+          "total": 0.09999990463256836,
+          "mean": 0.04999995231628418,
+          "p50": 0.09999990463256836,
+          "p95": 0.09999990463256836,
+          "p99": 0.09999990463256836,
+          "max": 0.09999990463256836
+        }
+      },
+      "samples": [
+        {
+          "time": 91.06666666666278,
+          "alive": 55,
+          "activeNPCs": 55,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 190545132,
+          "audioVoices": 5,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 92.06666666666273,
+          "alive": 55,
+          "activeNPCs": 55,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 206915652,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 93.06666666666267,
+          "alive": 55,
+          "activeNPCs": 55,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 194118260,
+          "audioVoices": 13,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 94.06666666666261,
+          "alive": 55,
+          "activeNPCs": 55,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 210345020,
+          "audioVoices": 1,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 95.06666666666256,
+          "alive": 54,
+          "activeNPCs": 54,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 197475468,
+          "audioVoices": 5,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 96.0666666666625,
+          "alive": 55,
+          "activeNPCs": 55,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 184509780,
+          "audioVoices": 21,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 97.06666666666244,
+          "alive": 53,
+          "activeNPCs": 53,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 201252880,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 98.06666666666239,
+          "alive": 52,
+          "activeNPCs": 52,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 188252808,
+          "audioVoices": 8,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 99.06666666666233,
+          "alive": 53,
+          "activeNPCs": 53,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 202856888,
+          "audioVoices": 16,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 100.06666666666227,
+          "alive": 53,
+          "activeNPCs": 53,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 170907734,
+          "audioVoices": 14,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 101.06666666666221,
+          "alive": 53,
+          "activeNPCs": 53,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 171932662,
+          "audioVoices": 12,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 102.06666666666216,
+          "alive": 54,
+          "activeNPCs": 54,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172042350,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 103.0666666666621,
+          "alive": 55,
+          "activeNPCs": 55,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 173146150,
+          "audioVoices": 7,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 104.06666666666204,
+          "alive": 58,
+          "activeNPCs": 58,
+          "vehicles": 7,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 171572534,
+          "audioVoices": 1,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 105.06666666666199,
+          "alive": 58,
+          "activeNPCs": 58,
+          "vehicles": 7,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 171761986,
+          "audioVoices": 9,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 106.06666666666193,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 7,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 171984174,
+          "audioVoices": 14,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 107.06666666666187,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 7,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 171853223,
+          "audioVoices": 2,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 108.06666666666182,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 7,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172055615,
+          "audioVoices": 14,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 109.06666666666176,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172267015,
+          "audioVoices": 11,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 110.0666666666617,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 171006739,
+          "audioVoices": 17,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 111.06666666666165,
+          "alive": 57,
+          "activeNPCs": 57,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 170698655,
+          "audioVoices": 13,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 112.06666666666159,
+          "alive": 58,
+          "activeNPCs": 58,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 171495247,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 113.06666666666153,
+          "alive": 57,
+          "activeNPCs": 57,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 177082731,
+          "audioVoices": 8,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 114.06666666666148,
+          "alive": 56,
+          "activeNPCs": 56,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 170120059,
+          "audioVoices": 6,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 115.06666666666142,
+          "alive": 56,
+          "activeNPCs": 56,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 176728575,
+          "audioVoices": 3,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 116.06666666666136,
+          "alive": 57,
+          "activeNPCs": 57,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 170360939,
+          "audioVoices": 15,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 117.0666666666613,
+          "alive": 58,
+          "activeNPCs": 58,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 170427411,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 118.06666666666125,
+          "alive": 58,
+          "activeNPCs": 58,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172076491,
+          "audioVoices": 4,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 119.06666666666119,
+          "alive": 58,
+          "activeNPCs": 58,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172062067,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 120.06666666666113,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172145687,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 121.06666666666108,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172133683,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 122.06666666666102,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172275211,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 123.06666666666096,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172265931,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 124.06666666666091,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172329999,
+          "audioVoices": 5,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 125.06666666666085,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172325235,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 126.0666666666608,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172372007,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 127.06666666666074,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172411351,
+          "audioVoices": 5,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 128.06666666666072,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172422671,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 129.06666666666152,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 6,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 172540227,
+          "audioVoices": 4,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 130.06666666666231,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 176078310,
+          "audioVoices": 15,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 131.0666666666631,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 165678955,
+          "audioVoices": 6,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 132.0666666666639,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 165854874,
+          "audioVoices": 4,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 133.0666666666647,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 165866442,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 134.0666666666655,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 165938974,
+          "audioVoices": 3,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 135.0666666666663,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 167529590,
+          "audioVoices": 3,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 136.0666666666671,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 167599946,
+          "audioVoices": 2,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 137.06666666666789,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 167606306,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 138.06666666666868,
+          "alive": 61,
+          "activeNPCs": 61,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 167878674,
+          "audioVoices": 10,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 139.06666666666948,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 168192590,
+          "audioVoices": 11,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 140.06666666667027,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 168437966,
+          "audioVoices": 11,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 141.06666666667107,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 168541750,
+          "audioVoices": 14,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 142.06666666667186,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 168690498,
+          "audioVoices": 8,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 143.06666666667266,
+          "alive": 59,
+          "activeNPCs": 59,
+          "vehicles": 4,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 168730674,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 144.06666666667346,
+          "alive": 60,
+          "activeNPCs": 60,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 168837622,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        },
+        {
+          "time": 145.06666666667425,
+          "alive": 62,
+          "activeNPCs": 62,
+          "vehicles": 5,
+          "resolution": [
+            544,
+            340
+          ],
+          "heap": 168831774,
+          "audioVoices": 0,
+          "audioState": "running",
+          "playerAlive": false,
+          "mode": "deployment"
+        }
+      ],
+      "mode": "deployment",
+      "camera": {
+        "origin": [
+          -25,
+          20.76120079755783,
+          40
+        ],
+        "focal": 0.67
+      },
+      "nav": {
+        "ready": true,
+        "buildMs": 783.4000000953674,
+        "vertices": 177660,
+        "triangles": 264842,
+        "paths": 2847,
+        "failed": 0,
+        "destructionRebuilds": 4,
+        "interiors": 2,
+        "obstacleChecks": 362023,
+        "obstacleBuckets": 1324
+      }
+    }
+  ]
+}

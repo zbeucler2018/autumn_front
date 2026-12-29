@@ -1,0 +1,514 @@
+{
+  "gameplayCommit": "34f20725818d8a4b4ca7a60d74da3e1bdd87a55d",
+  "suiteWorkflows": 72,
+  "passed": 72,
+  "results": [
+    {
+      "name": "jeep-mounted-gun",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.48
+    },
+    {
+      "name": "pistol-viewmodel-assets",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "blast-exposure",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.42
+    },
+    {
+      "name": "vehicle-drive-envelope",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.47
+    },
+    {
+      "name": "vehicle-spawn-settle",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "viewmodel-attachments",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "road-material",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "vehicle-seat-skin",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.49
+    },
+    {
+      "name": "vehicle-seat-transitions",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "vehicle-seat-pose-transition",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "navigation-thin-obstacles",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.44
+    },
+    {
+      "name": "navigation-probe",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 1.13
+    },
+    {
+      "name": "infantry-polish",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "infantry-quality",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "tactics-contract",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "dynamic-hazards",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "crew-reservations",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "respawn-authorization",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "equipment-review",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "audio-lifecycle",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "aircraft-patrol-geometry",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.72
+    },
+    {
+      "name": "audio-routing",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "server-media",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.13
+    },
+    {
+      "name": "aircraft-ai",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "dynamics-contract",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.44
+    },
+    {
+      "name": "destruction-transforms",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "infantry-feel",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "effect-anchors",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "flight-regression",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.05
+    },
+    {
+      "name": "profile-contract",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "combat-correctness",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "physics-probe",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "infantry-physics",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.42
+    },
+    {
+      "name": "ai-awareness",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.42
+    },
+    {
+      "name": "recognition",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.43
+    },
+    {
+      "name": "vehicle-perception",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "squad-allocation",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "conquest-ai",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.04
+    },
+    {
+      "name": "conquest-economy",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "equipment",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.42
+    },
+    {
+      "name": "infantry-assets",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.27
+    },
+    {
+      "name": "viewmodel-assets",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.05
+    },
+    {
+      "name": "sandbox-memory",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.21
+    },
+    {
+      "name": "gameplay",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 126.14
+    },
+    {
+      "name": "controller-native",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 25.35
+    },
+    {
+      "name": "bf3-mcon",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 22.3
+    },
+    {
+      "name": "deployment-browser",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 4.52
+    },
+    {
+      "name": "input-layout",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 33.12
+    },
+    {
+      "name": "jeep-articulation-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.42
+    },
+    {
+      "name": "stabilization-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.28
+    },
+    {
+      "name": "dynamics-proving-ground",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 4.66
+    },
+    {
+      "name": "optic-gpu-contact-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 15.12
+    },
+    {
+      "name": "weapon-transition-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.13
+    },
+    {
+      "name": "battle-audio-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 5.61
+    },
+    {
+      "name": "playtesting-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 10.49
+    },
+    {
+      "name": "road-material-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 4.14
+    },
+    {
+      "name": "road-physics-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.18
+    },
+    {
+      "name": "interior-canvas-state",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.26
+    },
+    {
+      "name": "vehicle-hold-position",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.54
+    },
+    {
+      "name": "buildings",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 5.01
+    },
+    {
+      "name": "infantry-movement-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.73
+    },
+    {
+      "name": "infantry-movement-quality-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 4.24
+    },
+    {
+      "name": "tactics-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.36
+    },
+    {
+      "name": "conquest-cycle-vehicles",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 58.55
+    },
+    {
+      "name": "review14-browser",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.11
+    },
+    {
+      "name": "destruction-navigation",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.05
+    },
+    {
+      "name": "destruction-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 6.11
+    },
+    {
+      "name": "infantry-optics",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 12.94
+    },
+    {
+      "name": "infantry-course-live",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 10.97
+    },
+    {
+      "name": "vehicle-ai-dynamics",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 4.18
+    },
+    {
+      "name": "vehicle-cannon",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.15
+    },
+    {
+      "name": "aerial-impact",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 3.87
+    }
+  ],
+  "aircraftGoldenTrajectories": 7,
+  "deviceLimit": "Browser and simulated-controller tests only; no physical iPhone or MCON testing.",
+  "independentReview": "Luna read-only review accepted wheel/gun transform and pistol pose paths; suspension ray/mesh hub locations remain a known pre-existing approximation."
+}

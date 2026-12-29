@@ -1,0 +1,46 @@
+{
+  "draws": [
+    {
+      "key": "jeepWheelFL",
+      "originError": 0.000009228467196159225,
+      "basisError": 2.862008630089008e-8
+    },
+    {
+      "key": "jeepWheelFR",
+      "originError": 0.000015537312830919196,
+      "basisError": 9.70256486265697e-9
+    },
+    {
+      "key": "jeepWheelRL",
+      "originError": 0.000011281884411829675,
+      "basisError": 2.6060766100677313e-8
+    },
+    {
+      "key": "jeepWheelRR",
+      "originError": 0.000010099759695735479,
+      "basisError": 2.3213989952530767e-8
+    }
+  ],
+  "wheels": [
+    {
+      "rotation": 13.689762115478516,
+      "steering": 0.19016659259796143
+    },
+    {
+      "rotation": 12.536142349243164,
+      "steering": 0.19016659259796143
+    },
+    {
+      "rotation": 13.486454010009766,
+      "steering": 0
+    },
+    {
+      "rotation": 12.303167343139648,
+      "steering": 0
+    }
+  ],
+  "muzzleError": 0,
+  "speed": 5.7247355470285095,
+  "errors": [],
+  "pass": true
+}
