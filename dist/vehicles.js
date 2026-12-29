@@ -2,7 +2,14 @@
 /* Shared tank transform: every visible barrel and every shell muzzle uses this frame. */
 const AFVehicleView=globalThis.AFVehicleView??(()=>{
  const pivot=[0,1.62,1.19],muzzleLocal=[0,1.65,4.33];
- const jeepGunMount=[0,1.78,-.58],jeepGunMuzzle=[0,0,.49];
+ const jeepGunMount=[0,1.78,-.58]; let jeepGunMuzzle=[0,0,.49];
+ function configureJeepGun(mesh){
+  if(!mesh?.length)return;
+  let max=-Infinity,sx=0,sy=0,n=0;
+  for(let i=0;i<mesh.length;i+=9){const z=mesh[i+2];if(z>max)max=z;}
+  for(let i=0;i<mesh.length;i+=9)if(mesh[i+2]>max-.012){sx+=mesh[i];sy+=mesh[i+1];n++;}
+  if(n)jeepGunMuzzle=[sx/n,sy/n,max+.018];
+ }
  function transforms(v,aim){
   const basis=axes(v.heading,v.pitch||0,v.roll||0),root=[v.x,v.y,v.z];
   const localAim=aim?basis.map(a=>dot(a,aim)):null;
@@ -25,7 +32,7 @@ const AFVehicleView=globalThis.AFVehicleView??(()=>{
   const origin=local(root,basis,jeepGunMount),muzzle=local(origin,gunBasis,jeepGunMuzzle);
   return {origin,muzzle,dir:gunBasis[2],barrelDir:gunBasis[2],basis,gunBasis,yaw,pitch};
  }
- return {pivot,muzzleLocal,jeepGunMount,jeepGunMuzzle,transforms,jeepGun,camera(v,G){const a=transforms(v,axes(v.heading+G.lookYaw,G.lookPitch,0)[2]);const origin=local(a.turretOrigin,a.turretBasis,[0,1.91,.66]);return {origin,dir:a.barrelBasis[2],muzzle:a.muzzle,barrelDir:a.barrelBasis[2],transform:a}}};
+ return {pivot,muzzleLocal,jeepGunMount,get jeepGunMuzzle(){return jeepGunMuzzle.slice()},configureJeepGun,transforms,jeepGun,camera(v,G){const a=transforms(v,axes(v.heading+G.lookYaw,G.lookPitch,0)[2]);const origin=local(a.turretOrigin,a.turretBasis,[0,1.91,.66]);return {origin,dir:a.barrelBasis[2],muzzle:a.muzzle,barrelDir:a.barrelBasis[2],transform:a}}};
 })();
 globalThis.AFVehicleView=AFVehicleView;
 function groundVehiclePose(type,x,z,heading,surface=ground){
@@ -68,7 +75,7 @@ function flyVehicle(v,dt,controls=AFInput){const G=AFGame,I=controls;let x=clamp
 }
 function playerVehicleAim(v){const G=AFGame,dir=axes(v.heading+G.lookYaw,G.lookPitch,0)[2];if(v.type==='tank'){const t=AFVehicleView.transforms(v,dir);return{dir,origin:t.muzzle,barrelDir:t.barrelBasis[2],transform:t}}if(v.type==='jeep'){const t=AFVehicleView.jeepGun(v,dir);return{dir:t.dir,origin:t.muzzle,barrelDir:t.barrelDir,transform:t}}const basis=axes(v.heading,v.pitch||0,v.roll||0);let origin=[v.x,v.y+v.seat+.3,v.z];return{dir,origin:add(origin,dir,v.half[2]+.4)}}
 function fireVehicle(v){const G=AFGame;if(G.time<v.fireAt)return;if(v.type==='jet'){s.slots=v.slots;s.ammo=v.ammo;fx.fire();v.ammo=s.ammo;return}const {dir,origin}=playerVehicleAim(v);if(v.weapon==='cannon'){v.fireAt=G.time+2.5;G.shells.push({p:origin,vel:dir.map(n=>n*190),life:5,owner:combatSource(v)});sound.effect('launch',0,origin);G.recoil=1.2;v.recoil=1;fx.puff(origin.slice(),[0,2,0],1.7,.12,0xffd992,1,1)}else{v.fireAt=G.time+.10;const hit=AFPhysics.raycast(origin,dir,900,[v.id,v.occupant?.id]);const end=hit?[hit.point.x,hit.point.y,hit.point.z]:add(origin,dir,900);G.tracers.push({a:origin,b:end,t:.08,team:v.team});sound.gun(0,true,origin);G.recoil=.25;if(globalThis.AFDestruction)globalThis.AFDestruction.damage(hit,8,'vehicle-mg');if(hit?.entity?.team!==v.team)damageEntity(hit?.entity,hit?.entity?.type==='soldier'?38:8,v);if(hit)fx.puff(end,[0,1,0],.2,.4,0xd6bb96,3,1)}}
-function updateVehicles(dt){const G=AFGame;for(const v of G.vehicles){v.recoil=mix(v.recoil||0,0,1-Math.exp(-dt*12));if(v.type==='jeep'&&v.alive)v.wheelSpin=(v.wheelSpin||0)+((v.speed||0)*dt/.34);if(!v.alive){if(G.time>v.respawnAt)respawnVehicle(v);else if(Math.random()<dt*8)fx.puff([v.x,v.y+1.5,v.z],[1,3,0],1.5,4,0x4e465e,2.5,.9);continue}if(v===G.vehicle){if(v.type==='jet')flyVehicle(v,dt);else driveVehicle(v,dt);const p=G.player;p.x=v.x;p.y=v.y+v.seat;p.z=v.z;p.heading=v.heading;p.speed=Math.abs(v.speed)}if(!v.occupant&&!AFPhysics.actors.get(v.id)?.dynamic&&Math.abs(v.speed)>.1){
+function updateVehicles(dt){const G=AFGame;for(const v of G.vehicles){v.recoil=mix(v.recoil||0,0,1-Math.exp(-dt*12));if(!v.alive){if(G.time>v.respawnAt)respawnVehicle(v);else if(Math.random()<dt*8)fx.puff([v.x,v.y+1.5,v.z],[1,3,0],1.5,4,0x4e465e,2.5,.9);continue}if(v===G.vehicle){if(v.type==='jet')flyVehicle(v,dt);else driveVehicle(v,dt);const p=G.player;p.x=v.x;p.y=v.y+v.seat;p.z=v.z;p.heading=v.heading;p.speed=Math.abs(v.speed)}if(!v.occupant&&!AFPhysics.actors.get(v.id)?.dynamic&&Math.abs(v.speed)>.1){
  if(v.type==='jet'){v.throttle=Math.max(0,v.throttle-dt*.06);v.speed=Math.max(0,v.speed+dt*(v.throttle*20-12));v.pitch=clamp(v.pitch-dt*(v.speed<85?.20:.015),-1.4,1.4);v.heading+=Math.sin(v.roll)*dt*.13;let d=axes(v.heading,v.pitch,v.roll)[2].map(n=>n*v.speed*dt);let hit=AFPhysics.sweepSphere([v.x,v.y,v.z],d,1.5,v.id);if(hit||v.y+d[1]<Math.max(0,ground(v.x+d[0],v.z+d[2]))+1.5){damageEntity(v,10000,null)}else{v.x+=d[0];v.y+=d[1];v.z+=d[2];AFPhysics.setPosition(v.id,[v.x,v.y,v.z])}}
  else{v.speed*=Math.exp(-dt*1.8);let nx=v.x+sin(v.heading)*v.speed*dt,nz=v.z+cos(v.heading)*v.speed*dt,pose=v.type==='tank'||v.type==='jeep'?groundVehiclePose(v.type,nx,nz,v.heading):null,ny=v.type==='boat'?.2:pose?pose.y:ground(nx,nz)+.06;if(v.type==='boat'?ground(nx,nz)<-.5:ny>0){let r=AFPhysics.moveVehicle(v.id,[nx-v.x,ny-v.y,nz-v.z],v.heading);if(r){v.x=r.x;v.y=r.y-v.half[1];v.z=r.z;if(r.hit)v.speed=0}}}
  }
