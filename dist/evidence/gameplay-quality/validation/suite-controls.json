@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-28T21:24:26.826Z",
+  "suite": "controls",
+  "results": [
+    {
+      "name": "controller-native",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 25.33
+    },
+    {
+      "name": "bf3-mcon",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 22.26
+    },
+    {
+      "name": "deployment-browser",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 4.35
+    },
+    {
+      "name": "input-layout",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 32.82
+    }
+  ]
+}

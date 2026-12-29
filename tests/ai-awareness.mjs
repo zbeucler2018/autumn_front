@@ -22,8 +22,8 @@ const first=bot.awareness.memorySystem.records.find(r=>r.entity===front);assert(
 front.x=0;front.z=107;bot.awareness=undefined;G.time=1;
 for(let i=0;i<20;i++){G.time+=.2;assert.equal(AFAwareness.stepBot(bot,G),null,'under-floor infantry never recognized');assert.equal(AFAwareness.canFire(bot,front,G),false);}
 assert.equal(bot.awareness.memorySystem?.records.find(r=>r.entity===front),undefined,'unreadable target creates no exact visual memory');
-// Six-pixel silhouette requires sustained attention rather than two quick scans.
-front.z=AFAwareness.PROJECTED_HEIGHT/6;bot.awareness=undefined;G.time=6;
+// Seven-pixel silhouette requires sustained attention rather than two quick scans.
+front.z=AFAwareness.PROJECTED_HEIGHT/7;bot.awareness=undefined;G.time=6;
 assert.equal(AFAwareness.stepBot(bot,G),null);G.time=6.5;assert.equal(AFAwareness.stepBot(bot,G),null);
 G.time=7;assert.equal(AFAwareness.stepBot(bot,G),null);G.time=7.5;assert.equal(AFAwareness.stepBot(bot,G),null);
 G.time=7.8;assert.equal(AFAwareness.stepBot(bot,G),front);assert.equal(AFAwareness.canFire(bot,front,G),true);

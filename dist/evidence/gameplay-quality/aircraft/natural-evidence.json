@@ -1,0 +1,68 @@
+{
+  "method": "Natural 64-slot Conquest; camera-only spectator override, no actor setup",
+  "dogfight": {
+    "time": 21.866666666666706,
+    "stats": {
+      "spawned": 4,
+      "assigned": 4,
+      "patrol": 3528,
+      "pursuits": 310,
+      "disengages": 4,
+      "terrainAvoidance": 412,
+      "acquisitions": 6,
+      "launches": 1,
+      "hits": 1,
+      "destroyed": 1,
+      "crashes": 0,
+      "respawned": 0,
+      "missingMissileHook": 0
+    },
+    "shots": 0,
+    "aircraft": [
+      {
+        "id": "aircraft-0-0",
+        "alive": false,
+        "health": 0
+      },
+      {
+        "id": "aircraft-1-0",
+        "alive": true,
+        "health": 330
+      },
+      {
+        "id": "aircraft-0-1",
+        "alive": true,
+        "health": 330
+      },
+      {
+        "id": "aircraft-1-1",
+        "alive": true,
+        "health": 330
+      }
+    ],
+    "observerCamera": {
+      "id": "aircraft-1-0",
+      "eye": [
+        690.1338018744298,
+        263.449862895941,
+        -3866.0992019411137
+      ],
+      "focus": [
+        893.0340787319542,
+        239.13763768944938,
+        -3894.2324145401035
+      ]
+    },
+    "camera": [
+      690.1338018744298,
+      263.449862895941,
+      -3866.0992019411137
+    ]
+  },
+  "joined": {
+    "mode": "play",
+    "vehicle": "v2",
+    "type": "jet"
+  },
+  "errors": []
+}

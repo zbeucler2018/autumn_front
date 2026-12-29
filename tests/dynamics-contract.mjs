@@ -40,3 +40,12 @@ const ram={id:'ram-jeep',occupant:{alive:true},type:'jeep',x:0,y:.1,z:0,heading:
 P.createVehicle(ram.id,[0,.75,0],ram.half,ram);P.createVehicle(parked.id,[0,1.2,14],parked.half,parked);
 let transferred=0;for(let i=0;i<480;i++){P.driveVehicle(ram.id,{throttle:1,steer:0,brake:0},1/60);P.step(1/60);transferred=Math.max(transferred,Math.abs(P.actors.get(parked.id).body.linvel().z));}
 assert(transferred>.5,'collision transfers momentum to a second dynamic chassis');assert(ram.z<parked.z-3,'vehicles do not pass through each other');console.log(JSON.stringify({vehicleCollision:{jeepZ:ram.z,tankZ:parked.z,peakTankSpeed:transferred}}));
+
+// A chassis close to the surface is still airborne when all suspension rays miss.
+await P.init({RAPIER:R,ground:()=>0});
+const airborne={id:'near-ground-airborne',type:'jeep',alive:true,occupant:{alive:true},half:[1,.65,2]};
+P.createVehicle(airborne.id,[16,.9,16],airborne.half,airborne);P.step(1/60);
+assert(airborne.y>0&&airborne.y<.5,'fixture remains within the former proximity fallback');
+assert.equal(airborne.suspension.filter(w=>w.contact).length,0,'fixture wheels are actually airborne');
+assert.equal(airborne.grounded,false,'grounded follows real wheel contact, not distance to terrain');
+console.log(JSON.stringify({nearGroundAirborne:{rootY:airborne.y,grounded:airborne.grounded}}));

@@ -8,7 +8,7 @@ const SOUND_ERROR_BOUND=12, SOUND_GRID=4;
 // Heights measured from the approved CPU-skinned mesh, not the capsule.
 // Recognition follows the active world framebuffer, never sniper zoom.
 const STANDING_HEIGHT=1.765, CROUCH_HEIGHT=1.118, PIXEL_FOCAL=340*.67;
-const PROJECTED_HEIGHT=PIXEL_FOCAL*STANDING_HEIGHT, RECOGNIZABLE_PIXELS=5.5, RECOGNIZABLE_CONFIDENCE=.55, REACTION_DELAY=.42;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const PROJECTED_HEIGHT=PIXEL_FOCAL*STANDING_HEIGHT, RECOGNIZABLE_PIXELS=6.5, RECOGNIZABLE_CONFIDENCE=.55, REACTION_DELAY=.42;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const distance=(a,b)=>Math.hypot((a.x||0)-(b.x||0),(a.z||0)-(b.z||0));
 const headingDot=(e,t)=>{const dx=t.x-e.x,dz=t.z-e.z,d=Math.hypot(dx,dz)||1;return (dx*Math.sin(e.heading||0)+dz*Math.cos(e.heading||0))/d};
 function hasLOS(e,t,range=VISION_RANGE){
@@ -19,7 +19,7 @@ function exposure(e,t,G){
  const d=Math.max(1,Math.hypot(t.x-e.x,t.y-e.y,t.z-e.z));
  const infantry=t.type==='soldier'||!t.type;
  const height=infantry?(t.crouch?CROUCH_HEIGHT:STANDING_HEIGHT):Math.max(1.8,2*(t.half?.[1]||1));
- const pixels=clamp(G?.renderHeight||340,120,680)*.67*height/d;
+ const pixels=clamp(G?.renderHeight||340,120,340)*.67*height/d;
  const eligible=pixels>=RECOGNIZABLE_PIXELS;
  const score=eligible?clamp((pixels-RECOGNIZABLE_PIXELS)/(10-RECOGNIZABLE_PIXELS),0,1):0;
  // Motion and a visible muzzle report help interpret a silhouette, but cannot
@@ -31,6 +31,31 @@ function exposure(e,t,G){
 }
 function init(G){if(G._aiLastTime!=null&&G.time<G._aiLastTime){G.aiEvents=[];G.aiAwarenessReady=false;}if(!G.aiEvents)G.aiEvents=[];if(!G.aiNoiseSeq)G.aiNoiseSeq=0;G._aiLastTime=G.time;G.aiAwarenessReady=true;return G;}
 function recordShot(source,G=AFGame,kind='rifle'){if(!source||!G)return null;init(G);const event={id:++G.aiNoiseSeq,sourceId:source.id,team:source.team,x:source.x,y:source.y,z:source.z,time:G.time,radius:source.player?82:(kind==='vehicle'?125:105),kind};G.aiEvents.push(event);if(G.aiEvents.length>64)G.aiEvents.splice(0,G.aiEvents.length-64);return event;}
+// Threat reactions convey a local event, never a hidden attacker's live position.
+function localThreat(e,point,G,duration=1.8){
+ if(!e.alive||e.player||e.vehicle)return;
+ const event={id:++G.aiNoiseSeq,x:point[0],y:point[1],z:point[2],time:G.time,kind:'danger'};
+ e.dangerContact=soundEstimate(e,event);e.suppressedUntil=Math.max(e.suppressedUntil||0,G.time+duration);e.thinkAt=Math.min(e.thinkAt||0,G.time);
+}
+function recordExplosion(point,radius,G){
+ init(G);const event={id:++G.aiNoiseSeq,sourceId:null,team:null,x:point[0],y:point[1],z:point[2],time:G.time,radius:Math.min(140,Math.max(45,radius*4)),kind:'explosion'};
+ G.aiEvents.push(event);if(G.aiEvents.length>64)G.aiEvents.shift();
+ for(const e of G.entities)if(e.alive&&Math.hypot(e.x-point[0],e.y-point[1],e.z-point[2])<Math.max(12,radius*1.8))localThreat(e,point,G,2.2);
+}
+function recordNearMiss(a,b,source,G){
+ init(G);const delta=b.map((v,i)=>v-a[i]),length2=delta.reduce((n,v)=>n+v*v,0);if(length2<1)return;
+ for(const e of G.entities){if(!e.alive||e.team===source.team||e.player||e.vehicle)continue;
+  const p=[e.x,e.y+.35,e.z],t=clamp(p.reduce((n,v,i)=>n+(v-a[i])*delta[i],0)/length2,0,1),q=a.map((v,i)=>v+delta[i]*t);
+  if(Math.hypot(...p.map((v,i)=>v-q[i]))>2.2)continue;
+  const v=p.map((x,i)=>x-q[i]),d=Math.hypot(...v),hit=d>1e-4?AFPhysics.raycast(q,v,d,source.id,{ignoreKinds:['character','debris']}):null;
+  if(!hit)localThreat(e,q,G,1.4);
+ }
+}
+function recordCasualty(casualty,G){
+ init(G);for(const e of G.entities){if(!e.alive||e===casualty||e.team!==casualty.team||distance(e,casualty)>14)continue;
+  if(hasLOS(e,casualty,16))localThreat(e,[casualty.x,casualty.y,casualty.z],G,1.6);
+ }
+}
 function soundEstimate(listener,event){
  let seed=2166136261>>>0;for(const c of `${event.id}:${listener.id}`){seed^=c.charCodeAt(0);seed=Math.imul(seed,16777619)>>>0;}
  const next=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -73,5 +98,5 @@ function stepBot(e,G=AFGame){init(G);const a=e.awareness||(e.awareness={memory:n
  if(!visible){const own=records(a).filter(r=>r.identified&&G.time-r.identifiedAt<=MEMORY_SPAN).sort((x,y)=>y.identifiedAt-x.identifiedAt)[0];if(own)a.focus={...own.identifiedPosition,targetId:own.id,identified:true,visible:false,time:own.identifiedAt,confidence:own.confidence};else if(a.heard)a.focus={x:a.heard.x,y:a.heard.y,z:a.heard.z,approximate:true,visible:false,time:a.heard.time,confidence:.18};}
  if(root.AFSquads?.shareContact)root.AFSquads.shareContact(e,G,a.focus);return visible;}
 function contact(e){return e.awareness?.focus||null;}
-root.AFAwareness={VISION_RANGE,HALF_FOV_COS,MEMORY_SPAN,HEARING_SPAN,REACTION_DELAY,SOUND_ERROR_BOUND,SOUND_GRID,PROJECTED_HEIGHT,STANDING_HEIGHT,CROUCH_HEIGHT,exposure,RECOGNIZABLE_PIXELS,RECOGNIZABLE_CONFIDENCE,init,recordShot,hasLOS,canFire,stepBot,contact,snapshotContact};
+root.AFAwareness={VISION_RANGE,HALF_FOV_COS,MEMORY_SPAN,HEARING_SPAN,REACTION_DELAY,SOUND_ERROR_BOUND,SOUND_GRID,PROJECTED_HEIGHT,STANDING_HEIGHT,CROUCH_HEIGHT,exposure,RECOGNIZABLE_PIXELS,RECOGNIZABLE_CONFIDENCE,init,recordShot,recordExplosion,recordNearMiss,recordCasualty,hasLOS,canFire,stepBot,contact,snapshotContact};
 })(globalThis);

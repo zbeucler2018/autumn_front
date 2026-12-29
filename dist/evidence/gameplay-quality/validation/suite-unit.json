@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-28T21:20:52.600Z",
+  "suite": "unit",
+  "results": [
+    {
+      "name": "vehicle-drive-envelope",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.44
+    },
+    {
+      "name": "vehicle-spawn-settle",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.46
+    },
+    {
+      "name": "viewmodel-attachments",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "road-material",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "vehicle-seat-skin",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.47
+    },
+    {
+      "name": "vehicle-seat-transitions",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "vehicle-seat-pose-transition",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "navigation-thin-obstacles",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "navigation-probe",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 1.08
+    },
+    {
+      "name": "infantry-polish",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "infantry-quality",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "tactics-contract",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "dynamic-hazards",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.46
+    },
+    {
+      "name": "crew-reservations",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "respawn-authorization",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "equipment-review",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "audio-lifecycle",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "aircraft-patrol-geometry",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.72
+    },
+    {
+      "name": "audio-routing",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "server-media",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.11
+    },
+    {
+      "name": "aircraft-ai",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.04
+    },
+    {
+      "name": "dynamics-contract",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.44
+    },
+    {
+      "name": "destruction-transforms",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "infantry-feel",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "effect-anchors",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "flight-regression",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.04
+    },
+    {
+      "name": "profile-contract",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "combat-correctness",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "physics-probe",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.49
+    },
+    {
+      "name": "infantry-physics",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "ai-awareness",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "recognition",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "vehicle-perception",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.04
+    },
+    {
+      "name": "squad-allocation",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "conquest-ai",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.03
+    },
+    {
+      "name": "conquest-economy",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.02
+    },
+    {
+      "name": "equipment",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.45
+    },
+    {
+      "name": "infantry-assets",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.29
+    },
+    {
+      "name": "viewmodel-assets",
+      "pass": true,
+      "code": 0,
+      "signal": null,
+      "seconds": 0.04
+    }
+  ]
+}

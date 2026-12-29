@@ -1,0 +1,38 @@
+{
+  "pass": true,
+  "method": "Production specifications and native Rapier; 60Hz, 30s forward then 30s reverse; no kinematic reposition or velocity clamp.",
+  "results": [
+    {
+      "type": "jeep",
+      "heading": 0,
+      "speed3": 11.299330154665245,
+      "cruise": 24.697702912532076,
+      "reverse": -24.731356394913558,
+      "maxSpeed": 32
+    },
+    {
+      "type": "jeep",
+      "heading": 1.5707963267948966,
+      "speed3": 11.299225693639762,
+      "cruise": 24.698278038732827,
+      "reverse": -24.727557581515022,
+      "maxSpeed": 32
+    },
+    {
+      "type": "tank",
+      "heading": 0,
+      "speed3": 9.762150764465332,
+      "cruise": 14.389082908630417,
+      "reverse": -14.389081954956053,
+      "maxSpeed": 17
+    },
+    {
+      "type": "tank",
+      "heading": 1.5707963267948966,
+      "speed3": 9.762150764465776,
+      "cruise": 14.389081001281612,
+      "reverse": -14.389081001281715,
+      "maxSpeed": 17
+    }
+  ]
+}

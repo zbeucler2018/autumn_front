@@ -1,0 +1,103 @@
+{
+  "baseline": "38f7317",
+  "candidate": "274fee0895c93696d0de15e1bd7897b7f3af9f29",
+  "method": "Exact production physics adapters, actual vehicle specifications and native Rapier. Flat terrain, identical 60 Hz controls. 2 s settle, 3 s throttle, 6 s brake; separate alternating-steer slalom. No rendering or FPS measurement. Tradeoffs are reported, not forced to improve.",
+  "results": {
+    "baseline": {
+      "jeep": {
+        "settled": {
+          "x": 0,
+          "z": 0,
+          "contacts": 4
+        },
+        "acceleration": {
+          "distance": 12.957973367532666,
+          "speed": 7.873231887817383
+        },
+        "braking": {
+          "timeToStop": 1.8833333333333333,
+          "distance": 7.668595093373128,
+          "finalSpeed": 0.013465541414916515
+        },
+        "slalom": {
+          "maxYaw": 0.7576233148574829,
+          "maxRoll": 0.0035161157108593156,
+          "minContacts": 3,
+          "noContactFrames": 0,
+          "maxGroundGap": 0.06784173120071735
+        }
+      },
+      "tank": {
+        "settled": {
+          "x": 0,
+          "z": 0,
+          "contacts": 4
+        },
+        "acceleration": {
+          "distance": 11.02081080776181,
+          "speed": 6.724745273590088
+        },
+        "braking": {
+          "timeToStop": 1.4666666666666666,
+          "distance": 5.304502209886108,
+          "finalSpeed": -0.02453848347067833
+        },
+        "slalom": {
+          "maxYaw": 1.4179999828338623,
+          "maxRoll": 0.002977967600094411,
+          "minContacts": 3,
+          "noContactFrames": 0,
+          "maxGroundGap": 0.06572816396423997
+        }
+      }
+    },
+    "candidate": {
+      "jeep": {
+        "settled": {
+          "x": 0,
+          "z": 0,
+          "contacts": 4
+        },
+        "acceleration": {
+          "distance": 22.584238229340997,
+          "speed": 13.707463264465332
+        },
+        "braking": {
+          "timeToStop": 2,
+          "distance": 13.35707166934857,
+          "finalSpeed": -1.9887858027090033e-9
+        },
+        "slalom": {
+          "maxYaw": 0.8403035998344421,
+          "maxRoll": 0.002404082307608304,
+          "minContacts": 4,
+          "noContactFrames": 0,
+          "maxGroundGap": 0.06116509270366255
+        }
+      },
+      "tank": {
+        "settled": {
+          "x": 0,
+          "z": 0,
+          "contacts": 4
+        },
+        "acceleration": {
+          "distance": 16.083613008607085,
+          "speed": 9.762150764465332
+        },
+        "braking": {
+          "timeToStop": 1.8,
+          "distance": 8.698780652681336,
+          "finalSpeed": 2.802596928649634e-45
+        },
+        "slalom": {
+          "maxYaw": 0.3341144621372223,
+          "maxRoll": 0.00015521765252396891,
+          "minContacts": 4,
+          "noContactFrames": 0,
+          "maxGroundGap": 0.06354945839727288
+        }
+      }
+    }
+  }
+}

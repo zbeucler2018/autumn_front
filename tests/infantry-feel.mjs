@@ -8,11 +8,13 @@ assert.equal(handling.version, 'infantry-feel-1')
 globalThis.ground = () => 0
 globalThis.AFBuildings={buildings:[{id:"farmhouse",w:16,baseY:10}],point:(b,p)=>[p[0],b.baseY+p[1],p[2]]}
 
-const input = { mx: 18, my: -9, aim: false, padAim: false, down: key => key === 'ShiftLeft' }
+const input = { mx: 18, my: -9, aim: false, padAim: false, down: key => key === 'ShiftLeft' || key === 'KeyW' }
 const game = { mode: 'play', time: 0, ads: 0, muzzle: 0, weapon: { recoil: .7 }, player: { alive: true, grounded: true, crouch: false, speed: 6, walk: 1, reload: 0, x: 0, y: 1, z: 0 } }
 const first = handling.frame(1 / 60, input, game)
 assert.equal(first.locomotion, 'sprint')
 assert.ok(first.sway[0] > 0)
+const backwards=handling.frame(1/60,{...input,down:key=>key==='ShiftLeft'||key==='KeyS'},{...game,player:{...game.player,_afFeel:null}})
+assert.notEqual(backwards.locomotion,'sprint','backward movement cannot select sprint animation')
 game.time = 1 / 60; game.muzzle = .05
 const fired = handling.frame(1 / 60, input, game)
 assert.ok(fired.recoilKick > 0, 'shot creates a filtered recoil impulse')

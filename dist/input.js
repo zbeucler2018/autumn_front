@@ -32,7 +32,8 @@ const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0
  menuPoll(dt,b,edge,axes){
  const G=globalThis.AFGame;if(!G||!['menu','deployment','paused','ended'].includes(G.mode))return;
  if(G.mode==='deployment'&&G.observing){if(edge(0)||edge(9)||edge(1))openDeployment(false);return;}
- const modal=G.mode==='paused'&&document.getElementById('vehicleProvingGround');
+ const trial=document.getElementById('playtestPanel');
+ const modal=trial&&!trial.hidden?trial:G.mode==='paused'&&document.getElementById('vehicleProvingGround');
  const panel=modal||document.getElementById(['menu','deployment'].includes(G.mode)?'deploy':G.mode==='paused'?'pausePanel':'result');
  const controls=[...panel.querySelectorAll('button,select,input')].filter(e=>!e.disabled&&e.getClientRects().length);
  if(!controls.length)return;
@@ -40,11 +41,11 @@ const AFInput={keys:{},pressed:new Set(),mx:0,my:0,fire:false,aim:false,pad:{x:0
  const vertical=b[12]||axes[1]<-.55?-1:b[13]||axes[1]>.55?1:0,horizontal=b[14]||axes[0]<-.55?-1:b[15]||axes[0]>.55?1:0,dir=vertical||horizontal*2;
  this.navTimer-=dt;const move=dir&&(dir!==this.navHeld||this.navTimer<=0);if(move){this.navTimer=dir!==this.navHeld?.35:.16;const el=this.menuFocus;if(!vertical&&(el.tagName==='SELECT'||el.type==='range')){if(el.tagName==='SELECT'){el.selectedIndex=(el.selectedIndex+horizontal+el.options.length)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));}else{el.value=Math.max(+el.min,Math.min(+el.max,+el.value+horizontal*(+el.step||.05)));el.dispatchEvent(new Event('input',{bubbles:true}));}}else this.menuFocus=controls[(controls.indexOf(el)+(vertical||horizontal)+controls.length)%controls.length];}this.navHeld=dir;
  document.querySelectorAll('.pad-focus').forEach(e=>e.classList.toggle('pad-focus',e===this.menuFocus));this.menuFocus.classList.add('pad-focus');if(document.activeElement!==this.menuFocus){this.menuFocus.focus({preventScroll:true});this.menuFocus.scrollIntoView({block:'nearest'});}
- if(edge(1)||edge(9)){if(modal){globalThis.AFProvingGround.close();return;}if(G.mode==='paused')pause();else if(edge(9)&&['menu','deployment'].includes(G.mode))deploy();}
+ if(edge(1)||edge(9)){if(modal){if(modal.id==='playtestPanel')globalThis.AFPlaytests.close();else globalThis.AFProvingGround.close();return;}if(G.mode==='paused')pause();else if(edge(9)&&['menu','deployment'].includes(G.mode))deploy();}
  else if(edge(0)){const el=this.menuFocus;if(el.tagName==='SELECT'){el.selectedIndex=(el.selectedIndex+1)%el.options.length;el.dispatchEvent(new Event('change',{bubbles:true}));}else if(el.tagName==='BUTTON')el.click();}
  },
  init(){
- window.addEventListener('keydown',e=>{this.controller=false;document.body.dataset.input='keyboard';if(e.target.matches('input,select'))return;if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(!e.repeat)this.pressed.add(e.code);this.keys[e.code]=true});
+ window.addEventListener('keydown',e=>{this.controller=false;document.body.dataset.input='keyboard';if(e.target.matches('input,select')||e.target.closest('#playtestPanel'))return;if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(!e.repeat)this.pressed.add(e.code);this.keys[e.code]=true});
  window.addEventListener('keyup',e=>this.keys[e.code]=false);window.addEventListener('blur',()=>this.clear());
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===world;if(!locked){this.fire=false;this.aim=false;if(!this.controller&&this.wasLocked&&globalThis.AFGame?.mode==='play'&&AFGame.player?.alive){this.pressed.delete('Escape');pause();}}this.wasLocked=locked;});
  document.addEventListener('mousemove',e=>{if(document.pointerLockElement===world){this.mx+=e.movementX;this.my+=e.movementY}else if(e.buttons===1&&e.target===world&&e.pointerType!=='touch'){this.mx+=e.movementX;this.my+=e.movementY}});

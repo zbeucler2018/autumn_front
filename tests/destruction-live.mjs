@@ -66,10 +66,15 @@ try {
   assert(fired.explosionHits >= 1, `expected explosion attribution, got ${fired.explosionHits}`);
   assert.equal(fired.rocketAmmo, 1, 'real engineer input should consume one rocket');
 
-  // Keep the continuous player position. Re-aim only; step over physical rubble
-  // with an ordinary jump while moving through the demolished section.
+  // Keep the continuous player position. The authored bookcase sits beside the
+  // breach, so use a real lateral sidestep first; this validates a physically
+  // reachable route instead of treating collision with valid furniture as a
+  // failed wall breach.
   await page.evaluate(() => {const b=AFBuildings.buildings.find(b=>b.id===__destructionCourse.building);AFGame.player.heading=b.heading;AFGame.player.pitch=0;AFInput.mx=AFInput.my=0;});
   const traversalStart = await page.evaluate(() => AFGame.time);
+  await page.keyboard.down('KeyD');
+  await page.waitForTimeout(180);
+  await page.keyboard.up('KeyD');
   await page.keyboard.down('KeyW');
   await page.waitForFunction(start => globalThis.AFGame?.time >= start + .3, traversalStart, { timeout: 5000 });
   await page.keyboard.press('Space');
@@ -87,6 +92,7 @@ try {
     return {
       playerAlive: p.alive,
       position: [p.x, p.y, p.z],
+      localX: c * dx - s * dz,
       localZ: s * dx + c * dz,
       wallLocalZ: part.z,
       navRebuilds: AFNavigation.stats.destructionRebuilds,
@@ -97,6 +103,7 @@ try {
   entered.simElapsed = traversalEnd - traversalStart;
   await writeFile(`${dir}/debug.json`,JSON.stringify({fired,entered,details:await page.evaluate(()=>({parts:AFBuildings.buildings[0].destructibles.map(p=>({id:p.destructionId,destroyed:p.destroyed})),ray:(()=>{const h=AFPhysics.raycast(cam.o,cam.m[2],10,AFGame.player.id);return {kind:h?.kind,id:h?.id,part:h?.entity?.part?.destructionId,point:h?.point}})(),rubble:AFDestruction.active.map(r=>({id:r.id,origin:r.origin,half:r.half}))}))},null,2));
   assert.equal(entered.playerAlive, true, 'player should remain alive during breach entry');
+  assert(entered.localX > -6.7, `player did not route around the authored bookcase (local x ${entered.localX})`);
   assert(entered.localZ > 3.5, `player did not cross the opened passage (local z ${entered.localZ})`);
   assert.equal(errors.length, 0, errors.join('\n'));
   const report = { sequenceCount, url: page.url(), build, source: 'dist/index.html + normal engineer rocket input + normal WASD movement', errors, fired, entered, traversal: { start: traversalStart, end: traversalEnd, elapsed: traversalEnd - traversalStart } };

@@ -1,0 +1,46 @@
+{
+  "memoryCover": {
+    "x": -52,
+    "z": 109.49824574900862,
+    "y": 19.891488423055453
+  },
+  "memoryContact": {
+    "x": -52,
+    "y": 20.820941743850707,
+    "z": 150,
+    "time": 20,
+    "targetId": "s1",
+    "identified": true,
+    "approximate": false,
+    "visible": false
+  },
+  "noLiveTarget": true,
+  "shotsAtMemory": 0,
+  "stableMemory": true,
+  "expiredCover": null,
+  "expiredShots": 0,
+  "budgetPoint": {
+    "x": -52,
+    "z": 109.49824574900862,
+    "y": 19.891488423055453
+  },
+  "budgetCalls": 3,
+  "cooldownPoint": null,
+  "cooldownCalls": 0,
+  "partialRoute": null,
+  "occupied": null,
+  "occupiedCalls": 0,
+  "valid": {
+    "x": -52,
+    "z": 109.49824574900862,
+    "y": 19.891488423055453
+  },
+  "validCalls": 1,
+  "validDistance": 12.501754250991382,
+  "actorBlocked": null,
+  "actorCalls": 0,
+  "unreachable": null,
+  "unreachableCalls": 1,
+  "memoryStable": true,
+  "errors": []
+}

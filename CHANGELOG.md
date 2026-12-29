@@ -1,5 +1,24 @@
 # Changelog
 
+## Cost-controlled stabilization — candidate only
+
+- Correct blast exposure queries so soldiers and loose debris do not shield groups from tank splash; solid cover still attenuates damage. Add approximate explosion, near-miss and casualty reactions.
+- Raise the native-resolution recognition floor to 6.5 pixels without granting higher-resolution AI an advantage; separate repeated sandbox spawns and shorten intermittent infantry tracers.
+- Refit original WRAD pistol hands around the measured grip and align its measured iron-sight line. Preserve approved rifle geometry and verified optic sockets.
+- Articulate the original jeep wheel islands from native Rapier steering, rotation and compression; add a geometry-anchored mounted gun with shared player/NPC firing transforms.
+- Replace the disconnected stair handrail with joined posts and a sloped rail using matching render, navigation and collision geometry.
+- No new dependencies/assets, flight changes, map redesign or stable deployment changes. Driving retuning, tank material contrast and unreproduced road-shadow jitter remain for owner follow-up.
+
+## Gameplay-quality candidate — owner approval pending
+
+- Mount rifle optics against the decoded receiver rail with shared weapon transforms; verify GPU-uploaded geometry through ADS, recoil, sprint and reload.
+- Refine grounded movement, forward sprint, reversal braking, buffered/coyote jumps, stance camera transitions, weapon readiness and dry-fire feedback.
+- Tune native Rapier suspension, chassis-relative steering/traction and tank momentum; report actual wheel contact instead of a terrain-distance fallback.
+- Allow recent copied enemy reports to inform cover selection without authorizing fire or tracking concealed actors.
+- Add bounded nearby vehicle audio, delayed distant reports, surface footsteps and material-specific destruction feedback.
+- Add 20 resettable development trials, real audiovisual captures, independent production regressions and side-by-side vehicle evidence.
+- Serve candidate on private 8789; preserve stable8787, frozen development8788, main, PR14 and existing tags. Broader squad-support routing failed acceptance and remains isolated.
+
 ## Road and occupant playtest corrections — development only
 
 - Replace raised road/runway ribbons with full-width terrain material coverage, rounded joins, shoulders and junction-aware paint; preserve terrain geometry, Rapier collision and navigation.

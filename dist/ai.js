@@ -59,9 +59,14 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
    if(e.target!==previousTarget){e.aimReadyAt=G.time+.18+(i%4)*.035;e.combatMode='aim';e.tacticAt=G.time+1.3+(i%5)*.23;}
    globalThis.AFEquipment?.botUse?.(e,G);
    const recentlyHit=G.time-(e.lastHit??-Infinity)<1.35;
-   const underFire=e.target&&(recentlyHit||e.health<70);
+   // A recent copied contact can justify taking cover after LOS is lost. It
+   // never grants firing permission or follows the hidden actor's live state.
+   const recentContact=e.contact&&G.time-(e.contact.time??-Infinity)<4.6;
+   const danger=e.dangerContact&&G.time-e.dangerContact.time<2.5?e.dangerContact:null;
+   const threat=e.target||(recentContact?e.contact:null)||danger;
+   const underFire=threat&&(recentlyHit||e.health<70||e.suppressedUntil>G.time);
    if(underFire){
-    const cover=coverPoint(e,e.target,G);
+    const cover=coverPoint(e,threat,G);
     if(cover){e.cover=cover;e.coverUntil=G.time+3.2;if(recentlyHit)e.suppressedUntil=e.lastHit+1.35;}
     else if(G.time>=(e.repositionUntil||0)){const side=i%2?1:-1;e.repositionPoint={x:e.x+Math.cos(e.heading||0)*side*7,y:e.y,z:e.z-Math.sin(e.heading||0)*side*7};e.repositionUntil=G.time+2.5;if(recentlyHit)e.suppressedUntil=e.lastHit+1.35;}
    }

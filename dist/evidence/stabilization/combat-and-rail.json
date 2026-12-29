@@ -1,0 +1,46 @@
+{
+  "spawned": 12,
+  "spacing": 7.259112144736734,
+  "rails": [
+    {
+      "id": "inn",
+      "hits": [
+        true,
+        true,
+        true
+      ],
+      "vertices": 36,
+      "parts": 11
+    },
+    {
+      "id": "farmhouse",
+      "hits": [
+        true,
+        true,
+        true
+      ],
+      "vertices": 36,
+      "parts": 11
+    }
+  ],
+  "splash": [
+    {
+      "damage": 279.0476498617114,
+      "suppressed": true,
+      "approximate": true
+    },
+    {
+      "damage": 219.83312473976537,
+      "suppressed": true,
+      "approximate": true
+    },
+    {
+      "damage": 159.18476866800484,
+      "suppressed": true,
+      "approximate": true
+    }
+  ],
+  "shellResolved": true,
+  "errors": [],
+  "pass": true
+}

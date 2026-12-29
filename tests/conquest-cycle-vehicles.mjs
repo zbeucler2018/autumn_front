@@ -10,7 +10,7 @@ const context = await browser.newContext({ viewport: { width: 1280, height: 800 
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
-const report = { method: 'Headed Chromium production simulation on localhost:8793; normal keyboard input and natural AI update, followed by explicit terrain fixtures for obstacle and shoreline regression.', vehicles: {}, errors };
+const report = { method: 'Headed Chromium production simulation at AF_URL; normal keyboard input and natural AI update, followed by explicit terrain fixtures for obstacle and shoreline regression.', vehicles: {}, errors };
 try {
   await page.goto(process.env.AF_URL || 'http://127.0.0.1:8793');
   await page.waitForFunction(() => AFGame.ready, { timeout: 90000 });
@@ -21,12 +21,14 @@ try {
     }
     await page.click(`button[data-vehicle="${type}"]`);
     await page.waitForFunction(t => AFGame.vehicle?.type === t, type);
-    const before = await page.evaluate(() => ({ x: AFGame.vehicle.x, z: AFGame.vehicle.z, health: AFGame.vehicle.health }));
+    await page.bringToFront();
+    const before = await page.evaluate(() => {const previous=simStep;window.vehicleInputProbe={seconds:0,held:0,blur:0,previous};window.vehicleProbeBlur=()=>vehicleInputProbe.blur++;window.addEventListener('blur',vehicleProbeBlur);simStep=function(dt){vehicleInputProbe.seconds+=dt;if(AFInput.down('KeyW'))vehicleInputProbe.held+=dt;previous(dt);};return {x:AFGame.vehicle.x,z:AFGame.vehicle.z,health:AFGame.vehicle.health};});
     await page.keyboard.down('KeyW');
     await page.waitForTimeout(3500);
     await page.keyboard.up('KeyW');
-    const after = await page.evaluate(() => ({ x: AFGame.vehicle.x, z: AFGame.vehicle.z, speed: AFGame.vehicle.speed, health: AFGame.vehicle.health, pitch: AFGame.vehicle.pitch, roll: AFGame.vehicle.roll }));
+    const after = await page.evaluate(() => {const q=vehicleInputProbe;simStep=q.previous;window.removeEventListener('blur',vehicleProbeBlur);return {x:AFGame.vehicle.x,z:AFGame.vehicle.z,speed:AFGame.vehicle.speed,health:AFGame.vehicle.health,pitch:AFGame.vehicle.pitch,roll:AFGame.vehicle.roll,input:{seconds:q.seconds,held:q.held,blur:q.blur}};});
     report.vehicles[type] = { before, after, travel: Math.hypot(after.x - before.x, after.z - before.z) };
+    assert(after.input.seconds>=3.2&&after.input.held/after.input.seconds>.95&&after.input.blur===0,'interactive vehicle test needs uninterrupted held input; serialize headed captures');
     await page.screenshot({ path: `${out}/${type}-after.png` });
   }
   await page.evaluate(() => {

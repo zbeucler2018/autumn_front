@@ -50,7 +50,7 @@ function scenario() {
 
 const report = { cases: {}, pass: false };
 for (const [name,z,crouch] of [['standing50',50,false],['standing80',80,false],['crouched50',50,true]]) { const s=scenario();s.target.z=z;s.target.crouch=crouch;const acquired=[];for(let i=0;i<8;i++)acquired.push(s.tick(i*.56));report.cases[name]=acquired;}
-const marginal=scenario();marginal.target.z=67;report.cases.marginal=[0,.56,1.12,1.68,2.24].map(t=>marginal.tick(t));
+const marginal=scenario();marginal.target.z=57;report.cases.marginal=[0,.56,1.12,1.68,2.24].map(t=>marginal.tick(t));
 const delayed = scenario();
 report.cases.delayed = [delayed.tick(0), delayed.tick(.55), delayed.tick(1.10)];
 

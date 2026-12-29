@@ -5,13 +5,16 @@
 'use strict';
 let R,world,groundFn,controller,botController,waterLevel=0; const actors=new Map(), tags=new Map(), vehicleControllers=new Map();
 const vec=v=>Array.isArray(v)||ArrayBuffer.isView(v)?{x:v[0],y:v[1],z:v[2]}:{x:v.x,y:v.y,z:v.z};
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const plus=(a,b)=>({x:a.x+b.x,y:a.y+b.y,z:a.z+b.z});
 const identity={x:0,y:0,z:0,w:1};
 function ignored(exclude,c){ const tag=tags.get(c.handle);return !(Array.isArray(exclude)?exclude.includes(tag?.id):exclude!==undefined&&exclude!==null&&tag?.id===exclude); }
 function tag(c,id,entity,kind){tags.set(c.handle,{id,entity,kind});return c;}
 function result(hit,origin,direction,distance){if(!hit)return null;const info=tags.get(hit.collider.handle)||{};return {...info,collider:hit.collider,distance,point:plus(origin,{x:direction.x*distance,y:direction.y*distance,z:direction.z*distance}),normal:hit.normal||hit.normal1};}
 function quatAxes(q){const x=q.x||0,y=q.y||0,z=q.z||0,w=q.w??1;return {forward:{x:2*(x*z+w*y),y:2*(y*z-w*x),z:1-2*(x*x+y*y)},right:{x:1-2*(y*y+z*z),y:2*(x*y+w*z),z:2*(x*z-w*y)},up:{x:2*(x*y-w*z),y:1-2*(x*x+z*z),z:2*(y*z+w*x)}};}
-function vehiclePose(a){const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q),f=b.forward,r=b.right,u=b.up,grounded=a.vehicle?[0,1,2,3].some(i=>a.vehicle.wheelIsInContact(i)):false;const root={x:p.x-u.x*a.halfExtents.y,y:p.y-u.y*a.halfExtents.y,z:p.z-u.z*a.halfExtents.y};return {x:root.x,y:root.y,z:root.z,heading:Math.atan2(f.x,f.z),pitch:Math.atan2(f.y,Math.hypot(f.x,f.z)),roll:Math.atan2(-r.y,u.y),bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),grounded:grounded||Math.abs(root.y-groundFn(root.x,root.z))<.5,wheels:a.vehicle?[0,1,2,3].map(i=>{const length=a.vehicle.wheelSuspensionLength(i);return {contact:a.vehicle.wheelIsInContact(i),compression:Math.max(0,a.rest-length),length,force:a.vehicle.wheelSuspensionForce(i)};}):[]};}
+function quatMul(a,b){return {x:a.w*b.x+a.x*b.w+a.y*b.z-a.z*b.y,y:a.w*b.y-a.x*b.z+a.y*b.w+a.z*b.x,z:a.w*b.z+a.x*b.y-a.y*b.x+a.z*b.w,w:a.w*b.w-a.x*b.x-a.y*b.y-a.z*b.z};}
+function vehicleRotation(heading,pitch=0,roll=0){const yaw={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)},tilt={x:-Math.sin(pitch/2),y:0,z:0,w:Math.cos(pitch/2)},bank={x:0,y:0,z:-Math.sin(roll/2),w:Math.cos(roll/2)};return quatMul(quatMul(yaw,tilt),bank);}
+function vehiclePose(a){const p=a.body.translation(),q=a.body.rotation(),b=quatAxes(q),f=b.forward,r=b.right,u=b.up,grounded=a.vehicle?[0,1,2,3].some(i=>a.vehicle.wheelIsInContact(i)):false;const root={x:p.x-u.x*a.halfExtents.y,y:p.y-u.y*a.halfExtents.y,z:p.z-u.z*a.halfExtents.y};return {x:root.x,y:root.y,z:root.z,heading:Math.atan2(f.x,f.z),pitch:Math.atan2(f.y,Math.hypot(f.x,f.z)),roll:Math.atan2(-r.y,u.y),bodyY:p.y,rotation:q,linvel:a.body.linvel(),angvel:a.body.angvel(),grounded,wheels:a.vehicle?[0,1,2,3].map(i=>{const length=a.vehicle.wheelSuspensionLength(i);return {contact:a.vehicle.wheelIsInContact(i),compression:Math.max(0,a.rest-length),length,force:a.vehicle.wheelSuspensionForce(i),rotation:a.vehicle.wheelRotation(i)??0,steering:a.vehicle.wheelSteering(i)??0};}):[]};}
 function syncVehicle(a){const p=vehiclePose(a);a.lastHeading=p.heading;if(a.entity){a.entity.x=p.x;a.entity.y=p.y;a.entity.z=p.z;a.entity.heading=p.heading;a.entity.pitch=p.pitch;a.entity.roll=p.roll;a.entity.groundSpeed=Math.hypot(p.linvel.x,p.linvel.z);a.entity.speed=p.linvel.x*Math.sin(p.heading)+p.linvel.z*Math.cos(p.heading);a.entity.vx=p.linvel.x;a.entity.vz=p.linvel.z;a.entity.grounded=p.grounded;a.entity.suspension=p.wheels;}return p;}
 function dynamicHazards(a,dt){
  const e=a.entity;if(!e||!a.body||!a.dynamic)return;
@@ -49,6 +52,7 @@ function dynamicHazards(a,dt){
  a.impactContacts=seen;
 }
 const api={
+ groundVehicleRotation:vehicleRotation,
  async init(options={}){
   if(world)world.free(); actors.clear();tags.clear();vehicleControllers.clear();
   R=options.RAPIER||(await import(options.moduleURL||'/vendor/rapier.mjs')).default;await R.init();waterLevel=options.waterLevel??0;
@@ -61,7 +65,7 @@ const api={
    tag(world.createCollider(R.ColliderDesc.heightfield(n,n,heights,{x:n*spacing,y:1,z:n*spacing})), 'terrain',null,'terrain');
   }else tag(world.createCollider(R.ColliderDesc.heightfield(32,32,new Float32Array(33*33),{x:16384,y:1,z:16384})),'terrain',null,'terrain');
   for(const [i,o] of (options.map?.obstacles||[]).entries()){
-   const base=o.y??groundFn(o.x,o.z),q={x:0,y:Math.sin((o.heading||0)/2),z:0,w:Math.cos((o.heading||0)/2)};
+   const base=o.y??groundFn(o.x,o.z),q=o.rotation||{x:0,y:Math.sin((o.heading||0)/2),z:0,w:Math.cos((o.heading||0)/2)};
    const c=world.createCollider(R.ColliderDesc.cuboid(o.w/2,o.h/2,o.d/2).setTranslation(o.x,base+o.h/2,o.z).setRotation(q));tag(c,'obstacle-'+i,o,'obstacle');
   }
   controller=world.createCharacterController(.035);controller.enableAutostep(.4,.25,false);controller.enableSnapToGround(.35);controller.setMaxSlopeClimbAngle(Math.PI/4);controller.setMinSlopeSlideAngle(Math.PI*5/18);
@@ -81,31 +85,58 @@ const api={
   api.remove(id);const e=vec(halfExtents),p=vec(position),dynamic=options.dynamic!==false&&(entity?.type==='jeep'||entity?.type==='tank');
   if(!dynamic){const collider=world.createCollider(R.ColliderDesc.cuboid(e.x,e.y,e.z).setTranslation(p.x,p.y,p.z));const a={id,collider,entity,halfExtents:e,kind:'vehicle',dynamic:false};actors.set(id,a);tag(collider,id,entity,'vehicle');return a;}
   const mass=options.mass??(entity?.type==='tank'?1200:650),rest=options.suspensionRest??(entity?.type==='tank' ? .62 : .48),radius=options.wheelRadius??(entity?.type==='tank' ? .48 : .34),heading=entity?.heading||0;
-  const q={x:0,y:Math.sin(heading/2),z:0,w:Math.cos(heading/2)};
+  const q=vehicleRotation(heading,entity?.pitch||0,entity?.roll||0);
   const desc=R.RigidBodyDesc.dynamic().setTranslation(p.x,p.y,p.z).setRotation(q).setAdditionalMass(mass).setLinearDamping(options.linearDamping??.18).setAngularDamping(options.angularDamping??1.8).setCcdEnabled(true);
   desc.canSleep=false;
-  // Spawn with the same small clearance used by the wheel mounts. This keeps
-  // the first suspension frame from launching a heavy tank out of the ground.
-  desc.setTranslation(p.x,p.y+(entity?.type==='tank' ? -.2 : .22),p.z);
-  const body=world.createRigidBody(desc),hull=R.ColliderDesc.cuboid(e.x*.96,e.y,e.z*.88).setFriction(.95).setRestitution(.05).setTranslation(0,entity?.type==='tank' ? .28 : .22,0),collider=world.createCollider(hull,body);
-  const a={id,collider,body,entity,halfExtents:e,kind:'vehicle',dynamic:true,controls:{throttle:0,steer:0,brake:0},mass,rest,radius,lastHeading:heading};
+  // groundVehiclePose already places the authored root at the wheel-mount
+  // clearance (.07 m). A second type-specific offset preloaded the tank's
+  // springs and launched it; start at the supplied support pose instead.
+  const body=world.createRigidBody(desc),hull=R.ColliderDesc.cuboid(e.x*.96,e.y,e.z*.88).setFriction(entity?.type==='tank'?.82:.95).setRestitution(.05).setTranslation(0,entity?.type==='tank' ? .28 : .22,0),collider=world.createCollider(hull,body);
+  const a={id,collider,body,entity,halfExtents:e,kind:'vehicle',dynamic:true,controls:{throttle:0,steer:0,brake:0},mass,rest,radius,lastHeading:heading,traction:entity?.type==='tank'?.86:.96,steeringAngle:0,antiRoll:entity?.type==='tank'?1.15:1.0};
   const vc=world.createVehicleController(body);vc.indexUpAxis=1;vc.setIndexForwardAxis=2;
   // The ray origin is the upper suspension mount. Keep a small chassis
   // clearance above the terrain so the spring carries the vehicle's weight.
   const wx=e.x*.82,wz=e.z*.74,wy=rest+radius-e.y-.07;
   for(const [x,z] of [[-wx,wz],[wx,wz],[-wx,-wz],[wx,-wz]])vc.addWheel({x,y:wy,z},{x:0,y:-1,z:0},{x:-1,y:0,z:0},rest,radius);
-  for(let i=0;i<vc.numWheels();i++){vc.setWheelSuspensionStiffness(i,entity?.type==='tank'?230:180);vc.setWheelSuspensionCompression(i,entity?.type==='tank'?24:20);vc.setWheelSuspensionRelaxation(i,entity?.type==='tank'?30:25);vc.setWheelFrictionSlip(i,entity?.type==='tank'?2.8:2.2);vc.setWheelSideFrictionStiffness(i,1.5);}
+  for(let i=0;i<vc.numWheels();i++){
+   vc.setWheelSuspensionStiffness(i,entity?.type==='tank'?285:215);
+   // Rapier multiplies each wheel's damper by the full chassis mass.
+   // These coefficients avoid alternating zero-force/contact frames at 60 Hz.
+   vc.setWheelSuspensionCompression(i,entity?.type==='tank'?10:9);
+   vc.setWheelSuspensionRelaxation(i,entity?.type==='tank'?14:12);
+   vc.setWheelMaxSuspensionForce?.(i,mass*9.81*.78);
+   vc.setWheelFrictionSlip(i,entity?.type==='tank'?2.45:2.05);
+   vc.setWheelSideFrictionStiffness(i,entity?.type==='tank'?1.7:1.9);
+  }
   a.vehicle=vc;vehicleControllers.set(id,vc);actors.set(id,a);tag(collider,id,entity,'vehicle');return a;
  },
  applyVehicleControls(a){
   const c=a.controls,vc=a.vehicle,throttle=Math.max(-1,Math.min(1,c.throttle||0)),steer=Math.max(-1,Math.min(1,c.steer||0));
-  const engine=throttle*a.mass*(a.entity?.type==='tank'?2.1:3.0),brake=c.brake?a.mass*6*(world?.timestep||1/60)/4:0;
+  // Rapier accepts a maximum braking impulse, not a force. Convert the
+  // requested deceleration to mass * acceleration * dt per wheel. Production
+  // uses the existing 60 Hz simulation; other rates are diagnostic only.
+  const basis=quatAxes(a.body.rotation()),velocity=a.body.linvel(),forwardSpeed=velocity.x*basis.forward.x+velocity.y*basis.forward.y+velocity.z*basis.forward.z;
+  const maxSpeed=a.entity?.maxSpeed||(a.entity?.type==='tank'?17:32);
+  // Fade motor torque near the authored top speed; keep momentum, downhill
+  // overspeed and full opposing torque when the driver asks to reverse.
+  const driveScale=throttle*forwardSpeed>0?clamp((maxSpeed-Math.abs(forwardSpeed))/(maxSpeed*.25),0,1):1;
+  const desiredBrakeDecel=a.entity?.type==='tank'?4.5:5.5;
+  const brake=c.brake?a.mass*desiredBrakeDecel*(world?.timestep||1/60)/4:0;
   if(a.entity?.type==='tank'){
    // Tracked vehicles turn by differential traction. Keeping all four rays
    // driven makes a pivot turn possible without inventing a heading teleport.
-   const trackForce=a.mass*1.1,left=trackForce*(throttle-steer*5),right=trackForce*(throttle+steer*5);
+   const trackForce=a.mass*1.1;
+   // Differential traction: a gentle arc at speed, but enough counter-force
+   // at zero throttle to pivot without rotating the body by hand.
+   const differential=steer*(Math.abs(throttle)*.72+.92),left=trackForce*(throttle*driveScale-differential),right=trackForce*(throttle*driveScale+differential);
    for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,i%2?right:left);vc.setWheelBrake(i,brake);vc.setWheelSteering(i,0);}
-  }else for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,engine*(i<2?.42:.58));vc.setWheelBrake(i,brake);vc.setWheelSteering(i,i<2?steer*.58:0);}
+  }else {
+   const engine=throttle*a.mass*3.0*driveScale;
+   const chassis=quatAxes(a.body.rotation()),forwardSpeed=Math.abs(a.body.linvel().x*chassis.forward.x+a.body.linvel().y*chassis.forward.y+a.body.linvel().z*chassis.forward.z);
+   a.steeringAngle=steer*.58*(1-Math.min(1,forwardSpeed/34)*.38);
+   for(let i=0;i<vc.numWheels();i++){vc.setWheelEngineForce(i,engine*(i<2?.46:.54));vc.setWheelBrake(i,brake);vc.setWheelSteering(i,i<2?a.steeringAngle:0);}
+  }
+  a.trackInput={throttle,steer,brake};
  },
  driveVehicle(id,controls={},dt=1/60){
   const a=actors.get(id);if(!a?.dynamic||!a.vehicle)return null;if(a.entity?.waterDisabled)controls={...controls,throttle:0,steer:0,brake:1};Object.assign(a.controls,controls);api.applyVehicleControls(a);a.lastDriveDt=dt;a.body.wakeUp();return vehiclePose(a);
@@ -147,10 +178,31 @@ const api={
  setEnabled(id,on){actors.get(id)?.collider.setEnabled(on);},
  position(id){return actors.get(id)?.collider.translation();},
  remove(id){const a=actors.get(id);if(a){tags.delete(a.collider.handle);if(a.vehicle){vehicleControllers.delete(id);world.removeVehicleController(a.vehicle);}if(a.body)world.removeRigidBody(a.body);else world.removeCollider(a.collider,true);actors.delete(id);}},
-  step(dt=1/60){world.timestep=Math.min(.05,Math.max(.001,dt));for(const a of actors.values())if(a.dynamic&&a.vehicle){a.preStepVelocity=a.body.linvel();if(a.entity&&a.lastHeading!=null){let d=(a.entity.heading??a.lastHeading)-a.lastHeading;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.05)api.setHeading(a.id,a.entity.heading);}if(a.entity&&(!a.entity.alive||a.entity.occupant==null)){Object.assign(a.controls,{throttle:0,steer:0,brake:1});}api.applyVehicleControls(a);a.vehicle.updateVehicle(world.timestep,R.QueryFilterFlags?.EXCLUDE_SENSORS??undefined,undefined,c=>c.handle!==a.collider.handle);}world.step();for(const a of actors.values())if(a.dynamic&&a.vehicle){if(a.entity?.type==='tank'&&Math.abs(a.controls.throttle||0)<.8&&[0,1,2,3].filter(i=>a.vehicle.wheelIsInContact(i)).length>=2){const inertia=a.mass*(a.halfExtents.x*a.halfExtents.x+a.halfExtents.z*a.halfExtents.z)/3,target=(a.controls.steer||0)*1.8,current=a.body.angvel().y;a.body.applyTorqueImpulse({x:0,y:(target-current)*inertia*1,z:0},true);}syncVehicle(a);dynamicHazards(a,world.timestep);}},
- raycast(origin,direction,max=1000,exclude){
+  step(dt=1/60){
+   world.timestep=Math.min(.05,Math.max(.001,dt));for(const a of actors.values())if(a.dynamic&&a.vehicle){a.preStepVelocity=a.body.linvel();if(a.entity&&a.lastHeading!=null){let d=(a.entity.heading??a.lastHeading)-a.lastHeading;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)>.05)api.setHeading(a.id,a.entity.heading);}if(a.entity&&(!a.entity.alive||a.entity.occupant==null)){Object.assign(a.controls,{throttle:0,steer:0,brake:1});}api.applyVehicleControls(a);a.vehicle.updateVehicle(world.timestep,R.QueryFilterFlags?.EXCLUDE_SENSORS??undefined,undefined,c=>c.handle!==a.collider.handle);
+   // Apply modest lateral tire damping in the chassis frame. Rapier's ray
+   // controller supplies normal force and longitudinal drive; this closes the
+   // arcade gap where a jeep slides sideways across slopes while retaining
+   // momentum and collision response from the rigid body.
+   const b=quatAxes(a.body.rotation()),vel=a.body.linvel(),side=vel.x*b.right.x+vel.y*b.right.y+vel.z*b.right.z,contactCount=[0,1,2,3].filter(i=>a.vehicle.wheelIsInContact(i)).length;
+   const grip=contactCount?Math.min(1.0,a.traction*(contactCount/4+.25)):0;
+   if(Math.abs(side)>.03&&grip){const damping=1-Math.exp(-grip*3.0*world.timestep),impulse=-side*a.mass*damping;a.body.applyImpulse({x:b.right.x*impulse,y:b.right.y*impulse,z:b.right.z*impulse},true);}
+  }world.step();for(const a of actors.values())if(a.dynamic&&a.vehicle){
+   const contacts=[0,1,2,3].map(i=>a.vehicle.wheelIsInContact(i));
+   // Anti-roll torque is driven only by measured left/right suspension travel.
+   // It keeps the authored hull from hanging in the air on one side while
+   // allowing genuine roll on impacts and airborne jumps.
+   if(contacts.filter(Boolean).length>=2){const l=(a.vehicle.wheelSuspensionLength(0)+a.vehicle.wheelSuspensionLength(2))*.5,r=(a.vehicle.wheelSuspensionLength(1)+a.vehicle.wheelSuspensionLength(3))*.5;const rollError=(l-r)/Math.max(.1,a.rest);const torque=clamp(rollError,-.5,.5)*a.mass*9.81*a.antiRoll*.015*60*world.timestep;const b=quatAxes(a.body.rotation());a.body.applyTorqueImpulse({x:b.forward.x*torque,y:b.forward.y*torque,z:b.forward.z*torque},true);}
+   if(a.entity?.type==='tank'&&contacts.filter(Boolean).length>=2){
+    const b=quatAxes(a.body.rotation()),input=a.controls.steer||0,desired=input*((Math.abs(a.controls.throttle||0)>.08)?.78:1.45),current=a.body.angvel().x*b.up.x+a.body.angvel().y*b.up.y+a.body.angvel().z*b.up.z;
+    const inertia=a.mass*(a.halfExtents.x*a.halfExtents.x+a.halfExtents.z*a.halfExtents.z)/3;
+    const yawImpulse=clamp((desired-current)*inertia*.55*60*world.timestep,-inertia*.42*60*world.timestep,inertia*.42*60*world.timestep);
+    a.body.applyTorqueImpulse({x:b.up.x*yawImpulse,y:b.up.y*yawImpulse,z:b.up.z*yawImpulse},true);
+   }
+   syncVehicle(a);a.entity&&(a.entity.wheelContacts=contacts);dynamicHazards(a,world.timestep);}},
+ raycast(origin,direction,max=1000,exclude,options){
   const p=vec(origin),d=vec(direction),len=Math.hypot(d.x,d.y,d.z);if(len<1e-9)return null;d.x/=len;d.y/=len;d.z/=len;
-  const hit=world.castRayAndGetNormal(new R.Ray(p,d),max,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c));return result(hit,p,d,hit?.timeOfImpact);
+  const hit=world.castRayAndGetNormal(new R.Ray(p,d),max,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c)&&!options?.ignoreKinds?.includes(tags.get(c.handle)?.kind));return result(hit,p,d,hit?.timeOfImpact);
  },
  sweepSphere(origin,delta,radius=.1,exclude){
   const p=vec(origin),d=vec(delta),length=Math.hypot(d.x,d.y,d.z);if(length<1e-9)return null;
