@@ -65,7 +65,7 @@ const api={
    tag(world.createCollider(R.ColliderDesc.heightfield(n,n,heights,{x:n*spacing,y:1,z:n*spacing})), 'terrain',null,'terrain');
   }else tag(world.createCollider(R.ColliderDesc.heightfield(32,32,new Float32Array(33*33),{x:16384,y:1,z:16384})),'terrain',null,'terrain');
   for(const [i,o] of (options.map?.obstacles||[]).entries()){
-   const base=o.y??groundFn(o.x,o.z),q={x:0,y:Math.sin((o.heading||0)/2),z:0,w:Math.cos((o.heading||0)/2)};
+   const base=o.y??groundFn(o.x,o.z),q=o.rotation||{x:0,y:Math.sin((o.heading||0)/2),z:0,w:Math.cos((o.heading||0)/2)};
    const c=world.createCollider(R.ColliderDesc.cuboid(o.w/2,o.h/2,o.d/2).setTranslation(o.x,base+o.h/2,o.z).setRotation(q));tag(c,'obstacle-'+i,o,'obstacle');
   }
   controller=world.createCharacterController(.035);controller.enableAutostep(.4,.25,false);controller.enableSnapToGround(.35);controller.setMaxSlopeClimbAngle(Math.PI/4);controller.setMinSlopeSlideAngle(Math.PI*5/18);
@@ -200,9 +200,9 @@ const api={
     a.body.applyTorqueImpulse({x:b.up.x*yawImpulse,y:b.up.y*yawImpulse,z:b.up.z*yawImpulse},true);
    }
    syncVehicle(a);a.entity&&(a.entity.wheelContacts=contacts);dynamicHazards(a,world.timestep);}},
- raycast(origin,direction,max=1000,exclude){
+ raycast(origin,direction,max=1000,exclude,options){
   const p=vec(origin),d=vec(direction),len=Math.hypot(d.x,d.y,d.z);if(len<1e-9)return null;d.x/=len;d.y/=len;d.z/=len;
-  const hit=world.castRayAndGetNormal(new R.Ray(p,d),max,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c));return result(hit,p,d,hit?.timeOfImpact);
+  const hit=world.castRayAndGetNormal(new R.Ray(p,d),max,true,undefined,undefined,undefined,undefined,c=>ignored(exclude,c)&&!options?.ignoreKinds?.includes(tags.get(c.handle)?.kind));return result(hit,p,d,hit?.timeOfImpact);
  },
  sweepSphere(origin,delta,radius=.1,exclude){
   const p=vec(origin),d=vec(delta),length=Math.hypot(d.x,d.y,d.z);if(length<1e-9)return null;

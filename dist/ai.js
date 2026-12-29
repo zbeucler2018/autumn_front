@@ -62,8 +62,9 @@ function updateAI(dt){const G=AFGame;globalThis.AFAwareness?.init?.(G);globalThi
    // A recent copied contact can justify taking cover after LOS is lost. It
    // never grants firing permission or follows the hidden actor's live state.
    const recentContact=e.contact&&G.time-(e.contact.time??-Infinity)<4.6;
-   const threat=e.target||(recentContact?e.contact:null);
-   const underFire=threat&&(recentlyHit||e.health<70);
+   const danger=e.dangerContact&&G.time-e.dangerContact.time<2.5?e.dangerContact:null;
+   const threat=e.target||(recentContact?e.contact:null)||danger;
+   const underFire=threat&&(recentlyHit||e.health<70||e.suppressedUntil>G.time);
    if(underFire){
     const cover=coverPoint(e,threat,G);
     if(cover){e.cover=cover;e.coverUntil=G.time+3.2;if(recentlyHit)e.suppressedUntil=e.lastHit+1.35;}
