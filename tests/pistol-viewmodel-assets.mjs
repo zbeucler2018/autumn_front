@@ -5,8 +5,8 @@ const names=['pistol-hip','pistol-ads','pistol-reach','pistol-extract','pistol-l
 assert.deepEqual(Object.keys(vmAssets.pistolArms), names, 'pistol pose bank is complete');
 const infos=names.map(name=>vmAssets.info.pistolArms[name]);
 assert.ok(infos.every(info=>info && info.grip && info.supportGrip), 'bake records weapon-local contacts');
-assert.deepEqual(infos.map(info=>info.grip), names.map(()=>[.015,.065,-.045]), 'pistol grip contact is fixed across poses');
-assert.deepEqual(infos.slice(0,2).map(info=>info.supportGrip), [[-.055,.035,-.018],[-.055,.035,-.018]], 'hip and ADS support contacts are fixed');
+assert.deepEqual(infos.map(info=>info.grip), names.map(()=>[.005,.055,-.105]), 'pistol grip contact is fixed across poses');
+assert.deepEqual(infos.slice(0,2).map(info=>info.supportGrip), [[-.012,.045,-.105],[-.012,.045,-.105]], 'hip and ADS support contacts are fixed');
 for (const side of ['left','right']) {
   const arrays=names.map(name=>vmAssets.pistolArms[name][side]);
   assert.ok(arrays.every(a=>a instanceof Float32Array && a.length>0), `${side} pistol poses decode`);
