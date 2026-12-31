@@ -9,6 +9,8 @@ import { isTouch } from './common/device'
  */
 export class InputManager {
   private keys = new Set<string>()
+  /** Used when the deployment is HTTP and Chrome refuses Pointer Lock. */
+  private mouseFallback = false
   /** Keys that went down this frame; cleared by endFrame(). */
   private pressedThisFrame = new Set<string>()
   /** Keys that went down since the last physics step; cleared by endStep(). */
@@ -35,7 +37,11 @@ export class InputManager {
   onLockChange?: (locked: boolean) => void
 
   constructor(private canvas: HTMLCanvasElement) {
-    canvas.addEventListener('click', () => void this.capture())
+    canvas.addEventListener('click', () => {
+      this.engaged = true
+      this.mouseFallback = true
+      void this.capture()
+    })
     document.addEventListener('pointerlockchange', () => {
       this.locked = document.pointerLockElement === canvas
       if (this.locked) this.engaged = true
@@ -62,7 +68,7 @@ export class InputManager {
     // A phone turns touches into mouse events.
     if (isTouch) return
     document.addEventListener('mousemove', (e) => {
-      if (!this.locked) return
+      if (!this.locked && !this.mouseFallback) return
       this.mouseDx += e.movementX
       this.mouseDy += e.movementY
     })
@@ -98,11 +104,17 @@ export class InputManager {
         await new Promise((resolve) => setTimeout(resolve, 450))
       }
     }
+    // Pointer Lock is unavailable on some private HTTP/Tailscale origins.
+    // Keep keyboard movement and ordinary trackpad mouse-look usable instead
+    // of failing silently with a running but apparently frozen player.
+    this.engaged = true
+    this.mouseFallback = true
   }
 
   /** Give the mouse back, or hide the touch controls. */
   letGo() {
     if (!isTouch) {
+      this.mouseFallback = false
       document.exitPointerLock()
       return
     }
@@ -115,6 +127,9 @@ export class InputManager {
 
   /** A key goes down, on the keyboard or on the screen. */
   press(code: string) {
+    if (!this.engaged && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight'].includes(code)) {
+      this.engaged = true
+    }
     if (!this.keys.has(code)) {
       this.pressedThisFrame.add(code)
       this.pressedThisStep.add(code)
@@ -146,6 +161,7 @@ export class InputManager {
   }
 
   private releaseAll() {
+    this.mouseFallback = false
     this.stick = null
     this.keys.clear()
     this.lmb = false

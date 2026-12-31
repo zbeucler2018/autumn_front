@@ -23,6 +23,9 @@ The proof contains:
 - Amber raw and Three rendering sharing one canvas/context, default framebuffer,
   depth buffer and stencil-enabled renderer. Amber sampler textures are rebound
   before every raw pass after detecting Three state invalidation.
+- Chrome/private HTTP input fallback: WASD/Space engages the session without
+  Pointer Lock, and ordinary trackpad mouse movement is accepted after a canvas
+  click when Pointer Lock is unavailable.
 
 ## Reuse and provenance
 
@@ -87,8 +90,8 @@ measurement, not a claim of human-quality playability or mobile readiness.
 
 ## Owner playtest checklist
 
-1. Open the private URL and click the canvas if the browser did not use
-   `autostart`.
+1. Open the private URL. If Pointer Lock is unavailable, press `WASD` to engage
+   keyboard movement or click the canvas once for ordinary trackpad mouse-look.
 2. Walk with `WASD`, look with the mouse, fire with left click, reload with `R`.
 3. Press `U` to toggle ADS; select `2`, then `U`, to inspect the 8× optic.
 4. Select `3` to inspect the pistol and `V` to inspect third-person animation,
