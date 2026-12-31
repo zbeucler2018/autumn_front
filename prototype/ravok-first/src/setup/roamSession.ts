@@ -37,7 +37,7 @@ export function createRoamSession(deps: RoamSessionDeps) {
     playerSpawn = spawn
     respawnTimer = RESPAWN_DELAY
     player.respawn(spawn)
-    const enemies = params.has('noenemies')
+    const enemies = params.has('noenemies') || (params.has('autostart') && !params.has('withbots'))
       ? []
       : layout?.enemies?.length
         ? spawnEnemiesFromLayout({ physics, scene, pool: enemyPool, damage, nav }, layout)

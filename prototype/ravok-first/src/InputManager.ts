@@ -50,15 +50,18 @@ export class InputManager {
       this.onLockChange?.(this.locked)
     })
 
-    document.addEventListener('keydown', (e) => {
+    window.addEventListener('keydown', (e) => {
       const code = e.code
       // Tab would move the focus out of the game.
       if (code === 'Tab' && this.locked) e.preventDefault()
       // Ctrl crouches, and with these the browser would search, save or add a bookmark.
       if (e.ctrlKey && this.locked && ['KeyQ', 'KeyE', 'KeyA', 'KeyS', 'KeyD'].includes(code)) e.preventDefault()
+      // HTTP/Tailscale sessions may not have Pointer Lock. Keep movement keys in
+      // the game instead of letting Chrome scroll or otherwise consume them.
+      if (this.engaged && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight'].includes(code)) e.preventDefault()
       this.press(code)
-    })
-    document.addEventListener('keyup', (e) => this.release(e.code))
+    }, true)
+    window.addEventListener('keyup', (e) => this.release(e.code), true)
     // Key-up events don't arrive while the window is unfocused.
     window.addEventListener('blur', () => this.releaseAll())
 
