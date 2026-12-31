@@ -9,13 +9,6 @@ import { isTouch } from './common/device'
  */
 export class InputManager {
   private keys = new Set<string>()
-  /**
-   * A browser/trackpad can deliver a key tap entirely between two animation
-   * frames. Keep movement taps alive briefly so the fixed-step simulation sees
-   * them; a real held key still uses `keys` and is released normally.
-   */
-  private moveTapUntil = new Map<string, number>()
-  private static readonly MOVE_TAP_GRACE = 160
   /** Used when the deployment is HTTP and Chrome refuses Pointer Lock. */
   private mouseFallback = false
   /** Keys that went down this frame; cleared by endFrame(). */
@@ -137,11 +130,9 @@ export class InputManager {
 
   /** A key goes down, on the keyboard or on the screen. */
   press(code: string) {
-    const movement = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight'].includes(code)
-    if (!this.engaged && movement) {
+    if (!this.engaged && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight'].includes(code)) {
       this.engaged = true
     }
-    if (movement) this.moveTapUntil.set(code, performance.now() + InputManager.MOVE_TAP_GRACE)
     if (!this.keys.has(code)) {
       this.pressedThisFrame.add(code)
       this.pressedThisStep.add(code)
@@ -176,7 +167,6 @@ export class InputManager {
     this.mouseFallback = false
     this.stick = null
     this.keys.clear()
-    this.moveTapUntil.clear()
     this.lmb = false
     this.rmb = false
     this.adsToggle = false
@@ -191,7 +181,7 @@ export class InputManager {
   }
 
   isDown(code: string): boolean {
-    return !this.muted && (this.keys.has(code) || (this.moveTapUntil.get(code) ?? 0) > performance.now())
+    return !this.muted && this.keys.has(code)
   }
 
   /** True only for the first frame the key went down, or the mouse button: `Mouse0` is the left one, `Mouse2` the right one. */

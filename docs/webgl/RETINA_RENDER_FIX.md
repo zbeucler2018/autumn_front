@@ -50,3 +50,16 @@ DPR=2 node tests/ravok-retina.mjs
 
 The test observes WebGL viewport calls and sends keyboard/mouse events; it does
 not reposition characters, move the camera through debug state, or bypass loading.
+
+## Follow-up cleanup
+
+After the owner confirmed playability, the remaining speculative changes from
+the earlier debugging were reviewed. The 160 ms movement-key extension was
+removed, restoring immediate key release. Player and NPC spawn clearances were
+restored to their original Ravok implementation; normal gravity settles them.
+The loading warm-up and attached shadow had already been removed in ae0916d.
+Automatic enemy suppression had already been removed in 752ef23.
+
+The Retina viewport correction remains. HTTP mouse-look fallback, keyboard
+capture/scroll prevention, and the explicitly requested `noenemies` diagnostic
+option remain separate input/testing features. Combat is enabled by default.

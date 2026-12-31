@@ -6,10 +6,9 @@ import { spawnRegisteredEnemy, type EnemyLifecycleDeps } from '../setup/enemyLif
 import type { MapLayout } from './layoutTypes'
 import { buildPoles } from '../soft/supports'
 import { PROPS_FOLDER } from './modelsOfMap'
-import { ENEMY_FULL_HALF } from '../ai/enemyConstants'
 
 /** Middle of an enemy above its feet, with some room to settle on the ground. */
-const ENEMY_SPAWN_HEIGHT = ENEMY_FULL_HALF + 0.06
+const ENEMY_SPAWN_HEIGHT = 1.2
 /** Layouts give the height of the feet, the navigation grid that of the body's middle. */
 const FEET_TO_BODY = 1
 
