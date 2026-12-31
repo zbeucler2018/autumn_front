@@ -149,6 +149,14 @@ export function enableMenuKeys(root: HTMLElement, audio: AudioManager, onBack?: 
       onBack()
       return
     }
+    if (event.code === 'Enter' || event.code === 'Space') {
+      const current = document.activeElement
+      if (current instanceof HTMLElement && root.contains(current) && current.matches(NAV)) {
+        event.preventDefault()
+        current.click()
+      }
+      return
+    }
     const direction = ARROWS[event.code]
     if (!direction) return
     // Left and right change a slider's value.

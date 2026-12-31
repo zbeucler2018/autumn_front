@@ -1,6 +1,6 @@
 import { PRESS_MODES, type PressMode } from '../common/HeldButton'
 import {
-  CAMERA_DISTANCES, GRAPHICS_LEVELS, graphicsLevel, GYRO_MODES, MAX_SENSITIVITY, MIN_SENSITIVITY, RESOLUTIONS, settings, SHADOWS, updateSettings, VIEW_ANGLES, VIEW_DISTANCES, watchSettings,
+  CAMERA_DISTANCES, GRAPHICS_LEVELS, graphicsLevel, GYRO_MODES, MAX_SENSITIVITY, MIN_SENSITIVITY, RESOLUTIONS, resetSettings, settings, SHADOWS, updateSettings, VIEW_ANGLES, VIEW_DISTANCES, watchSettings,
   type GraphicsLevel,
 } from '../settings'
 import { isTouch } from '../common/device'
@@ -83,6 +83,44 @@ function createGamePanel(): HTMLElement {
     switchRow('Sliding', 'sliding'),
     switchRow('Show frame rate', 'showFps'),
   )
+}
+
+const PRESET_NAMES = { 'keyboard-mouse': 'Keyboard and mouse', trackpad: 'Mac trackpad', gamepad: 'Gamepad', touch: 'Touch' } as const
+
+function createInputPanel(): HTMLElement {
+  const panel = el(
+    'div',
+    'options',
+    stepper('Input preset', {
+      get: () => PRESET_NAMES[settings.inputPreset],
+      step: (direction) => {
+        const inputPreset = stepped(['keyboard-mouse', 'trackpad', 'gamepad', 'touch'] as const, settings.inputPreset, direction)
+        updateSettings({ inputPreset, adsMode: inputPreset === 'gamepad' ? 'hold' : inputPreset === 'trackpad' ? 'toggle' : settings.adsMode })
+      },
+    }),
+    stepper('ADS behavior', {
+      get: () => settings.adsMode === 'toggle' ? 'Toggle' : 'Hold',
+      step: () => updateSettings({ adsMode: settings.adsMode === 'toggle' ? 'hold' : 'toggle' }),
+    }),
+    stepper('ADS keyboard shortcut', {
+      get: () => ({ KeyU: 'U', KeyN: 'N', KeyB: 'B' }[settings.adsShortcut]),
+      step: (direction) => updateSettings({ adsShortcut: stepped(['KeyU', 'KeyN', 'KeyB'] as const, settings.adsShortcut, direction) }),
+    }),
+    el('p', 'option-note', 'Trackpad preset: right click or the ADS shortcut toggles aim, so firing can use the same click. Mouse users may choose Hold.'),
+    slider('Controller deadzone', { min: 0.05, max: 0.35, step: 0.01, value: settings.controllerDeadzone, format: (value) => value.toFixed(2), onInput: (controllerDeadzone) => updateSettings({ controllerDeadzone }), get: () => settings.controllerDeadzone }),
+    slider('Controller look speed', { min: 0.5, max: 6, step: 0.1, value: settings.controllerSensitivity, format: (value) => value.toFixed(1), onInput: (controllerSensitivity) => updateSettings({ controllerSensitivity }), get: () => settings.controllerSensitivity }),
+    slider('Controller ADS speed', { min: 0.2, max: 1, step: 0.05, value: settings.controllerAdsSensitivity, format: (value) => value.toFixed(2), onInput: (controllerAdsSensitivity) => updateSettings({ controllerAdsSensitivity }), get: () => settings.controllerAdsSensitivity }),
+    slider('Stick response curve', { min: 1, max: 2.5, step: 0.05, value: settings.controllerResponseCurve, format: (value) => value.toFixed(2), onInput: (controllerResponseCurve) => updateSettings({ controllerResponseCurve }), get: () => settings.controllerResponseCurve }),
+    stepper('Invert controller Y', { get: () => settings.controllerInvertY ? 'On' : 'Off', step: () => updateSettings({ controllerInvertY: !settings.controllerInvertY }) }),
+    stepper('Controller vibration', { get: () => settings.controllerVibration ? 'On' : 'Off', step: () => updateSettings({ controllerVibration: !settings.controllerVibration }) }),
+    el('button', 'action-button is-quiet', 'Show input diagnostics'),
+    el('button', 'action-button is-quiet', 'Reset all settings'),
+  )
+  const buttons = panel.querySelectorAll<HTMLButtonElement>('.action-button')
+  buttons[0]?.addEventListener('click', () => window.dispatchEvent(new CustomEvent('toggle-input-diagnostics')))
+  buttons[1]?.addEventListener('click', () => resetSettings())
+  watchSettings(() => { for (const row of panel.children) row.dispatchEvent(new Event('refresh')) })
+  return panel
 }
 
 const GYRO_NAMES = { off: 'Off', aiming: 'While aiming', always: 'Always' }
@@ -214,6 +252,19 @@ const CONTROLS: Array<[group: string, controls: Control[]]> = [
     ['Change guns', 'B'],
     ['Watch others', 'Left click', 'Right click'],
   ]],
+  ['Gamepad', [
+    ['Move / steer', 'Left stick'],
+    ['Look / aim', 'Right stick'],
+    ['ADS', 'LT (toggle or hold)'],
+    ['Fire', 'RT'],
+    ['Jump / handbrake', 'A'],
+    ['Crouch', 'B'],
+    ['Reload / hold to interact', 'X / hold X'],
+    ['Equipment', 'LB / RB'],
+    ['Sprint', 'L3'],
+    ['Pause / resume', 'Menu'],
+    ['Menu navigation', 'D-pad / left stick', 'A confirm', 'B back'],
+  ]],
 ]
 
 const TOUCH_HELP: Array<[action: string, how: string]> = [
@@ -264,6 +315,7 @@ export function createSettings(): HTMLElement {
     ['Aim and view', createAimPanel()],
     ['Game', createGamePanel()],
     ...(isTouch ? [['Sensitivity', createSensitivityPanel()] as const] : []),
+    ['Input', createInputPanel()],
     ['Controls', isTouch ? createTouchPanel() : createControlsList()],
   ] as const).map(([name, panel]) => {
     const button = el('button', 'group-button', name)

@@ -441,5 +441,7 @@ export class Garage {
 
 function readControls(input: InputManager) {
   const axis = (more: string, less: string) => Number(input.isDown(more)) - Number(input.isDown(less))
-  return { throttle: axis('KeyW', 'KeyS'), steer: axis('KeyA', 'KeyD'), handbrake: input.isDown('Space') }
+  const throttle = input.controllerConnected ? input.gamepadThrottle - input.gamepadBrake : axis('KeyW', 'KeyS')
+  const steer = input.controllerConnected ? input.gamepadSteer : axis('KeyA', 'KeyD')
+  return { throttle, steer, handbrake: input.isDown('Space') }
 }

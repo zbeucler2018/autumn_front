@@ -146,6 +146,12 @@ kbd + kbd { margin-left: 4px; }
 .slider::-webkit-slider-thumb { appearance: none; width: 8px; height: 22px; margin-top: -8px; background: currentColor; }
 .slider::-moz-range-thumb { width: 8px; height: 22px; border: 0; border-radius: 0; background: currentColor; }
 
+.input-diagnostics { position: fixed; z-index: 100000; right: 18px; top: 18px; width: min(360px, calc(100vw - 36px)); padding: 16px; background: rgba(12, 23, 25, 0.92); color: var(--white); box-shadow: 0 0 0 2px var(--glow); font: 14px/1.4 monospace; }
+.input-diagnostics.hidden { display: none; }
+.input-diagnostics h3 { margin: 0 0 8px; color: var(--glow); font: 700 20px/1.1 var(--font); }
+.input-diagnostics p { margin: 8px 0 0; }
+.input-diagnostics code { word-break: break-all; color: var(--white); }
+
 #map-menu .action-button {
   --cut: 12px;
   padding: 10px 28px 11px;

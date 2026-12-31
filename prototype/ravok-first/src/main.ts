@@ -68,6 +68,7 @@ import { isTouch } from './common/device'
 import { preloadDuringMenu } from './setup/preload'
 import { prepareShaders, uploadTextures } from './setup/prepareShaders'
 import type { DebugMenu } from './debug/DebugMenu'
+import { InputDiagnostics } from './debug/InputDiagnostics'
 import { loadLayout } from './maps/layoutLoader'
 import { findPlayerSpawn } from './maps/playerSpawn'
 import type { MapLayout } from './maps/layoutTypes'
@@ -108,6 +109,7 @@ async function main() {
   cam.three.far = 16000
   cam.three.updateProjectionMatrix()
   const input = new InputManager(renderer.domElement)
+  const inputDiagnostics = new InputDiagnostics(input)
   setUpGyro(input)
   const audio = new AudioManager()
 
@@ -121,6 +123,7 @@ async function main() {
   await loading.painted()
   const connection = new RoomClient()
   const mapMenu = new MapMenu(audio, connection)
+  input.startMenuGamepadPolling()
   preloadDuringMenu(mapMenu, scene)
   let currentMapId = 'amberFront'
   const loadMap = createMapLoader(scene, physics, loading, (id) => {
@@ -667,6 +670,7 @@ async function main() {
 
   /** Start a match or free roam on the current map. */
   function startSession(config: SessionConfig) {
+    input.stopMenuGamepadPolling()
     endSession()
     sessionConfig = config
     kills = 0
@@ -718,6 +722,15 @@ async function main() {
       openMenu()
     },
   })
+  input.onGamepadPause = () => {
+    if (pauseMenu.isOpen()) {
+      pauseMenu.close()
+      void input.capture()
+    } else {
+      input.letGo()
+      pauseMenu.open(getOnline() !== null)
+    }
+  }
   input.onLockChange = (locked) => {
     if (!locked) dropHeld()
     if (locked) {
@@ -796,7 +809,6 @@ async function main() {
   let fps = 0
   function handleFrameInput() {
     updateBag()
-    if (input.wasPressed('KeyU') && player.alive && !garage.driving) input.toggleAds()
     if (!player.alive) input.resetAds()
     if (!garage.driving) {
       if (input.wasPressed('KeyV')) cam.toggleMode()
@@ -960,6 +972,8 @@ async function main() {
     const inMenu = mapMenu.isOpen()
     const isOnline = getOnline() !== null
     const paused = pauseMenu.isOpen()
+    input.pollGamepad(elapsed, inMenu || paused || bagScreen.isOpen() || gunScreen.isOpen(), garage.driving ? 'vehicle' : 'infantry')
+    inputDiagnostics.update()
     input.muted = (isOnline && paused) || gunScreen.isOpen()
     startPrompt.classList.toggle('hidden', input.engaged || inMenu || paused)
     audio.setAmbience(inMenu ? {} : weather.adjust(scene.surroundings.mixAt(spectator.viewpoint)), paused ? 0.4 : 1)
