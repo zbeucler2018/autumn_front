@@ -37,9 +37,11 @@ export function createRoamSession(deps: RoamSessionDeps) {
     playerSpawn = spawn
     respawnTimer = RESPAWN_DELAY
     player.respawn(spawn)
-    const enemies = layout?.enemies?.length
-      ? spawnEnemiesFromLayout({ physics, scene, pool: enemyPool, damage, nav }, layout)
-      : setupDevBots({ physics, scene, enemyPool, damage, nav, params })
+    const enemies = params.has('noenemies')
+      ? []
+      : layout?.enemies?.length
+        ? spawnEnemiesFromLayout({ physics, scene, pool: enemyPool, damage, nav }, layout)
+        : setupDevBots({ physics, scene, enemyPool, damage, nav, params })
     for (const enemy of enemies) squad.add(enemy)
   }
 
