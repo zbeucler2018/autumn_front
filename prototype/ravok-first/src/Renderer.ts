@@ -5,6 +5,7 @@ import {
   Scene as ThreeScene,
   ACESFilmicToneMapping,
   ColorManagement,
+  Vector2,
 } from 'three'
 import { isDebug } from './debug/log'
 import { settings, watchSettings } from './settings'
@@ -22,6 +23,7 @@ export class Renderer {
   readonly hudCanvas: HTMLCanvasElement
   readonly hudCtx: CanvasRenderingContext2D
   readonly amber: AmberRenderPass
+  private readonly viewportSize = new Vector2()
 
   constructor() {
     ColorManagement.enabled = true
@@ -66,7 +68,11 @@ export class Renderer {
       this.amber.render(camera, time)
       this.gl.setRenderTarget(null)
       this.gl.resetState()
-      this.gl.setViewport(0, 0, this.gl.domElement.width, this.gl.domElement.height)
+      // setViewport accepts logical pixels and applies the renderer pixel ratio.
+      // Canvas dimensions are already physical pixels: using them here scales
+      // Three twice on Retina displays, misaligning entities with Amber terrain.
+      this.gl.getSize(this.viewportSize)
+      this.gl.setViewport(0, 0, this.viewportSize.x, this.viewportSize.y)
       this.gl.autoClear = false
       this.gl.autoClearColor = false
       this.gl.autoClearDepth = false

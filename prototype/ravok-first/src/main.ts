@@ -662,12 +662,6 @@ async function main() {
     clearTimeout(notice)
     if (!isCurrent()) return
     isPreparing = false
-    // Render one fully assembled frame behind the loading screen. This keeps
-    // the first gameplay frame from exposing the armed HUD before the FPP rig
-    // has attached the selected weapon.
-    updateAnimationAndFx(0)
-    syncCamera(0)
-    drawHud(0)
     loading.finish()
   }
 
