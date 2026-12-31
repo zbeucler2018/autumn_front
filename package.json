@@ -10,7 +10,8 @@
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
     "gl-matrix": "3.4.4",
-    "recast-navigation": "0.44.0"
+    "recast-navigation": "0.44.0",
+    "three": "0.169.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
