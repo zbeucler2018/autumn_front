@@ -1,5 +1,5 @@
 import RAPIER from '@dimforge/rapier3d-compat'
-import { Euler, Group, Quaternion, Vector3 } from 'three'
+import { CircleGeometry, Euler, Group, Mesh, MeshBasicMaterial, Quaternion, Vector3 } from 'three'
 import { clamp, wrapAngle } from '../common/math'
 import type { Combatant } from '../ai/DamageSystem'
 import { SOLID, VEHICLE_GROUPS, type PhysicsSystem } from '../PhysicsSystem'
@@ -41,6 +41,15 @@ const RIGHTING_TIME = 1.5
 const _rotation = new Quaternion()
 const _up = new Vector3()
 const _euler = new Euler()
+const CONTACT_SHADOW = new MeshBasicMaterial({
+  color: 0x130d0a,
+  transparent: true,
+  opacity: 0.28,
+  depthWrite: false,
+  polygonOffset: true,
+  polygonOffsetFactor: -1,
+  polygonOffsetUnits: -1,
+})
 
 /** A car, truck or tank on sprung wheels. */
 export class Vehicle {
@@ -126,6 +135,15 @@ export class Vehicle {
     }
     this.object.position.copy(this.position)
     this.object.quaternion.copy(this.rotation)
+    // Amber's original pass is the terrain, not a Three.js receiver. Give
+    // parked and driven vehicles a small shared contact mark so the wheels do
+    // not read as suspended against that pass.
+    const shadow = new Mesh(new CircleGeometry(1, 32), CONTACT_SHADOW)
+    shadow.rotation.x = -Math.PI / 2
+    shadow.scale.set(w * 0.92, l * 0.86, 1)
+    shadow.position.y = -middle - 0.1 + 0.025
+    shadow.renderOrder = 1
+    this.object.add(shadow)
   }
 
   /** The main part of the body. */
