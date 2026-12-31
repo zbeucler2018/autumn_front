@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Autumn Front · Amber Skies sandbox</title>
+    <meta name="description" content="Autumn Front infantry sandbox in the approved Amber Skies environment, built on Ravok's Three.js and Rapier runtime." />
+    <link rel="canonical" href="https://fpp-tpp-shooter-starter.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Autumn Front · Amber Skies sandbox" />
+    <meta property="og:description" content="Autumn Front infantry sandbox in the approved Amber Skies environment." />
+    <meta property="og:url" content="https://fpp-tpp-shooter-starter.vercel.app/" />
+    <meta property="og:image" content="https://fpp-tpp-shooter-starter.vercel.app/social-preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233fe6c0' d='M7 0h25l-7 32H0z'/%3E%3Cpath stroke='%230c1719' stroke-width='3' d='M16 6v7m0 6v7M6 16h7m6 0h7'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/ui/ui.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <canvas id="hud"></canvas>
+
+    <div id="loading">
+      <div class="loading-picture"></div>
+      <div class="loading-head">
+        <h1 class="loading-title">Autumn Front</h1>
+        <p class="loading-detail"></p>
+      </div>
+      <p class="loading-tip"></p>
+      <div class="loading-status">
+        <span id="loading-text" role="status">Loading</span>
+        <strong class="loading-percent"></strong>
+      </div>
+      <div class="loading-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    </div>
+
+    <!-- Filled in by src/MapMenu.ts, src/menu/PauseMenu.ts, src/menu/BagScreen.ts and src/menu/GunScreen.ts -->
+    <main id="map-menu" class="hidden"></main>
+    <div id="pause-menu" class="hidden" role="dialog" aria-label="Paused"></div>
+    <div id="bag-screen" class="hidden" role="dialog" aria-label="Bag"></div>
+    <div id="gun-screen" class="hidden" role="dialog" aria-label="Your guns"></div>
+    <div id="turn-phone"><i></i><p>Turn your phone sideways</p><button type="button">Or tap here</button></div>
+    <div id="start-prompt" class="hidden"><p>Click to start</p></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

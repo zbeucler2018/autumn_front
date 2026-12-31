@@ -43,6 +43,7 @@ artifacts/infantry/*-frames/
 
 # Private QA, machine state, historical captures and recoverable backups
 artifacts/
+prototype/ravok-first/dist/
 *.bundle
 *.log
 assets/third_party/.tmp/

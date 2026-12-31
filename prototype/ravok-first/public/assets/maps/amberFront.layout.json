@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mapId": "amberFront",
+  "playerSpawn": { "x": 16, "y": 0, "z": -128 },
+  "enemies": [
+    { "x": 34, "z": -128, "territoryRadius": 28 },
+    { "x": 0, "z": -112, "territoryRadius": 28 },
+    { "x": 48, "z": -104, "territoryRadius": 28 },
+    { "x": 0, "z": -144, "territoryRadius": 28 }
+  ],
+  "raceTrack": {
+    "points": [[-18, -8], [18, -8], [28, 18], [-24, 24]],
+    "width": 10,
+    "parked": [{ "vehicle": "sedan", "x": 14, "y": 19, "z": -120, "rotY": 3.14 }]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "hardware": "13th Gen Intel(R) Core(TM) i9-13900KF",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "baseline": {
+    "frames": 492,
+    "seconds": 20.014900000190732,
+    "p50Ms": 33.400000000001455,
+    "p95Ms": 50.099999999998545,
+    "p99Ms": 50.10000000000218,
+    "maxMs": 50.10000000000218,
+    "medianFps": 29.94011976047774,
+    "errors": []
+  },
+  "experiment": {
+    "frames": 309,
+    "seconds": 20.0283,
+    "p50Ms": 66.60000000000582,
+    "p95Ms": 83.30000000000291,
+    "p99Ms": 83.40000000000146,
+    "maxMs": 100,
+    "medianFps": 15.015015015013702,
+    "errors": []
+  },
+  "video": "artifacts/ravok-first/257a435959339c400671ad07d6c8c752.webm"
+}

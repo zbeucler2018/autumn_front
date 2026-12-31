@@ -1,0 +1,1169 @@
+{
+  "version": 1,
+  "mapId": "suburbanStreet",
+  "playerSpawn": {
+    "x": -34,
+    "y": 0.5,
+    "z": 0
+  },
+  "props": [
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": -32,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": -24,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": -16,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": -8,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": 0,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": 8,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": 16,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": 24,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-straight.glb",
+      "x": 32,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-end-barrier.glb",
+      "x": 40,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 3.142,
+      "scale": 8
+    },
+    {
+      "asset": "roads/Models/GLB format/road-end-barrier.glb",
+      "x": -40,
+      "y": -0.05,
+      "z": 0,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-a.glb",
+      "x": -30,
+      "y": 0,
+      "z": -14.5,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-k.glb",
+      "x": -30,
+      "y": 0,
+      "z": 14.5,
+      "rotY": 3.142,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": -30,
+      "y": -0.05,
+      "z": -6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": -22.5,
+      "y": 0,
+      "z": -5.656,
+      "rotY": 3.142,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-large.glb",
+      "x": -22.5,
+      "y": 0,
+      "z": -10,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": -30,
+      "y": -0.05,
+      "z": 6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": -22.5,
+      "y": 0,
+      "z": 5.656,
+      "rotY": 0,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-large.glb",
+      "x": -22.5,
+      "y": 0,
+      "z": 10,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-c.glb",
+      "x": -15,
+      "y": 0,
+      "z": -14.5,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-m.glb",
+      "x": -15,
+      "y": 0,
+      "z": 14.5,
+      "rotY": 3.142,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": -15,
+      "y": -0.05,
+      "z": -6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": -7.5,
+      "y": 0,
+      "z": -5.656,
+      "rotY": 3.142,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-small.glb",
+      "x": -7.5,
+      "y": 0,
+      "z": -10,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": -15,
+      "y": -0.05,
+      "z": 6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": -7.5,
+      "y": 0,
+      "z": 5.656,
+      "rotY": 0,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-small.glb",
+      "x": -7.5,
+      "y": 0,
+      "z": 10,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-e.glb",
+      "x": 0,
+      "y": 0,
+      "z": -14.5,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-e.glb",
+      "x": 0,
+      "y": 0,
+      "z": 14.5,
+      "rotY": 3.142,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": 0,
+      "y": -0.05,
+      "z": -6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": 7.5,
+      "y": 0,
+      "z": -5.656,
+      "rotY": 3.142,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-large.glb",
+      "x": 7.5,
+      "y": 0,
+      "z": -10,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": 0,
+      "y": -0.05,
+      "z": 6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": 7.5,
+      "y": 0,
+      "z": 5.656,
+      "rotY": 0,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-large.glb",
+      "x": 7.5,
+      "y": 0,
+      "z": 10,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-g.glb",
+      "x": 15,
+      "y": 0,
+      "z": -14.5,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-c.glb",
+      "x": 15,
+      "y": 0,
+      "z": 14.5,
+      "rotY": 3.142,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": 15,
+      "y": -0.05,
+      "z": -6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": 22.5,
+      "y": 0,
+      "z": -5.656,
+      "rotY": 3.142,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-small.glb",
+      "x": 22.5,
+      "y": 0,
+      "z": -10,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": 15,
+      "y": -0.05,
+      "z": 6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": 22.5,
+      "y": 0,
+      "z": 5.656,
+      "rotY": 0,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-small.glb",
+      "x": 22.5,
+      "y": 0,
+      "z": 10,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-i.glb",
+      "x": 30,
+      "y": 0,
+      "z": -14.5,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/building-type-a.glb",
+      "x": 30,
+      "y": 0,
+      "z": 14.5,
+      "rotY": 3.142,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": 30,
+      "y": -0.05,
+      "z": -6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": 37.5,
+      "y": 0,
+      "z": -5.656,
+      "rotY": 3.142,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-large.glb",
+      "x": 37.5,
+      "y": 0,
+      "z": -10,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/driveway-short.glb",
+      "x": 30,
+      "y": -0.05,
+      "z": 6,
+      "rotY": 0,
+      "scale": 16
+    },
+    {
+      "asset": "roads/Models/GLB format/light-curved.glb",
+      "x": 37.5,
+      "y": 0,
+      "z": 5.656,
+      "rotY": 0,
+      "scale": 7.5
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-large.glb",
+      "x": 37.5,
+      "y": 0,
+      "z": 10,
+      "rotY": 0,
+      "scale": 8
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -40.25,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -40.25,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -28.75,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -28.75,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -17.25,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -17.25,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -5.75,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -5.75,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 5.75,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 5.75,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 17.25,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 17.25,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 28.75,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 28.75,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 40.25,
+      "y": 0,
+      "z": -25.131,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 40.25,
+      "y": 0,
+      "z": 25.131,
+      "rotY": 3.142,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -46.131,
+      "y": 0,
+      "z": -19,
+      "rotY": 1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 46.131,
+      "y": 0,
+      "z": -19,
+      "rotY": -1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -46.131,
+      "y": 0,
+      "z": -9.5,
+      "rotY": 1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 46.131,
+      "y": 0,
+      "z": -9.5,
+      "rotY": -1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -46.131,
+      "y": 0,
+      "z": 0,
+      "rotY": 1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 46.131,
+      "y": 0,
+      "z": 0,
+      "rotY": -1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -46.131,
+      "y": 0,
+      "z": 9.5,
+      "rotY": 1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 46.131,
+      "y": 0,
+      "z": 9.5,
+      "rotY": -1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": -46.131,
+      "y": 0,
+      "z": 19,
+      "rotY": 1.571,
+      "scale": 7
+    },
+    {
+      "asset": "suburban/Models/GLB format/fence-1x4.glb",
+      "x": 46.131,
+      "y": 0,
+      "z": 19,
+      "rotY": -1.571,
+      "scale": 7
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-barrier.glb",
+      "x": -22,
+      "y": 0,
+      "z": 1.5,
+      "rotY": 0.2,
+      "scale": 11
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-cone.glb",
+      "x": -20,
+      "y": 0,
+      "z": 2.1,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-barrier.glb",
+      "x": -8,
+      "y": 0,
+      "z": -1.8,
+      "rotY": -0.3,
+      "scale": 11
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-cone.glb",
+      "x": -6,
+      "y": 0,
+      "z": -1.2,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-barrier.glb",
+      "x": 6,
+      "y": 0,
+      "z": 1.6,
+      "rotY": 0.1,
+      "scale": 11
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-cone.glb",
+      "x": 8,
+      "y": 0,
+      "z": 2.2,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-barrier.glb",
+      "x": 21,
+      "y": 0,
+      "z": -1.5,
+      "rotY": -0.2,
+      "scale": 11
+    },
+    {
+      "asset": "roads/Models/GLB format/construction-cone.glb",
+      "x": 23,
+      "y": 0,
+      "z": -0.9,
+      "rotY": 0,
+      "scale": 7
+    },
+    {
+      "asset": "prototype/Models/GLB format/crate.glb",
+      "x": -29,
+      "y": 0,
+      "z": 2,
+      "rotY": 0.2,
+      "scale": 2.6,
+      "reactive": "crate",
+      "hp": 70
+    },
+    {
+      "asset": "prototype/Models/GLB format/crate.glb",
+      "x": -15,
+      "y": 0,
+      "z": -2.4,
+      "rotY": 0.5,
+      "scale": 2.6,
+      "reactive": "crate",
+      "hp": 70
+    },
+    {
+      "asset": "prototype/Models/GLB format/crate-color.glb",
+      "x": 0,
+      "y": 0,
+      "z": -2.2,
+      "rotY": -0.3,
+      "scale": 2.6,
+      "reactive": "crate",
+      "hp": 70
+    },
+    {
+      "asset": "prototype/Models/GLB format/crate-color.glb",
+      "x": 13,
+      "y": 0,
+      "z": 2.3,
+      "rotY": 0.4,
+      "scale": 2.6,
+      "reactive": "crate",
+      "hp": 70
+    },
+    {
+      "asset": "prototype/Models/GLB format/crate-color.glb",
+      "x": 29,
+      "y": 0,
+      "z": 2.2,
+      "rotY": -0.1,
+      "scale": 2.6,
+      "reactive": "crate",
+      "hp": 70
+    },
+    {
+      "asset": "industrial/Models/GLB format/detail-tank.glb",
+      "x": -22.5,
+      "y": 0,
+      "z": -18,
+      "rotY": 0.2,
+      "scale": 3.1,
+      "reactive": "barrel",
+      "hp": 120
+    },
+    {
+      "asset": "industrial/Models/GLB format/detail-tank.glb",
+      "x": 22.5,
+      "y": 0,
+      "z": 13,
+      "rotY": 1.4,
+      "scale": 3.1,
+      "reactive": "barrel",
+      "hp": 120
+    },
+    {
+      "asset": "industrial/Models/GLB format/detail-tank.glb",
+      "x": 0,
+      "y": 0,
+      "z": 21.5,
+      "rotY": 0.4,
+      "scale": 3.1,
+      "reactive": "barrel",
+      "hp": 120
+    },
+    {
+      "asset": "prototype/Models/GLB format/target-a-round.glb",
+      "x": 36,
+      "y": 0,
+      "z": -2,
+      "rotY": 0,
+      "scale": 2.4,
+      "reactive": "target",
+      "hp": 40
+    },
+    {
+      "asset": "prototype/Models/GLB format/target-b-square.glb",
+      "x": 36,
+      "y": 0,
+      "z": 2,
+      "rotY": 0,
+      "scale": 2.4,
+      "reactive": "target",
+      "hp": 40
+    },
+    {
+      "asset": "prototype/Models/GLB format/target-b-round.glb",
+      "x": -38,
+      "y": 0,
+      "z": -2.5,
+      "rotY": 0,
+      "scale": 2.4,
+      "reactive": "target",
+      "hp": 40
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": 4.5,
+      "y": 0,
+      "z": -6,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": 4.5,
+      "y": 0,
+      "z": 6,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/bridge-wood.glb",
+      "x": 4.5,
+      "y": 2.35,
+      "z": 0,
+      "rotY": 1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/stairs-metal.glb",
+      "x": 0.535,
+      "y": 0,
+      "z": -6,
+      "rotY": -1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/stairs-metal.glb",
+      "x": 0.535,
+      "y": 0,
+      "z": 6,
+      "rotY": -1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/container-blue.glb",
+      "x": -40.2,
+      "y": 0,
+      "z": -15,
+      "rotY": 1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/container-red.glb",
+      "x": -37.8,
+      "y": 0,
+      "z": -15,
+      "rotY": 1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/container-red.glb",
+      "x": -40.2,
+      "y": 2.6,
+      "z": -15,
+      "rotY": 1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/stairs-metal.glb",
+      "x": -37.8,
+      "y": 0,
+      "z": -10.035,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "survival/Models/GLB format/box.glb",
+      "x": -37.6,
+      "y": 2.6,
+      "z": -17.2,
+      "rotY": 1.571,
+      "scale": 5.2
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": 34,
+      "y": 0,
+      "z": 8,
+      "rotY": 4.712,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/ramp-wood.glb",
+      "x": 29.4,
+      "y": 0,
+      "z": 8,
+      "rotY": 4.712,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/sandbags.glb",
+      "x": 35.5,
+      "y": 2.6,
+      "z": 8,
+      "rotY": 4.712,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/hill-long.glb",
+      "x": -39.2,
+      "y": 0,
+      "z": 14,
+      "rotY": 1.571,
+      "scale": 0.35
+    },
+    {
+      "asset": "suburban/Models/GLB format/tree-large.glb",
+      "x": -39.2,
+      "y": 0.95,
+      "z": 14,
+      "rotY": 1.571,
+      "scale": 8
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": 25.5,
+      "y": 0,
+      "z": -6.5,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": 25.5,
+      "y": 2.6,
+      "z": -6.5,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": 29.5,
+      "y": 0,
+      "z": -6.5,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": 33.5,
+      "y": 0,
+      "z": -6.5,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/stairs-metal.glb",
+      "x": 29.515,
+      "y": 2.6,
+      "z": -7.45,
+      "rotY": 1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/ramp-wood.glb",
+      "x": 33.5,
+      "y": 0,
+      "z": -1.9,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/sandbags.glb",
+      "x": 25.5,
+      "y": 5.2,
+      "z": -5,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": -19.5,
+      "y": 0,
+      "z": 6,
+      "rotY": 3.142,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/platform-wood.glb",
+      "x": -19.5,
+      "y": 0,
+      "z": -6,
+      "rotY": 3.142,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/bridge-wood.glb",
+      "x": -19.5,
+      "y": 2.35,
+      "z": 0,
+      "rotY": 4.712,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/stairs-metal.glb",
+      "x": -15.535,
+      "y": 0,
+      "z": 6,
+      "rotY": 1.571,
+      "scale": 1
+    },
+    {
+      "asset": "structures/Models/GLB format/stairs-metal.glb",
+      "x": -15.535,
+      "y": 0,
+      "z": -6,
+      "rotY": 1.571,
+      "scale": 1
+    }
+  ],
+  "soft": [
+    {
+      "kind": "flag",
+      "x": -43.5,
+      "y": 0,
+      "z": 5.6,
+      "rotY": 0,
+      "color": "red"
+    },
+    {
+      "kind": "flag",
+      "x": 43.5,
+      "y": 0,
+      "z": -5.6,
+      "rotY": 0,
+      "color": "blue"
+    },
+    {
+      "kind": "pennants",
+      "x": -11,
+      "y": 0,
+      "z": 0,
+      "rotY": 1.571,
+      "height": 4.6,
+      "length": 11.4
+    },
+    {
+      "kind": "pennants",
+      "x": 11,
+      "y": 0,
+      "z": 0,
+      "rotY": 1.571,
+      "height": 4.6,
+      "length": 11.4
+    },
+    {
+      "kind": "pennants",
+      "x": -26,
+      "y": 0,
+      "z": 0,
+      "rotY": 1.571,
+      "height": 4.6,
+      "length": 11.4
+    },
+    {
+      "kind": "washing",
+      "x": -14,
+      "y": 0,
+      "z": -22,
+      "rotY": 0
+    },
+    {
+      "kind": "washing",
+      "x": 14,
+      "y": 0,
+      "z": 22,
+      "rotY": 0
+    },
+    {
+      "kind": "washing",
+      "x": 29,
+      "y": 0,
+      "z": -22.3,
+      "rotY": 0
+    },
+    {
+      "kind": "washing",
+      "x": -29,
+      "y": 0,
+      "z": 22,
+      "rotY": 0
+    },
+    {
+      "kind": "swing",
+      "x": 4.5,
+      "y": 2.48,
+      "z": 0,
+      "rotY": 0,
+      "length": 1.3
+    },
+    {
+      "kind": "rope",
+      "x": -19.5,
+      "y": 2.48,
+      "z": 0,
+      "rotY": 0,
+      "length": 1.7
+    },
+    {
+      "kind": "ball",
+      "x": -4,
+      "y": 0,
+      "z": 1,
+      "rotY": 0
+    },
+    {
+      "kind": "ball",
+      "x": 17,
+      "y": 0,
+      "z": -21.5,
+      "rotY": 0
+    },
+    {
+      "kind": "ball",
+      "x": -23,
+      "y": 0,
+      "z": 21,
+      "rotY": 0
+    },
+    {
+      "kind": "tyre",
+      "x": 10,
+      "y": 0,
+      "z": 21,
+      "rotY": 0
+    },
+    {
+      "kind": "tyre",
+      "x": 10.03,
+      "y": 0.21,
+      "z": 21,
+      "rotY": 0.698
+    },
+    {
+      "kind": "tyre",
+      "x": 10.06,
+      "y": 0.42,
+      "z": 21,
+      "rotY": 1.396
+    },
+    {
+      "kind": "tyre",
+      "x": 38,
+      "y": 0,
+      "z": -21,
+      "rotY": 0
+    },
+    {
+      "kind": "tyre",
+      "x": 38.03,
+      "y": 0.21,
+      "z": -21,
+      "rotY": 0.698
+    },
+    {
+      "kind": "tyre",
+      "x": 38.06,
+      "y": 0.42,
+      "z": -21,
+      "rotY": 1.396
+    }
+  ]
+}
