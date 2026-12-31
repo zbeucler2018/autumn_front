@@ -251,6 +251,10 @@ export class CameraRig {
     }
     this.yaw -= md.x * MOUSE_SENSITIVITY * sensMul
     this.pitch -= md.y * MOUSE_SENSITIVITY * sensMul * settings.verticalSensitivity
+    // Gamepad look is an angular velocity, so the feel is independent of frame rate.
+    const padSens = settings.controllerSensitivity * (this.ads ? settings.controllerAdsSensitivity : 1)
+    this.yaw += input.gamepadLook.x * padSens * dt
+    this.pitch += input.gamepadLook.y * settings.controllerVerticalSensitivity * (this.ads ? settings.controllerAdsSensitivity : 1) * dt
     if (!this.chase && (settings.gyro === 'always' || (settings.gyro === 'aiming' && this.ads))) {
       const turn = GYRO_GAIN * settings.gyroSensitivity * (usesScope ? MathUtils.lerp(1, settings.gyroScopeSensitivity, progress) / zoom : 1)
       this.yaw += tilt.yaw * turn

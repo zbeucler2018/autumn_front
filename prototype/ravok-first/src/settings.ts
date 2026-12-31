@@ -62,6 +62,19 @@ export interface Settings extends Graphics {
   thirdPersonView: number
   /** How far (m) the camera is behind the shoulder. */
   cameraDistance: number
+  /** The aiming behavior used by mouse/trackpad and controller input. */
+  adsMode: 'toggle' | 'hold'
+  adsShortcut: 'KeyU' | 'KeyN' | 'KeyB'
+  /** Named input preset shown in Controls settings. */
+  inputPreset: 'keyboard-mouse' | 'trackpad' | 'gamepad' | 'touch'
+  controllerDeadzone: number
+  controllerSensitivity: number
+  controllerVerticalSensitivity: number
+  controllerAdsSensitivity: number
+  controllerResponseCurve: number
+  controllerInvertY: boolean
+  controllerTriggerThreshold: number
+  controllerVibration: boolean
 }
 
 const STORAGE_KEY = 'fppandtpp:settings'
@@ -70,6 +83,10 @@ const DEFAULTS: Settings = {
   sensitivity: 1, verticalSensitivity: 1, aimSensitivity: 1, scopeSensitivity: 1, gyro: 'off', gyroSensitivity: 1, gyroScopeSensitivity: 1,
   aimButton: isTouch ? 'mixed' : 'hold', leanButton: isTouch ? 'mixed' : 'hold', directScope: isTouch, aimWhileLeaning: false,
   firstPersonView: 75, thirdPersonView: 75, cameraDistance: 2.6,
+  adsMode: 'toggle', adsShortcut: 'KeyU', inputPreset: isTouch ? 'touch' : 'trackpad',
+  controllerDeadzone: 0.16, controllerSensitivity: 2.8, controllerVerticalSensitivity: 2.8,
+  controllerAdsSensitivity: 0.55, controllerResponseCurve: 1.35, controllerInvertY: false,
+  controllerTriggerThreshold: 0.15, controllerVibration: true,
   ...(isTouch ? GRAPHICS_LEVELS.low : GRAPHICS_LEVELS.high),
 }
 
@@ -78,7 +95,8 @@ export const MAX_SENSITIVITY = 3
 export const VIEW_ANGLES = { min: 60, max: 95 }
 export const CAMERA_DISTANCES = { min: 1.8, max: 4.5 }
 
-type Sensitivity = 'sensitivity' | 'verticalSensitivity' | 'aimSensitivity' | 'scopeSensitivity' | 'gyroSensitivity' | 'gyroScopeSensitivity'
+type Sensitivity = 'sensitivity' | 'verticalSensitivity' | 'aimSensitivity' | 'scopeSensitivity' | 'gyroSensitivity' | 'gyroScopeSensitivity' |
+  'controllerDeadzone' | 'controllerSensitivity' | 'controllerVerticalSensitivity' | 'controllerAdsSensitivity' | 'controllerResponseCurve' | 'controllerTriggerThreshold'
 
 const oneOf = <T>(choices: readonly T[], saved: unknown, usual: T): T => (choices.includes(saved as T) ? (saved as T) : usual)
 
@@ -110,6 +128,17 @@ function load(): Settings {
       firstPersonView: number('firstPersonView', VIEW_ANGLES.min, VIEW_ANGLES.max),
       thirdPersonView: number('thirdPersonView', VIEW_ANGLES.min, VIEW_ANGLES.max),
       cameraDistance: number('cameraDistance', CAMERA_DISTANCES.min, CAMERA_DISTANCES.max),
+      adsMode: oneOf(['toggle', 'hold'] as const, saved.adsMode, DEFAULTS.adsMode),
+      adsShortcut: oneOf(['KeyU', 'KeyN', 'KeyB'] as const, saved.adsShortcut, DEFAULTS.adsShortcut),
+      inputPreset: oneOf(['keyboard-mouse', 'trackpad', 'gamepad', 'touch'] as const, saved.inputPreset, DEFAULTS.inputPreset),
+      controllerDeadzone: number('controllerDeadzone', 0.05, 0.35),
+      controllerSensitivity: number('controllerSensitivity', 0.5, 6),
+      controllerVerticalSensitivity: number('controllerVerticalSensitivity', 0.5, 6),
+      controllerAdsSensitivity: number('controllerAdsSensitivity', 0.2, 1),
+      controllerResponseCurve: number('controllerResponseCurve', 1, 2.5),
+      controllerInvertY: saved.controllerInvertY === true,
+      controllerTriggerThreshold: number('controllerTriggerThreshold', 0.05, 0.5),
+      controllerVibration: saved.controllerVibration !== false,
       bouncedLight: typeof saved.bouncedLight === 'boolean' ? saved.bouncedLight : DEFAULTS.bouncedLight,
       softThings: typeof saved.softThings === 'boolean' ? saved.softThings : DEFAULTS.softThings,
       shadows: oneOf(SHADOWS, saved.shadows, DEFAULTS.shadows),
@@ -136,6 +165,14 @@ export function updateSettings(change: Partial<Settings>) {
     // Private browsing: the change still applies until the page closes.
   }
   trySettings(change)
+}
+
+export function resetSettings() {
+  const next = { ...DEFAULTS }
+  Object.keys(saved).forEach((key) => delete (saved as unknown as Record<string, unknown>)[key])
+  Object.assign(saved, next)
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)) } catch {}
+  trySettings(next)
 }
 
 /** Use other values without remembering them, for the debug menu. */

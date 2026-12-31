@@ -1,4 +1,5 @@
 import { isTouch } from './common/device'
+import { settings } from './settings'
 
 /**
  * Pull-model input. Systems read held keys, key presses and the mouse delta;
@@ -21,9 +22,16 @@ export class InputManager {
   private mouseDy = 0
   private tiltYaw = 0
   private tiltPitch = 0
+  private gamepad: Gamepad | null = null
+  private gamepadButtons: boolean[] = []
+  private gamepadXDownAt = 0
+  private gamepadXInteracted = false
+  private menuRepeat = 0
+  private menuPollHandle: number | null = null
+  private context: 'infantry' | 'vehicle' = 'infantry'
   lmb = false
   rmb = false
-  /** Persistent ADS state for keyboard/trackpad play; physical RMB still works independently. */
+  /** Persistent ADS state for toggle mode; hold mode uses rmb while the button is down. */
   adsToggle = false
   locked = false
   /** True once the player has clicked into the game for the first time. */
@@ -32,9 +40,20 @@ export class InputManager {
   muted = false
   /** While true, letting go of the mouse doesn't stop the player from walking on. */
   keepsKeys = false
+  /** Normalized right-stick look, consumed by CameraRig once per frame. */
+  gamepadLook = { x: 0, y: 0 }
+  /** Analog vehicle controls, kept separate from keyboard fallback. */
+  gamepadThrottle = 0
+  gamepadBrake = 0
+  gamepadSteer = 0
+  controllerName = ''
+  controllerStandardMapping = false
+  controllerConnected = false
+  diagnostics = { buttons: [] as boolean[], axes: [] as number[] }
 
   /** Fired when the mouse is captured by the game or released. */
   onLockChange?: (locked: boolean) => void
+  onGamepadPause?: () => void
 
   constructor(private canvas: HTMLCanvasElement) {
     canvas.addEventListener('click', () => {
@@ -77,9 +96,12 @@ export class InputManager {
     })
 
     document.addEventListener('mousedown', (e) => {
-      if (!this.locked) return
+      if (!this.locked && !this.mouseFallback) return
       if (e.button === 0) this.lmb = true
-      if (e.button === 2) this.rmb = true
+      if (e.button === 2) {
+        if (settings.adsMode === 'toggle') this.toggleAds()
+        else this.rmb = true
+      }
       this.pressedThisFrame.add(`Mouse${e.button}`)
     })
     document.addEventListener('mouseup', (e) => {
@@ -136,12 +158,160 @@ export class InputManager {
     if (!this.keys.has(code)) {
       this.pressedThisFrame.add(code)
       this.pressedThisStep.add(code)
+      if (code === settings.adsShortcut) this.toggleAds()
     }
     this.keys.add(code)
   }
 
   release(code: string) {
     this.keys.delete(code)
+  }
+
+  /** The normal frame loop starts after the launch menu; keep controller navigation alive before then. */
+  startMenuGamepadPolling() {
+    if (this.menuPollHandle !== null) return
+    const poll = () => {
+      this.pollGamepad(1 / 60, true, 'infantry')
+      this.menuPollHandle = requestAnimationFrame(poll)
+    }
+    this.menuPollHandle = requestAnimationFrame(poll)
+  }
+
+  stopMenuGamepadPolling() {
+    if (this.menuPollHandle !== null) cancelAnimationFrame(this.menuPollHandle)
+    this.menuPollHandle = null
+  }
+
+  /** Poll the browser Gamepad API and translate it into the existing action state. */
+  pollGamepad(dt: number, menuActive = false, context: 'infantry' | 'vehicle' = 'infantry') {
+    if (context !== this.context) {
+      this.releaseGamepadActions()
+      this.context = context
+    }
+    const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []
+    const pad = [...pads].find((candidate): candidate is Gamepad => !!candidate && candidate.connected)
+    if (!pad && this.gamepad) {
+      this.stick = null
+      this.releaseGamepadActions()
+    }
+    this.gamepad = pad ?? null
+    this.controllerConnected = !!pad
+    this.controllerName = pad?.id ?? ''
+    this.controllerStandardMapping = pad?.mapping === 'standard'
+    if (!pad) {
+      this.gamepadLook.x = this.gamepadLook.y = 0
+      this.gamepadThrottle = this.gamepadSteer = 0
+      this.gamepadBrake = 0
+      this.diagnostics.buttons = []
+      this.diagnostics.axes = []
+      return
+    }
+
+    const threshold = settings.controllerTriggerThreshold
+    const button = (index: number) => {
+      const value = pad.buttons[index]?.value ?? 0
+      return !!pad.buttons[index]?.pressed || value >= threshold
+    }
+    const current = pad.buttons.map((b) => b.pressed || b.value >= threshold)
+    const previous = this.gamepadButtons
+    const pressed = (index: number) => current[index] === true && previous[index] !== true
+    const released = (index: number) => current[index] !== true && previous[index] === true
+    this.gamepadButtons = current
+    this.diagnostics.buttons = current
+    this.diagnostics.axes = [...pad.axes]
+
+    const axis = (value: number) => {
+      const sign = Math.sign(value)
+      const magnitude = Math.abs(value)
+      const dead = settings.controllerDeadzone
+      if (magnitude <= dead) return 0
+      const normalized = (magnitude - dead) / (1 - dead)
+      return sign * Math.pow(Math.min(1, normalized), settings.controllerResponseCurve)
+    }
+    const leftX = axis(pad.axes[0] ?? 0)
+    const leftY = axis(pad.axes[1] ?? 0)
+    const rightX = axis(pad.axes[2] ?? 0)
+    const rightY = axis(pad.axes[3] ?? 0)
+    this.stick = { x: leftX, y: -leftY }
+    this.gamepadLook.x = rightX
+    this.gamepadLook.y = settings.controllerInvertY ? -rightY : rightY
+    this.gamepadThrottle = button(7) ? (pad.buttons[7]?.value ?? 1) : 0
+    this.gamepadBrake = button(6) ? (pad.buttons[6]?.value ?? 1) : 0
+    this.gamepadSteer = leftX
+
+    if (menuActive) {
+      this.menuRepeat -= dt
+      const direction = button(12) || leftY < -0.55 ? 'ArrowUp' : button(13) || leftY > 0.55 ? 'ArrowDown' : button(14) || leftX < -0.55 ? 'ArrowLeft' : button(15) || leftX > 0.55 ? 'ArrowRight' : null
+      if (direction && (pressed(({ ArrowUp: 12, ArrowDown: 13, ArrowLeft: 14, ArrowRight: 15 } as Record<string, number>)[direction]) || this.menuRepeat <= 0)) {
+        this.dispatchMenuKey(direction)
+        this.menuRepeat = 0.18
+      }
+      if (pressed(0)) this.dispatchMenuKey('Enter')
+      if (pressed(1)) this.dispatchMenuKey('Escape')
+      if (pressed(8)) this.dispatchMenuKey('Tab')
+      if (pressed(9)) this.onGamepadPause?.()
+    } else {
+      if (pressed(0)) this.press('Space')
+      if (released(0)) this.release('Space')
+      if (pressed(1)) this.press('KeyC')
+      if (released(1)) this.release('KeyC')
+      if (pressed(4)) this.press('KeyG')
+      if (released(4)) this.release('KeyG')
+      // RB maps to the currently-supported alternate equipment action.
+      if (pressed(5)) this.press('KeyX')
+      if (released(5)) this.release('KeyX')
+      if (pressed(10)) this.press('ShiftLeft')
+      if (released(10)) this.release('ShiftLeft')
+      if (button(7)) this.lmb = true
+      else if (released(7) || !button(7)) this.lmb = false
+      if (settings.adsMode === 'hold') this.rmb = button(6)
+      else if (pressed(6)) this.toggleAds()
+      this.handleInteractButton(button(2), pressed(2), released(2), performance.now() / 1000)
+      if (pressed(9)) this.onGamepadPause?.()
+      if (pressed(8)) this.onGamepadPause?.()
+      if (pressed(3)) this.press('KeyV')
+      if (released(3)) this.release('KeyV')
+    }
+  }
+
+  private handleInteractButton(down: boolean, wasPressed: boolean, wasReleased: boolean, now: number) {
+    if (wasPressed) {
+      this.gamepadXDownAt = now
+      this.gamepadXInteracted = false
+    }
+    if (down && !this.gamepadXInteracted && now - this.gamepadXDownAt >= 0.35) {
+      this.press('KeyF')
+      this.gamepadXInteracted = true
+    }
+    if (wasReleased) {
+      if (this.gamepadXInteracted) this.release('KeyF')
+      else this.press('KeyR')
+      this.gamepadXInteracted = false
+    }
+  }
+
+  private dispatchMenuKey(code: string) {
+    if ((code === 'Enter' || code === 'Space') && document.activeElement instanceof HTMLElement && document.activeElement.matches('[data-nav]')) {
+      document.activeElement.click()
+      return
+    }
+    document.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }))
+  }
+
+  private releaseGamepadActions() {
+    for (const code of ['Space', 'KeyC', 'KeyG', 'KeyX', 'ShiftLeft', 'KeyF', 'KeyV']) this.release(code)
+    this.lmb = false
+    this.rmb = false
+    this.adsToggle = false
+    this.gamepadButtons = []
+    this.gamepadXInteracted = false
+  }
+
+  setContext(context: 'infantry' | 'vehicle') {
+    if (this.context !== context) {
+      this.releaseGamepadActions()
+      this.context = context
+    }
   }
 
   /** Turn the view as far as a mouse that moves this many pixels. */
